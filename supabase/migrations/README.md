@@ -41,4 +41,6 @@ later without renaming anything.
 | `20261201100000_track_applied_migrations.sql` | Creates `applied_migrations`, the table step 4 writes to. Run this one first. |
 | `20261201100100_lock_down_logs_and_quota.sql` | Turns row level security back on for `logs`, removes the browser roles' rights on `logs` and `message_quota`, and stops the public from calling `consume_message_quota`. |
 | `20261201100200_rate_limits.sql` | Creates `rate_limits` and `consume_rate_limit`, the counter behind `utils/rateLimit.ts`. Until it is run, `POST /api/log` answers 503 and sign-ins are not logged. |
+| `20261201100300_technical_data_retention.sql` | Adds `purge_technical_data` and schedules it daily: logs older than 90 days and stale quota rows are deleted, as the privacy policy says. The first run deletes what is already past its date (28 log rows on 1 December 2026). |
 | `20261201100400_drop_user_activity.sql` | Drops `user_activity`, the browsing history that was written and never read. Irreversible: 135 rows on 1 December 2026. |
+| `20261201100500_refund_message_quota.sql` | Adds `refund_message_quota`: a chat message that got no answer is given back to the student. |
