@@ -14,7 +14,7 @@ import { createAdminClient } from "@/utils/supabase/admin";
 //      without this step the listings would stay on the map with no owner.
 //   3. Their AI-chat quota row.
 //   4. The auth user itself. Everything else that points at auth.users
-//      (profiles, AI chats, activity) is ON DELETE CASCADE and disappears
+//      (profiles, AI chats, reports) is ON DELETE CASCADE and disappears
 //      with it.
 
 // Buckets that hold per-user folders. "housing-ids" is the private bucket of the

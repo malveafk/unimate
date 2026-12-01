@@ -4,7 +4,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { use, useEffect, useState } from "react";
 import { getUniversity, type University } from "../../../utils/universities";
-import { trackUniversityView } from "../../../utils/activity";
 import { costSources, type CostSource } from "../../data/costSources";
 
 // Small line under a figure: where it comes from and when it was checked.
@@ -36,11 +35,7 @@ export default function UniversityDetail({ params }: { params: Promise<{ id: str
 
   useEffect(() => {
     getUniversity(id)
-      .then((data) => {
-        setUni(data);
-        // Track the visit for logged-in users only (helper no-ops otherwise).
-        if (data) trackUniversityView(data.id, data.name);
-      })
+      .then((data) => setUni(data))
       .catch((error) => {
         console.error("Failed to load university:", error?.message ?? error);
         setError("Couldn't load this university. Please try again later.");
