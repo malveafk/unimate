@@ -67,15 +67,22 @@ for (const [label, filter] of [
 }
 
 // ── 3. Functions the public must not be able to call ─────────────────────────
-// The integer argument is sent as text that cannot be cast to a number. Postgres
-// checks the EXECUTE privilege when it sets the statement up, before it
-// evaluates any argument, so:
+// Where a function takes a number, that argument is sent as text that cannot be
+// cast. Postgres checks the EXECUTE privilege when it sets the statement up,
+// before it evaluates any argument, so:
 //   42501 (permission denied)  the anon key may not call it          -> PASS
 //   22P02 (invalid integer)    it got as far as the arguments: it may -> FAIL
 // In neither case does the function body run, so nothing is written.
-for (const [name, args] of [
-  ["consume_message_quota", { p_identifier: "audit-probe-no-write", p_max_messages: "not-a-number" }],
-  ["consume_rate_limit", { p_key: "audit-probe-no-write", p_max: "not-a-number", p_window_seconds: "not-a-number" }],
+//
+// refund_message_quota only takes text, so that trick is not available. It is
+// called with an identifier that exists in no row: if the anon key is refused
+// the answer is 42501 as above; if it is not, the function runs an UPDATE that
+// matches zero rows. Nothing changes either way.
+for (const [name, args, style] of [
+  ["consume_message_quota", { p_identifier: "audit-probe-no-write", p_max_messages: "not-a-number" }, "bad-number"],
+  ["consume_rate_limit", { p_key: "audit-probe-no-write", p_max: "not-a-number", p_window_seconds: "not-a-number" }, "bad-number"],
+  ["purge_technical_data", { p_log_days: "not-a-number", p_quota_days: "not-a-number" }, "bad-number"],
+  ["refund_message_quota", { p_identifier: "audit-probe-matches-no-row" }, "no-op"],
 ]) {
   const response = await call(env, ANON, `/rest/v1/rpc/${name}`, {
     method: "POST",
@@ -84,8 +91,8 @@ for (const [name, args] of [
   });
   const code = response.body?.code;
   if (code === "42501") record("PASS", `function ${name}`, "the anon key is refused (permission denied)");
-  else if (code === "22P02") record("FAIL", `function ${name}`, "callable with the anon key");
   else if (code === "PGRST202" || response.status === 404) record("INFO", `function ${name}`, "does not exist on the live database");
+  else if (code === "22P02" || (style === "no-op" && response.status >= 200 && response.status < 300)) record("FAIL", `function ${name}`, "callable with the anon key");
   else record("WARN", `function ${name}`, `unexpected answer (HTTP ${response.status}, code ${code ?? "none"}): check by hand`);
 }
 
