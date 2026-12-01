@@ -1,0 +1,42 @@
+# Database migrations
+
+Every change to the Supabase database is a numbered SQL file in this folder.
+The files in `supabase/*.sql` one level up are the history from before
+December 2026: they describe how the database was built, but nothing records
+which of them were run, so they are kept as reference and not edited any more.
+
+## The rule
+
+A change to the database exists only when it is a file here. No change is made
+from the dashboard alone.
+
+## Adding one
+
+1. Create `supabase/migrations/<YYYYMMDDHHMMSS>_<short_name>.sql`. The prefix is
+   the time you write it, in UTC; files are applied in that order.
+2. Make it safe to run twice (`if not exists`, `drop ... if exists`,
+   `on conflict do nothing`).
+3. Say at the top why the change is needed and who uses what it touches.
+4. End it by recording itself:
+
+   ```sql
+   insert into public.applied_migrations (version, name)
+   values ('<YYYYMMDDHHMMSS>', '<short_name>')
+   on conflict (version) do nothing;
+   ```
+
+5. Commit the file. Open the Supabase dashboard, SQL Editor, paste the whole
+   file, run it.
+6. Run `npm run audit:live`. It lists the files in this folder that the live
+   database has not received yet; after step 5 the list must be empty.
+
+The file names follow the convention of the Supabase CLI
+(`<timestamp>_<name>.sql`), so the folder can be handed to `supabase db push`
+later without renaming anything.
+
+## What is here
+
+| File | What it does |
+|------|--------------|
+| `20261201100000_track_applied_migrations.sql` | Creates `applied_migrations`, the table step 4 writes to. Run this one first. |
+| `20261201100100_lock_down_logs_and_quota.sql` | Turns row level security back on for `logs`, removes the browser roles' rights on `logs` and `message_quota`, and stops the public from calling `consume_message_quota`. |
