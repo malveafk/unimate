@@ -111,9 +111,10 @@ async function seed() {
       }
 
       // L'upsert aggiorna e aggiunge, ma non toglie: se un bachelor passa da
-      // 25 a 20 corsi, le righe __c20..__c24 resterebbero nel DB e il sito
-      // (che legge da Supabase) continuerebbe a mostrarle. Il file è la fonte
-      // di verità, quindi qui eliminiamo le righe che non vi compaiono più.
+      // 25 a 20 corsi, le righe __c20..__c24 resterebbero nel DB e la copia
+      // non corrisponderebbe più al file (`npm run audit:db` lo segnalerebbe).
+      // Il file è la fonte di verità, quindi qui eliminiamo le righe che non
+      // vi compaiono più.
       await pruneStale(
         "courses",
         "bachelor_id",

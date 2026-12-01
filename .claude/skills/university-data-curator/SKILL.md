@@ -11,14 +11,18 @@ Regola numero uno: **la veridicità viene prima di tutto.** Ogni dato del sito d
 
 | Cosa | File | Arriva al sito |
 |---|---|---|
-| Università, bachelor, corsi, tasse, costo della vita, descrizioni | `app/data/universities.ts` | tramite il seed su Supabase |
+| Università, bachelor, corsi, tasse, costo della vita, descrizioni | `app/data/universities.ts` | letto direttamente dalle pagine e dal chatbot |
 | Fonte + data di ogni piano di studi | `app/data/bachelorSources.ts` | letto direttamente dalla pagina |
 | Fonte + data di tasse e costo della vita | `app/data/costSources.ts` | letto direttamente dalla pagina |
 | Requisiti di ammissione, scadenze, link | `app/data/universityMeta.ts` | letto direttamente dalla pagina |
 | Registro di ogni modifica, con la fonte | `university-data-log.md` | non pubblicato: serve a Nicolò |
 
-Non scrivere mai a mano su Supabase. Dopo aver cambiato `universities.ts` si lancia il seed:
+Dal dicembre 2026 il sito legge `universities.ts` direttamente (vedi il commento in testa a `utils/universities.ts`): pagine e chatbot usano lo stesso file, quindi una modifica al file è già la modifica al sito. Le tabelle `universities`, `bachelors` e `courses` su Supabase restano solo come copia: nessuna pagina le legge, e una modifica fatta a mano nel database non arriva al sito.
+
+Non scrivere mai a mano su Supabase. Dopo aver cambiato `universities.ts` si lancia il seed per tenere allineata la copia:
 `DOTENV_CONFIG_PATH=.env.local node -r dotenv/config node_modules/.bin/tsx seed.ts`
+
+Per vedere se la copia è allineata, senza scrivere nulla: `npm run audit:db` (elenca le differenze campo per campo). Per controllare la coerenza interna del catalogo (id, coordinate, fonti): `npm run audit:catalogue`.
 
 Schema completo: `references/schema.md`.
 
