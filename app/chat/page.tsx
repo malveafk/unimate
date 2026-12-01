@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import { createClient } from "@/utils/supabase/client";
 import { Linkified } from "@/app/components/Linkified";
+import styles from "./chat.module.css";
 
 interface Message {
   role: "user" | "assistant";
@@ -49,7 +50,10 @@ export default function Chat() {
   const [userId, setUserId] = useState<string | null>(null);
   const [conversationId, setConversationId] = useState<string | null>(null);
   const [isPremium, setIsPremium] = useState(false);
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  // null = the visitor has not toggled the sidebar yet: chat.module.css picks
+  // the default by breakpoint (closed on phones, open from 768px up), so the
+  // viewport is never read during render.
+  const [sidebarOpen, setSidebarOpen] = useState<boolean | null>(null);
   const [conversations, setConversations] = useState<{ id: string; title: string | null; updated_at: string }[]>([]);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editingTitle, setEditingTitle] = useState("");
@@ -240,6 +244,13 @@ export default function Chat() {
     setRateLimited(false);
   };
 
+  // Below 768px the sidebar is an overlay drawer: close it after a pick so the
+  // conversation is visible again. Called from click handlers only, never
+  // during render. Same breakpoint as chat.module.css.
+  const closeSidebarOnPhone = () => {
+    if (!window.matchMedia("(min-width: 768px)").matches) setSidebarOpen(false);
+  };
+
   const sendMessage = async (text?: string) => {
     const content = text ?? input;
     if (!content.trim() || loading) return;
@@ -353,7 +364,11 @@ export default function Chat() {
   };
 
   return (
-    <div style={{ display: "flex", height: "calc(100vh - 60px)", background: "var(--bg)" }}>
+    <div
+      className={styles.root}
+      data-sidebar={sidebarOpen === null ? "auto" : sidebarOpen ? "open" : "closed"}
+      style={{ display: "flex", background: "var(--bg)", "--chat-sidebar-width": `${SIDEBAR_WIDTH}px` } as React.CSSProperties}
+    >
       <div
         style={{
           flex: 1,
@@ -373,6 +388,7 @@ export default function Chat() {
           left: "50%",
           transform: "translateX(-50%)",
           width: 700,
+          maxWidth: "100%",
           height: 400,
           background: "radial-gradient(ellipse at center, rgba(201,163,92,0.045) 0%, transparent 70%)",
           pointerEvents: "none",
@@ -380,17 +396,22 @@ export default function Chat() {
         }}
       />
 
-      {/* ── Left sidebar: new chat + saved conversations (collapsible) ── */}
-      {sidebarOpen ? (
+      {/* ── Left sidebar: new chat + saved conversations (collapsible) ──
+          Until the visitor toggles it (sidebarOpen === null) both the sidebar
+          and the open button are rendered and chat.module.css shows one of
+          them by breakpoint. z-index and display live in the CSS module. */}
+      {sidebarOpen === true && (
+        <div className={styles.backdrop} aria-hidden onClick={() => setSidebarOpen(false)} />
+      )}
+      {sidebarOpen !== false && (
         <aside
+          className={styles.sidebar}
           style={{
             position: "fixed",
             top: 96,
             left: 0,
             bottom: 0,
             width: SIDEBAR_WIDTH,
-            zIndex: 15,
-            display: "flex",
             flexDirection: "column",
             background: "var(--bg)",
             borderRight: "1px solid var(--border-strong)",
@@ -413,7 +434,7 @@ export default function Chat() {
 
           {/* New chat — available to everyone */}
           <button
-            onClick={startNewChat}
+            onClick={() => { startNewChat(); closeSidebarOnPhone(); }}
             style={{
               display: "flex",
               alignItems: "center",
@@ -490,7 +511,7 @@ export default function Chat() {
                       ) : (
                         <>
                           <button
-                            onClick={() => openConversation(c.id)}
+                            onClick={() => { openConversation(c.id); closeSidebarOnPhone(); }}
                             disabled={!isPremium}
                             title={isPremium ? undefined : "Premium feature (coming soon)"}
                             style={{
@@ -561,8 +582,10 @@ export default function Chat() {
             </div>
           )}
         </aside>
-      ) : (
+      )}
+      {sidebarOpen !== true && (
         <button
+          className={styles.openButton}
           onClick={() => setSidebarOpen(true)}
           title="Show chats"
           aria-label="Show chats"
@@ -589,23 +612,23 @@ export default function Chat() {
         </button>
       )}
 
-      {/* ── Messages scroll area (shifted right when the sidebar is open) ── */}
+      {/* ── Messages scroll area (shifted right when the sidebar is open on
+          desktop: margin-left is set in chat.module.css) ── */}
       <div
+        className={styles.messages}
         style={{
           flex: 1,
           overflowY: "auto",
           position: "relative",
           zIndex: 1,
-          marginLeft: sidebarOpen ? SIDEBAR_WIDTH : 0,
-          transition: "margin-left 0.2s ease",
         }}
       >
         <div
+          className={styles.messagesInner}
           style={{
             maxWidth: 680,
             margin: "0 auto",
             width: "100%",
-            padding: "40px 20px 200px",
             display: "flex",
             flexDirection: "column",
             gap: 0,
@@ -815,17 +838,17 @@ export default function Chat() {
         </div>
       </div>
 
-      {/* ── Input bar — fixed bottom (shifted right when the sidebar is open) ── */}
+      {/* ── Input bar — fixed bottom (shifted right when the sidebar is open on
+          desktop: left is set in chat.module.css) ── */}
       <div
+        className={styles.inputBar}
         style={{
           position: "absolute",
           bottom: 0,
-          left: sidebarOpen ? SIDEBAR_WIDTH : 0,
           right: 0,
           zIndex: 20,
           padding: "16px 20px 20px",
           background: "linear-gradient(to top, var(--bg) 70%, transparent)",
-          transition: "left 0.2s ease",
         }}
       >
         <div style={{ maxWidth: 680, margin: "0 auto", width: "100%" }}>
