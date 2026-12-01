@@ -59,13 +59,62 @@
     var mapInstance = null;
     var markerGroup = null;
 
-    /* ── Send event to parent React app ─────────────────────────── */
+    /* ── Send event to parent React app ───────────────────────────
+       Addressed to our own origin only: if another site ever frames this
+       page, the browser drops the message instead of delivering it. */
     function notify(data) {
-      try { window.parent.postMessage(JSON.stringify(data), '*'); } catch(e) {}
+      try { window.parent.postMessage(JSON.stringify(data), window.location.origin); } catch(e) {}
+    }
+
+    /* ── Defensive payload validation ───────────────────────────────
+       The payload is rebuilt field by field. A list that is not an array
+       counts as empty; an entry with bad coordinates, id or name is skipped
+       (never thrown), so one bad row cannot break the whole map. */
+    function asText(v) {
+      return (typeof v === 'string' || typeof v === 'number') ? String(v) : null;
+    }
+    function asCount(v) {
+      return (typeof v === 'number' && isFinite(v)) ? v : undefined;
+    }
+    function isCoord(lat, lng) {
+      return typeof lat === 'number' && isFinite(lat)
+          && typeof lng === 'number' && isFinite(lng);
+    }
+    function cleanCities(list) {
+      var out = [];
+      if (!Array.isArray(list)) return out;
+      list.forEach(function(c) {
+        if (!c || typeof c !== 'object') return;
+        var name = asText(c.name);
+        if (name === null || !isCoord(c.lat, c.lng)) return;
+        var flag = asText(c.flag), country = asText(c.country);
+        out.push({
+          name: name, lat: c.lat, lng: c.lng,
+          flag: flag === null ? undefined : flag,
+          country: country === null ? undefined : country,
+          roommateCount: asCount(c.roommateCount), apartmentCount: asCount(c.apartmentCount),
+        });
+      });
+      return out;
+    }
+    function cleanPins(list) {
+      var out = [];
+      if (!Array.isArray(list)) return out;
+      list.forEach(function(p) {
+        if (!p || typeof p !== 'object') return;
+        var id = asText(p.id);
+        if (id === null || !isCoord(p.lat, p.lng)) return;
+        var city = asText(p.city);
+        out.push({ id: id, city: city === null ? undefined : city, lat: p.lat, lng: p.lng });
+      });
+      return out;
     }
 
     /* ── (Re)initialise the map with fresh data ──────────────────── */
     function initMap(cities, roommates, apts, filter) {
+      cities    = cleanCities(cities);
+      roommates = cleanPins(roommates);
+      apts      = cleanPins(apts);
 
       /* Create map once */
       if (!mapInstance) {
@@ -125,10 +174,13 @@
 
       /* ── City labels + ghost dots ──────────────────────────────── */
       cities.forEach(function(city) {
-        /* City name label */
+        /* City name label: written as text, never parsed as HTML. Leaflet's
+           DivIcon appends an Element passed as `html` instead of using innerHTML. */
+        var labelEl = document.createElement('span');
+        labelEl.textContent = city.name;
         var labelIcon = L.divIcon({
           className: 'city-label',
-          html: city.name,
+          html: labelEl,
           iconAnchor: [-7, -1],
         });
         markerGroup.addLayer(
@@ -189,8 +241,14 @@
       });
     }
 
-    /* ── Listen for data sent by HousingMap.tsx ─────────────────── */
+    /* ── Listen for data sent by HousingMap.tsx ───────────────────
+       Only the page embedding this map may feed it: same origin AND our
+       direct parent window. Anything else is ignored silently. */
     window.addEventListener('message', function(e) {
+      var ownOrigin = window.location.origin;
+      /* An opaque origin reads "null" on both sides and would compare equal */
+      if (!ownOrigin || ownOrigin === 'null') return;
+      if (e.origin !== ownOrigin || e.source !== window.parent) return;
       try {
         var data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
         if (data && data.type === 'init-map') {
