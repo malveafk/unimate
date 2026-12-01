@@ -7,13 +7,23 @@ import { createAdminClient } from "@/utils/supabase/admin";
 // user cannot delete their own auth record from the browser.
 //
 // What goes, in order:
-//   1. Their listing photos (stored under a folder named after the user id).
+//   1. Their files in storage, kept under a folder named after the user id:
+//      listing photos, and any identity document left over from the ID check
+//      that was removed in November 2026.
 //   2. Their apartment listings. The foreign key is ON DELETE SET NULL, so
 //      without this step the listings would stay on the map with no owner.
 //   3. Their AI-chat quota row.
 //   4. The auth user itself. Everything else that points at auth.users
 //      (profiles, AI chats, activity) is ON DELETE CASCADE and disappears
 //      with it.
+
+// Buckets that hold per-user folders. "housing-ids" is the private bucket of the
+// removed ID check: nothing uploads to it any more, but a document uploaded
+// before the removal must not outlive its owner's account. Storage answers a
+// missing bucket with an empty list and no error (checked on 1 Dec 2026), so
+// this entry is harmless once the bucket itself is deleted and can go then.
+const USER_FOLDER_BUCKETS = ["housing-photos", "housing-ids"] as const;
+
 export async function POST() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
@@ -25,12 +35,16 @@ export async function POST() {
   const uid = user.id;
 
   try {
-    const { data: files, error } = await admin.storage.from("housing-photos").list(uid, { limit: 1000 });
-    if (error) throw error;
-    const paths = (files ?? []).map((f) => `${uid}/${f.name}`);
-    if (paths.length > 0) {
-      const { error: removeError } = await admin.storage.from("housing-photos").remove(paths);
-      if (removeError) throw removeError;
+    // A failure here stops the deletion before the account is gone, so the
+    // user can retry: better than an account deleted with its files left behind.
+    for (const bucket of USER_FOLDER_BUCKETS) {
+      const { data: files, error } = await admin.storage.from(bucket).list(uid, { limit: 1000 });
+      if (error) throw error;
+      const paths = (files ?? []).map((f) => `${uid}/${f.name}`);
+      if (paths.length > 0) {
+        const { error: removeError } = await admin.storage.from(bucket).remove(paths);
+        if (removeError) throw removeError;
+      }
     }
 
     const { error: listingsError } = await admin.from("housing_listings").delete().eq("created_by", uid);
