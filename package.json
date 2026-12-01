@@ -6,7 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "audit:live": "node scripts/audit/live-access.mjs",
+    "audit:catalogue": "tsx scripts/audit/catalogue-integrity.mts",
+    "audit:db": "tsx scripts/audit/catalogue-vs-db.mts",
+    "audit": "npm run audit:catalogue && npm run audit:db && npm run audit:live"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.92.0",
