@@ -38,8 +38,8 @@ export default function UniversityMap({ universities }: Props) {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body { width: 100%; height: 100%; background: #0a0a0a; }
@@ -71,7 +71,11 @@ export default function UniversityMap({ universities }: Props) {
 <body>
   <div id="map"></div>
   <script>
-    const unis = ${JSON.stringify(mapUniversities)};
+    // "<" is written as \\u003c so that no value can close the script element,
+    // and every value is escaped before it becomes popup HTML. The catalogue is
+    // our own file, so this is a second line of defence, not the first.
+    const unis = ${JSON.stringify(mapUniversities).replace(/</g, "\\u003c")};
+    const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
     const map = L.map('map', {
       center: [51.5, 10],
@@ -103,14 +107,14 @@ export default function UniversityMap({ universities }: Props) {
     const markers = [];
     unis.forEach(u => {
       const tags = u.strengths.map(s =>
-        '<span class="uni-popup-tag">' + s + '</span>'
+        '<span class="uni-popup-tag">' + esc(s) + '</span>'
       ).join('');
 
       const content =
         '<div class="uni-popup">' +
-          '<div class="uni-popup-name">' + u.flag + ' ' + u.name + '</div>' +
-          '<div class="uni-popup-city">' + u.city + ' · ' + u.country + '</div>' +
-          '<div class="uni-popup-tuition">💶 ' + u.tuition + '</div>' +
+          '<div class="uni-popup-name">' + esc(u.flag) + ' ' + esc(u.name) + '</div>' +
+          '<div class="uni-popup-city">' + esc(u.city) + ' · ' + esc(u.country) + '</div>' +
+          '<div class="uni-popup-tuition">💶 ' + esc(u.tuition) + '</div>' +
           '<div class="uni-popup-tags">' + tags + '</div>' +
         '</div>';
 

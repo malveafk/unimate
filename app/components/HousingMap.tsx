@@ -34,15 +34,21 @@ export default function HousingMap({ apartmentPins }: Props) {
   }
 
   /* ── Send current data to the iframe ────────────────────────────── */
+  // Addressed to our own origin: the iframe is served from /public on this same
+  // origin, so the browser drops the message if it ever shows anything else.
   const sendMapData = useCallback(() => {
     iframeRef.current?.contentWindow?.postMessage(
-      JSON.stringify(buildPayload()), "*"
+      JSON.stringify(buildPayload()), window.location.origin
     );
   }, []);
 
   /* ── Listen for "map-ready" from the iframe ─────────────────────── */
   useEffect(() => {
     function onMessage(e: MessageEvent) {
+      // Only our own map iframe may talk to us: same origin AND that exact window.
+      const mapWindow = iframeRef.current?.contentWindow;
+      if (e.origin !== window.location.origin) return;
+      if (!mapWindow || e.source !== mapWindow) return;
       try {
         const data = typeof e.data === "string" ? JSON.parse(e.data) : e.data;
         if (data?.type === "map-ready") {

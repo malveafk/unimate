@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback, Suspense } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import dynamic from "next/dynamic";
-import { apartmentPins, type ApartmentPin } from "../data/housing-cities";
+import { type ApartmentPin } from "../data/housing-cities";
 import PinDetailPanel, { type ActivePin } from "../components/PinDetailPanel";
 import { fetchApartmentPins, fetchApartmentDetails } from "@/utils/housing";
 import { PARTNER_THEMES, partnerTheme, partnerTint, partnerStripe, type PartnerTheme } from "../data/housing-partners";
@@ -310,13 +310,12 @@ function HousingPageInner() {
   const [filtersOpen, setFiltersOpen] = useState(true);
   const [activePin, setActivePin]   = useState<ActivePin | null>(null);
 
-  // Real listings from Supabase, shown alongside the demo pins.
-  // Best-effort: if the fetch fails the page still works with demo data.
+  // Listings from Supabase: the only source of what the map and the list show.
+  // If the fetch fails the error is logged and the page stays without listings.
   const [dbApartments, setDbApartments] = useState<ApartmentPin[]>([]);
   useEffect(() => {
     fetchApartmentPins().then(setDbApartments).catch(e => console.error("Failed to load listings:", e));
   }, []);
-  const allApartments = [...dbApartments, ...apartmentPins];
 
   // dbApartments is the light list (no description, photos, address or link).
   // The full row of a listing is fetched when it is shown as a card or opened,
@@ -342,12 +341,14 @@ function HousingPageInner() {
 
   // ── Listen for postMessage from the Leaflet iframe ──────────────
   const handleMapMessage = useCallback((e: MessageEvent) => {
+    // The map iframe is served from this same origin: ignore any other sender.
+    if (e.origin !== window.location.origin) return;
     try {
       const data = typeof e.data === "string" ? JSON.parse(e.data) : e.data;
       if (data?.type !== "pin-click") return;
 
       if (data.pinType === "apartment") {
-        const pin = [...dbApartments, ...apartmentPins].find(p => p.id === data.id);
+        const pin = dbApartments.find(p => p.id === data.id);
         if (pin) openApartment(apartmentDetails[pin.id] ?? pin);
 
       } else if (data.pinType === "city") {
@@ -392,7 +393,7 @@ function HousingPageInner() {
     return dateToQuarter(dateStr) === moveInFilter;
   }
 
-  const filteredApartments = allApartments.filter(a => {
+  const filteredApartments = dbApartments.filter(a => {
     if (cityFilter !== "All cities" && a.city !== cityFilter) return false;
     if (!matchesBudget(a.price, a.price)) return false;
     if (!matchesMoveIn(a.availableFrom ?? "")) return false;

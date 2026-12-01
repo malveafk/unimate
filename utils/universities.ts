@@ -1,5 +1,22 @@
-import { supabase } from "./supabase";
 import { universities as staticUniversities, type University as StaticUniversity } from "../app/data/universities";
+
+// The catalogue has ONE source: app/data/universities.ts.
+//
+// Until December 2026 the pages read universities from Supabase and fell back
+// to that file only when Supabase was unreachable, while the chatbot
+// (utils/knowledge/context.ts) always read the file. Two readers of two copies:
+// every edit to the file that was not followed by a run of seed.ts left the
+// pages and the chatbot quoting different tuition fees for the same university
+// (8 universities, on the day of the audit). Reading the database also cost
+// six requests and an empty first paint on every page, for data that was
+// already in the bundle as the fallback.
+//
+// So the pages now read the file too. Same data everywhere, no request, no
+// loading state, and the content is in the server-rendered HTML where search
+// engines can see it. The Supabase tables `universities`, `bachelors` and
+// `courses` stay as a copy kept by seed.ts (`npm run audit:db` shows whether
+// the copy is current); nothing on the site reads them any more, so an edit
+// made directly in the database does not reach the site. Edit the file.
 
 export type Course = {
   name: string;
@@ -36,43 +53,6 @@ export type University = {
   bachelors: Bachelor[];
 };
 
-type UniversityRow = {
-  id: string;
-  name: string;
-  city: string;
-  country: string;
-  flag: string;
-  tuition: string;
-  living_cost: string;
-  teaching: string;
-  languages: string | null;
-  strengths: string | null;
-  description: string;
-  city_vibe: string | null;
-  website: string;
-  ranking: string | null;
-};
-
-function mapRow(row: UniversityRow, bachelors: Bachelor[]): University {
-  return {
-    id: row.id,
-    name: row.name,
-    city: row.city,
-    country: row.country,
-    flag: row.flag,
-    tuition: row.tuition,
-    livingCost: row.living_cost,
-    teaching: row.teaching,
-    languages: row.languages ? row.languages.split(", ") : [],
-    strengths: row.strengths ? row.strengths.split(", ") : [],
-    description: row.description,
-    cityVibe: row.city_vibe,
-    website: row.website,
-    ranking: row.ranking,
-    bachelors,
-  };
-}
-
 function mapStaticUniversity(uni: StaticUniversity): University {
   return {
     id: uni.id,
@@ -101,107 +81,30 @@ function mapStaticUniversity(uni: StaticUniversity): University {
   };
 }
 
-// PostgREST tronca ogni select a un massimo di righe (di default 1000), quindi
-// una tabella grande come `courses` va letta a pagine: senza questo, le
-// università in fondo all'elenco perderebbero silenziosamente il curriculum.
-const PAGE_SIZE = 1000;
+// Built once per module instance (once per server process, once per browser tab).
+const catalogue: University[] = staticUniversities.map(mapStaticUniversity);
+const byId = new Map(catalogue.map((uni) => [uni.id, uni]));
 
-// postgrest-js riprova da solo 3 volte con backoff 1s/2s/4s. Con Supabase
-// irraggiungibile (il progetto free va in pausa dopo una settimana di
-// inattività) ogni selectAll diventa 4 richieste e il fallimento arriva solo
-// dopo ~7s: misurati 7135ms e 12 richieste per caricare /universities, con la
-// pagina vuota per tutto quel tempo. Qui i retry non servono — abbiamo già il
-// fallback ai dati statici — quindi li disattiviamo e mettiamo un tetto.
-const QUERY_TIMEOUT_MS = 3000;
-
-async function selectAll<T>(table: string): Promise<T[]> {
-  const all: T[] = [];
-  for (let from = 0; ; from += PAGE_SIZE) {
-    const { data, error } = await supabase
-      .from(table)
-      .select("*")
-      .range(from, from + PAGE_SIZE - 1)
-      .retry(false)
-      .abortSignal(AbortSignal.timeout(QUERY_TIMEOUT_MS));
-
-    if (error) throw error;
-    if (!data || data.length === 0) break;
-
-    all.push(...(data as T[]));
-    if (data.length < PAGE_SIZE) break;
-  }
-  return all;
+/**
+ * Every university with its bachelors and courses, in the order of the file.
+ * A new array each time, so a caller that sorts or filters in place cannot
+ * reorder the list for everybody else.
+ */
+export function listUniversities(): University[] {
+  return [...catalogue];
 }
 
-// Prende tutte le università insieme ai bachelor che appartengono a ciascuna.
-// Se Supabase non è raggiungibile, ripiega sui dati statici così il sito
-// resta utilizzabile invece di mostrare un errore.
+/** One university by id, or null when the id is not in the catalogue. */
+export function findUniversity(id: string): University | null {
+  return byId.get(id) ?? null;
+}
+
+// TRANSITION ONLY: the promise-returning versions the pages used while the data
+// came from Supabase. They are removed once every caller has moved to the two
+// functions above.
 export async function getUniversities(): Promise<University[]> {
-  try {
-    const [rows, bachelors, courses] = await Promise.all([
-      selectAll<UniversityRow>("universities"),
-      selectAll<{
-        id: string;
-        university_id: string;
-        name: string;
-        duration: string;
-        language: string;
-        description: string;
-      }>("bachelors"),
-      selectAll<{
-        id: string;
-        bachelor_id: string;
-        name: string;
-        name_en?: string | null;
-        credits: string | null;
-        year: number | null;
-      }>("courses"),
-    ]);
-
-    // Senza ORDER BY Postgres restituisce le righe nell'ordine fisico, che
-    // cambia a ogni UPDATE del seed: i corsi di uno stesso anno uscirebbero
-    // mescolati. L'id "<bachelor>__c<indice>" conserva l'ordine del file.
-    const courseIndex = (id: string) => Number(id.slice(id.lastIndexOf("__c") + 3));
-    courses.sort((a, b) => courseIndex(a.id) - courseIndex(b.id));
-
-    return (rows ?? []).map((row) =>
-      mapRow(
-        row,
-        (bachelors ?? [])
-          .filter((b) => b.university_id === row.id)
-          .map((b) => ({
-            // seed.ts stores bachelor ids as "<university_id>__<bachelor_id>"
-            // to keep them unique across universities; strip the prefix back
-            // off so ids match the bare ones used in the static fallback data.
-            id: b.id.startsWith(`${row.id}__`) ? b.id.slice(row.id.length + 2) : b.id,
-            university_id: b.university_id,
-            name: b.name,
-            duration: b.duration,
-            language: b.language,
-            description: b.description,
-            // courses.bachelor_id references the raw (un-stripped) bachelor id.
-            courses: (courses ?? [])
-              .filter((c) => c.bachelor_id === b.id)
-              .map((c) => ({
-                name: c.name,
-                nameEn: c.name_en ?? undefined,
-                credits: c.credits ?? undefined,
-                year: c.year ?? undefined,
-              })),
-          }))
-      )
-    );
-  } catch (error) {
-    console.warn(
-      "Supabase unavailable, falling back to static data:",
-      error instanceof Error ? error.message : error
-    );
-    return staticUniversities.map(mapStaticUniversity);
-  }
+  return listUniversities();
 }
-
-// Prende una singola università (con i suoi bachelor) dato il suo id.
 export async function getUniversity(id: string): Promise<University | null> {
-  const all = await getUniversities();
-  return all.find((u) => u.id === id) ?? null;
+  return findUniversity(id);
 }
