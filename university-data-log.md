@@ -1,5 +1,49 @@
 # University data log
 
+## 2026-12-01 — Controllo giornaliero (curricula 15, costi 10 atenei)
+
+### Piani di studio (15 controllati)
+- **Confermati in automatico (7)**: maastricht/economics-business-and-economics, amsterdam/economics-business-economics, amsterdam/political-science, amsterdam/computer-science, erasmus/ibeb, groningen/economics-business-economics, groningen/international-business.
+- **Confermati a mano (6)**, data portata al 1/12:
+  - maastricht/european-law-school: catalogo UM 2026-2027 aperto nel browser (la pagina carica l'elenco via JavaScript): 17 voci su 17, crediti inclusi.
+  - groningen/international-relations-international-organization: pagina programma rug.nl nel browser, anno 3 "Choice between four Faculty-Wide IMPACT course (10 EC)": coincide con la nostra etichetta.
+  - groningen/medicine: PDF programma G2020 2026-2027, tabella 2.1: OvZ 1.1-1.6, 2.1-2.6, 3.1-3.5 coincidono con le nostre etichette raggruppate.
+  - maastricht/ international-business (otto major elencati), psychology (tre specializzazioni nel regolamento), econometrics-operations-research ("Select two courses from" con gli stessi quattro corsi): mancavano solo le nostre etichette di struttura.
+- **erasmus/international-business-administration**: non ricontrollato oggi (la tabella del TER è un'immagine); resta al 26/11, stesso documento.
+- **leipzig/psychology**: ancora senza fonte. Motivo nuovo: l'Università di Lipsia ha i servizi digitali offline da circa quattro settimane dopo un attacco informatico (avvisi "IT-Krisenstab" del 27/11 sul sito); le pagine di studio danno 404. Da riprovare a ripristino avvenuto.
+
+### Tasse e costo della vita (10 atenei, 20 voci, tutte senza fonte)
+**Coincidono, fonte aggiunta (modifica piccola, su main):**
+- freiburg tuition €190 + €1,500 non-UE (pagina Semesterbeitrag und Studiengebühren; il WiSe 2026/27 ha prefisso 20262 sulla stessa pagina).
+- fau-erlangen tuition €82 (pagina "Re-registering for winter semester 2026/2027").
+
+**Non coincidono, correzioni proposte in pull request (modifiche grandi):**
+- goettingen tuition: la pagina Semesterbeiträge dà €484.18 per il WiSe 2026/2027 (Einschreibung und Rückmeldung); i nostri ~€157 sono la cifra per chi è in congedo (Beurlaubte), cioè la sola quota Studierendenwerk.
+- goettingen livingCost: pagina "The cost of living in Göttingen": "at least 800 to 1,000 € a month" (nostri €850–€1,150).
+- cologne tuition: tabella dello Studierendensekretariat, WiSe 2026/27 = €355.65 (nostri €304.25).
+- cologne livingCost: pagina "Costs & Financing": "appr. EUR 1,200.00" al mese (nostri €950–€1,250).
+- mainz tuition: pagina "Financial matters" JGU, WiSe 2026/27, campus di Mainz €366.90 (nostri €343.80).
+- mainz livingCost: pagina per studenti internazionali degree-seeking: "1000 up to 1200 Euro per month" (nostri €950–€1,250).
+- kit-karlsruhe tuition: €80 + €92 + €12 = €184 (pagine Charges and Fees e General and Tuition Fees, "at the moment", senza semestre indicato); i nostri ~€164 sono la somma vecchia con €70 e €82. €1,500 non-UE confermato.
+- kit-karlsruhe livingCost: pagina Studienstart "Financing & part-time job": €800–€900 al mese, tasse incluse (nostri €900–€1,200).
+- muenster tuition: la pagina ora mostra solo il SoSe 2027: €370.86 (nostri €369.50, il WiSe 2026/27 che non è più visibile).
+- muenster livingCost: pagina International Office "Cost and funding": "around € 1000 each month" (nostri €900–€1,200).
+- rwth-aachen livingCost: pagina "Costs": "at least 1,100 euros per month" (nostri €900–€1,200).
+- fau-erlangen tuition (aggiunta): dal semestre estivo 2027 i nuovi iscritti non-UE pagano €1,000–€6,000 a semestre secondo il corso (pagina "Tuition fees for students from non-EU states").
+
+**Bloccati:**
+- humboldt-berlin (tasse e costo della vita): hu-berlin.de ancora dietro Anubis; non aggirato.
+- leipzig (tasse e costo della vita): sito in emergenza dopo l'attacco informatico, pagine 404.
+- rwth-aachen tuition: la RWTH indica l'importo solo in RWTHonline. La tabella dell'AStA per il WS26/27 dà €358.34 ma con il Deutschlandsemesterticket a €208.80, mentre dal WiSe 2026/27 il biglietto costa €226.80 (così nelle tabelle ufficiali di Colonia, Göttingen e Münster lette oggi): la tabella AStA sembra non aggiornata. L'avviso ufficiale RWTH 2026/078 (PDF) non è stato letto: il link apre un download. I nostri ~€320 non risultano da nessuna fonte; da rivedere.
+- freiburg livingCost: trovata solo la pagina per studenti di scambio (Global Exchange); nessun budget per gli iscritti a un corso di laurea.
+- fau-erlangen livingCost: l'unico budget dell'International Office è la lettera per il 2025/2026 (€992–€1,250); non usata perché dell'anno precedente.
+
+### Scadenze
+Nessuna scadenza in universityMeta.ts è passata. VUB: le date 2027 annunciate "da metà novembre" non sono ancora sulle pagine di ammissione; invariata.
+
+### Controlli
+`check-universities.ts`: 5 segnalazioni, tutte già presenti (Monaco LMU/TUM sul costo della vita, anni accademici italiani, crediti fau-erlangen/molecular-medicine, bochum/it-security, complutense/political-science). `tsc --noEmit`: nessun errore.
+
 ## 2026-11-26 — Controllo giornaliero (curricula 15, costi 10 atenei)
 
 ### Piani di studio (15 controllati)

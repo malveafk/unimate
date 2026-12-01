@@ -45,19 +45,19 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.uva.nl/bachelor/bacheloropleidingen/informatica/studieprogramma", label: "Studieprogramma - Bachelor Informatica - Universiteit van Amsterdam" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "1 December 2026",
   },
   "amsterdam/economics-business-economics": {
     sources: [
       { url: "https://www.uva.nl/en/bachelors/bachelorsprogrammes/economics--business-economics/study-programme", label: "The study programme - Bachelor's Economics and Business Economics - University of Amsterdam" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "1 December 2026",
   },
   "amsterdam/political-science": {
     sources: [
       { url: "https://www.uva.nl/en/bachelors/bachelorsprogrammes/political-science/study-programme", label: "Study programme - Bachelor's Political Science - University of Amsterdam" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "1 December 2026",
   },
   "barcelona/economics": {
     sources: [
@@ -324,7 +324,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.eur.nl/en/bachelor/international-bachelor-economics-and-business-economics/programme-overview", label: "Programme overview Bachelor International Bachelor Economics and Business Economics | Erasmus University Ro..." },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "1 December 2026",
   },
   "erasmus/international-business-administration": {
     sources: [
@@ -409,25 +409,25 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.rug.nl/bachelors/economics-and-business-economics/#programme", label: "Economie en Bedrijfseconomie | Bacheloropleidingen | Rijksuniversiteit Groningen" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "1 December 2026",
   },
   "groningen/international-business": {
     sources: [
       { url: "https://www.rug.nl/bachelors/international-business/#programme", label: "International Business | Bacheloropleidingen | Rijksuniversiteit Groningen" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "1 December 2026",
   },
   "groningen/international-relations-international-organization": {
     sources: [
       { url: "https://www.rug.nl/bachelors/international-relations-and-international-organization/#programme", label: "Internationale Betrekkingen en Internationale Organisatie | Bacheloropleidingen | Rijksuniversiteit Groningen" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "1 December 2026",
   },
   "groningen/medicine": {
     sources: [
       { url: "https://www.rug.nl/umcg/education/geneeskunde/bachelor/g2020-programma-bachelor-geneeskunde-2026-2027.pdf", label: "rug.nl (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "1 December 2026",
   },
   "hamburg/business-administration": {
     sources: [
@@ -637,32 +637,32 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.maastrichtuniversity.nl/education/bachelor/programmes/econometrics-operations-research/courses-and-curriculum", label: "Econometrics & Operations Research: courses and curriculum | Maastricht University" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "1 December 2026",
   },
   "maastricht/economics-business-and-economics": {
     sources: [
       { url: "https://sbeosp.maastrichtuniversity.nl/ay2026-2027/sc2501_s1.htm", label: "Bachelor Economics and Business Economics | Specialisation Economics 2026-2027" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "1 December 2026",
   },
   "maastricht/european-law-school": {
     sources: [
       { url: "https://courserepository.maastrichtuniversity.nl/p/program/EN/50017324", label: "Maastricht University course catalogue 2026-2027, Bachelor European Law School" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "1 December 2026",
   },
   "maastricht/international-business": {
     sources: [
       { url: "https://www.maastrichtuniversity.nl/education/bachelor/programmes/international-business/courses-and-curriculum", label: "International Business - Come study at Maastricht University! - Maastricht University" },
       { url: "https://www.maastrichtuniversity.nl/education/bachelor/programmes/economics-and-business-economics/courses-and-curriculum", label: "Economics and Business Economics - Come study at Maastricht University! - Maastricht University" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "1 December 2026",
   },
   "maastricht/psychology": {
     sources: [
       { url: "https://www.maastrichtuniversity.nl/file/fpn-eer-2026-2027-bapsyennlcurriculum20242026-2027paedefpdf", label: "maastrichtuniversity.nl (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "1 December 2026",
   },
   "mainz/communication-studies": {
     sources: [

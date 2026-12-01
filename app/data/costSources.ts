@@ -64,6 +64,12 @@ export const costSources: Record<string, UniversityCostSources> = {
   "eth-zurich": {
     tuition: [{ url: "https://ethz.ch/students/en/studies/financial/tuition-fees.html", label: "Tuition fees – Student portal | ETH Zurich", checkedOn: "26 November 2026" }],
   },
+  "fau-erlangen": {
+    tuition: [{ url: "https://www.fau.eu/2026/07/news/study/re-registering/", label: "Re-registering for winter semester 2026/2027 - FAU (semester fee)", checkedOn: "1 December 2026" }],
+  },
+  freiburg: {
+    tuition: [{ url: "https://uni-freiburg.de/studium/im-studium/semesterbeitrag-studiengebuehren/", label: "Semesterbeitrag und Studiengebühren - Universität Freiburg", checkedOn: "1 December 2026" }],
+  },
   "fu-berlin": {
     tuition: [{ url: "https://www.fu-berlin.de/studium/studieren/studienorganisation/gebuehren/index.html", label: "Gebühren und Beiträge - Freie Universität Berlin (WiSe 2026/27 and SoSe 2027)", checkedOn: "26 November 2026" }],
   },
