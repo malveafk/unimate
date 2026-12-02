@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — 4UNI",
+  title: "Privacy Policy",
   description: "How 4UNI collects, uses and protects your personal data.",
 };
 

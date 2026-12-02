@@ -1,22 +1,12 @@
 "use client";
 
-import { useParams } from "next/navigation";
 import { TransitionLink } from "../../components/PageTransition";
-import { news } from "../../data/news";
+import type { NewsItem } from "../../data/news";
 
-export default function ArticlePage() {
-  const { id } = useParams<{ id: string }>();
-  const item = news.find((n) => n.id === id);
-
-  if (!item) {
-    return (
-      <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column", gap: 16 }}>
-        <p style={{ color: "var(--text-2)", fontFamily: "var(--font-mono)", fontSize: 13 }}>Article not found.</p>
-        <TransitionLink href="/" className="btn-ghost" style={{ fontSize: 13 }}>← Back home</TransitionLink>
-      </div>
-    );
-  }
-
+// The article itself. A Client Component only because the Back button changes
+// colour on hover from script; page.tsx (server) finds the article, answers 404
+// for an id that does not exist, and sets the page title.
+export default function ArticleView({ item }: { item: NewsItem }) {
   return (
     <div style={{ minHeight: "100vh", background: "var(--bg)" }}>
 
@@ -33,7 +23,7 @@ export default function ArticlePage() {
         {/* Back button */}
         <div style={{ position: "absolute", top: 24, left: 32 }}>
           <TransitionLink
-            href="/"
+            href="/news"
             style={{
               display: "inline-flex", alignItems: "center", gap: 8,
               padding: "8px 16px", borderRadius: 8,
