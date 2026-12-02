@@ -97,9 +97,12 @@ that route has to be live there first.
 6. Ask for a password reset in one browser and open the email in a different
    browser or on a phone. The link must open "Set a new password"; set one and
    sign in with it.
-7. Open one of the two links a second time: it must show "Sign-in link
-   expired" with the two actions, and "Send me a new link" must deliver a new
-   email.
+7. Open the password-reset link a second time: it must show "Sign-in link
+   expired" with the two actions. Wait a minute (Supabase limits how often it
+   emails one address), then "Send me a new link" must deliver a new reset
+   email. Do not expect a new email for a sign-up link that was already used:
+   the account is confirmed, so there is nothing left to confirm, and the page
+   shows the same neutral sentence on purpose.
 
 Until steps 2-4 are done the dashboard keeps sending the old
 `{{ .ConfirmationURL }}` links. They still go through `/auth/callback`, which

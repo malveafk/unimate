@@ -34,5 +34,9 @@ export async function GET(request: Request) {
     }
   }
 
-  return NextResponse.redirect(new URL("/auth/auth-code-error", origin));
+  // An old-template reset link carries next=/auth/reset-password: pass that on
+  // so the error page offers a new reset link rather than a new sign-up link.
+  const errorUrl = new URL("/auth/auth-code-error", origin);
+  if (next === "/auth/reset-password") errorUrl.searchParams.set("type", "recovery");
+  return NextResponse.redirect(errorUrl);
 }

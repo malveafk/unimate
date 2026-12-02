@@ -22,6 +22,13 @@ const EMAIL_OTP_TYPES: readonly string[] = [
   "email",
 ];
 
+// Next answers HEAD by running GET when no HEAD is exported. Mail scanners and
+// link previewers probe links with HEAD, and a token hash works once: answering
+// the probe with GET would use up the link before the student clicks it.
+export function HEAD() {
+  return new Response(null, { status: 200 });
+}
+
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
   const tokenHash = searchParams.get("token_hash");
