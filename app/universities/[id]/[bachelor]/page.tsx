@@ -1,43 +1,68 @@
-"use client";
-
+import type { Metadata, ResolvingMetadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { use, useEffect, useState } from "react";
-import { getUniversity, type University, type Bachelor } from "../../../../utils/universities";
+import { findUniversity, listUniversities, type Bachelor } from "../../../../utils/universities";
 import { bachelorSources } from "../../../data/bachelorSources";
 
-export default function BachelorDetail({ params }: { params: Promise<{ id: string; bachelor: string }> }) {
-  const { id, bachelor: bachelorId } = use(params);
-  const [uni, setUni] = useState<University | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+// Server Component: the catalogue is a static module (utils/universities.ts),
+// so the page is built ahead of time with the programme and its course list
+// already in the HTML. Nothing on it needs the browser: no state, no event
+// handlers.
 
-  useEffect(() => {
-    getUniversity(id)
-      .then((data) => setUni(data))
-      .catch((error) => {
-        console.error("Failed to load university:", error?.message ?? error);
-        setError("Couldn't load this programme. Please try again later.");
-      })
-      .finally(() => setLoading(false));
-  }, [id]);
+// One page per programme, built at deploy time. A university or programme id
+// that is not in the catalogue is still rendered on demand (dynamicParams keeps
+// its default) and ends in notFound() below, so the answer is a real 404.
+export function generateStaticParams() {
+  return listUniversities().flatMap((uni) =>
+    uni.bachelors.map((b) => ({ id: uni.id, bachelor: b.id }))
+  );
+}
 
-  if (loading) {
-    return (
-      <div className="max-w-4xl mx-auto px-6 py-12 text-center text-zinc-500">
-        Loading…
-      </div>
-    );
-  }
+// Search engines show about 155 characters of a description. Cut at the last
+// whole word that fits, so the snippet never ends in the middle of a word.
+// (The university page has the same helper: a page file can only export what
+// Next.js expects, so the two cannot share it without a third file.)
+function clip(text: string, max = 155): string {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1); // one character is kept for the ellipsis
+  const lastSpace = cut.lastIndexOf(" ");
+  const words = lastSpace > 0 ? cut.slice(0, lastSpace) : cut;
+  // Drop punctuation left hanging at the cut ("housing —" becomes "housing…").
+  return `${words.replace(/[\s.,;:–—-]+$/, "")}…`;
+}
 
-  if (error) {
-    return (
-      <div className="max-w-4xl mx-auto px-6 py-12 text-center text-zinc-500">
-        {error}
-      </div>
-    );
-  }
+export async function generateMetadata(
+  { params }: { params: Promise<{ id: string; bachelor: string }> },
+  parent: ResolvingMetadata
+): Promise<Metadata> {
+  const { id, bachelor: bachelorId } = await params;
+  const uni = findUniversity(id);
+  const bachelor = uni?.bachelors.find((b) => b.id === bachelorId);
+  // Unknown university or programme: the page answers 404 and keeps the site's
+  // default metadata.
+  if (!uni || !bachelor) return {};
 
+  // No site name here: the root layout adds it through its title template.
+  const title = `${bachelor.name} at ${uni.name}`;
+  const description = clip(
+    `${bachelor.name}: ${bachelor.duration}, taught in ${bachelor.language}, at ${uni.name} in ${uni.city}, ${uni.country}. ${bachelor.description}`
+  );
+  const path = `/universities/${uni.id}/${bachelor.id}`;
+
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    // Next.js does not merge openGraph with the root layout's: a page that sets
+    // it replaces the whole object. Start from what the layout defined (site
+    // name, share image) and change only what belongs to this page.
+    openGraph: { ...(await parent).openGraph, title, description, url: path },
+  };
+}
+
+export default async function BachelorDetail({ params }: { params: Promise<{ id: string; bachelor: string }> }) {
+  const { id, bachelor: bachelorId } = await params;
+  const uni = findUniversity(id);
   if (!uni) notFound();
   const bachelor: Bachelor | undefined = uni.bachelors.find((b) => b.id === bachelorId);
   if (!bachelor) notFound();

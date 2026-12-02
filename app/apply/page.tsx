@@ -3,7 +3,7 @@
 import { useState, useEffect, useMemo, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { getUniversities, type University, type Bachelor } from "../../utils/universities";
+import { listUniversities, type University, type Bachelor } from "../../utils/universities";
 
 /* ─── University search picker — type-to-filter combobox ───────────────
    Same pattern as the one on the Compare page, single-select. ────────── */
@@ -145,14 +145,12 @@ function UniversityPicker({
 
 export default function ApplyGuidePicker() {
   const router = useRouter();
-  const [universities, setUniversities] = useState<University[]>([]);
-  const [loading, setLoading] = useState(true);
+  // The catalogue is a static module: no request, so the picker is filled on
+  // the first paint. Memoised because listUniversities() returns a new array on
+  // every call, and the memos that depend on it would otherwise never hold.
+  const universities = useMemo(() => listUniversities(), []);
   const [uniId, setUniId] = useState("");
   const [programmeId, setProgrammeId] = useState("");
-
-  useEffect(() => {
-    getUniversities().then(setUniversities).finally(() => setLoading(false));
-  }, []);
 
   const uni = useMemo(() => universities.find((u) => u.id === uniId) ?? null, [universities, uniId]);
 
@@ -203,72 +201,68 @@ export default function ApplyGuidePicker() {
           Pick your university and programme, and we&rsquo;ll build a step-by-step guide — eligibility, documents, language proof, deadlines and housing — tailored to exactly what you need.
         </p>
 
-        {loading ? (
-          <div style={{ fontSize: 13, color: "var(--text-3)" }}>Loading universities…</div>
-        ) : (
-          <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
-            {/* Step 1 — university */}
+        <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
+          {/* Step 1 — university */}
+          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+            <span style={{ fontSize: 11, fontWeight: 700, fontFamily: "var(--font-mono)", color: "var(--text-3)", letterSpacing: "0.1em", textTransform: "uppercase" }}>
+              1. Choose your university
+            </span>
+            <UniversityPicker universities={universities} value={uniId} onChange={setUniId} />
+          </div>
+
+          {/* Step 2 — programme */}
+          {uni && (
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               <span style={{ fontSize: 11, fontWeight: 700, fontFamily: "var(--font-mono)", color: "var(--text-3)", letterSpacing: "0.1em", textTransform: "uppercase" }}>
-                1. Choose your university
+                2. Choose your programme
               </span>
-              <UniversityPicker universities={universities} value={uniId} onChange={setUniId} />
-            </div>
-
-            {/* Step 2 — programme */}
-            {uni && (
-              <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                <span style={{ fontSize: 11, fontWeight: 700, fontFamily: "var(--font-mono)", color: "var(--text-3)", letterSpacing: "0.1em", textTransform: "uppercase" }}>
-                  2. Choose your programme
-                </span>
-                {uni.bachelors.length === 0 ? (
-                  <p style={{ fontSize: 13, color: "var(--text-3)" }}>No programmes listed for {uni.name} yet.</p>
-                ) : (
-                  <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-                    {uni.bachelors.map((b: Bachelor) => (
-                      <div
-                        key={b.id}
-                        onClick={() => setProgrammeId(b.id)}
-                        style={{
-                          padding: "14px 16px", borderRadius: 12, cursor: "pointer",
-                          border: programmeId === b.id ? "1px solid rgba(201,163,92,0.5)" : "1px solid var(--border)",
-                          background: programmeId === b.id ? "rgba(201,163,92,0.07)" : "var(--surface)",
-                          transition: "all 0.15s",
-                        }}
-                      >
-                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 4 }}>
-                          <span style={{ fontSize: 14, fontWeight: 700, color: "var(--text-1)" }}>{b.name}</span>
-                          <div style={{ display: "flex", gap: 6 }}>
-                            <span style={{ fontSize: 10, padding: "2px 7px", borderRadius: 4, background: "rgba(255,255,255,0.05)", border: "1px solid var(--border)", color: "var(--text-3)" }}>{b.duration}</span>
-                            <span style={{ fontSize: 10, padding: "2px 7px", borderRadius: 4, background: "rgba(96,165,250,0.1)", border: "1px solid rgba(96,165,250,0.25)", color: "rgb(96,165,250)" }}>{b.language}</span>
-                          </div>
+              {uni.bachelors.length === 0 ? (
+                <p style={{ fontSize: 13, color: "var(--text-3)" }}>No programmes listed for {uni.name} yet.</p>
+              ) : (
+                <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                  {uni.bachelors.map((b: Bachelor) => (
+                    <div
+                      key={b.id}
+                      onClick={() => setProgrammeId(b.id)}
+                      style={{
+                        padding: "14px 16px", borderRadius: 12, cursor: "pointer",
+                        border: programmeId === b.id ? "1px solid rgba(201,163,92,0.5)" : "1px solid var(--border)",
+                        background: programmeId === b.id ? "rgba(201,163,92,0.07)" : "var(--surface)",
+                        transition: "all 0.15s",
+                      }}
+                    >
+                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 4 }}>
+                        <span style={{ fontSize: 14, fontWeight: 700, color: "var(--text-1)" }}>{b.name}</span>
+                        <div style={{ display: "flex", gap: 6 }}>
+                          <span style={{ fontSize: 10, padding: "2px 7px", borderRadius: 4, background: "rgba(255,255,255,0.05)", border: "1px solid var(--border)", color: "var(--text-3)" }}>{b.duration}</span>
+                          <span style={{ fontSize: 10, padding: "2px 7px", borderRadius: 4, background: "rgba(96,165,250,0.1)", border: "1px solid rgba(96,165,250,0.25)", color: "rgb(96,165,250)" }}>{b.language}</span>
                         </div>
-                        <p style={{ fontSize: 12, color: "var(--text-3)", margin: 0, lineHeight: 1.55, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{b.description}</p>
                       </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
+                      <p style={{ fontSize: 12, color: "var(--text-3)", margin: 0, lineHeight: 1.55, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{b.description}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
 
-            {/* Continue */}
-            <button
-              onClick={handleContinue}
-              disabled={!canContinue}
-              style={{
-                marginTop: 8, padding: "14px 22px", borderRadius: 12, border: "none",
-                background: canContinue ? "var(--accent)" : "var(--surface-2)",
-                color: canContinue ? "#1a1410" : "var(--text-3)",
-                fontSize: 14, fontWeight: 700, cursor: canContinue ? "pointer" : "not-allowed",
-                fontFamily: "inherit", transition: "transform 0.15s, box-shadow 0.15s",
-              }}
-              onMouseEnter={e => { if (canContinue) e.currentTarget.style.transform = "scale(1.02)"; }}
-              onMouseLeave={e => { e.currentTarget.style.transform = "scale(1)"; }}
-            >
-              Continue to my guide →
-            </button>
-          </div>
-        )}
+          {/* Continue */}
+          <button
+            onClick={handleContinue}
+            disabled={!canContinue}
+            style={{
+              marginTop: 8, padding: "14px 22px", borderRadius: 12, border: "none",
+              background: canContinue ? "var(--accent)" : "var(--surface-2)",
+              color: canContinue ? "#1a1410" : "var(--text-3)",
+              fontSize: 14, fontWeight: 700, cursor: canContinue ? "pointer" : "not-allowed",
+              fontFamily: "inherit", transition: "transform 0.15s, box-shadow 0.15s",
+            }}
+            onMouseEnter={e => { if (canContinue) e.currentTarget.style.transform = "scale(1.02)"; }}
+            onMouseLeave={e => { e.currentTarget.style.transform = "scale(1)"; }}
+          >
+            Continue to my guide →
+          </button>
+        </div>
       </div>
     </div>
   );
