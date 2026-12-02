@@ -1,11 +1,11 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { faculties } from "../data/universities";
 import { universityMeta } from "../data/universityMeta";
-import { getUniversities, type University } from "../../utils/universities";
+import { listUniversities, type University } from "../../utils/universities";
 import {
   getUniversityCosts,
   formatMoney,
@@ -86,13 +86,15 @@ const DEADLINE_BRACKETS = [
   { label: "Jan – Mar", value: "q1", min: 1, max: 3 },
   { label: "Apr – Jun", value: "q2", min: 4, max: 6 },
   { label: "Jul – Sep", value: "q3", min: 7, max: 9 },
-  { label: "Rolling", value: "rolling" },
+  { label: "Oct – Dec", value: "q4", min: 10, max: 12 },
 ];
 
+// The catalogue is a static module (utils/universities.ts): read once, with no
+// request, so the first render (and the server HTML) already has every
+// university.
+const universities: University[] = listUniversities();
+
 export default function Universities() {
-  // Universities come from Supabase (with a static fallback inside
-  // getUniversities) so content can be updated without code changes.
-  const [universities, setUniversities] = useState<University[]>([]);
   const [browsingCountry, setBrowsingCountry] = useState<string | null>(null);
   const [selectedFaculty, setSelectedFaculty] = useState("all");
   const [search, setSearch] = useState("");
@@ -108,14 +110,6 @@ export default function Universities() {
   // entries should deep-link straight to that university instead of
   // dropping the user back into the generic picker/chat.
   const expandedUni = expandedId ? universities.find(u => u.id === expandedId) ?? null : null;
-
-  useEffect(() => {
-    getUniversities()
-      .then((data) => setUniversities(data))
-      .catch((error) => {
-        console.error("Failed to load universities:", error?.message ?? error);
-      });
-  }, []);
 
   const filtered = universities.filter((u) => {
     const meta = universityMeta[u.id];
@@ -158,7 +152,6 @@ export default function Universities() {
 
     const matchDeadline = (() => {
       if (deadlineFilter === "any" || !meta) return true;
-      if (deadlineFilter === "rolling") return meta.applicationDeadlineMonth === null;
       const b = DEADLINE_BRACKETS.find(x => x.value === deadlineFilter);
       if (!b || b.min === undefined) return true;
       if (meta.applicationDeadlineMonth === null) return false;
@@ -220,7 +213,7 @@ export default function Universities() {
           Find your university<br />in Europe.
         </h1>
         <p style={{ fontSize: 17, color: "var(--text-2)", lineHeight: 1.7, margin: "0 0 32px", maxWidth: 520 }}>
-          Explore tuition, cost of living and academic strengths across {universities.length} universities.
+          {`Explore tuition, cost of living and academic strengths across ${universities.length} universities.`}
         </p>
 
         {/* Search */}
@@ -438,7 +431,7 @@ export default function Universities() {
                     </div>
                     {avgTuition !== null && (
                       <div style={{ fontSize: 12, fontWeight: 600, color: "var(--green)", marginBottom: 8 }}>
-                        {avgTuition === 0 ? "Free tuition" : `Avg €${avgTuition.toLocaleString()}/yr`}
+                        {avgTuition === 0 ? "Free tuition" : `Avg €${avgTuition.toLocaleString("en-US")}/yr`}
                       </div>
                     )}
                     <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
@@ -509,7 +502,7 @@ export default function Universities() {
       {browsingCountry && viewMode === "list" && (
       <div style={{
         display: "grid",
-        gridTemplateColumns: "repeat(auto-fill, minmax(360px, 1fr))",
+        gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 360px), 1fr))",
         gap: 24,
         paddingTop: 40,
       }}>
@@ -521,12 +514,14 @@ export default function Universities() {
           return (
             <div
               key={uni.id}
+              className={isExpanded ? "uni-card-expanded" : undefined}
               style={{
                 background: "var(--surface)",
                 borderRadius: 18,
                 border: `1px solid ${isExpanded ? "var(--border-strong)" : "var(--border)"}`,
                 display: "flex",
-                flexDirection: isExpanded ? "row" : "column",
+                // Expanded: row from 768px, column below (.uni-card-expanded in globals.css)
+                flexDirection: isExpanded ? undefined : "column",
                 overflow: "hidden",
                 transition: "border-color 0.2s ease, box-shadow 0.2s ease, grid-column 0.2s ease",
                 boxShadow: isExpanded ? "0 32px 80px rgba(0,0,0,0.6)" : "none",
@@ -632,13 +627,20 @@ export default function Universities() {
               {isExpanded && (
                 <>
                   {/* Left column */}
-                  <div style={{ flex: "0 0 380px", padding: "36px 32px", borderRight: "1px solid var(--border)", display: "flex", flexDirection: "column", gap: 20 }}>
+                  <div className="uni-card-left" style={{ padding: "36px 32px", display: "flex", flexDirection: "column", gap: 20 }}>
                     {/* Header */}
                     <div style={{ display: "flex", alignItems: "flex-start", gap: 16, justifyContent: "space-between" }}>
                       <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
                         <span style={{ fontSize: 40, lineHeight: 1 }}>{uni.flag}</span>
                         <div>
-                          <h2 style={{ margin: 0, fontSize: 22, fontWeight: 800, color: "var(--text-1)", letterSpacing: "-0.5px", lineHeight: 1.2 }}>{uni.name}</h2>
+                          <h2 style={{ margin: 0, fontSize: 22, fontWeight: 800, color: "var(--text-1)", letterSpacing: "-0.5px", lineHeight: 1.2 }}>
+                            <Link href={`/universities/${uni.id}`}
+                              onClick={e => e.stopPropagation()}
+                              style={{ color: "inherit", textDecoration: "none" }}
+                              onMouseEnter={e => (e.currentTarget.style.textDecoration = "underline")}
+                              onMouseLeave={e => (e.currentTarget.style.textDecoration = "none")}
+                            >{uni.name}</Link>
+                          </h2>
                           <div style={{ fontSize: 13, color: "var(--text-3)", marginTop: 4 }}>{uni.city} · {uni.country}</div>
                         </div>
                       </div>
@@ -701,6 +703,12 @@ export default function Universities() {
                         onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.borderColor = "var(--border-strong)"; (e.currentTarget as HTMLAnchorElement).style.color = "var(--text-1)"; }}
                         onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.borderColor = "var(--border)"; (e.currentTarget as HTMLAnchorElement).style.color = "var(--text-2)"; }}
                       >Official site</a>
+                      <Link href={`/universities/${uni.id}`}
+                        onClick={e => e.stopPropagation()}
+                        style={{ padding: "11px 18px", borderRadius: 10, border: "1px solid var(--border)", color: "var(--text-2)", fontSize: 13, fontWeight: 500, textDecoration: "none", transition: "border-color 0.15s, color 0.15s" }}
+                        onMouseEnter={e => { e.currentTarget.style.borderColor = "var(--border-strong)"; e.currentTarget.style.color = "var(--text-1)"; }}
+                        onMouseLeave={e => { e.currentTarget.style.borderColor = "var(--border)"; e.currentTarget.style.color = "var(--text-2)"; }}
+                      >View full profile</Link>
                       <Link href={`/universities/${uni.id}/apply`}
                         onClick={e => e.stopPropagation()}
                         style={{ flex: 1, padding: "11px 18px", borderRadius: 10, background: "var(--text-1)", color: "var(--bg)", fontSize: 13, fontWeight: 700, textDecoration: "none", textAlign: "center", transition: "opacity 0.15s", display: "block" }}
@@ -711,7 +719,7 @@ export default function Universities() {
                   </div>
 
                   {/* Right column */}
-                  <div style={{ flex: 1, padding: "36px 36px", display: "flex", flexDirection: "column", gap: 28, overflowY: "auto", maxHeight: 660 }}>
+                  <div className="uni-card-right" style={{ padding: "36px 36px", display: "flex", flexDirection: "column", gap: 28 }}>
 
                     {/* About */}
                     <div>
@@ -790,7 +798,12 @@ export default function Universities() {
                         </div>
                         <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                           {uni.bachelors.map(b => (
-                            <div key={b.id} style={{ borderRadius: 10, border: "1px solid var(--border)", padding: "14px 16px", background: "rgba(255,255,255,0.02)" }}>
+                            <Link key={b.id} href={`/universities/${uni.id}/${b.id}`}
+                              onClick={e => e.stopPropagation()}
+                              style={{ display: "block", textDecoration: "none", borderRadius: 10, border: "1px solid var(--border)", padding: "14px 16px", background: "rgba(255,255,255,0.02)", transition: "border-color 0.15s" }}
+                              onMouseEnter={e => (e.currentTarget.style.borderColor = "var(--border-strong)")}
+                              onMouseLeave={e => (e.currentTarget.style.borderColor = "var(--border)")}
+                            >
                               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12 }}>
                                 <div>
                                   <div style={{ fontSize: 14, fontWeight: 600, color: "var(--text-1)", marginBottom: 4 }}>{b.name}</div>
@@ -800,13 +813,14 @@ export default function Universities() {
                                     <span style={{ fontSize: 11, color: "var(--accent)" }}>{b.language}</span>
                                   </div>
                                 </div>
+                                <span style={{ fontSize: 12, color: "var(--text-3)", whiteSpace: "nowrap", flexShrink: 0 }}>Curriculum →</span>
                               </div>
                               {b.description && (
                                 <p style={{ fontSize: 12, color: "var(--text-3)", lineHeight: 1.6, margin: "10px 0 0" }}>
                                   {b.description.length > 180 ? b.description.slice(0, 180) + "…" : b.description}
                                 </p>
                               )}
-                            </div>
+                            </Link>
                           ))}
                         </div>
                       </div>
@@ -858,19 +872,14 @@ export default function Universities() {
       )}
 
       {/* ── Right nav toolbar ─────────────────────── */}
-      <div style={{
+      {/* Placement (right edge from 768px, bottom bar below) is in globals.css: .uni-toolbar */}
+      <div className="uni-toolbar" style={{
         position: "fixed",
-        right: 24,
-        top: "50%",
-        transform: "translateY(-50%)",
         zIndex: 100,
         display: "flex",
-        flexDirection: "column",
         gap: 2,
         background: "var(--surface)",
         border: "1px solid var(--border)",
-        borderRadius: 14,
-        padding: 8,
         boxShadow: "0 8px 32px rgba(0,0,0,0.35)",
       }}>
         {NAV_ITEMS.map(({ label, href, icon, color }) => {
@@ -894,12 +903,12 @@ export default function Universities() {
               key={href}
               href={effectiveHref}
               title={label}
+              className="uni-toolbar-link"
               style={{
                 display: "flex",
                 flexDirection: "column",
                 alignItems: "center",
                 gap: 6,
-                padding: "12px 14px",
                 borderRadius: 12,
                 textDecoration: "none",
                 color: active ? darkText : `rgb(${color})`,
@@ -910,7 +919,6 @@ export default function Universities() {
                 letterSpacing: "0.08em",
                 textTransform: "uppercase",
                 transition: "background 0.15s, color 0.15s",
-                minWidth: 52,
               }}
               onMouseEnter={e => {
                 if (active) return;

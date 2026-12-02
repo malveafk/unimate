@@ -144,8 +144,9 @@ export default function Home() {
         <HeroSlideshow />
       </div>
 
-      {/* Fixed quick-action bar — Universities / Housing icons, up near the top */}
-      <div style={{
+      {/* Fixed quick-action bar — Universities / Housing icons, up near the top.
+          Below 768px it is made compact in globals.css (.home-quickbar*). */}
+      <div className="home-quickbar" style={{
         position: "fixed",
         top: 100,
         left: "50%",
@@ -201,11 +202,10 @@ export default function Home() {
             )}
             <TransitionLink
               href={href}
+              className="home-quickbar-link"
               style={{
                 display: "flex",
                 alignItems: "center",
-                gap: 14,
-                padding: "12px 24px",
                 borderRadius: 100,
                 color: "rgba(255,255,255,0.9)",
                 textDecoration: "none",
@@ -231,11 +231,11 @@ export default function Home() {
                 <span style={{ fontSize: 14, fontWeight: 700, letterSpacing: "-0.2px", whiteSpace: "nowrap" }}>
                   {label}
                 </span>
-                <span style={{ fontSize: 11, color: "rgba(255,255,255,0.5)", whiteSpace: "nowrap" }}>
+                <span className="home-quickbar-sub" style={{ fontSize: 11, color: "rgba(255,255,255,0.5)", whiteSpace: "nowrap" }}>
                   {sub}
                 </span>
               </div>
-              <span style={{ opacity: 0.35, fontSize: 16, marginLeft: 4 }}>→</span>
+              <span className="home-quickbar-arrow" style={{ opacity: 0.35, fontSize: 16, marginLeft: 4 }}>→</span>
             </TransitionLink>
           </React.Fragment>
         ))}
@@ -358,7 +358,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 56 }}>
+          <div className="home-two-col" style={{ display: "grid", gap: 56 }}>
             {/* Find Your University column */}
             <div className="reveal">
               <div style={{ borderLeft: "2px solid rgb(52,211,153)", paddingLeft: 20, marginBottom: 8 }}>
@@ -411,7 +411,7 @@ export default function Home() {
 
         {/* ── About / Contact teaser ─────────────────── */}
         <div style={{ borderTop: "1px solid var(--border)" }}>
-          <div style={{ maxWidth: 1200, margin: "0 auto", padding: "56px 32px 72px", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 56 }}>
+          <div className="home-two-col" style={{ maxWidth: 1200, margin: "0 auto", padding: "56px 32px 72px", display: "grid", gap: 56 }}>
             <div className="reveal">
               <div style={{ borderLeft: "2px solid var(--accent)", paddingLeft: 20 }}>
                 <h3 style={{ fontSize: 20, fontWeight: 800, color: "var(--text-1)", letterSpacing: "-0.3px", margin: "0 0 8px" }}>About 4UNI</h3>

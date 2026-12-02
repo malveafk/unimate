@@ -320,3 +320,103 @@ body.is-resizing .resize-handle {
   text-transform: uppercase;
   color: var(--text-3);
 }
+
+/* ─── Responsive breakpoints ────────────────────── */
+/*
+ * The pages are styled with inline style objects, and an inline style cannot
+ * be overridden by a media query. So the few properties that differ between
+ * phone and desktop live here instead of inline: first the value every screen
+ * from 768px up gets (the same value the inline style had), then the phone
+ * value inside @media (max-width: 767px). Class names are prefixed by page
+ * (uni-, home-) so they cannot collide with a Tailwind utility.
+ */
+
+/* /universities — expanded card: two columns side by side */
+.uni-card-expanded { flex-direction: row; }
+.uni-card-left {
+  flex: 0 0 380px;
+  border-right: 1px solid var(--border);
+}
+.uni-card-right {
+  flex: 1;
+  max-height: 660px;
+  overflow-y: auto;
+}
+
+/* /universities — toolbar: vertical, centred on the right edge */
+.uni-toolbar {
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  flex-direction: column;
+  border-radius: 14px;
+  padding: 8px;
+}
+.uni-toolbar-link {
+  padding: 12px 14px;
+  min-width: 52px;
+}
+
+/* Home — quick-action bar links and the two-column sections */
+.home-quickbar-link {
+  gap: 14px;
+  padding: 12px 24px;
+}
+.home-two-col { grid-template-columns: 1fr 1fr; }
+
+@media (max-width: 767px) {
+  /* Expanded card: the columns stack at full width, the divider between them
+     turns from a vertical line into a horizontal one, and the right column is
+     no longer a 660px box that scrolls inside the page. */
+  .uni-card-expanded { flex-direction: column; }
+  .uni-card-left {
+    flex: 0 0 auto;
+    border-right: none;
+  }
+  .uni-card-right {
+    flex: 0 0 auto;
+    max-height: none;
+    overflow-y: visible;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Toolbar: a bar along the bottom edge, four equal links. */
+  .uni-toolbar {
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: 0;
+    transform: none;
+    flex-direction: row;
+    border-radius: 0;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+  }
+  .uni-toolbar-link {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 8px 4px;
+    line-height: 1.2;
+    text-align: center;
+  }
+  /* Room for the bar under the last thing on the page, footer included
+     (the footer is outside the page, in the root layout). */
+  body:has(.uni-toolbar) {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Home quick-action bar: icon and name only, so both links fit a phone. */
+  .home-quickbar {
+    max-width: calc(100vw - 16px);
+    overflow-x: auto;
+  }
+  .home-quickbar-link {
+    gap: 10px;
+    padding: 8px 16px 8px 8px;
+  }
+  .home-quickbar-sub,
+  .home-quickbar-arrow { display: none; }
+
+  /* Home: one column. minmax(0, …) lets a long word wrap instead of widening
+     the column past the screen. */
+  .home-two-col { grid-template-columns: minmax(0, 1fr); }
+}
