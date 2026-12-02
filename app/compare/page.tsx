@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useMemo, useState, useEffect, useRef, Children } from "react";
-import { getUniversities, type University } from "../../utils/universities";
+import { listUniversities, type University } from "../../utils/universities";
 import { universityMeta } from "../data/universityMeta";
-import { getUniversityCosts, formatMoney, getBestFor } from "../../utils/universityCosts";
+import { getUniversityCosts, formatMoney, getBestFor, EUR_PER_DATE } from "../../utils/universityCosts";
+import { compareCosts } from "../../utils/compareCosts";
 
 /* ─── Types ─────────────────────────────────────── */
 type LifestyleData = { pros: string[]; cons: string[]; summary: string };
@@ -134,7 +135,7 @@ const AdmissionsIcon = () => (
    Label sits above the row (centered layout), the two university values
    sit in a true 1fr/1fr split below it — no side gutter pushing things
    off-center. A single divider line marks the midpoint between the two. */
-function Row({ label, children, last }: { label: string; children: React.ReactNode; last?: boolean }) {
+function Row({ label, children, last, note }: { label: string; children: React.ReactNode; last?: boolean; note?: string }) {
   return (
     <div style={{
       padding: "16px 20px",
@@ -152,6 +153,7 @@ function Row({ label, children, last }: { label: string; children: React.ReactNo
           </div>
         ))}
       </div>
+      {note && <div style={{ fontSize: 11, color: "var(--text-3)", lineHeight: 1.5, marginTop: 10, padding: "0 8px" }}>{note}</div>}
     </div>
   );
 }
@@ -323,17 +325,12 @@ function CostBar({ value, max, best }: { value: number; max: number; best: boole
 
 /* ─── Main ──────────────────────────────────────── */
 export default function Compare() {
-  const [universities, setUniversities] = useState<University[]>([]);
-  const [loading, setLoading] = useState(true);
+  // The catalogue is a file in the bundle (see utils/universities), so the list
+  // is there on the first render: no request, nothing to wait for.
+  const universities = useMemo(() => listUniversities(), []);
   const [ids, setIds] = useState<[string, string]>(["", ""]);
   const [progIds, setProgIds] = useState<[string, string]>(["", ""]);
   const [selectedYear, setSelectedYear] = useState<number | null>(null);
-
-  useEffect(() => {
-    getUniversities()
-      .then(setUniversities)
-      .finally(() => setLoading(false));
-  }, []);
 
   const unis = useMemo(
     () => ids.map((id) => (id ? universities.find((u) => u.id === id) ?? null : null)),
@@ -372,12 +369,15 @@ export default function Compare() {
   // Uni Page uses, so the two pages can never show different numbers.
   const costs = unis.map((u) => (u ? getUniversityCosts(u) : null));
 
-  const tuitions  = costs.map((c) => c?.tuition?.max ?? 0);
-  const livings   = costs.map((c) => c?.living?.max ?? 0);
-  const maxTuition = Math.max(...tuitions, 1);
-  const maxLiving  = Math.max(...livings, 1);
-  const minTuition = Math.min(...tuitions.filter(Boolean));
-  const minLiving  = Math.min(...livings.filter(Boolean));
+  // Who gets the "LOWEST" / "CHEAPER" badge and how long each bar is. The rules
+  // live in utils/compareCosts: free beats paid, a missing figure never wins, a
+  // tie or two ranges that cross get no badge, and amounts in different
+  // currencies are put in euro before they are compared.
+  const tuitionCmp = compareCosts(costs.map((c) => c?.tuition ?? null));
+  const livingCmp  = compareCosts(costs.map((c) => c?.living ?? null));
+  // The amounts stay in their own currency on the page, so when the comparison
+  // went through an exchange rate the row has to say it, and of which day.
+  const ratesNote = `Different currencies: compared in euro at the ECB reference rates of ${EUR_PER_DATE}, so the comparison is approximate.`;
 
   // Per-university enrichment data (deadlines, scholarships, requirements).
   // Only ~half the catalogue has a meta entry, so every consumer below must
@@ -386,12 +386,6 @@ export default function Compare() {
 
   // Years to display (filtered or all)
   const yearsToShow = selectedYear !== null ? [selectedYear] : availableYears;
-
-  if (loading) return (
-    <div style={{ display: "flex", justifyContent: "center", alignItems: "center", height: "50vh", color: "var(--text-3)", fontSize: 15 }}>
-      Loading universities…
-    </div>
-  );
 
   return (
     <div style={{ maxWidth: 1100, margin: "0 auto", padding: "0 32px 80px" }}>
@@ -544,34 +538,34 @@ export default function Compare() {
           {/* ── COSTS ──────────────────────────────── */}
           <SectionHeader icon={<CostsIcon />} title="Costs" />
           <div style={{ background: "var(--surface)", borderRadius: 10, border: "1px solid var(--border)", overflow: "hidden", marginBottom: 12 }}>
-            <Row label="Tuition / year">
+            <Row label="Tuition / year" note={tuitionCmp.acrossCurrencies ? ratesNote : undefined}>
               {unis.map((uni, idx) => {
                 if (!uni) return <Cell key={idx}><span style={{ color: "var(--text-3)" }}>—</span></Cell>;
-                const val = tuitions[idx];
-                const isBest = val === minTuition && colCount > 1;
+                const bar = tuitionCmp.bars[idx];
+                const isBest = tuitionCmp.best === idx;
                 return (
                   <Cell key={uni.id} highlight={isBest}>
                     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
                       <span style={{ fontSize: 16, fontWeight: 700, color: isBest ? "var(--green)" : "var(--text-1)", letterSpacing: "-0.3px" }}>{uni.tuition}</span>
-                      {isBest && colCount > 1 && <span style={{ fontSize: 9, fontWeight: 700, color: "var(--green)", background: "rgba(52,211,153,0.15)", padding: "2px 6px", borderRadius: 4 }}>LOWEST</span>}
+                      {isBest && <span style={{ fontSize: 9, fontWeight: 700, color: "var(--green)", background: "rgba(52,211,153,0.15)", padding: "2px 6px", borderRadius: 4 }}>LOWEST</span>}
                     </div>
-                    <CostBar value={val} max={maxTuition} best={isBest} />
+                    {bar !== null && <CostBar value={bar} max={1} best={isBest} />}
                   </Cell>
                 );
               })}
             </Row>
-            <Row label="Living / month">
+            <Row label="Living / month" note={livingCmp.acrossCurrencies ? ratesNote : undefined}>
               {unis.map((uni, idx) => {
                 if (!uni) return <Cell key={idx}><span style={{ color: "var(--text-3)" }}>—</span></Cell>;
-                const val = livings[idx];
-                const isBest = val === minLiving && colCount > 1;
+                const bar = livingCmp.bars[idx];
+                const isBest = livingCmp.best === idx;
                 return (
                   <Cell key={uni.id} highlight={isBest}>
                     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
                       <span style={{ fontSize: 16, fontWeight: 700, color: isBest ? "var(--green)" : "var(--text-1)", letterSpacing: "-0.3px" }}>{uni.livingCost}</span>
-                      {isBest && colCount > 1 && <span style={{ fontSize: 9, fontWeight: 700, color: "var(--green)", background: "rgba(52,211,153,0.15)", padding: "2px 6px", borderRadius: 4 }}>CHEAPER</span>}
+                      {isBest && <span style={{ fontSize: 9, fontWeight: 700, color: "var(--green)", background: "rgba(52,211,153,0.15)", padding: "2px 6px", borderRadius: 4 }}>CHEAPER</span>}
                     </div>
-                    <CostBar value={val} max={maxLiving} best={isBest} />
+                    {bar !== null && <CostBar value={bar} max={1} best={isBest} />}
                   </Cell>
                 );
               })}
