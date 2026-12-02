@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import { createClient } from "@/utils/supabase/client";
 import { Linkified } from "@/app/components/Linkified";
+import { classifyChatFailure, type ChatFailure } from "@/utils/chatErrors";
 import styles from "./chat.module.css";
 
 interface Message {
@@ -45,11 +46,14 @@ export default function Chat() {
   ]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-  const [rateLimited, setRateLimited] = useState(false);
-  const [notifyClicked, setNotifyClicked] = useState(false);
+  // Set when the server says today's free messages are used up (the text is
+  // the server's own sentence): the input is replaced by that message.
+  const [limitMessage, setLimitMessage] = useState<string | null>(null);
+  // Why the last action failed, shown above the input. Kept out of `messages`
+  // on purpose: it is never sent to the model and never saved.
+  const [notice, setNotice] = useState<string | null>(null);
   const [userId, setUserId] = useState<string | null>(null);
   const [conversationId, setConversationId] = useState<string | null>(null);
-  const [isPremium, setIsPremium] = useState(false);
   // null = the visitor has not toggled the sidebar yet: chat.module.css picks
   // the default by breakpoint (closed on phones, open from 768px up), so the
   // viewport is never read during render.
@@ -97,12 +101,6 @@ export default function Chat() {
       if (!user || cancelled) return;
       setUserId(user.id);
 
-      // Premium status gates the chat-history dropdown (read server-side).
-      fetch("/api/me")
-        .then((r) => r.json())
-        .then((d) => { if (!cancelled) setIsPremium(Boolean(d?.premium)); })
-        .catch((e) => console.error("Failed to load premium status:", e));
-
       // RLS scopes both queries to the current user's rows.
       const { data: convs } = await supabase
         .from("conversations")
@@ -125,6 +123,26 @@ export default function Chat() {
     return () => { cancelled = true; };
   }, [supabase]);
 
+  // Follow sign-in and sign-out that happen while the page is open (for
+  // example in another tab), like the Navbar does. Signing in only sets the
+  // user id: the effect further down then loads that user's list, and the
+  // conversation on screen is left alone. INITIAL_SESSION is ignored because
+  // the effect above already reads the user on mount. No Supabase call is made
+  // inside the callback (the auth client holds a lock while it runs).
+  useEffect(() => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === "SIGNED_IN" && session?.user) {
+        setUserId(session.user.id);
+      } else if (event === "SIGNED_OUT") {
+        setUserId(null);
+        setConversations([]);
+        setConversationId(null);
+        setEditingId(null);
+      }
+    });
+    return () => subscription.unsubscribe();
+  }, [supabase]);
+
   // Load the list of past conversations for the history dropdown (RLS-scoped).
   const loadConversations = async () => {
     if (!userId) return;
@@ -139,9 +157,8 @@ export default function Chat() {
     }
   };
 
-  // Rename a conversation (premium-only). Title is capped like on creation.
+  // Rename a conversation. Title is capped like on creation.
   const renameConversation = async (id: string, title: string) => {
-    if (!isPremium) return;
     const finalTitle = title.trim().slice(0, 60) || "Untitled chat";
     setConversations((prev) => prev.map((c) => (c.id === id ? { ...c, title: finalTitle } : c)));
     setEditingId(null);
@@ -153,9 +170,9 @@ export default function Chat() {
     }
   };
 
-  // Delete a conversation and its messages (cascade). Premium-only.
+  // Delete a conversation and its messages (the database deletes the messages
+  // with it: "on delete cascade" in supabase/conversations.sql).
   const deleteConversation = async (id: string) => {
-    if (!isPremium) return;
     if (!window.confirm("Delete this chat? This cannot be undone.")) return;
     setConversations((prev) => prev.filter((c) => c.id !== id));
     if (id === conversationId) startNewChat();
@@ -164,6 +181,10 @@ export default function Chat() {
       if (error) throw error;
     } catch (e) {
       console.error("Failed to delete conversation:", e);
+      // The chat is still stored: put it back in the list and say so, instead
+      // of letting the student believe it is gone.
+      loadConversations();
+      setNotice("That chat could not be deleted. Please try again.");
     }
   };
 
@@ -173,19 +194,19 @@ export default function Chat() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userId]);
 
-  // Reopen a past conversation. Premium-only: non-premium users see the list
-  // but cannot load a chat (the button no-ops for them).
+  // Reopen a past conversation (any signed-in user; RLS returns only their own).
   const openConversation = async (id: string) => {
-    if (!isPremium) return;
     try {
-      const { data: msgs } = await supabase
+      const { data: msgs, error } = await supabase
         .from("messages")
         .select("role, content")
         .eq("conversation_id", id)
         .order("created_at", { ascending: true });
+      if (error) throw error;
       setConversationId(id);
       setMessages(msgs && msgs.length > 0 ? (msgs as Message[]) : [{ role: "assistant", content: WELCOME }]);
-      setRateLimited(false);
+      setLimitMessage(null);
+      setNotice(null);
     } catch (e) {
       console.error("Failed to open conversation:", e);
     }
@@ -193,6 +214,8 @@ export default function Chat() {
 
   // Persist the user message (creating the conversation on first send) and
   // return the conversation id, or null if not logged in / the save failed.
+  // Called only once the answer has arrived, so a message that failed and was
+  // sent again is stored once.
   const persistUserMessage = async (userText: string): Promise<string | null> => {
     if (!userId) return null;
     try {
@@ -241,7 +264,8 @@ export default function Chat() {
     setMessages([{ role: "assistant", content: WELCOME }]);
     setConversationId(null);
     setInput("");
-    setRateLimited(false);
+    setLimitMessage(null);
+    setNotice(null);
   };
 
   // Below 768px the sidebar is an overlay drawer: close it after a pick so the
@@ -259,42 +283,57 @@ export default function Chat() {
     const newMessages = [...messages, userMessage];
     setMessages(newMessages);
     setInput("");
+    setNotice(null);
     if (textareaRef.current) textareaRef.current.style.height = "auto";
     setLoading(true);
 
-    // Persist the user message for logged-in users (best-effort, no-op otherwise).
-    const convId = await persistUserMessage(content);
+    // A message that got no answer leaves no trace in the conversation: its
+    // bubble is removed and the text goes back in the input, ready to be sent
+    // again. Nothing was saved yet, so a retry cannot store it twice. Only the
+    // daily cap swaps the input for the limit message; anything else is a
+    // notice above the input.
+    const giveBack = (failure: ChatFailure) => {
+      setMessages((prev) => (prev[prev.length - 1] === userMessage ? prev.slice(0, -1) : prev));
+      setInput((prev) => (prev.trim() ? `${content}\n${prev}` : content));
+      if (failure.retryable) setNotice(failure.message);
+      else setLimitMessage(failure.message);
+    };
 
     try {
-      const response = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        // Only send the most recent messages to stay under the API's 40-message
-        // limit; the full history remains saved in Supabase.
-        body: JSON.stringify({ messages: newMessages.slice(-MAX_API_MESSAGES) }),
-      });
-
-      if (response.status === 429) {
-        // Daily free-message cap reached (resets at midnight UTC server-side) —
-        // keep the Premium screen up for the rest of this session.
-        setRateLimited(true);
+      let response: Response;
+      try {
+        response = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          // Only send the most recent messages to stay under the API's 40-message
+          // limit; the full history remains saved in Supabase.
+          body: JSON.stringify({ messages: newMessages.slice(-MAX_API_MESSAGES) }),
+        });
+      } catch (err) {
+        // No response at all (offline, connection dropped): same wording as a 503.
+        console.error("Chat request failed:", err instanceof Error ? err.message : err);
+        giveBack(classifyChatFailure(503, null));
         return;
       }
 
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok || !data.message) {
-        throw new Error(data.error || `Request failed (${response.status})`);
+      // The body may not be JSON (a proxy or the host's own error page).
+      const data = await response.json().catch(() => null);
+      if (!response.ok || typeof data?.message !== "string" || !data.message) {
+        const failure = classifyChatFailure(response.status, data);
+        console.error(`Chat request failed (${response.status}, ${failure.code})`);
+        giveBack(failure);
+        return;
       }
+
       setMessages([...newMessages, { role: "assistant", content: data.message }]);
-      // Save the assistant reply once we have it (best-effort), then refresh
-      // the sidebar so new conversations and timestamps show up right away.
+      // Save the exchange now that it is complete (best-effort, signed-in users
+      // only), then refresh the sidebar so new conversations and timestamps
+      // show up right away.
+      const convId = await persistUserMessage(content);
       if (convId) {
         await persistAssistantMessage(convId, data.message);
         loadConversations();
       }
-    } catch (err) {
-      console.error("Chat request failed:", err instanceof Error ? err.message : err);
-      setMessages([...newMessages, { role: "assistant", content: "Something went wrong. Please try again!" }]);
     } finally {
       setLoading(false);
     }
@@ -461,15 +500,6 @@ export default function Chat() {
           {userId ? (
             <>
               <div style={{ flex: 1, overflowY: "auto", display: "flex", flexDirection: "column", gap: 2 }}>
-                {!isPremium && (
-                  <div style={{ padding: "10px 12px 12px", display: "flex", flexDirection: "column", gap: 4, borderBottom: "1px solid var(--border)", marginBottom: 4 }}>
-                    <span style={{ fontSize: 12, fontWeight: 700, color: "var(--text-1)" }}>✨ Chat history is Premium</span>
-                    <span style={{ fontSize: 11, color: "var(--text-2)", lineHeight: 1.4 }}>
-                      Reopening past chats needs 4UNI Premium (coming soon).
-                    </span>
-                  </div>
-                )}
-
                 {conversations.length === 0 ? (
                   <div style={{ padding: "14px 12px", fontSize: 12, color: "var(--text-3)" }}>No past chats yet.</div>
                 ) : (
@@ -512,8 +542,6 @@ export default function Chat() {
                         <>
                           <button
                             onClick={() => { openConversation(c.id); closeSidebarOnPhone(); }}
-                            disabled={!isPremium}
-                            title={isPremium ? undefined : "Premium feature (coming soon)"}
                             style={{
                               flex: 1,
                               minWidth: 0,
@@ -522,17 +550,15 @@ export default function Chat() {
                               borderRadius: 8,
                               border: "none",
                               background: "transparent",
-                              color: isPremium ? "var(--text-1)" : "var(--text-3)",
+                              color: "var(--text-1)",
                               fontSize: 13,
                               fontFamily: "inherit",
-                              cursor: isPremium ? "pointer" : "not-allowed",
-                              opacity: isPremium ? 1 : 0.6,
+                              cursor: "pointer",
                               display: "flex",
                               alignItems: "center",
                               gap: 8,
                             }}
                           >
-                            {!isPremium && <span style={{ flexShrink: 0 }}>🔒</span>}
                             <span style={{ flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                               {c.title || "Untitled chat"}
                             </span>
@@ -541,34 +567,32 @@ export default function Chat() {
                             </span>
                           </button>
 
-                          {isPremium && (
-                            <div className="chat-history-actions" style={{ display: "flex", gap: 2, paddingRight: 6, flexShrink: 0 }}>
-                              <button
-                                onClick={() => { setEditingId(c.id); setEditingTitle(c.title || ""); }}
-                                title="Rename"
-                                aria-label="Rename chat"
-                                style={{ padding: 5, borderRadius: 6, border: "none", background: "transparent", color: "var(--text-3)", cursor: "pointer", display: "flex" }}
-                                onMouseEnter={e => (e.currentTarget.style.color = "var(--text-1)")}
-                                onMouseLeave={e => (e.currentTarget.style.color = "var(--text-3)")}
-                              >
-                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                                  <path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
-                                </svg>
-                              </button>
-                              <button
-                                onClick={() => deleteConversation(c.id)}
-                                title="Delete"
-                                aria-label="Delete chat"
-                                style={{ padding: 5, borderRadius: 6, border: "none", background: "transparent", color: "var(--text-3)", cursor: "pointer", display: "flex" }}
-                                onMouseEnter={e => (e.currentTarget.style.color = "#f87171")}
-                                onMouseLeave={e => (e.currentTarget.style.color = "var(--text-3)")}
-                              >
-                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                                  <path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
-                                </svg>
-                              </button>
-                            </div>
-                          )}
+                          <div className="chat-history-actions" style={{ display: "flex", gap: 2, paddingRight: 6, flexShrink: 0 }}>
+                            <button
+                              onClick={() => { setEditingId(c.id); setEditingTitle(c.title || ""); }}
+                              title="Rename"
+                              aria-label="Rename chat"
+                              style={{ padding: 5, borderRadius: 6, border: "none", background: "transparent", color: "var(--text-3)", cursor: "pointer", display: "flex" }}
+                              onMouseEnter={e => (e.currentTarget.style.color = "var(--text-1)")}
+                              onMouseLeave={e => (e.currentTarget.style.color = "var(--text-3)")}
+                            >
+                              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                                <path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                              </svg>
+                            </button>
+                            <button
+                              onClick={() => deleteConversation(c.id)}
+                              title="Delete"
+                              aria-label="Delete chat"
+                              style={{ padding: 5, borderRadius: 6, border: "none", background: "transparent", color: "var(--text-3)", cursor: "pointer", display: "flex" }}
+                              onMouseEnter={e => (e.currentTarget.style.color = "#f87171")}
+                              onMouseLeave={e => (e.currentTarget.style.color = "var(--text-3)")}
+                            >
+                              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                                <path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                              </svg>
+                            </button>
+                          </div>
                         </>
                       )}
                     </div>
@@ -852,48 +876,42 @@ export default function Chat() {
         }}
       >
         <div style={{ maxWidth: 680, margin: "0 auto", width: "100%" }}>
-          {rateLimited ? (
+          {notice && (
             <div
+              role="alert"
+              style={{
+                marginBottom: 8,
+                padding: "10px 14px",
+                borderRadius: 10,
+                background: "var(--surface)",
+                border: "1px solid rgba(248,113,113,0.45)",
+                fontSize: 13,
+                color: "var(--text-1)",
+                lineHeight: 1.5,
+              }}
+            >
+              {notice}
+            </div>
+          )}
+          {limitMessage ? (
+            <div
+              role="status"
               style={{
                 display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                gap: 16,
+                flexDirection: "column",
+                gap: 4,
                 padding: "14px 16px",
                 borderRadius: 14,
                 background: "var(--accent-dim)",
                 border: "1px solid var(--accent-border)",
               }}
             >
-              <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0 }}>
-                <span style={{ fontSize: 18, flexShrink: 0 }}>✨</span>
-                <div style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 0 }}>
-                  <span style={{ fontSize: 13, fontWeight: 700, color: "var(--text-1)", letterSpacing: "-0.1px" }}>
-                    You&apos;ve used all your free messages
-                  </span>
-                  <span style={{ fontSize: 12, color: "var(--text-2)", lineHeight: 1.4 }}>
-                    Upgrade to 4UNI Premium (coming soon) to keep chatting.
-                  </span>
-                </div>
-              </div>
-              <button
-                onClick={() => setNotifyClicked(true)}
-                disabled={notifyClicked}
-                style={{
-                  padding: "7px 14px",
-                  borderRadius: 8,
-                  border: "1px solid var(--accent-border)",
-                  background: notifyClicked ? "transparent" : "var(--accent)",
-                  color: notifyClicked ? "var(--text-2)" : "white",
-                  fontSize: 12,
-                  fontWeight: 600,
-                  cursor: notifyClicked ? "default" : "pointer",
-                  whiteSpace: "nowrap",
-                  flexShrink: 0,
-                }}
-              >
-                {notifyClicked ? "We'll let you know 🎉" : "Notify me"}
-              </button>
+              <span style={{ fontSize: 13, fontWeight: 600, color: "var(--text-1)", letterSpacing: "-0.1px", lineHeight: 1.45 }}>
+                {limitMessage}
+              </span>
+              <span style={{ fontSize: 12, color: "var(--text-2)", lineHeight: 1.4 }}>
+                More messages will be available with 4UNI Premium, which is not available yet.
+              </span>
             </div>
           ) : (
           <div
