@@ -452,8 +452,10 @@ export default function Universities() {
 
       {/* ── Breadcrumb + results count (when country selected) ── */}
       {browsingCountry && (
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "24px 0 4px" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8, padding: "24px 0 4px" }}>
+          {/* Both rows wrap: on a phone the country name, the count and "Clear
+              filters" do not fit on one line and used to push the page sideways. */}
+          <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
             {/* Bold back arrow button */}
             <button
               onClick={() => { setBrowsingCountry(null); setExpandedId(null); setSelectedFaculty("all"); setSearch(""); setTuitionFilter("any"); setLivingFilter("any"); setDeadlineFilter("any"); }}
