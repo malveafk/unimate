@@ -415,11 +415,15 @@ export default function QuizPage() {
   }
 
   function handleBack() {
-    if (current === 0) return;
+    // `animating` matters: without it a double click queued two steps back,
+    // and from the second question that ended on question -1, which crashed
+    // the page.
+    if (current === 0 || animating) return;
+    const previous = current - 1;
     setAnimating(true);
     setTimeout(() => {
-      setCurrent((c) => c - 1);
-      setSelected(answers[QUESTIONS[current - 1].id] ?? null);
+      setCurrent(previous);
+      setSelected(answers[QUESTIONS[previous].id] ?? null);
       setAnimating(false);
     }, 180);
   }
