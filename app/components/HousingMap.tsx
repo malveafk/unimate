@@ -36,9 +36,13 @@ export default function HousingMap({ apartmentPins }: Props) {
   /* ── Send current data to the iframe ────────────────────────────── */
   // Addressed to our own origin: the iframe is served from /public on this same
   // origin, so the browser drops the message if it ever shows anything else.
+  // A page with an opaque origin reports it as the string "null", which is not
+  // a valid target: postMessage would throw. Nothing is sent in that case.
   const sendMapData = useCallback(() => {
+    const origin = window.location.origin;
+    if (!origin || origin === "null") return;
     iframeRef.current?.contentWindow?.postMessage(
-      JSON.stringify(buildPayload()), window.location.origin
+      JSON.stringify(buildPayload()), origin
     );
   }, []);
 

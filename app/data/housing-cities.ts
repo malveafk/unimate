@@ -30,15 +30,15 @@ export const housingCityCoords: Record<string, { lat: number; lng: number; count
 
 export type ApartmentPin = {
   id: string;
-  // The account that posted it. Unset on demo pins and on partner imports,
-  // which belong to nobody.
+  // The account that posted it. Unset on partner imports, which belong to no
+  // account.
   createdBy?: string;
   title: string;
   city: string;
   lat: number;
   lng: number;
   price: number;         // €/month
-  platform: string;      // e.g. "Kamernet", "WG-Gesucht"
+  platform: string;      // where it is listed: the partner's name, or "4UNI" when the row has none
   furnished: boolean;
   // Extended listing fields (for detail panel)
   link?: string;         // URL to original listing

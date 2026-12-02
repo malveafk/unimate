@@ -102,9 +102,9 @@ function EmptyList() {
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, max(220px, (100% - 32px) / 3)), 1fr))", gap: 16 }}>
           {[
-            { num: "01", color: "96,165,250", title: "Choose your city", desc: "Select from 20+ European student cities. Filter by rent, furnished status and move-in date." },
-            { num: "02", color: "96,165,250", title: "Browse curated listings", desc: "We aggregate trusted platforms like Kamernet, WG-Gesucht and HousingAnywhere into one feed." },
-            { num: "03", color: "96,165,250", title: "Go to the platform", desc: "Click through to the original listing to get in touch with the landlord directly and securely." },
+            { num: "01", color: "96,165,250", title: "Choose your city", desc: "Select from 20+ European student cities. Filter by rent and move-in date." },
+            { num: "02", color: "96,165,250", title: "Browse the listings", desc: "Listings come from our housing partners, and from owners who email us their flat: we review it before we publish it." },
+            { num: "03", color: "96,165,250", title: "Get in touch", desc: "Open a listing to make contact: it takes you to the partner's website or to a WhatsApp chat." },
           ].map(({ num, color, title, desc }) => (
             <div key={num} style={{
               borderRadius: 14, border: "1px solid var(--border)", background: "var(--surface)",
@@ -118,6 +118,46 @@ function EmptyList() {
             </div>
           ))}
         </div>
+      </div>
+    </div>
+  );
+}
+
+// ── Listings still loading, or the request failed ─────────────────
+function ListingsStatus({ failed, onRetry }: { failed: boolean; onRetry: () => void }) {
+  return (
+    <div style={{ paddingTop: 40 }}>
+      <div role="status" style={{
+        border: "1.5px dashed var(--border)", borderRadius: 18,
+        padding: "52px 32px", textAlign: "center",
+        display: "flex", flexDirection: "column", alignItems: "center", gap: 16,
+        background: "rgba(255,255,255,0.01)",
+      }}>
+        <div>
+          <div style={{ fontSize: 18, fontWeight: 800, color: "var(--text-1)", marginBottom: 8, letterSpacing: "-0.3px" }}>
+            {failed ? "The listings could not be loaded" : "Loading listings…"}
+          </div>
+          <p style={{ fontSize: 14, color: "var(--text-3)", lineHeight: 1.7, maxWidth: 360, margin: "0 auto" }}>
+            {failed ? "Check your connection and try again." : "This can take a few seconds."}
+          </p>
+        </div>
+        {failed && (
+          <button
+            onClick={onRetry}
+            style={{
+              marginTop: 4, padding: "12px 28px", borderRadius: 12,
+              background: "rgba(96,165,250,0.12)",
+              border: "1px solid rgba(96,165,250,0.3)",
+              color: "rgb(96,165,250)",
+              fontSize: 13, fontWeight: 700, cursor: "pointer",
+              fontFamily: "inherit", transition: "background 0.15s",
+            }}
+            onMouseEnter={e => (e.currentTarget.style.background = "rgba(96,165,250,0.2)")}
+            onMouseLeave={e => (e.currentTarget.style.background = "rgba(96,165,250,0.12)")}
+          >
+            Try again
+          </button>
+        )}
       </div>
     </div>
   );
@@ -311,11 +351,30 @@ function HousingPageInner() {
   const [activePin, setActivePin]   = useState<ActivePin | null>(null);
 
   // Listings from Supabase: the only source of what the map and the list show.
-  // If the fetch fails the error is logged and the page stays without listings.
+  // The request reads thousands of rows, so the page says "loading" while it
+  // runs and, if it fails, says so and offers to try again: an empty list is
+  // shown as empty only after a request that worked.
   const [dbApartments, setDbApartments] = useState<ApartmentPin[]>([]);
+  const [listingsStatus, setListingsStatus] = useState<"loading" | "ready" | "error">("loading");
+  const [listingsAttempt, setListingsAttempt] = useState(0);
   useEffect(() => {
-    fetchApartmentPins().then(setDbApartments).catch(e => console.error("Failed to load listings:", e));
-  }, []);
+    let cancelled = false;
+    fetchApartmentPins()
+      .then(pins => {
+        if (cancelled) return;
+        setDbApartments(pins);
+        setListingsStatus("ready");
+      })
+      .catch(e => {
+        console.error("Failed to load listings:", e);
+        if (!cancelled) setListingsStatus("error");
+      });
+    return () => { cancelled = true; };
+  }, [listingsAttempt]);
+  const retryListings = () => {
+    setListingsStatus("loading");
+    setListingsAttempt(n => n + 1);
+  };
 
   // dbApartments is the light list (no description, photos, address or link).
   // The full row of a listing is fetched when it is shown as a card or opened,
@@ -368,16 +427,33 @@ function HousingPageInner() {
     return () => window.removeEventListener("message", handleMapMessage);
   }, [handleMapMessage]);
 
-  // ── Map a human-readable date string ("September 2025", "1 Aug 2025") to a quarter bucket ──
-  function dateToQuarter(dateStr: string): "q1" | "q2" | "q3" | "q4" {
+  // ── Move-in filter ──────────────────────────────────────────────
+  // Rule: a listing matches a move-in option when it is available on or before
+  // the last day of that period, the period being the next time those months
+  // come round (the current quarter counts until it ends); a listing with no
+  // date, or already available, therefore matches every option.
+  //
+  // Dates are compared as yyyymmdd numbers. The pin carries the date as text
+  // ("1 Sept 2026", written by listingToPin in utils/housing), not the raw
+  // date, so it is read back from that text; text that cannot be read counts
+  // as no date.
+  const [today] = useState(() => new Date());
+
+  function availableFromDay(dateStr: string | undefined): number | null {
     const months = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
-    const lower = dateStr.toLowerCase();
-    const idx = months.findIndex(m => lower.includes(m));
-    if (idx <= 2) return "q1";
-    if (idx <= 5) return "q2";
-    if (idx <= 8) return "q3";
-    return "q4";
+    const parts = dateStr?.trim().match(/^(?:(\d{1,2})\s+)?([A-Za-z]{3})[A-Za-z]*\.?\s+(\d{4})$/);
+    if (!parts) return null;
+    const month = months.indexOf(parts[2].toLowerCase());
+    if (month < 0) return null;
+    return Number(parts[3]) * 10000 + (month + 1) * 100 + Number(parts[1] ?? 1);
   }
+
+  // Last day of the chosen period as a yyyymmdd number; null on "Any".
+  const moveInQuarter = ["q1", "q2", "q3", "q4"].indexOf(moveInFilter);
+  const moveInLastMonth = moveInQuarter * 3 + 3;
+  const moveInDeadline = moveInQuarter < 0
+    ? null
+    : (today.getFullYear() + (today.getMonth() + 1 > moveInLastMonth ? 1 : 0)) * 10000 + moveInLastMonth * 100 + 31;
 
   function matchesBudget(min: number, max: number): boolean {
     if (budgetFilter === "any") return true;
@@ -388,15 +464,16 @@ function HousingPageInner() {
     return true;
   }
 
-  function matchesMoveIn(dateStr: string): boolean {
-    if (moveInFilter === "any") return true;
-    return dateToQuarter(dateStr) === moveInFilter;
+  function matchesMoveIn(dateStr: string | undefined): boolean {
+    if (moveInDeadline === null) return true;
+    const availableFrom = availableFromDay(dateStr);
+    return availableFrom === null || availableFrom <= moveInDeadline;
   }
 
   const filteredApartments = dbApartments.filter(a => {
     if (cityFilter !== "All cities" && a.city !== cityFilter) return false;
     if (!matchesBudget(a.price, a.price)) return false;
-    if (!matchesMoveIn(a.availableFrom ?? "")) return false;
+    if (!matchesMoveIn(a.availableFrom)) return false;
     if (search && !a.title.toLowerCase().includes(search.toLowerCase()) && !a.city.toLowerCase().includes(search.toLowerCase())) return false;
     return true;
   })
@@ -404,12 +481,13 @@ function HousingPageInner() {
     // grouped. The id breaks ties so the order is the same on every visit.
     .sort((a, b) => a.price - b.price || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 
-  // Apartments reveal their list as soon as the visitor picks a city: one click
-  // on a city shows every listing there. Budget and move-in are optional extra
-  // filters that only narrow that list (left on "Any" they change nothing).
-  const apartmentFiltersComplete = cityFilter !== "All cities";
+  // The list appears as soon as the visitor narrows the feed in any way: a
+  // city, a budget, a move-in period or text in the search box. It then shows
+  // the same listings as the map, and the counter is their number. With
+  // nothing chosen the map shows every listing and the list asks for a city.
+  const anyFilterActive = cityFilter !== "All cities" || budgetFilter !== "any" || moveInFilter !== "any" || search !== "";
 
-  const count = apartmentFiltersComplete ? filteredApartments.length : 0;
+  const count = filteredApartments.length;
 
   // Cards come in blocks of APARTMENT_CARDS_PER_BLOCK; "Show more" adds one.
   // The block count belongs to one set of filters: change any of them and the
@@ -417,21 +495,25 @@ function HousingPageInner() {
   const filtersKey = `${cityFilter}|${budgetFilter}|${moveInFilter}|${search}`;
   const [cardBlocks, setCardBlocks] = useState({ key: filtersKey, blocks: 1 });
   const blocksShown = cardBlocks.key === filtersKey ? cardBlocks.blocks : 1;
-  const shownApartments = (apartmentFiltersComplete
+  const shownApartments = (anyFilterActive
     ? filteredApartments.slice(0, blocksShown * APARTMENT_CARDS_PER_BLOCK)
     : []
   ).map(a => apartmentDetails[a.id] ?? a);
 
   // Fetch the full rows (thumbnail, description…) of the cards on screen that
-  // still come from the light list.
+  // still come from the light list. The short wait is for the search box: the
+  // cards change at every letter typed, and only the ones still on screen when
+  // the typing pauses are worth a request.
   const missingDetailIds = shownApartments.filter(a => a.partial).map(a => a.id).join(",");
   useEffect(() => {
     if (!missingDetailIds) return;
     let cancelled = false;
-    fetchApartmentDetails(missingDetailIds.split(","))
-      .then(rows => { if (!cancelled) storeDetails(rows); })
-      .catch(e => console.error("Failed to load listing details:", e));
-    return () => { cancelled = true; };
+    const timer = setTimeout(() => {
+      fetchApartmentDetails(missingDetailIds.split(","))
+        .then(rows => { if (!cancelled) storeDetails(rows); })
+        .catch(e => console.error("Failed to load listing details:", e));
+    }, 250);
+    return () => { cancelled = true; clearTimeout(timer); };
   }, [missingDetailIds, storeDetails]);
 
   return (
@@ -557,10 +639,16 @@ function HousingPageInner() {
       {/* ── Results count ─────────────────────────────── */}
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "16px 0 0" }}>
         <span style={{ fontSize: 13, color: "var(--text-3)" }}>
-          <span style={{ color: "var(--text-1)", fontWeight: 700 }}>{count}</span>{" "}
-          {count === 1 ? "listing" : "listings"}
+          {listingsStatus === "loading" ? "Loading listings…"
+            : listingsStatus === "error" ? "Listings could not be loaded"
+            : (
+              <>
+                <span style={{ color: "var(--text-1)", fontWeight: 700 }}>{count}</span>{" "}
+                {count === 1 ? "listing" : "listings"}
+              </>
+            )}
         </span>
-        {(cityFilter !== "All cities" || budgetFilter !== "any" || moveInFilter !== "any" || search !== "") && (
+        {anyFilterActive && (
           <button
             onClick={() => { setCityFilter("All cities"); setBudgetFilter("any"); setMoveInFilter("any"); setSearch(""); }}
             style={{ fontSize: 12, color: "var(--text-3)", background: "none", border: "none", cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", gap: 4, transition: "color 0.15s" }}
@@ -578,7 +666,9 @@ function HousingPageInner() {
       </div>
 
       {/* ── List ───────────────────────────────────────── */}
-      {!apartmentFiltersComplete
+      {listingsStatus !== "ready"
+          ? <ListingsStatus failed={listingsStatus === "error"} onRetry={retryListings} />
+          : !anyFilterActive
           ? <SelectFiltersPrompt cityFilter={cityFilter} />
           : filteredApartments.length === 0
           ? <EmptyList />
@@ -654,7 +744,7 @@ function HousingPageInner() {
             </div>
           )}
 
-      {/* More cards of the same city, one block at a time */}
+      {/* More cards of the same filtered list, one block at a time */}
       {shownApartments.length > 0 && shownApartments.length < filteredApartments.length && (
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10, marginTop: 28 }}>
           <span style={{ fontSize: 12, color: "var(--text-3)" }}>
