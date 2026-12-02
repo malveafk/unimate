@@ -41,7 +41,7 @@ export default function PrivacyPage() {
         Privacy Policy
       </h1>
       <p style={{ fontSize: 13, color: "var(--text-3)", marginBottom: 32 }}>
-        Last updated: 25 November 2026
+        Last updated: 2 December 2026
       </p>
 
       <p style={body}>
@@ -70,11 +70,12 @@ export default function PrivacyPage() {
         <br />
         <strong>AI chat.</strong>{" "}Messages you send to the 4UNI assistant, which are sent to
         Anthropic (our AI provider) to generate a reply. If you are signed in, your chats are saved
-        so you can come back to them. Please don&apos;t share sensitive personal data in the chat.
+        so you can come back to them: you can reopen, rename or delete each one from the chat page.
+        Please don&apos;t share sensitive personal data in the chat.
         <br />
-        <strong>Technical data.</strong>{" "}Your IP address and basic usage events (for example
-        &quot;signed in&quot;), used to prevent abuse, apply the daily AI message limit and
-        understand how the site is used.
+        <strong>Technical data.</strong>{" "}Your IP address and basic account events (signing in,
+        signing up, asking for a password reset), used to prevent abuse and to apply the daily AI
+        message limit. We do not keep a history of the pages or universities you look at.
         <br />
         <strong>Stored on your device only.</strong>{" "}Your quiz answers and some layout preferences
         are saved in your browser&apos;s local storage. They never leave your device.
@@ -103,6 +104,8 @@ export default function PrivacyPage() {
         <li><strong>Google</strong>{" "}— only if you choose &quot;Continue with Google&quot; to sign in.</li>
         <li><strong>Anthropic</strong>{" "}— generates the AI assistant&apos;s replies.</li>
         <li><strong>Esri, OpenStreetMap and unpkg</strong>{" "}— the maps on 4UNI load map images and the map library from these providers, which means your browser shares your IP address with them.</li>
+        <li><strong>Unsplash</strong>{" "}— the photos on the home page and in the news are loaded from Unsplash, which means your browser shares your IP address with it.</li>
+        <li><strong>Our housing partners</strong>{" "}— the photos of partner apartments are loaded from the partners&apos; own servers or the image services they use (see &quot;Partner listings&quot; below).</li>
       </ul>
       <p style={{ ...body, marginTop: 12 }}>
         Some of these providers are based in, or may process data in, countries outside the
@@ -112,7 +115,10 @@ export default function PrivacyPage() {
       </p>
       <p style={{ ...body, marginTop: 12 }}>
         <strong>Partner listings.</strong>{" "}Some apartments on 4UNI come from housing partners (for
-        example ClubHouse and helpHousing). When you open &quot;View full listing&quot; or
+        example ClubHouse, helpHousing and Place to Stay). The photos of these apartments are not
+        copied to 4UNI: when you browse the housing page your browser loads them directly from the
+        partner&apos;s servers, so the partner receives your IP address, as any website you visit
+        does. Nothing else about you is sent. When you open &quot;View full listing&quot; or
         &quot;Chat on WhatsApp&quot;, you leave 4UNI and the partner&apos;s (or WhatsApp&apos;s) own
         privacy policy applies to anything you share with them.
       </p>
@@ -132,15 +138,17 @@ export default function PrivacyPage() {
         <strong>Listings sent by email</strong>{" "}stay on 4UNI until you ask us to take them down.
         We then remove the listing and its photos.
         <br />
-        <strong>Technical logs</strong>{" "}are kept only as long as needed for security and abuse
-        prevention, and are then deleted.
+        <strong>Technical logs</strong>{" "}(account events with the IP address) are deleted
+        automatically after 90 days. The counter behind the daily AI message limit is deleted
+        after 30 days without use.
       </p>
 
       <h2 style={sectionTitle}>8. Your rights</h2>
       <p style={body}>
         Under the GDPR you can ask to access, correct or delete your personal data, receive a copy
-        of it in a portable format, and restrict or object to how we use it. Most of this you can
-        do yourself from your account page; for anything else, email us at <Email />. We reply
+        of it in a portable format, and restrict or object to how we use it. You can delete your
+        chats, your listings and your whole account yourself, from the chat page and your account
+        page; for a copy of your data or anything else, email us at <Email />. We reply
         within one month. You also have the right to complain to a data protection authority: in
         Luxembourg, the Commission nationale pour la protection des données (CNPD, cnpd.public.lu),
         or the data protection authority of the EU country where you live.
