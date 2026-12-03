@@ -17,12 +17,10 @@ import { createAdminClient } from "@/utils/supabase/admin";
 //      (profiles, AI chats, reports) is ON DELETE CASCADE and disappears
 //      with it.
 
-// Buckets that hold per-user folders. "housing-ids" is the private bucket of the
-// removed ID check: nothing uploads to it any more, but a document uploaded
-// before the removal must not outlive its owner's account. Storage answers a
-// missing bucket with an empty list and no error (checked on 1 Dec 2026), so
-// this entry is harmless once the bucket itself is deleted and can go then.
-const USER_FOLDER_BUCKETS = ["housing-photos", "housing-ids"] as const;
+// Buckets that hold per-user folders. The private bucket of the removed ID
+// check ("housing-ids") was emptied and deleted on 3 Dec 2026, so the listing
+// photos are the only files a user owns.
+const USER_FOLDER_BUCKETS = ["housing-photos"] as const;
 
 export async function POST() {
   const supabase = await createClient();
