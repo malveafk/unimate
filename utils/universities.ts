@@ -98,13 +98,3 @@ export function listUniversities(): University[] {
 export function findUniversity(id: string): University | null {
   return byId.get(id) ?? null;
 }
-
-// TRANSITION ONLY: the promise-returning versions the pages used while the data
-// came from Supabase. They are removed once every caller has moved to the two
-// functions above.
-export async function getUniversities(): Promise<University[]> {
-  return listUniversities();
-}
-export async function getUniversity(id: string): Promise<University | null> {
-  return findUniversity(id);
-}

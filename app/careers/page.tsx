@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { getUniversities, type University } from "../../utils/universities";
+import { listUniversities, type University } from "../../utils/universities";
 import {
   fields,
   fieldById,
@@ -210,28 +210,32 @@ function FieldDetail({ field }: { field: Field }) {
 
 /* ─── Page ──────────────────────────────────────── */
 export default function CareersPage() {
-  const [universities, setUniversities] = useState<University[]>([]);
-  const [loading, setLoading] = useState(true);
+  // The catalogue is a static module: no request, so the lists are filled on
+  // the first paint. Memoised because listUniversities() returns a new array on
+  // every call, and the memos that depend on it would otherwise never hold.
+  const universities = useMemo(() => listUniversities(), []);
+  // False until the deep link below has been read from the address bar.
+  const [linkRead, setLinkRead] = useState(false);
   const [fieldId, setFieldId] = useState<string>(fields[0].id);
   const [uniId, setUniId] = useState("");
   const [bachelorId, setBachelorId] = useState("");
 
   // Deep links: /careers?field=law or /careers?uni=maastricht&programme=psychology
-  // (the programme page links here). Applied once the catalogue has loaded.
+  // (the programme page links here). Read in an effect, not while rendering:
+  // the page is built ahead of time, so its first render cannot know the query
+  // string, and one more render after it is the only way to apply the link.
   useEffect(() => {
-    getUniversities()
-      .then((list) => {
-        setUniversities(list);
-        const p = new URLSearchParams(window.location.search);
-        const f = p.get("field");
-        if (f && fieldById[f]) setFieldId(f);
-        const u = p.get("uni");
-        if (u) {
-          setUniId(u);
-          setBachelorId(p.get("programme") ?? "");
-        }
-      })
-      .finally(() => setLoading(false));
+    /* eslint-disable react-hooks/set-state-in-effect -- see the comment above */
+    const p = new URLSearchParams(window.location.search);
+    const f = p.get("field");
+    if (f && fieldById[f]) setFieldId(f);
+    const u = p.get("uni");
+    if (u) {
+      setUniId(u);
+      setBachelorId(p.get("programme") ?? "");
+    }
+    setLinkRead(true);
+    /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
 
   const catalogue: CatalogueEntry[] = useMemo(
@@ -258,10 +262,10 @@ export default function CareersPage() {
   const inField = catalogue.filter((c) => c.field.id === field.id);
 
   // Keep the URL shareable without triggering a navigation.
-  // Waits for the catalogue, otherwise it would overwrite a deep link before
-  // the loader above has read it.
+  // Waits until the deep link has been read, otherwise it would overwrite it
+  // with the default field first.
   useEffect(() => {
-    if (loading) return;
+    if (!linkRead) return;
     const p = new URLSearchParams();
     if (picked) {
       p.set("uni", picked.uni.id);
@@ -270,7 +274,7 @@ export default function CareersPage() {
       p.set("field", fieldId);
     }
     window.history.replaceState(null, "", `/careers?${p.toString()}`);
-  }, [loading, picked?.uni.id, picked?.bachelorId, fieldId]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [linkRead, picked?.uni.id, picked?.bachelorId, fieldId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const universitiesByCountry = useMemo(() => {
     const groups: Record<string, University[]> = {};
@@ -325,7 +329,7 @@ export default function CareersPage() {
               >
                 <div style={{ fontSize: 14, fontWeight: 700, color: active ? "var(--accent)" : "var(--text-1)", marginBottom: 4 }}>{f.name}</div>
                 <div style={{ fontSize: 12, color: "var(--text-2)", lineHeight: 1.45 }}>{f.short}</div>
-                {!loading && <div style={{ fontSize: 11, color: "var(--text-3)", marginTop: 8 }}>{count} programme{count === 1 ? "" : "s"} on 4UNI</div>}
+                <div style={{ fontSize: 11, color: "var(--text-3)", marginTop: 8 }}>{count} programme{count === 1 ? "" : "s"} on 4UNI</div>
               </button>
             );
           })}
@@ -337,10 +341,9 @@ export default function CareersPage() {
             aria-label="University"
             value={uniId}
             onChange={(e) => { setUniId(e.target.value); setBachelorId(""); }}
-            disabled={loading}
             style={{ ...SELECT, color: uniId ? "var(--text-1)" : "var(--text-3)" }}
           >
-            <option value="">{loading ? "Loading universities…" : "Choose a university"}</option>
+            <option value="">Choose a university</option>
             {universitiesByCountry.map(([country, list]) => (
               <optgroup key={country} label={country}>
                 {list.map((u) => <option key={u.id} value={u.id}>{u.name}</option>)}
@@ -387,41 +390,37 @@ export default function CareersPage() {
           title={`${inField.length} ${field.name} programme${inField.length === 1 ? "" : "s"} on 4UNI`}
           note="Programmes marked with published outcomes have figures reported by the university or by official graduate surveys."
         />
-        {loading ? (
-          <div style={{ color: "var(--text-3)", fontSize: 14 }}>Loading programmes…</div>
-        ) : (
-          <div style={{ ...CARD, overflow: "hidden" }}>
-            {inField
-              .slice()
-              .sort((a, b) => Number(b.reported) - Number(a.reported) || a.uni.country.localeCompare(b.uni.country) || a.uni.name.localeCompare(b.uni.name))
-              .map((c, i, arr) => {
-                const active = picked?.uni.id === c.uni.id && picked?.bachelorId === c.bachelorId;
-                return (
-                  <button
-                    key={`${c.uni.id}/${c.bachelorId}`}
-                    onClick={() => pickProgramme(c.uni.id, c.bachelorId)}
-                    style={{
-                      width: "100%", textAlign: "left", fontFamily: "inherit", cursor: "pointer",
-                      display: "flex", alignItems: "center", gap: 12, padding: "12px 20px",
-                      background: active ? "var(--accent-dim)" : "transparent",
-                      border: "none", borderBottom: i === arr.length - 1 ? "none" : "1px solid var(--border)",
-                    }}
-                  >
-                    <span style={{ fontSize: 16, flexShrink: 0 }}>{c.uni.flag}</span>
-                    <span style={{ flex: 1, minWidth: 0 }}>
-                      <span style={{ display: "block", fontSize: 14, color: "var(--text-1)", fontWeight: 600 }}>{c.name}</span>
-                      <span style={{ display: "block", fontSize: 12.5, color: "var(--text-3)" }}>{c.uni.name} · {c.uni.city}</span>
+        <div style={{ ...CARD, overflow: "hidden" }}>
+          {inField
+            .slice()
+            .sort((a, b) => Number(b.reported) - Number(a.reported) || a.uni.country.localeCompare(b.uni.country) || a.uni.name.localeCompare(b.uni.name))
+            .map((c, i, arr) => {
+              const active = picked?.uni.id === c.uni.id && picked?.bachelorId === c.bachelorId;
+              return (
+                <button
+                  key={`${c.uni.id}/${c.bachelorId}`}
+                  onClick={() => pickProgramme(c.uni.id, c.bachelorId)}
+                  style={{
+                    width: "100%", textAlign: "left", fontFamily: "inherit", cursor: "pointer",
+                    display: "flex", alignItems: "center", gap: 12, padding: "12px 20px",
+                    background: active ? "var(--accent-dim)" : "transparent",
+                    border: "none", borderBottom: i === arr.length - 1 ? "none" : "1px solid var(--border)",
+                  }}
+                >
+                  <span style={{ fontSize: 16, flexShrink: 0 }}>{c.uni.flag}</span>
+                  <span style={{ flex: 1, minWidth: 0 }}>
+                    <span style={{ display: "block", fontSize: 14, color: "var(--text-1)", fontWeight: 600 }}>{c.name}</span>
+                    <span style={{ display: "block", fontSize: 12.5, color: "var(--text-3)" }}>{c.uni.name} · {c.uni.city}</span>
+                  </span>
+                  {c.reported && (
+                    <span style={{ flexShrink: 0, fontSize: 10.5, fontWeight: 700, color: "var(--green)", background: "rgba(52,211,153,0.12)", border: "1px solid rgba(52,211,153,0.3)", padding: "3px 8px", borderRadius: 5 }}>
+                      Published outcomes
                     </span>
-                    {c.reported && (
-                      <span style={{ flexShrink: 0, fontSize: 10.5, fontWeight: 700, color: "var(--green)", background: "rgba(52,211,153,0.12)", border: "1px solid rgba(52,211,153,0.3)", padding: "3px 8px", borderRadius: 5 }}>
-                        Published outcomes
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
-          </div>
-        )}
+                  )}
+                </button>
+              );
+            })}
+        </div>
 
         {/* ── Method ─────────────────────────────── */}
         <div style={{ marginTop: 56, padding: "20px 22px", borderRadius: 12, background: "var(--panel)", border: "1px solid var(--border)" }}>

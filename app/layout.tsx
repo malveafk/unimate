@@ -17,9 +17,35 @@ const mono = JetBrains_Mono({
   variable: "--font-mono",
 });
 
+// The origin every absolute URL the site prints about itself is built on:
+// canonical links and Open Graph tags here, and the same line is repeated in
+// app/sitemap.ts and app/robots.ts. NEXT_PUBLIC_SITE_URL lets another
+// deployment name its own host; unset or empty, it is the production domain.
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.4uni.online";
+
 export const metadata: Metadata = {
-  title: "4UNI — Study Abroad Assistant",
-  description: "Your personal guide to studying abroad in Europe",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    // The home page, and any page that sets no title of its own.
+    default: "4UNI — Study Abroad Assistant",
+    // Pages give only their own name ("About us"); the site name is added here,
+    // once. A layout that has pages below it and sets a title must repeat this
+    // template, or the pages below it lose the suffix.
+    template: "%s — 4UNI",
+  },
+  description:
+    "Compare universities across Europe by tuition, living costs and programmes, find student housing and ask an AI assistant about studying abroad.",
+  // No title, description, url or canonical here on purpose. Next.js fills the
+  // Open Graph and Twitter title and description from each page's own, while a
+  // URL written here would be inherited by every page that does not set one.
+  openGraph: {
+    siteName: "4UNI",
+    type: "website",
+    locale: "en_GB",
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
 };
 
 export default function RootLayout({

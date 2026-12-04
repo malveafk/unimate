@@ -5,6 +5,7 @@ import { TransitionLink } from "../components/PageTransition";
 import { news } from "../data/news";
 import { universities } from "../data/universities";
 import { Linkified } from "../components/Linkified";
+import { classifyChatFailure } from "@/utils/chatErrors";
 
 /* ─── Types ───────────────────────────────────────── */
 type Tab = "ai" | "universities" | "compare" | "news";
@@ -35,6 +36,9 @@ function ChatTab() {
   const [messages, setMessages] = useState<Message[]>([{ role: "assistant", content: WELCOME }]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
+  // Why the last message failed, shown above the input. Kept out of `messages`
+  // so it is never sent to the model as if the assistant had said it.
+  const [notice, setNotice] = useState<string | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
@@ -43,16 +47,27 @@ function ChatTab() {
   const send = async (text?: string) => {
     const content = text ?? input;
     if (!content.trim() || loading) return;
-    const next = [...messages, { role: "user" as const, content }];
+    const userMessage: Message = { role: "user", content };
+    const next = [...messages, userMessage];
     setMessages(next);
     setInput("");
+    setNotice(null);
     if (textareaRef.current) textareaRef.current.style.height = "auto";
     setLoading(true);
+    // Same rule as /chat: a message that got no answer is taken out of the
+    // conversation and its text goes back in the input; the reason (daily
+    // limit, too fast, not available) is shown as a notice.
+    const giveBack = (message: string) => {
+      setMessages(prev => (prev[prev.length - 1] === userMessage ? prev.slice(0, -1) : prev));
+      setInput(prev => (prev.trim() ? `${content}\n${prev}` : content));
+      setNotice(message);
+    };
     try {
       const res = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: next, format: "plain" }) });
-      const data = await res.json().catch(() => ({}));
-      setMessages([...next, { role: "assistant", content: data.message ?? data.error ?? "Something went wrong." }]);
-    } catch { setMessages([...next, { role: "assistant", content: "Something went wrong." }]); }
+      const data = await res.json().catch(() => null);
+      if (res.ok && typeof data?.message === "string" && data.message) setMessages([...next, { role: "assistant", content: data.message }]);
+      else giveBack(classifyChatFailure(res.status, data).message);
+    } catch { giveBack(classifyChatFailure(503, null).message); }
     finally { setLoading(false); }
   };
 
@@ -81,6 +96,9 @@ function ChatTab() {
       </div>
       <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: "16px 24px 20px", background: "linear-gradient(to top, var(--bg) 70%, transparent)" }}>
         <div style={{ maxWidth: 640, margin: "0 auto" }}>
+          {notice && (
+            <div role="alert" style={{ marginBottom: 8, padding: "10px 14px", borderRadius: 10, background: "var(--surface)", border: "1px solid rgba(248,113,113,0.45)", fontSize: 13, color: "var(--text-1)", lineHeight: 1.5 }}>{notice}</div>
+          )}
           <div style={{ background: "var(--surface)", border: "1px solid var(--border-strong)", borderRadius: 14, overflow: "hidden" }}>
             <textarea ref={textareaRef} value={input} onChange={e => setInput(e.target.value)} onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); }}} placeholder="Ask anything about studying in Europe..." rows={1}
               style={{ width: "100%", background: "transparent", border: "none", outline: "none", fontSize: 14, color: "var(--text-1)", padding: "14px 16px 4px", resize: "none", maxHeight: 144, lineHeight: 1.65, fontFamily: "inherit" }}

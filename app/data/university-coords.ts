@@ -159,4 +159,9 @@ export const universityCoords: Record<string, [number, number]> = {
   "strathclyde":        [55.8617, -4.2417],
   "surrey":             [51.2431, -0.5894],
   "ucc":                [51.8930, -8.4930],
+  // Added 1 Dec 2026: these three were in the catalogue but not on the map.
+  // Main campus, from OpenStreetMap (the way id is the campus outline).
+  "radboud":             [51.8215,  5.8634],   // OSM way/4747311, Heijendaal, Nijmegen
+  "wu-vienna":           [48.2136, 16.4082],   // OSM way/98412708, Welthandelsplatz 1
+  "cbs":                 [55.6817, 12.5294],   // OSM way/79519062, Solbjerg Plads, Frederiksberg
 };

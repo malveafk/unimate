@@ -23,7 +23,13 @@ export type Route = {
 const MAX_COUNTRIES = 3;
 const MAX_CITIES = 4;
 const MAX_UNIS = 4;
-/** How many recent user messages are scanned (latest weighs most). */
+/**
+ * How many recent user messages are scanned for places (latest weighs most).
+ * Older ones are left out so a conversation can move on: after "what about
+ * Vienna?" the Berlin records from twenty messages ago should stop coming along.
+ * When this window names no place at all, routeConversation() looks further
+ * back instead of forgetting where the student is going.
+ */
 const LOOKBACK = 6;
 
 /** Lowercase, strip accents, collapse punctuation — so "Zürich" matches "zurich". */
@@ -251,21 +257,38 @@ function detect(texts: string[], matchers: Matcher[]): string[] {
 export type ChatTurn = { role: "user" | "assistant"; content: string };
 
 export function routeConversation(messages: ChatTurn[], pinnedUniversityId?: string): Route {
-  const userTexts = messages
+  // Newest first.
+  const allUserTexts = messages
     .filter((m) => m.role === "user")
-    .slice(-LOOKBACK)
     .reverse()
     .map((m) => m.content);
+  const userTexts = allUserTexts.slice(0, LOOKBACK);
 
-  const universityIds = detect(userTexts, uniMatchers);
+  let universityIds = detect(userTexts, uniMatchers);
+  let cities = detect(userTexts, cityMatchers);
+  let countries = detect(userTexts, countryMatchers);
+
+  // The student named the place once and then asked follow-ups that never
+  // repeat it ("and the deadline?", "is it enough to live on?", or a click on a
+  // quick-option chip, which also counts as a user message). After LOOKBACK of
+  // those the window above is empty, the knowledge base records were dropped
+  // and the assistant asked "where do you want to go?" in the middle of a
+  // conversation about Maastricht. So when the window names nothing, fall back
+  // to the most recent earlier message that did.
+  if (universityIds.length === 0 && cities.length === 0 && countries.length === 0) {
+    for (const text of allUserTexts.slice(LOOKBACK)) {
+      universityIds = detect([text], uniMatchers);
+      cities = detect([text], cityMatchers);
+      countries = detect([text], countryMatchers);
+      if (universityIds.length > 0 || cities.length > 0 || countries.length > 0) break;
+    }
+  }
+
   if (pinnedUniversityId && uniById.has(pinnedUniversityId)) {
     const i = universityIds.indexOf(pinnedUniversityId);
     if (i >= 0) universityIds.splice(i, 1);
     universityIds.unshift(pinnedUniversityId);
   }
-
-  const cities = detect(userTexts, cityMatchers);
-  const countries = detect(userTexts, countryMatchers);
 
   // A university implies its city and country; a city implies its country.
   for (const id of universityIds.slice(0, MAX_UNIS)) {

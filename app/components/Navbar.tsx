@@ -51,6 +51,11 @@ const SECTIONS: NavSection[] = [
         label: "Career Outcomes",
         desc: "See where each degree leads: the roles graduates hold, who hires them and realistic career paths.",
       },
+      {
+        href: "/quiz",
+        label: "Find Your Match",
+        desc: "Not sure where to start? Answer a few questions and see which universities and fields fit you.",
+      },
     ],
   },
   {

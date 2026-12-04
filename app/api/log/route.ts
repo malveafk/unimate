@@ -14,10 +14,11 @@ const MAX_BODY_BYTES = 1024
 // day, signs up once, resets a password now and then: a handful of events per
 // DAY. But an address is not a person (a flat, a dorm, a campus network or a
 // mobile carrier put many students behind one), and the realistic peak is a
-// classroom signing up in the same hour. 20 per hour covers that and still
-// caps one address at 480 rows a day. Going over costs a line of statistics
-// and nothing else, because the browser ignores the response; the window is an
-// hour and not a day so that a shared address is counted again soon.
+// classroom signing up in the same hour. 20 per hour covers most of that and
+// still caps one address at about 480 rows a day (20 x 24). Going over costs a
+// line of statistics and nothing else, because the browser ignores the
+// response; the window is an hour and not a day so that a shared address is
+// counted again soon.
 const RATE_LIMIT_MAX = 20
 const RATE_LIMIT_WINDOW_SECONDS = 60 * 60
 

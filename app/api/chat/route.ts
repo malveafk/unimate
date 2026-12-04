@@ -3,6 +3,7 @@ import { createClient } from "@/utils/supabase/server";
 import { createAdminClient } from "@/utils/supabase/admin";
 import { isAdminEmail } from "@/utils/adminEmails";
 import { answer, sanitizeMessages } from "@/utils/knowledge/chat";
+import { chatErrorBody, type ChatErrorCode } from "@/utils/chatErrors";
 
 // Daily free-message cap per identifier (user id, or IP for anonymous).
 // The counter resets each day inside consume_message_quota (see
@@ -12,8 +13,21 @@ const FREE_MESSAGE_LIMIT = 10;
 // The prompt, the knowledge base and the model call live in
 // utils/knowledge/chat.ts (shared with scripts/knowledge/run-tests.ts).
 // This route only adds rate limiting, the daily quota and the HTTP shape.
+//
+// Every failure carries a `code` (utils/chatErrors.ts) so the page can tell a
+// used-up quota from a hiccup: before December 2026 all of them were a bare
+// 429, and the page showed each one as "upgrade to Premium".
+//
+//   400 invalid       the request cannot be answered; nothing is counted
+//   429 rate_limited  more than 20 requests in a minute; nothing is counted
+//   429 daily_limit   today's free messages are used up
+//   503 unavailable   the quota could not be checked, or the model failed;
+//                     nothing is counted (a message that got no answer is
+//                     given back, see refundMessage below)
 
-// Simple in-memory rate limiter: max 20 requests per minute per IP
+// Burst limiter: max 20 requests per minute per IP. In memory, so on serverless
+// each instance counts on its own: it trims a flood hitting one instance and
+// nothing more. The limit that actually holds is the daily quota in Supabase.
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
 
 function isRateLimited(ip: string): boolean {
@@ -28,11 +42,49 @@ function isRateLimited(ip: string): boolean {
   return false;
 }
 
+function fail(code: ChatErrorCode, status: number, headers?: Record<string, string>) {
+  return NextResponse.json(chatErrorBody(code), { status, headers });
+}
+
+// Gives back the message consume_message_quota just counted, when the student
+// got no answer for it. Best-effort: refund_message_quota arrives with
+// supabase/migrations/20261201100500_refund_message_quota.sql, and until that
+// file is run the call fails and the message simply stays counted, which is
+// what happened for every failure before.
+async function refundMessage(quotaKey: string) {
+  try {
+    const { error } = await createAdminClient().rpc("refund_message_quota", { p_identifier: quotaKey });
+    if (error) throw error;
+  } catch (error) {
+    console.error("Chat quota: refund failed:", error instanceof Error ? error.message : error);
+  }
+}
+
 export async function POST(req: NextRequest) {
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0] ?? "unknown";
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
 
   if (isRateLimited(ip)) {
-    return NextResponse.json({ error: "Too many requests. Please wait a minute." }, { status: 429 });
+    return fail("rate_limited", 429, { "Retry-After": "60" });
+  }
+
+  // Validate BEFORE touching the quota: a request that cannot be answered must
+  // not cost the student one of their ten messages.
+  const body = await req.json().catch(() => null);
+  const raw = body?.messages;
+  if (!Array.isArray(raw) || raw.length === 0) {
+    return fail("invalid", 400);
+  }
+  if (raw.length > 40) {
+    return NextResponse.json(
+      chatErrorBody("invalid", "This conversation is too long. Please start a new chat."),
+      { status: 400 },
+    );
+  }
+  // Anthropic requires the first message to be from the user; the UI starts
+  // with an assistant welcome bubble, which sanitizeMessages drops.
+  const messages = sanitizeMessages(raw);
+  if (messages.length === 0) {
+    return fail("invalid", 400);
   }
 
   // Quota key: the logged-in user's id when available, otherwise the IP.
@@ -52,52 +104,29 @@ export async function POST(req: NextRequest) {
   }
 
   // Persistent, cross-instance counter in Supabase (shared across serverless
-  // instances). Each POST consumes one message; the first FREE_MESSAGE_LIMIT
-  // are allowed, from then on we return 429.
-  if (!skipQuota) try {
-    const admin = createAdminClient();
-    const { data: allowed, error } = await admin.rpc("consume_message_quota", {
-      p_identifier: quotaKey,
-      p_max_messages: FREE_MESSAGE_LIMIT,
-    });
-    if (error) throw error;
-    if (!allowed) {
-      return NextResponse.json(
-        { error: "You've used your free messages for today. Come back tomorrow or upgrade to Premium to keep chatting." },
-        { status: 429 }
-      );
+  // instances). Each request reserves one message up front, atomically, so
+  // parallel requests cannot slip past the cap; a request that then fails
+  // gives its message back.
+  let counted = false;
+  if (!skipQuota) {
+    try {
+      const { data: allowed, error } = await createAdminClient().rpc("consume_message_quota", {
+        p_identifier: quotaKey,
+        p_max_messages: FREE_MESSAGE_LIMIT,
+      });
+      if (error) throw error;
+      if (!allowed) return fail("daily_limit", 429);
+      counted = true;
+    } catch (error) {
+      // Fail closed: if the quota cannot be checked nobody gets unlimited
+      // messages. But say what it is — a problem on our side, not a used-up
+      // quota — so the page does not show it as a paywall.
+      console.error("Chat quota check failed:", error);
+      return fail("unavailable", 503, { "Retry-After": "120" });
     }
-  } catch (error) {
-    // Fail-safe: if the quota check fails (network/DB), block with 429 instead
-    // of giving away unlimited messages. We log the real error server-side and
-    // never expose it to the client.
-    console.error("Chat quota check failed:", error);
-    return NextResponse.json(
-      { error: "You've used your free messages for today. Come back tomorrow or upgrade to Premium to keep chatting." },
-      { status: 429 }
-    );
   }
 
   try {
-    // A body that isn't valid JSON is a bad request (400), not a server error.
-    const body = await req.json().catch(() => null);
-    const raw = body?.messages;
-
-    if (!Array.isArray(raw) || raw.length === 0) {
-      return NextResponse.json({ error: "Invalid request." }, { status: 400 });
-    }
-
-    if (raw.length > 40) {
-      return NextResponse.json({ error: "This conversation is too long. Please start a new chat." }, { status: 400 });
-    }
-
-    // Anthropic requires the first message to be from the user; the UI starts
-    // with an assistant welcome bubble, which sanitizeMessages drops.
-    const messages = sanitizeMessages(raw);
-    if (messages.length === 0) {
-      return NextResponse.json({ error: "Invalid request." }, { status: 400 });
-    }
-
     const result = await answer({
       messages,
       mode: body?.mode === "apply" ? "apply" : "general",
@@ -120,16 +149,15 @@ export async function POST(req: NextRequest) {
     );
 
     if (!result.text) {
-      return NextResponse.json({ error: "Unexpected response type" }, { status: 500 });
+      if (counted) await refundMessage(quotaKey);
+      return fail("unavailable", 503);
     }
 
     return NextResponse.json({ message: result.text });
   } catch (error) {
     // Log the full error (with stack) server-side; never leak it to the client.
     console.error("Anthropic error:", error instanceof Error ? error.stack ?? error.message : error);
-    return NextResponse.json(
-      { error: "Something went wrong. Please try again in a moment." },
-      { status: 500 }
-    );
+    if (counted) await refundMessage(quotaKey);
+    return fail("unavailable", 503);
   }
 }

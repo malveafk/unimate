@@ -4,9 +4,9 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/utils/supabase/client";
 
-// Landed on after the user clicks the reset link in their email — the
-// callback route (/auth/callback?next=/auth/reset-password) has already
-// exchanged the code for a real (recovery) session by the time we get here.
+// Landed on after the user clicks the reset link in their email. By the time
+// we get here /auth/confirm (new email templates, token hash) or /auth/callback
+// (old templates, PKCE code) has already created a real (recovery) session.
 export default function ResetPasswordPage() {
   const router = useRouter();
   const supabase = createClient();

@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { universities } from "../data/universities";
-import { getUniversityCosts, type Money } from "../../utils/universityCosts";
+import { getUniversityCosts, EUR_PER, type Money } from "../../utils/universityCosts";
 
 /* ── Question definitions ──────────────────────────────────────────────────── */
 type Option = {
@@ -271,9 +271,9 @@ const SUBJECTS: [string, RegExp][] = [
 
 const CAPITALS = new Set(["Amsterdam", "Berlin", "Paris", "Madrid", "Lisbon", "Rome", "Vienna", "Copenhagen", "Stockholm", "Oslo", "Helsinki", "Dublin", "Prague", "Budapest", "Brussels", "London", "Bern", "Tallinn", "Luxembourg"]);
 
-// Fixed ECB reference rates (11 Nov 2026), only to place GBP and CHF figures in
-// the same euro bands; the quiz never shows these numbers.
-const EUR_PER = { EUR: 1, GBP: 1 / 0.83618, CHF: 1 / 0.9234 } as const;
+// EUR_PER: the fixed ECB reference rates, defined once in utils/universityCosts.
+// Used here only to place GBP and CHF figures in the same euro bands; the quiz
+// never shows these numbers.
 const toEur = (m: Money | null, pick: "min" | "max" | "mid") =>
   m === null ? null : (pick === "mid" ? (m.min + m.max) / 2 : m[pick]) * EUR_PER[m.currency];
 
@@ -415,11 +415,15 @@ export default function QuizPage() {
   }
 
   function handleBack() {
-    if (current === 0) return;
+    // `animating` matters: without it a double click queued two steps back,
+    // and from the second question that ended on question -1, which crashed
+    // the page.
+    if (current === 0 || animating) return;
+    const previous = current - 1;
     setAnimating(true);
     setTimeout(() => {
-      setCurrent((c) => c - 1);
-      setSelected(answers[QUESTIONS[current - 1].id] ?? null);
+      setCurrent(previous);
+      setSelected(answers[QUESTIONS[previous].id] ?? null);
       setAnimating(false);
     }, 180);
   }

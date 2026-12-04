@@ -12,9 +12,10 @@ const isProd = process.env.NODE_ENV === "production";
 function supabaseSources(): string[] {
   try {
     const { origin } = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "");
-    // http(s) only, and nothing that would end the directive (";") or the
-    // whole policy (","): URL parsing lets both through in a host name.
-    if (/^https?:\/\/[^;,\s]+$/.test(origin)) {
+    // Only what a CSP source can spell: http(s), a plain host, an optional
+    // port. URL parsing accepts more in a host name, including ";" and ",",
+    // which would end the directive or the whole policy.
+    if (/^https?:\/\/[a-z0-9.-]+(:\d+)?$/.test(origin)) {
       return [origin, origin.replace(/^http/, "ws")];
     }
   } catch {
@@ -30,9 +31,11 @@ function supabaseSources(): string[] {
 // per-request nonce, which Next.js can only stamp on pages rendered
 // dynamically through the proxy (and never on the static /housing-map.html);
 // this site is mostly static, so that price was not paid.
-// What it still does: script files load only from this origin and unpkg, data
-// can be sent only to this origin and Supabase, forms post only here, only our
-// own pages can be framed or frame us, and <base> and plugins are off.
+// What it still does: script files load only from this origin and unpkg,
+// fetch/XHR/WebSocket reach only this origin and Supabase, forms post only
+// here, only our own pages can be framed or frame us, and <base> and plugins
+// are off. It does not stop data from leaving, though: an injected script can
+// still navigate away or request an image from any https host (img-src below).
 const contentSecurityPolicy = [
   // Fallback for every fetch directive not listed below (media, manifest...).
   "default-src 'self'",

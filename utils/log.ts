@@ -25,5 +25,19 @@ export async function logAction(action: LogAction, ip: string): Promise<boolean>
     console.error("Failed to write log:", error.message);
     return false;
   }
+
+  // Retention. The privacy policy says technical logs are deleted after 90
+  // days; purge_technical_data() does it (supabase/migrations/
+  // 20261201100300_technical_data_retention.sql). It is also scheduled daily
+  // with pg_cron, but calling it here, whenever somebody signs in, needs no
+  // setup and still works on a database where pg_cron is not enabled.
+  // Best-effort: until that migration is run the function does not exist, the
+  // call fails, and nothing else changes.
+  try {
+    const { error: purgeError } = await supabase.rpc("purge_technical_data");
+    if (purgeError) console.error("Log retention purge failed:", purgeError.message);
+  } catch (purgeError) {
+    console.error("Log retention purge failed:", purgeError instanceof Error ? purgeError.message : purgeError);
+  }
   return true;
 }

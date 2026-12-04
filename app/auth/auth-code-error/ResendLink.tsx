@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence } from "framer-motion";
 import AuthModal from "../../components/AuthModal";
+import { isAuthRetryableFetchError } from "@supabase/supabase-js";
 import { createClient } from "@/utils/supabase/client";
 
 interface Props {
@@ -18,6 +19,7 @@ export default function ResendLink({ recovery }: Props) {
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
+  const [offline, setOffline] = useState(false);
 
   async function handleAuthClose() {
     setAuthOpen(false);
@@ -34,26 +36,33 @@ export default function ResendLink({ recovery }: Props) {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setSent(false);
+    setOffline(false);
     setLoading(true);
+    // A request that never reached Supabase (no connection, timeout) says
+    // nothing about the account, so it is safe, and honest, to report it.
+    let unreachable = false;
     try {
       const supabase = createClient();
-      if (recovery) {
-        await supabase.auth.resetPasswordForEmail(email, {
-          redirectTo: `${window.location.origin}/auth/callback?next=/auth/reset-password`,
-        });
-      } else {
-        await supabase.auth.resend({
-          type: "signup",
-          email,
-          options: { emailRedirectTo: `${window.location.origin}/auth/callback` },
-        });
-      }
+      const { error } = recovery
+        ? await supabase.auth.resetPasswordForEmail(email, {
+            redirectTo: `${window.location.origin}/auth/callback?next=/auth/reset-password`,
+          })
+        : await supabase.auth.resend({
+            type: "signup",
+            email,
+            options: { emailRedirectTo: `${window.location.origin}/auth/callback` },
+          });
+      unreachable = isAuthRetryableFetchError(error);
     } catch {
-      // Ignored on purpose, like any error returned above: see the message below.
+      unreachable = true;
     }
     setLoading(false);
-    // Same answer whatever happened, so this form cannot be used to find out
-    // which addresses have an account.
+    if (unreachable) {
+      setOffline(true);
+      return;
+    }
+    // Same answer for everything Supabase itself replied, so this form cannot
+    // be used to find out which addresses have an account.
     setSent(true);
   }
 
@@ -114,11 +123,19 @@ export default function ResendLink({ recovery }: Props) {
             If an account exists for this address, we just sent a new link.
           </p>
         )}
+        {offline && (
+          <p role="alert" style={{ fontSize: 12, color: "#f87171", margin: 0 }}>
+            We could not reach the server, so nothing was sent. Check your connection and try again.
+          </p>
+        )}
       </form>
 
-      <AnimatePresence>
-        {authOpen && <AuthModal onClose={handleAuthClose} />}
-      </AnimatePresence>
+      {/* The page centres its text; the modal is written for left-aligned text. */}
+      <div style={{ textAlign: "left" }}>
+        <AnimatePresence>
+          {authOpen && <AuthModal onClose={handleAuthClose} />}
+        </AnimatePresence>
+      </div>
     </div>
   );
 }

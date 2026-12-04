@@ -1,11 +1,57 @@
-"use client";
-
+import type { Metadata, ResolvingMetadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { use, useEffect, useState } from "react";
-import { getUniversity, type University } from "../../../utils/universities";
-import { trackUniversityView } from "../../../utils/activity";
+import { findUniversity, listUniversities } from "../../../utils/universities";
 import { costSources, type CostSource } from "../../data/costSources";
+
+// Server Component: the catalogue is a static module (utils/universities.ts),
+// so the page is built ahead of time with the university already in the HTML.
+// Nothing on it needs the browser: no state, no event handlers.
+
+// One page per university, built at deploy time. An id that is not in the
+// catalogue is still rendered on demand (dynamicParams keeps its default) and
+// ends in notFound() below, so the visitor and the search engine get a real 404.
+export function generateStaticParams() {
+  return listUniversities().map((uni) => ({ id: uni.id }));
+}
+
+// Search engines show about 155 characters of a description. Cut at the last
+// whole word that fits, so the snippet never ends in the middle of a word.
+// (The programme page has the same helper: a page file can only export what
+// Next.js expects, so the two cannot share it without a third file.)
+function clip(text: string, max = 155): string {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1); // one character is kept for the ellipsis
+  const lastSpace = cut.lastIndexOf(" ");
+  const words = lastSpace > 0 ? cut.slice(0, lastSpace) : cut;
+  // Drop punctuation left hanging at the cut ("housing —" becomes "housing…").
+  return `${words.replace(/[\s.,;:–—-]+$/, "")}…`;
+}
+
+export async function generateMetadata(
+  { params }: { params: Promise<{ id: string }> },
+  parent: ResolvingMetadata
+): Promise<Metadata> {
+  const { id } = await params;
+  const uni = findUniversity(id);
+  // Unknown id: the page answers 404 and keeps the site's default metadata.
+  if (!uni) return {};
+
+  // No site name here: the root layout adds it through its title template.
+  const title = `${uni.name}: programmes, tuition and living costs`;
+  const description = clip(`${uni.name} in ${uni.city}, ${uni.country}. ${uni.description}`);
+  const path = `/universities/${uni.id}`;
+
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    // Next.js does not merge openGraph with the root layout's: a page that sets
+    // it replaces the whole object. Start from what the layout defined (site
+    // name, share image) and change only what belongs to this page.
+    openGraph: { ...(await parent).openGraph, title, description, url: path },
+  };
+}
 
 // Small line under a figure: where it comes from and when it was checked.
 function SourceLine({ sources }: { sources?: CostSource[] }) {
@@ -28,42 +74,9 @@ function SourceLine({ sources }: { sources?: CostSource[] }) {
   );
 }
 
-export default function UniversityDetail({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = use(params);
-  const [uni, setUni] = useState<University | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    getUniversity(id)
-      .then((data) => {
-        setUni(data);
-        // Track the visit for logged-in users only (helper no-ops otherwise).
-        if (data) trackUniversityView(data.id, data.name);
-      })
-      .catch((error) => {
-        console.error("Failed to load university:", error?.message ?? error);
-        setError("Couldn't load this university. Please try again later.");
-      })
-      .finally(() => setLoading(false));
-  }, [id]);
-
-  if (loading) {
-    return (
-      <div className="max-w-4xl mx-auto px-6 py-12 text-center text-zinc-500">
-        Loading…
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div className="max-w-4xl mx-auto px-6 py-12 text-center text-zinc-500">
-        {error}
-      </div>
-    );
-  }
-
+export default async function UniversityDetail({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const uni = findUniversity(id);
   if (!uni) notFound();
 
   return (

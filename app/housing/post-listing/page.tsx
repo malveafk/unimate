@@ -8,7 +8,7 @@ import Link from "next/link";
 const LISTINGS_EMAIL = "admin1@4uni.online";
 
 export const metadata: Metadata = {
-  title: "List an apartment | 4UNI",
+  title: "List an apartment",
   description: "Email us the details of your apartment or room and we will publish it on the 4UNI housing map.",
 };
 

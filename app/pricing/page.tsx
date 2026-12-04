@@ -4,7 +4,7 @@ import Link from "next/link";
 // Target of every "Unlock Premium" link. Premium has no checkout yet, so this
 // page says what it will include and points back to what is free today.
 export const metadata: Metadata = {
-  title: "4UNI Premium — Coming soon",
+  title: "Premium (coming soon)",
 };
 
 const GOLD = "rgb(201,163,92)";
@@ -17,10 +17,6 @@ const FEATURES = [
   {
     title: "Keep chatting past the free limit",
     body: "No cap on messages to the 4UNI AI, so you can work through a whole application in one go.",
-  },
-  {
-    title: "Your chat history",
-    body: "Reopen, rename and continue past conversations instead of starting over each time.",
   },
 ];
 

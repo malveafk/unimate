@@ -146,6 +146,32 @@ export function comparableLiving(costs: UniversityCosts): number | null {
   return costs.living ? (costs.living.min + costs.living.max) / 2 : null;
 }
 
+/**
+ * ECB euro foreign exchange reference rates of 11 Nov 2026, written as euros
+ * per one unit of each currency (the ECB publishes them the other way round:
+ * 1 EUR = 0.83618 GBP, 1 EUR = 0.9234 CHF).
+ *
+ * This is the only exchange rate in the code, and it exists to RANK figures in
+ * different currencies against each other: the cost bands of the quiz, the
+ * "lowest" badge and the bars of the Compare Page. It does not relax the rule
+ * at the top of this file: an amount shown to a student, and any sum of two
+ * amounts, stays in the currency the university charges.
+ *
+ * A fixed rate is already old when somebody reads the page. The quiz only
+ * sorts universities into wide bands and shows nothing; a page that tells the
+ * student which of two amounts is lower must print EUR_PER_DATE next to it.
+ */
+export const EUR_PER: Record<Currency, number> = { EUR: 1, GBP: 1 / 0.83618, CHF: 1 / 0.9234 };
+
+/** The day of the rates in EUR_PER, as shown to students. Change the two together. */
+export const EUR_PER_DATE = "11 Nov 2026";
+
+/** The same amount in euro at EUR_PER. For comparing, never for showing. */
+export function inEuro(money: Money): Money {
+  const rate = EUR_PER[money.currency];
+  return { min: money.min * rate, max: money.max * rate, currency: "EUR" };
+}
+
 type TagSource = {
   teaching: string;
   languages: string[];

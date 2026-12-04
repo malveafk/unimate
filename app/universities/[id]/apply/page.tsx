@@ -1,6 +1,6 @@
 "use client";
 
-import { use, useState, useRef, useEffect } from "react";
+import { use, useState } from "react";
 import Link from "next/link";
 import { notFound, useSearchParams } from "next/navigation";
 import { universities } from "../../../data/universities";
@@ -40,166 +40,87 @@ type Step = {
   status: "done" | "current" | "pending";
 };
 
-// ── Chat panel (right column) ─────────────────────────────────────
+// ── Assistant card (right column) ─────────────────────────────────
+//
+// This panel used to hold a second chat behind a paid lock that nobody could
+// open, while the steps told students to "ask the AI assistant". The free
+// chat at /chat already answers these questions, so the guide links to it
+// instead. /chat reads ?q= and puts the text in its input box WITHOUT sending
+// it (see app/chat/page.tsx): the student can edit the question first, and a
+// click alone does not use one of the free daily messages.
 
-type Msg = { role: "user" | "assistant"; content: string };
+function chatHref(question: string): string {
+  return `/chat?q=${encodeURIComponent(question)}`;
+}
 
-const IS_PREMIUM = false; // toggle this when auth is wired up
+// Every question names the university in full: the chat finds the right
+// record in its knowledge base by reading the text of the question.
+// Questions about the application also name the programme chosen in step 2,
+// because documents, deadlines and letters can differ between two programmes
+// of the same university.
+function assistantQuestions(uniName: string, city: string, programme: string) {
+  const target = programme ? `${programme} at ${uniName}` : uniName;
+  return {
+    apply: `I want to apply to ${target}. Can you explain the steps?`,
+    documents: `Which documents do I need to apply to ${target}?`,
+    deadlines: `What are the application deadlines for ${target}?`,
+    letter: `Do I need a motivation letter for ${target}? How do I write a good one?`,
+    moving: `What should I do before I move to ${city} to study at ${uniName}?`,
+    scholarships: `Which scholarships can I apply for at ${uniName}?`,
+    practical: `I got a place at ${uniName}. How do I register my address, get health insurance and open a bank account in ${city}?`,
+  };
+}
 
-function AiChatPanel({ uniId, uniName, programme }: { uniId: string; uniName: string; programme: string }) {
-  const [msgs, setMsgs] = useState<Msg[]>([
-    {
-      role: "assistant",
-      content: `Hi! I'm your 4UNI assistant 👋\n\nI can help you with your application to **${uniName}**. Ask me anything — documents needed, motivation letter tips, deadlines, housing, or what student life is like there.`,
-    },
-  ]);
-  const [input, setInput] = useState("");
-  const [loading, setLoading] = useState(false);
-  const bottomRef = useRef<HTMLDivElement>(null);
+// Links to the chat inside a sentence of a step. Underlined, so the link does
+// not depend on colour alone to be seen.
+const INLINE_ASK_LINK: React.CSSProperties = { color: "var(--accent)", fontWeight: 600, textDecoration: "underline" };
 
-  useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [msgs, loading]);
+function AskAssistantCard({ uniName, city, ask }: { uniName: string; city: string; ask: ReturnType<typeof assistantQuestions> }) {
+  const topics = [
+    { label: "Which documents do I need?", question: ask.documents },
+    { label: "When are the deadlines?", question: ask.deadlines },
+    { label: "Do I need a motivation letter?", question: ask.letter },
+    { label: `What to do before moving to ${city}`, question: ask.moving },
+  ];
 
-  async function send() {
-    const text = input.trim();
-    if (!text || loading) return;
-    const next: Msg[] = [...msgs, { role: "user", content: text }];
-    setMsgs(next);
-    setInput("");
-    setLoading(true);
-
-    try {
-      const res = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          messages: next.map((m, i) => ({
-            role: m.role,
-            content: i === next.length - 1 && programme ? `[Programme: ${programme}] ${m.content}` : m.content,
-          })),
-          // The server looks the university up in the catalogue by id and
-          // injects its record; the programme goes in as a normal message.
-          mode: "apply",
-          universityId: uniId,
-        }),
-      });
-      const data = await res.json().catch(() => ({}));
-      // /api/chat answers { message } on success and { error } otherwise (429 = daily cap).
-      setMsgs(m => [...m, { role: "assistant", content: data.message ?? data.error ?? "Sorry, something went wrong." }]);
-    } catch {
-      setMsgs(m => [...m, { role: "assistant", content: "Connection error. Please try again." }]);
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  if (!IS_PREMIUM) {
-    return (
-      <div style={{ display: "flex", flexDirection: "column", height: "100%", gap: 0 }}>
-        {/* Header */}
-        <div style={{ padding: "18px 20px", borderBottom: "1px solid var(--border)", display: "flex", alignItems: "center", gap: 10 }}>
-          <div style={{ width: 32, height: 32, borderRadius: 9, background: "rgba(201,163,92,0.15)", border: "1px solid rgba(201,163,92,0.3)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgb(201,163,92)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+  return (
+    <div style={{ flex: 1, minHeight: 0, overflowY: "auto", padding: 16 }}>
+      <div style={{ padding: 18, borderRadius: 14, border: "1px solid var(--border)", background: "var(--surface)" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
+          <div style={{ width: 32, height: 32, borderRadius: 9, flexShrink: 0, background: "rgba(201,163,92,0.15)", border: "1px solid rgba(201,163,92,0.3)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgb(201,163,92)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
             </svg>
           </div>
-          <div>
-            <div style={{ fontSize: 13, fontWeight: 700, color: "var(--text-1)" }}>4UNI AI</div>
-            <div style={{ fontWeight: 700, fontSize: 10, color: "var(--text-3)", fontFamily: "var(--font-mono)", letterSpacing: "0.08em" }}>PREMIUM FEATURE</div>
-          </div>
+          <h2 style={{ fontSize: 15, fontWeight: 800, color: "var(--text-1)", letterSpacing: "-0.3px", lineHeight: 1.25, margin: 0 }}>Ask the 4UNI assistant</h2>
         </div>
-
-        {/* Locked state */}
-        <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "32px 24px", textAlign: "center", gap: 20 }}>
-          <div style={{ width: 56, height: 56, borderRadius: 16, background: "rgba(201,163,92,0.1)", border: "1px solid rgba(201,163,92,0.2)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgb(201,163,92)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-              <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-            </svg>
-          </div>
-          <div>
-            <div style={{ fontSize: 16, fontWeight: 800, color: "var(--text-1)", marginBottom: 8, letterSpacing: "-0.3px" }}>AI Assistant — Premium</div>
-            <p style={{ fontSize: 13, color: "var(--text-3)", lineHeight: 1.7, margin: 0 }}>
-              Get personalised help with your application — motivation letter tips, document checklists, deadline reminders, and more.
-            </p>
-          </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: 8, width: "100%" }}>
-            {[
-              "✍️  Review my motivation letter",
-              "📋  What documents do I need?",
-              "🏠  Find housing in this city",
-              "💰  Scholarships I can apply for",
-            ].map(s => (
-              <div key={s} style={{ padding: "10px 14px", borderRadius: 8, border: "1px solid var(--border)", background: "rgba(255,255,255,0.02)", fontSize: 12, color: "var(--text-3)", textAlign: "left", opacity: 0.6 }}>{s}</div>
-            ))}
-          </div>
-          <Link
-            href="/pricing"
-            style={{ width: "100%", padding: "13px 0", borderRadius: 12, background: "linear-gradient(135deg, rgb(201,163,92), rgb(96,165,250))", color: "#fff", fontSize: 14, fontWeight: 700, textDecoration: "none", textAlign: "center", display: "block", transition: "opacity 0.15s" }}
-            onMouseEnter={e => ((e.currentTarget as HTMLAnchorElement).style.opacity = "0.88")}
-            onMouseLeave={e => ((e.currentTarget as HTMLAnchorElement).style.opacity = "1")}
-          >
-            Unlock Premium →
-          </Link>
-          <p style={{ fontSize: 11, color: "var(--text-3)", margin: 0 }}>Or ask up to 10 free questions a day in the <Link href="/chat" style={{ color: "var(--text-2)", textDecoration: "underline" }}>AI Chat</Link></p>
+        <p style={{ fontSize: 13, color: "var(--text-2)", lineHeight: 1.6, margin: "0 0 14px" }}>
+          Not sure about a step? Ask in the free chat. Each link opens the chat with a question about {uniName} already written. You can change it before you send it.
+        </p>
+        <Link
+          href={chatHref(ask.apply)}
+          style={{ display: "block", padding: "11px 12px", borderRadius: 10, background: "var(--accent)", color: "var(--bg)", fontSize: 13, fontWeight: 700, textDecoration: "none", textAlign: "center", transition: "opacity 0.15s" }}
+          onMouseEnter={e => ((e.currentTarget as HTMLAnchorElement).style.opacity = "0.88")}
+          onMouseLeave={e => ((e.currentTarget as HTMLAnchorElement).style.opacity = "1")}
+        >
+          Ask how to apply →
+        </Link>
+        <div style={{ fontWeight: 700, fontSize: 10, fontFamily: "var(--font-mono)", color: "var(--text-3)", letterSpacing: "0.1em", textTransform: "uppercase", margin: "16px 0 8px" }}>Or start with a question</div>
+        <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+          {topics.map(({ label, question }) => (
+            <Link
+              key={label}
+              href={chatHref(question)}
+              style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, padding: "10px 12px", borderRadius: 8, border: "1px solid var(--border)", background: "rgba(255,255,255,0.02)", fontSize: 13, color: "var(--text-1)", textDecoration: "none", lineHeight: 1.4, transition: "border-color 0.15s" }}
+              onMouseEnter={e => ((e.currentTarget as HTMLAnchorElement).style.borderColor = "var(--border-strong)")}
+              onMouseLeave={e => ((e.currentTarget as HTMLAnchorElement).style.borderColor = "var(--border)")}
+            >
+              <span>{label}</span>
+              <span aria-hidden="true" style={{ color: "var(--text-3)", flexShrink: 0 }}>→</span>
+            </Link>
+          ))}
         </div>
-      </div>
-    );
-  }
-
-  // ── Premium: full chat ──
-  return (
-    <div style={{ display: "flex", flexDirection: "column", height: "100%" }}>
-      <div style={{ padding: "18px 20px", borderBottom: "1px solid var(--border)", display: "flex", alignItems: "center", gap: 10 }}>
-        <div style={{ width: 32, height: 32, borderRadius: 9, background: "rgba(201,163,92,0.15)", border: "1px solid rgba(201,163,92,0.3)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgb(201,163,92)" strokeWidth="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        </div>
-        <div>
-          <div style={{ fontSize: 13, fontWeight: 700, color: "var(--text-1)" }}>4UNI AI</div>
-          <div style={{ fontSize: 10, color: "rgb(52,211,153)", fontFamily: "var(--font-mono)", letterSpacing: "0.08em" }}>● ONLINE</div>
-        </div>
-      </div>
-
-      <div style={{ flex: 1, overflowY: "auto", padding: "16px 14px", display: "flex", flexDirection: "column", gap: 12 }}>
-        {msgs.map((m, i) => (
-          <div key={i} style={{ display: "flex", flexDirection: m.role === "user" ? "row-reverse" : "row", gap: 8, alignItems: "flex-end" }}>
-            {m.role === "assistant" && (
-              <div style={{ width: 26, height: 26, borderRadius: "50%", flexShrink: 0, background: "rgba(201,163,92,0.18)", border: "1px solid rgba(201,163,92,0.35)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12 }}>4</div>
-            )}
-            <div style={{ maxWidth: "80%" }}>
-              <div style={{
-                padding: "10px 13px",
-                borderRadius: m.role === "user" ? "16px 16px 4px 16px" : "16px 16px 16px 4px",
-                background: m.role === "user" ? "rgba(201,163,92,0.18)" : "rgba(255,255,255,0.06)",
-                border: m.role === "user" ? "1px solid rgba(201,163,92,0.3)" : "1px solid rgba(255,255,255,0.08)",
-                fontSize: 13, color: "var(--text-1)", lineHeight: 1.6, whiteSpace: "pre-wrap",
-              }}>{m.content}</div>
-            </div>
-          </div>
-        ))}
-        {loading && (
-          <div style={{ display: "flex", gap: 8, alignItems: "flex-end" }}>
-            <div style={{ width: 26, height: 26, borderRadius: "50%", background: "rgba(201,163,92,0.18)", border: "1px solid rgba(201,163,92,0.35)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, flexShrink: 0 }}>4</div>
-            <div style={{ padding: "12px 16px", borderRadius: "16px 16px 16px 4px", background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.08)", display: "flex", gap: 5, alignItems: "center" }}>
-              {[0,1,2].map(i => <div key={i} style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--text-3)", animation: `bounce 1.2s ease-in-out ${i * 0.2}s infinite` }} />)}
-            </div>
-          </div>
-        )}
-        <div ref={bottomRef} />
-      </div>
-
-      <div style={{ padding: "10px 12px", borderTop: "1px solid var(--border)", display: "flex", gap: 8 }}>
-        <input
-          value={input} onChange={e => setInput(e.target.value)}
-          onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } }}
-          placeholder="Ask anything about this application…"
-          style={{ flex: 1, padding: "10px 14px", borderRadius: 12, border: "1px solid rgba(255,255,255,0.1)", background: "rgba(255,255,255,0.05)", color: "var(--text-1)", fontSize: 13, outline: "none", fontFamily: "inherit", transition: "border-color 0.15s" }}
-          onFocus={e => (e.target.style.borderColor = "rgba(201,163,92,0.5)")}
-          onBlur={e => (e.target.style.borderColor = "rgba(255,255,255,0.1)")}
-        />
-        <button onClick={send} disabled={!input.trim() || loading} style={{ width: 38, height: 38, borderRadius: 10, border: "none", cursor: input.trim() && !loading ? "pointer" : "default", background: input.trim() && !loading ? "rgba(201,163,92,0.9)" : "rgba(255,255,255,0.07)", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, transition: "background 0.15s" }}>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-        </button>
+        <p style={{ fontSize: 11, color: "var(--text-3)", lineHeight: 1.5, margin: "12px 0 0" }}>The chat is free. You can ask a few questions every day.</p>
       </div>
     </div>
   );
@@ -225,6 +146,7 @@ export default function ApplyPage({ params }: { params: Promise<{ id: string }> 
   );
 
   const programme = uni.bachelors.find(b => b.id === selectedProgramme) ?? uni.bachelors[0];
+  const ask = assistantQuestions(uni.name, uni.city, programme?.name ?? "");
 
   const deadline = meta?.applicationDeadline ?? "Check university website";
   const days = meta?.applicationDeadline ? daysUntil(meta.applicationDeadline) : null;
@@ -296,7 +218,7 @@ export default function ApplyPage({ params }: { params: Promise<{ id: string }> 
           <div style={{ padding: "16px 18px", borderRadius: 12, border: "1px solid rgba(251,191,36,0.25)", background: "rgba(251,191,36,0.05)" }}>
             <div style={{ fontSize: 13, fontWeight: 700, color: "rgb(251,191,36)", marginBottom: 5 }}>🎓 Scholarships available</div>
             <p style={{ fontSize: 13, color: "var(--text-2)", margin: 0, lineHeight: 1.6 }}>
-              {uni.name} offers merit and need-based scholarships for international students. Ask the AI assistant on the right for details.
+              {uni.name} offers merit and need-based scholarships for international students. <Link href={chatHref(ask.scholarships)} style={INLINE_ASK_LINK}>Ask the 4UNI assistant</Link> for details.
             </p>
           </div>
         )}
@@ -493,7 +415,7 @@ export default function ApplyPage({ params }: { params: Promise<{ id: string }> 
           { icon: "⏳", title: "Review period", desc: "Some systems publish all results on a fixed date (for example ranking numbers or national allocation rounds), others answer within a few weeks. The admission requirements give the dates where they are fixed." },
           { icon: "✅", title: "Conditional offer", desc: "If you are still in your final year, the offer is usually conditional: you confirm it with your final diploma and grades." },
           { icon: "🎓", title: "Enrolment", desc: "After accepting your offer, you'll receive enrolment instructions. Pay tuition and register at the student services office." },
-          { icon: "🏠", title: "Practical tasks", desc: "Register your address with the city, sort out health insurance and open a local bank account if needed. The AI assistant can guide you through each one." },
+          { icon: "🏠", title: "Practical tasks", desc: <>Register your address with the city, sort out health insurance and open a local bank account if needed. <Link href={chatHref(ask.practical)} style={INLINE_ASK_LINK}>The 4UNI assistant</Link> can guide you through each one.</> },
         ].map(({ icon, title, desc }) => (
           <div key={title} style={{ display: "flex", gap: 14, padding: "14px 16px", borderRadius: 12, border: "1px solid var(--border)", background: "var(--surface)" }}>
             <span style={{ fontSize: 20, flexShrink: 0, marginTop: 2 }}>{icon}</span>
@@ -511,13 +433,6 @@ export default function ApplyPage({ params }: { params: Promise<{ id: string }> 
 
   return (
     <div style={{ minHeight: "100vh", background: "var(--bg)" }}>
-      <style>{`
-        @keyframes bounce {
-          0%, 60%, 100% { transform: translateY(0); }
-          30%            { transform: translateY(-5px); }
-        }
-      `}</style>
-
       {/* Top bar */}
       <div style={{ borderBottom: "1px solid var(--border)", padding: "16px 32px", display: "flex", alignItems: "center", gap: 16 }}>
         <Link
@@ -674,7 +589,7 @@ export default function ApplyPage({ params }: { params: Promise<{ id: string }> 
         }
         right={
           <div style={{ borderLeft: "1px solid var(--border)", display: "flex", flexDirection: "column", overflow: "hidden", height: "100%", background: "rgba(255,255,255,0.01)" }}>
-            <AiChatPanel uniId={uni.id} uniName={uni.name} programme={programme?.name ?? ""} />
+            <AskAssistantCard uniName={uni.name} city={uni.city} ask={ask} />
           </div>
         }
       />

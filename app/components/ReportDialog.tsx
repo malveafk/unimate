@@ -91,7 +91,6 @@ export default function ReportDialog({ target, onSubmit, onClose }: Props) {
               </h2>
               <p style={{ margin: "8px 0 0", fontSize: 13, color: "var(--text-2)", lineHeight: 1.65 }}>
                 This goes to a 4UNI admin, not to the person you are reporting.
-                If you just want them to leave you alone, blocking is faster.
               </p>
             </div>
 
