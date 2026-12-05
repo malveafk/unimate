@@ -48,6 +48,10 @@ export const costSources: Record<string, UniversityCostSources> = {
   ceu: {
     tuition: [{ url: "https://www.ceu.edu/academics/degrees/ba-culture-politics-society", label: "The BA in Culture, Politics and Society Degree at CEU", checkedOn: "26 November 2026" }],
   },
+  cologne: {
+    tuition: [{ url: "https://studsek.uni-koeln.de/studium/rueckmeldung__semesterbeitrag/uebersicht_semesterbeitraege_seit_dem_sommersemester_2015/index_ger.html", label: "Übersicht Semesterbeiträge - Universität zu Köln (Wintersemester 2026/27)", checkedOn: "1 December 2026" }],
+    livingCost: [{ url: "https://uni-koeln.de/en/studying-teaching/international/study-in-cologne/costs-financing", label: "Costs & Financing - University of Cologne", checkedOn: "1 December 2026" }],
+  },
   durham: {
     tuition: [{ url: "https://www.durham.ac.uk/business/courses/economics-l100/", label: "Economics L100 - Durham University", checkedOn: "26 November 2026" }],
   },
@@ -65,7 +69,10 @@ export const costSources: Record<string, UniversityCostSources> = {
     tuition: [{ url: "https://ethz.ch/students/en/studies/financial/tuition-fees.html", label: "Tuition fees – Student portal | ETH Zurich", checkedOn: "26 November 2026" }],
   },
   "fau-erlangen": {
-    tuition: [{ url: "https://www.fau.eu/2026/07/news/study/re-registering/", label: "Re-registering for winter semester 2026/2027 - FAU (semester fee)", checkedOn: "1 December 2026" }],
+    tuition: [
+      { url: "https://www.fau.eu/2026/07/news/study/re-registering/", label: "Re-registering for winter semester 2026/2027 - FAU (semester fee)", checkedOn: "1 December 2026" },
+      { url: "https://www.fau.eu/studying/international-students/application-and-enrollment-for-international-applicants/tuition-fees-for-students-from-non-eu-states/", label: "Tuition fees for students from non-EU states - FAU", checkedOn: "1 December 2026" },
+    ],
   },
   freiburg: {
     tuition: [{ url: "https://uni-freiburg.de/studium/im-studium/semesterbeitrag-studiengebuehren/", label: "Semesterbeitrag und Studiengebühren - Universität Freiburg", checkedOn: "1 December 2026" }],
@@ -75,6 +82,10 @@ export const costSources: Record<string, UniversityCostSources> = {
   },
   glasgow: {
     tuition: [{ url: "https://www.gla.ac.uk/undergraduate/fees/intlfees/", label: "University of Glasgow - Undergraduate study - Tuition fees and funding - International students", checkedOn: "26 November 2026" }],
+  },
+  goettingen: {
+    tuition: [{ url: "https://uni-goettingen.de/de/semesterbeitr%c3%a4ge/16833.html", label: "Semesterbeiträge - Universität Göttingen (Wintersemester 2026/2027)", checkedOn: "1 December 2026" }],
+    livingCost: [{ url: "https://www.uni-goettingen.de/en/the+cost+of+living+in+g%C3%B6ttingen/513581.html", label: "The cost of living in Göttingen - University of Göttingen", checkedOn: "1 December 2026" }],
   },
   groningen: {
     tuition: [{ url: "https://www.rug.nl/bachelors/medicine/#programme", label: "Geneeskunde | Bacheloropleidingen | Rijksuniversiteit Groningen", checkedOn: "26 November 2026" }],
@@ -93,6 +104,13 @@ export const costSources: Record<string, UniversityCostSources> = {
   imperial: {
     tuition: [{ url: "https://www.imperial.ac.uk/study/courses/undergraduate/computing-beng/", label: "Computing BEng | Study | Imperial College London", checkedOn: "26 November 2026" }],
   },
+  "kit-karlsruhe": {
+    tuition: [
+      { url: "https://www.sle.kit.edu/english/imstudium/703.php", label: "Charges and Fees - KIT", checkedOn: "1 December 2026", figures: ["80", "92", "12", "1,500"], note: "Administrative charge (EUR 80), Studierendenwerk (EUR 92) and Students' Union (EUR 12), as listed by KIT." },
+      { url: "https://www.intl.kit.edu/istudies/3363.php", label: "General and Tuition Fees - KIT International Students Office", checkedOn: "1 December 2026" },
+    ],
+    livingCost: [{ url: "https://www.studienstart.kit.edu/english/financing-part-time-job.php", label: "Financing & part-time job - Starting your studies at KIT", checkedOn: "1 December 2026" }],
+  },
   "lmu-munich": {
     tuition: [{ url: "https://www.lmu.de/de/workspace-fuer-studierende/1x1-des-studiums/rueckmeldung/index.html", label: "Rückmeldung zum Wintersemester 2026/27 - LMU München", checkedOn: "26 November 2026" }],
     livingCost: [{ url: "https://www.lmu.de/en/workspace-for-students/international-student-guide/living-costs/", label: "Living costs - LMU Munich", checkedOn: "26 November 2026" }],
@@ -101,8 +119,16 @@ export const costSources: Record<string, UniversityCostSources> = {
     tuition: [{ url: "https://www.maastrichtuniversity.nl/study/admission-enrolment/tuition-fees", label: "Tuition fees - Maastricht University (EU/EEA statutory fee 2027/28)", checkedOn: "26 November 2026" }],
     livingCost: [{ url: "https://www.maastrichtuniversity.nl/study/student-life/cost-studying-financial-assistance", label: "Cost of studying & financial assistance - Maastricht University (Nibud 2024 table)", checkedOn: "26 November 2026", figures: ["561", "272", "53", "67", "238", "60", "156", "55"], note: "Sum of the monthly items in the Nibud 2024 national student survey table shown by the university (a Netherlands average, not Maastricht-specific)." }],
   },
+  mainz: {
+    tuition: [{ url: "https://www.studium.uni-mainz.de/en/during-your-studies/organizing-your-studies/financial-matters/", label: "Financial matters - JGU Mainz (semester fee, winter semester 2026/27)", checkedOn: "1 December 2026" }],
+    livingCost: [{ url: "https://www.studium.uni-mainz.de/en/starting-your-studies/starting-your-studies-as-an-international-student/degree-seeking/", label: "Starting your studies as an international student - JGU Mainz", checkedOn: "1 December 2026" }],
+  },
   manchester: {
     tuition: [{ url: "https://www.manchester.ac.uk/study/undergraduate/courses/2027/00560/bsc-computer-science/course-details/", label: "BSc Computer Science - course details (2027 entry) | The University of Manchester", checkedOn: "26 November 2026" }],
+  },
+  muenster: {
+    tuition: [{ url: "https://www.uni-muenster.de/studium/en/kosten/semesterbeitrag.html", label: "Semester fee - University of Münster (summer semester 2027)", checkedOn: "1 December 2026" }],
+    livingCost: [{ url: "https://www.uni-muenster.de/international/en/studierende/general-information/cost-and-funding.html", label: "Cost and funding - University of Münster International Office", checkedOn: "1 December 2026" }],
   },
   nottingham: {
     tuition: [{ url: "https://www.nottingham.ac.uk/fees/tuitionfees/202728/undergraduate.aspx", label: "Undergraduate courses 2027/28 - The University of Nottingham", checkedOn: "26 November 2026" }],
@@ -121,6 +147,9 @@ export const costSources: Record<string, UniversityCostSources> = {
   },
   psl: {
     tuition: [{ url: "https://psl.eu/en/education/international-bachelor-science-ai", label: "International Bachelor of Science in AI | PSL", checkedOn: "26 November 2026" }],
+  },
+  "rwth-aachen": {
+    livingCost: [{ url: "https://www.rwth-aachen.de/cms/root/studium/vor-dem-studium/internationale-studieninteressierte/organisation-des-studienaufenthaltes/internationale-studierende/~bqmo/kosten/?lidx=1", label: "Costs - RWTH Aachen University", checkedOn: "1 December 2026", note: "Minimum stated by the university (\"at least 1,100 euros per month\")." }],
   },
   "sciences-po": {
     tuition: [{ url: "https://www.sciencespo.fr/students/en/fees-funding/tuition-fees/", label: "Tuition fees for Academic year 2026-2027 | Sciences Po Students", checkedOn: "26 November 2026" }],
