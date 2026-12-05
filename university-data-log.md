@@ -1,5 +1,38 @@
 # University data log
 
+## 2026-12-05 — Controllo giornaliero (curricula 15, costi 10 atenei)
+
+### Piani di studio (15 controllati)
+- **Confermati in automatico (9)**: lmu-munich/medicine, lmu-munich/economics, tu-munich/computer-science, tu-munich/mechanical-engineering, tu-munich/management-technology, hamburg/business-administration, fu-berlin/psychology, bonn/economics, goettingen/economics.
+- **Confermati a mano (5)**, data portata al 5/12, nessun dato cambiato:
+  - erasmus/international-business-administration: TER 2026-2027, Annex 1 (la tabella è un'immagine: pagina resa a immagine e letta a vista). 31 voci su 31 con i crediti, comprese le tre che lo script non trova nel testo (Foundations of international marketing 4, Quantitative research methods 10, Advanced research skills 3); "Track module 1/2" (5+5, "Choose from 3 tracks") e lo spazio a scelta di 30 EC restano etichette di struttura nostre, coerenti con la tabella.
+  - lmu-munich/law: la pagina LMU descrive il percorso in prosa, non in elenco: Grundkurse in Zivilrecht, Öffentliches Recht e Strafrecht, i quattro Grundlagenfächer, la Zwischenprüfung in tre parti, le Übungen für Fortgeschrittene, lo Schwerpunktbereich con la Juristische Universitätsprüfung, la "fremdsprachige rechtswissenschaftliche Veranstaltung oder rechtswissenschaftlich ausgerichteter Sprachkurs" e la "dreimonatige praktische Studienzeit" ci sono tutti; le nostre 9 voci "mancanti" sono le stesse cose scritte come titoli.
+  - heidelberg/molecular-biotechnology: SPO 2025, Anlage 1: moduli 18-20 "Schwerpunkt Bioinformatik / Biophysikalische Chemie / Wirkstoffforschung", WP 12 LP ciascuno, uno a scelta: coincide con la nostra etichetta unica.
+  - tuebingen/medical-informatics: la fonte documentata è la pagina che elenca il Modulhandbuch; il PDF ha un link firmato che scade, per questo lo script non lo legge. Aperto oggi dalla pagina (stessa versione 01.10.2026): tabella "Studienverlauf" di Medizininformatik, 25 voci su 25 con LP. Il modulo MDZINFM3610 si chiama solo "übK" (6 LP); la nostra forma estesa "Überfachliche berufliche Kompetenzen (übK)" usa una delle due dizioni del manuale (l'altra è "überfachliche berufsfeldorientierte Kompetenzen"): lasciata.
+  - freiburg/liberal-arts-and-sciences: Module Handbook LAS (StuPO 2020, versione 12/2024): introduzioni "in three of the Majors", i quattro Major con i nostri nomi, "Senior Profile" in ciascun Major: le tre voci non trovate sono etichette di struttura nostre.
+- **leipzig/psychology**: ancora senza fonte. Il sito è ancora in emergenza (avviso "Die Rektorin informiert aus dem IT-Krisenstab vom 4. Dezember 2026"); le pagine di studio danno 404.
+
+### Tasse e costo della vita (10 atenei, 20 voci, tutte senza fonte)
+Lo script ha ripescato gli stessi atenei del 1/12 perché la pull request #3 non è ancora stata approvata: goettingen, cologne, mainz, kit-karlsruhe, muenster e rwth-aachen (costo della vita) hanno già la correzione lì e oggi non sono stati rifatti. Nuovi rispetto al 1/12: wuerzburg e bochum.
+
+**Non coincidono, correzioni proposte in pull request (modifiche grandi):**
+- wuerzburg tuition: la pagina "Semesterbeitrag" della Studierendenkanzlei (DE ed EN, stato 01.06.2026) dà €182.10 in totale dal WiSe 2026/27: €110.10 di Semesterticket + €72.00 di Studierendenwerk. I nostri €110.10 erano il solo biglietto.
+- wuerzburg livingCost: pagina "Costs and Financing" per gli iscritti ai corsi di laurea (stato 03.11.2026): "monthly costs of about €1000" (nostri €850–€1,150).
+- bochum tuition: pagina "Re-registration and social contribution": WiSe 2026/2027 = 380 euro (AKAFÖ 130 + AStA 23.20 + Semesterticket 226.80). I nostri €340 non compaiono.
+- uclouvain, scadenza: la pagina "Application deadlines" ora riporta le date 2027: 13 settembre 2027 per i cittadini UE con diploma estero (era "Expected mid-September 2027").
+
+**Bloccati:**
+- bochum livingCost: nessun budget per gli iscritti a un corso di laurea. L'Infoblatt 2026/27 dell'International Office (studenti di scambio) elenca: alloggio 255–420 in studentato o 350–650 in privato, canone radio-TV 18, cibo 200, spese accademiche 40, personali 150, assicurazione sanitaria 144: la somma dà circa €810–€1,200 al mese. Non usato perché è per studenti di scambio (stessa scelta fatta per Friburgo il 1/12); se Nicolò lo ritiene accettabile, va inserito con `figures` e `note`.
+- humboldt-berlin (tasse e costo della vita): hu-berlin.de ancora dietro Anubis; non aggirato.
+- leipzig (tasse e costo della vita): sito in emergenza, pagine 404.
+- rwth-aachen tuition: nessuna pagina ufficiale con il totale (la RWTH rimanda a RWTHonline). Unico elemento nuovo: l'avviso ufficiale 2026/078 del 2/6/2026 fissa la quota Deutschlandticket a €226.80 dal WiSe 2026/27, il che conferma che la tabella AStA con €208.80 non è aggiornata. I nostri ~€320 restano senza fonte.
+
+### Scadenze
+Nessuna scadenza in universityMeta.ts è passata (la più vicina è il 6 gennaio 2027). UCLouvain: data 2027 pubblicata, vedi sopra. VUB: le pagine di ammissione non riportano ancora le date 2027; invariata.
+
+### Controlli
+`check-universities.ts`: 5 segnalazioni, le stesse del 1/12. `tsc --noEmit`: nessun errore.
+
 ## 2026-12-01 — Controllo giornaliero (curricula 15, costi 10 atenei)
 
 ### Piani di studio (15 controllati)

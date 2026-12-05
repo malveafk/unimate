@@ -159,7 +159,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.econ.uni-bonn.de/de/studium/studienangebot/wirtschaftswissenschaften/modulhandbuecher/31b_modulhandbuch-bsc-vwl_wiwi-po2024_sose2026_2.pdf/@@download/file/31b_Modulhandbuch%20BSc%20VWL_Wiwi%20PO2024_SoSe2026_2.pdf", label: "econ.uni-bonn.de (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "5 December 2026",
   },
   "bristol/economics": {
     sources: [
@@ -330,7 +330,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.rsm.nl/fileadmin/Service_departments/Examination_board/BScIBA_-TER_2026-2027__established_25_August_2026_.pdf", label: "RSM Teaching and Examination Regulations BSc IBA 2026-2027, Annex 1" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "5 December 2026",
   },
   "eth-zurich/computer-science": {
     sources: [
@@ -367,13 +367,13 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://uni-freiburg.de/ucf/wp-content/uploads/sites/22/Module-Handbook-LAS-StuPO-2020-12-2024.pdf", label: "uni-freiburg.de (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "5 December 2026",
   },
   "fu-berlin/psychology": {
     sources: [
       { url: "https://www.ewi-psy.fu-berlin.de/verwaltung-service/studienangelegenheiten/pruefungsbuero/studienbuero_psy/download/Studienordnung-E.pdf", label: "ewi-psy.fu-berlin.de (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "5 December 2026",
   },
   "geneva/international-relations": {
     sources: [
@@ -397,7 +397,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.uni-goettingen.de/de/document/download/294b9879dc07eba913a4de59fc11ddf5.pdf/BA%20VWL%20Mono_neues%20Konzept%20zum%20WiSe%202026%2027_20260129.pdf", label: "uni-goettingen.de (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "5 December 2026",
   },
   "gothenburg/business-economics": {
     sources: [
@@ -433,13 +433,13 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.bwl.uni-hamburg.de/studium/bachelor-studiengaenge/bachelor-of-science-bwl/informationen-bachelor-reform-2627-aktualisiert.pdf", label: "bwl.uni-hamburg.de (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "5 December 2026",
   },
   "heidelberg/molecular-biotechnology": {
     sources: [
       { url: "https://backend.uni-heidelberg.de/de/dokumente/studien-und-pruefungsordnung-molekulare-biotechnologie-ba-2025-02-04/download", label: "backend.uni-heidelberg.de (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "5 December 2026",
   },
   "helsinki/computer-science": {
     sources: [
@@ -577,19 +577,19 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.lmu.de/de/studium/studienangebot/alle-studienfaecher-und-studiengaenge/volkswirtschaftslehre-bachelor-hauptfach-3027.html", label: "Volkswirtschaftslehre (Bachelor/Hauptfach) 3027 - LMU München" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "5 December 2026",
   },
   "lmu-munich/law": {
     sources: [
       { url: "https://www.lmu.de/de/studium/studienangebot/alle-studienfaecher-und-studiengaenge/rechtswissenschaft-erste-juristische-pruefung-hauptfach-5427.html", label: "Rechtswissenschaft (Erste Juristische Prüfung) | LMU München" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "5 December 2026",
   },
   "lmu-munich/medicine": {
     sources: [
       { url: "https://www.lmu.de/de/studium/studienangebot/alle-studienfaecher-und-studiengaenge/medizin-1.-studienabschnitt-staatsexamen-hauptfach-5392.html", label: "Medizin 1. Studienabschnitt (Staatsexamen/Hauptfach) 5 … - LMU München" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "5 December 2026",
   },
   "loughborough/computer-science": {
     sources: [
@@ -1040,19 +1040,19 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.cit.tum.de/cit/studium/studiengaenge/bachelor-informatik/studienplan/", label: "Studienpläne Bachelor Informatik - TUM - TUM School of Computation, Information and Technology" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "5 December 2026",
   },
   "tu-munich/management-technology": {
     sources: [
       { url: "https://www.tum.de/fileadmin/user_upload_87/gi32rab/17_274_V20231_Module_Catalog_B.Sc._Management_and_Technology_20250729.pdf", label: "tum.de (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "5 December 2026",
   },
   "tu-munich/mechanical-engineering": {
     sources: [
       { url: "https://www.tum.de/fileadmin/user_upload_87/gi32rab/Maschinenwesen_BA_Neufassung_FPSO_08.03.2024.pdf", label: "TUM Fachprüfungs- und Studienordnung B.Sc. Maschinenwesen (Neufassung 8 March 2024)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "5 December 2026",
   },
   "tu-wien/informatics": {
     sources: [
@@ -1076,7 +1076,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://uni-tuebingen.de/fakultaeten/mathematisch-naturwissenschaftliche-fakultaet/fachbereiche/informatik/studium/studierende/downloads/modulhandbuecher-und-veranstaltungsverzeichnisse/bachelor-po-2021/", label: "Universität Tübingen, Modulhandbuch Informatik/Medizininformatik Bachelor PO 2021 (version 1 October 2026)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "5 December 2026",
   },
   "twente/international-business-administration": {
     sources: [
