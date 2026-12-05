@@ -1097,17 +1097,17 @@ export const universityMeta: Record<string, UniversityMeta> = {
   },
 
   uclouvain: {
-    applicationDeadline: "Expected mid-September 2027",
+    applicationDeadline: "13 September 2027",
     applicationDeadlineMonth: 9,
     scholarships: false,
     requirements: [
-      "EU nationals with a foreign diploma: in 2026 the application deadline was 13 September",
+      "EU nationals with a foreign diploma apply by 13 September 2027",
       "Include the equivalence of your foreign diploma issued by the Wallonia-Brussels Federation, or at least proof that you have requested it (equivalences.cfwb.be)",
       "French at B2 level",
     ],
     applicationLink: "https://uclouvain.be/en/enrolment/application-deadlines",
     diplomaLink: "https://uclouvain.be/en/enrolment/uclouvain-application-requirements",
-    checkedOn: "13 November 2026",
+    checkedOn: "5 December 2026",
   },
 
 

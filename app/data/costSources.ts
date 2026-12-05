@@ -32,6 +32,9 @@ export const costSources: Record<string, UniversityCostSources> = {
   bocconi: {
     tuition: [{ url: "https://www.unibocconi.it/it/entrare-bocconi/corsi-di-laurea-triennale-e-giurisprudenza/tasse-e-contributi", label: "Tasse e Contributi - Università Bocconi", checkedOn: "26 November 2026" }],
   },
+  bochum: {
+    tuition: [{ url: "https://studium.ruhr-uni-bochum.de/en/re-registration-and-social-contribution", label: "Re-registration and social contribution - Ruhr-Universität Bochum (winter semester 2026/2027)", checkedOn: "5 December 2026" }],
+  },
   bonn: {
     tuition: [{ url: "https://www.uni-bonn.de/de/studium/bewerbung-zulassung-und-einschreibung/kosten", label: "Kosten - Universität Bonn (Beitragszusammensetzung Wintersemester 2026/2027)", checkedOn: "26 November 2026" }],
     livingCost: [{ url: "https://www.uni-bonn.de/en/studying/international-students/costs-and-financing-for-international-students/costs-and-financing", label: "Costs and financing for international students - University of Bonn", checkedOn: "26 November 2026" }],
@@ -160,5 +163,9 @@ export const costSources: Record<string, UniversityCostSources> = {
   },
   wageningen: {
     tuition: [{ url: "https://www.wur.nl/en/education/bachelor/study-expenses-bachelors/tuition-fees-and-study-finances", label: "Tuition fees and study finances bachelor | WUR", checkedOn: "26 November 2026" }],
+  },
+  wuerzburg: {
+    tuition: [{ url: "https://www.uni-wuerzburg.de/en/studying-at-jmu/studienangelegenheiten/beitraegeundgebuehren/", label: "Semester fees - University of Würzburg (from winter semester 2026/27)", checkedOn: "5 December 2026" }],
+    livingCost: [{ url: "https://www.uni-wuerzburg.de/en/international/studying-in-wuerzburg/degree-programmes/before-arrival/costs-and-financing/", label: "Costs and Financing - University of Würzburg (degree-seeking international students)", checkedOn: "5 December 2026" }],
   },
 };
