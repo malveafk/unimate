@@ -63,13 +63,13 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.ub.edu/guiaacademica/?codEnsenyament=TG1115&curs=2026&idioma=ESP", label: "Universitat de Barcelona, Guía académica 2026/2027, Grado en Economía" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "6 December 2026",
   },
   "barcelona/medicine": {
     sources: [
       { url: "https://www.ub.edu/guiaacademica/?codEnsenyament=TG1046&curs=2026&idioma=ESP", label: "Universitat de Barcelona, Guía académica 2026/2027, Grado en Medicina (plan 2009)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "6 December 2026",
   },
   "basel/business-and-economics": {
     sources: [
@@ -141,7 +141,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://informatik.rub.de/wp-content/uploads/2026/03/MHB-BSc-ITS-SoSe-26.pdf", label: "Ruhr-Universität Bochum, Modulhandbuch B.Sc. IT-Sicherheit, SoSe 2026" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "6 December 2026",
   },
   "bologna/engineering-energy": {
     sources: [
@@ -232,19 +232,19 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://wiso.uni-koeln.de/sites/fakultaet/dokumente/downloads/Modulhandbuecher/Bachelor_MHB_aktuelles_Studienjahr/b_mhb_po2021_bwl.pdf", label: "wiso.uni-koeln.de (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "6 December 2026",
   },
   "complutense/law": {
     sources: [
       { url: "https://biblioteca.ucm.es/estudios/2025-26/grado-derecho2020-plan", label: "Biblioteca Complutense" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "6 December 2026",
   },
   "complutense/political-science": {
     sources: [
       { url: "https://www.ucm.es/estudios/grado-cienciaspoliticas-plan", label: "Universidad Complutense de Madrid" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "6 December 2026",
   },
   "copenhagen/computer-science": {
     sources: [
@@ -361,7 +361,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.doc.zuv.fau.de//L1/PO/Med/Molekulare_Medizin/konsolidierte_Fassungen/BSc_Molekulare_Medizin-MSc_Molecular_Medicine_PO_MolMed_20230822_idF_20250711.pdf", label: "FAU Prüfungsordnung B.Sc. Molekulare Medizin, consolidated version of 11 July 2025 (Anlage 1)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "6 December 2026",
   },
   "freiburg/liberal-arts-and-sciences": {
     sources: [
@@ -487,7 +487,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.informatik.kit.edu/downloads/studium/SPO22_Informatik_Uebersicht_Studienplanung.pdf", label: "informatik.kit.edu (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "6 December 2026",
   },
   "kth/computer-science": {
     sources: [
@@ -668,7 +668,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://cms.zdv.uni-mainz.de/ifp-studium/wp-content/uploads/sites/906/2025/09/Modulhandbuch-BA-Publizistik-2023-Kernfach_18.06.2024.pdf", label: "cms.zdv.uni-mainz.de (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "6 December 2026",
   },
   "manchester/computer-science": {
     sources: [
@@ -680,7 +680,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.wiwi.uni-muenster.de/fakultaet/de/studium/studiengaenge/bachelor/bwl/studium", label: "Aufbau des Studiums | Wirtschaftswissenschaftliche Fakultät" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "6 December 2026",
   },
   "newcastle/computer-science": {
     sources: [
@@ -871,7 +871,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://sc.informatik.rwth-aachen.de/de/studium/bachelor/informatik/aufbau-und-ablauf/", label: "Aufbau und Ablauf – Bachelor PO 2022 – Studiencenter Informatik" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "6 December 2026",
   },
   "sapienza/applied-computer-science-ai": {
     sources: [
@@ -1016,7 +1016,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.static.tu.berlin/fileadmin/www/10000000/Studiengaenge/StuPOs/Fakultaet_IV/Informatik_B.Sc._2025.pdf", label: "static.tu.berlin (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "6 December 2026",
   },
   "tu-delft/aerospace-engineering": {
     sources: [
@@ -1034,7 +1034,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.verw.tu-dresden.de/AmtBek/PDF-Dateien/2025-05/02_11soBA_Informatik22.05.2025.pdf", label: "verw.tu-dresden.de (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "6 December 2026",
   },
   "tu-munich/computer-science": {
     sources: [
@@ -1258,7 +1258,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www2.uni-wuerzburg.de/mhb/MHB1-de-82-i06-H-2025.pdf", label: "www2.uni-wuerzburg.de (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "6 December 2026",
   },
   "york/computer-science": {
     sources: [

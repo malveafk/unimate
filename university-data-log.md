@@ -1,5 +1,29 @@
 # University data log
 
+## 2026-12-06 — Controllo giornaliero (curricula 15, costi 10 atenei)
+
+### Piani di studio (15 controllati)
+- **Confermati in automatico (5)**: tu-dresden/computer-science, mainz/communication-studies, tu-berlin/computer-science, wuerzburg/games-engineering, bochum/it-security.
+- **Confermati a mano (9)**, data portata al 6/12, nessun dato cambiato. Le voci "mancanti" dello script sono etichette di struttura nostre o a capo diversi:
+  - cologne/business-administration: Modulhandbuch PO 2021, tabella: BM Corporate Development II, BM Finance II, BM Marketing II, BM Supply Chain Management II (6 LP, WP) ci sono tutti; la nostra voce "3 aus ..." è l'etichetta che li raggruppa.
+  - rwth-aachen/computer-science: pagina Aufbau und Ablauf PO 2022: "Modul(e) aus dem Wahlpflicht-/Anwendungsbereich" presente nei semestri 3-5 (le due voci uguali sono i due slot).
+  - fau-erlangen/molecular-medicine: PO consolidata 11/7/2025, Anlage 1: "Grundlagen der Physiologie des Menschen" e "Bioinformatik" sono i due sotto-moduli dello stesso modulo (nella tabella vanno a capo): la nostra voce li unisce.
+  - kit-karlsruhe/computer-science: SPO 2022, panoramica: "Höhere Mathematik 1 und 2" (SS/WS) e "Analysis 1 & 2" sono entrambe in tabella, come alternative.
+  - muenster/business-administration: pagina Aufbau des Studiums: "Einführung in die VWL (3 ECTS) & Mikroökonomie (6 ECTS)" presente; Schlüsselqualifikationen presenti; il "Praktikum" e l'etica sono dal Modulhandbuch collegato, non riletto oggi.
+  - complutense/law e complutense/political-science: la guida elenca le optativas una per una; la nostra voce "Asignaturas optativas" è l'etichetta unica.
+  - barcelona/medicine: Guía académica UB 2026/27 aperta nel browser (elenco caricato via JavaScript): 45 voci su 46 trovate con lo stesso nome; l'unica differenza è "Biología Celular y del Desarrollo", che la UB scrive "Bilogía Celular y del Desarrollo" (refuso dell'università, già corretto da noi nel nome).
+  - barcelona/economics: Guía académica UB 2026/27 nel browser: 31 voci su 31 trovate.
+- **leipzig/psychology**: ancora senza fonte. Il sito è ancora in emergenza (avviso "IT-Krisenstab vom 4. Dezember 2026" in home).
+
+### Tasse e costo della vita (10 atenei, 20 voci, tutte senza fonte)
+Lo script ha ripescato gli stessi 10 atenei del 5/12 e 1/12 (goettingen, cologne, mainz, kit-karlsruhe, muenster, rwth-aachen, wuerzburg, bochum, leipzig, humboldt-berlin): le correzioni sono già nelle pull request #3 e #5, non ancora approvate. Oggi non rifatto il lavoro, nessuna voce nuova.
+
+### Scadenze
+Nessuna scadenza in universityMeta.ts è passata; le voci "Expected" non sono state riverificate oggi.
+
+### Controlli
+`check-universities.ts`: 5 segnalazioni, le stesse del 1/12 e 5/12. `tsc --noEmit`: nessun errore.
+
 ## 2026-12-05 — Controllo giornaliero (curricula 15, costi 10 atenei)
 
 ### Piani di studio (15 controllati)
