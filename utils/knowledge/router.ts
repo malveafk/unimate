@@ -46,6 +46,7 @@ export function normalize(s: string): string {
 // the main European languages). The catalogue name itself is always included.
 // Nationality adjectives ("Italian", "tedesco") are deliberately left out:
 // "I am Italian" or "courses in German" say nothing about the destination.
+// They count only next to a noun that makes them one: see COUNTRY_ADJECTIVES.
 const COUNTRY_ALIASES: Record<string, string[]> = {
   Netherlands: ["olanda", "paesi bassi", "nederland", "holland", "holanda", "pays bas", "niederlande"],
   Germany: ["germania", "deutschland", "alemania", "allemagne"],
@@ -67,6 +68,70 @@ const COUNTRY_ALIASES: Record<string, string[]> = {
   Hungary: ["ungheria", "magyarorszag", "hungria", "hongrie", "ungarn"],
   Estonia: ["eesti", "estland", "estonie"],
 };
+
+// "German universities", "università tedesche": the adjective names the
+// destination only because of the noun beside it, so it is matched together
+// with that noun (after it in English, before it in Italian) and never alone.
+// English and Italian only: other languages still need the country's name.
+const COUNTRY_ADJECTIVES: Record<string, { en: string[]; it: string[] }> = {
+  Netherlands: { en: ["dutch"], it: ["olandese", "olandesi"] },
+  Germany: { en: ["german"], it: ["tedesca", "tedesche", "tedesco", "tedeschi"] },
+  Spain: { en: ["spanish"], it: ["spagnola", "spagnole", "spagnolo", "spagnoli"] },
+  France: { en: ["french"], it: ["francese", "francesi"] },
+  Italy: { en: ["italian"], it: ["italiana", "italiane", "italiano", "italiani"] },
+  Portugal: { en: ["portuguese"], it: ["portoghese", "portoghesi"] },
+  Switzerland: { en: ["swiss"], it: ["svizzera", "svizzere", "svizzero", "svizzeri"] },
+  Belgium: { en: ["belgian"], it: ["belga", "belghe", "belgi"] },
+  Austria: { en: ["austrian"], it: ["austriaca", "austriache", "austriaco", "austriaci"] },
+  Denmark: { en: ["danish"], it: ["danese", "danesi"] },
+  Sweden: { en: ["swedish"], it: ["svedese", "svedesi"] },
+  Norway: { en: ["norwegian"], it: ["norvegese", "norvegesi"] },
+  "United Kingdom": { en: ["british", "english", "scottish", "welsh"], it: ["britannica", "britanniche", "britannico", "britannici", "inglese", "inglesi", "scozzese", "scozzesi"] },
+  Ireland: { en: ["irish"], it: ["irlandese", "irlandesi"] },
+  Finland: { en: ["finnish"], it: ["finlandese", "finlandesi"] },
+  "Czech Republic": { en: ["czech"], it: ["ceca", "ceche", "ceco", "cechi"] },
+  Luxembourg: { en: ["luxembourgish"], it: ["lussemburghese", "lussemburghesi"] },
+  Hungary: { en: ["hungarian"], it: ["ungherese", "ungheresi"] },
+  Estonia: { en: ["estonian"], it: ["estone", "estoni"] },
+};
+const NOUNS_AFTER_ADJECTIVE = ["university", "universities", "uni", "unis", "city", "cities"];
+const NOUNS_BEFORE_ADJECTIVE = ["universita", "ateneo", "atenei", "citta"];
+function adjectivePhrases(country: string): string[] {
+  const a = COUNTRY_ADJECTIVES[country];
+  if (!a) return [];
+  return [
+    ...a.en.flatMap((adj) => NOUNS_AFTER_ADJECTIVE.map((noun) => `${adj} ${noun}`)),
+    ...a.it.flatMap((adj) => NOUNS_BEFORE_ADJECTIVE.map((noun) => `${noun} ${adj}`)),
+  ];
+}
+
+// Words that, right before a place, say where the student comes from or lives
+// now ("I'm from Spain", "vivo a Milano"), not where they want to study. The
+// chat opens by asking "Where are you from", so most first messages have one.
+// Written against normalize()d text: lowercase, no accents, apostrophes as
+// spaces ("I'm" is "i m", "dall'Italia" is "dall italia").
+const ORIGIN_PHRASES = [
+  // English
+  "(?:i m|i am|im|we re|we are|i come|we come|coming|originally|moving|students?|citizens?|someone|old) from",
+  "(?:i|we)(?: currently| now)? live in",
+  "(?:i m|i am|im|we re|we are)(?: currently| now)? (?:living|based) in",
+  "(?:born|grew up|raised) in",
+  // Italian
+  "(?:vengo|veniamo|provengo) (?:da|dal|dall|dalla|dai|dagli|dalle)",
+  "sono (?:di|del|dell|della)",
+  "(?:abito|vivo|abitiamo|viviamo) (?:a|ad|in|nel|nell|nella|nei|negli|nelle)",
+  "(?:nato|nata|cresciuto|cresciuta) (?:a|ad|in|nel|nell|nella|nei|negli|nelle)",
+  // Spanish
+  "(?:soy|somos|vengo|venimos) del?",
+  "(?:vivo|vivimos) en",
+  // French
+  "(?:je viens|nous venons|je suis originaire) (?:de|d|du|des)",
+  "(?:j habite|je vis) (?:a|en|au|aux)",
+  // German
+  "(?:ich komme|wir kommen|ich bin) aus",
+  "ich (?:wohne|lebe) in",
+];
+const ORIGIN_BEFORE = new RegExp(` (?:${ORIGIN_PHRASES.join("|")})(?: (?:the|il|lo|la|l|i|gli|le|el|los|las|der|den|dem))? $`);
 
 // Other names for catalogue cities. Compound catalogue cities ("Leiden / The
 // Hague") are also split on "/" automatically.
@@ -204,7 +269,7 @@ const CASE_SENSITIVE_CITIES: Record<string, RegExp> = {
 
 const countryMatchers: Matcher[] = [...new Set(universities.map((u) => u.country))].map((c) => ({
   key: c,
-  patterns: [c, ...(COUNTRY_ALIASES[c] ?? [])].map(normalize),
+  patterns: [c, ...(COUNTRY_ALIASES[c] ?? []), ...adjectivePhrases(c)].map(normalize),
 }));
 
 const cityMatchers: Matcher[] = [...new Set(universities.map((u) => u.city))].map((c) => ({
@@ -221,38 +286,61 @@ const uniById = new Map<string, University>(universities.map((u) => [u.id, u]));
 export const getUniversityById = (id: string) => uniById.get(id);
 export const countryOfCity = new Map(universities.map((u) => [u.city, u.country]));
 
-function firstIndex(text: string, patterns: string[]): number {
-  let best = -1;
-  for (const p of patterns) {
-    const i = text.lastIndexOf(p);
-    if (i > best) best = i;
+/** A place found in the conversation. `origin`: every time it was named, it was as where the student comes from. */
+type Hit = { key: string; origin: boolean };
+
+/** Where a place is named in one message: the last time as a possible destination, or else the last time as an origin. */
+function locate(raw: string, text: string, m: Matcher): { at: number; origin: boolean } | null {
+  let destination = -1;
+  let origin = -1;
+  const strict = CASE_SENSITIVE_CITIES[m.key];
+  if (strict) {
+    for (const hit of raw.matchAll(new RegExp(strict.source, "g"))) {
+      if (ORIGIN_BEFORE.test(normalize(raw.slice(0, hit.index)))) origin = Math.max(origin, hit.index);
+      else destination = Math.max(destination, hit.index);
+    }
+  } else {
+    for (const p of m.patterns) {
+      for (let i = text.indexOf(p); i >= 0; i = text.indexOf(p, i + 1)) {
+        // text.slice(0, i + 1) ends with the space the pattern starts with.
+        if (ORIGIN_BEFORE.test(text.slice(0, i + 1))) origin = Math.max(origin, i);
+        else destination = Math.max(destination, i);
+      }
+    }
   }
-  return best;
+  if (destination >= 0) return { at: destination, origin: false };
+  return origin >= 0 ? { at: origin, origin: true } : null;
 }
 
 /**
  * Entities from the most recent message come first; within a message, the one
  * mentioned last wins ties ("compare Berlin and Munich… what about Munich?").
  */
-function detect(texts: string[], matchers: Matcher[]): string[] {
-  const found: string[] = [];
+function detect(texts: string[], matchers: Matcher[]): Hit[] {
+  const found: Hit[] = [];
   for (const raw of texts) {
     const t = normalize(raw);
     const hits = matchers
-      .map((m) => {
-        const strict = CASE_SENSITIVE_CITIES[m.key];
-        if (strict) {
-          const all = [...raw.matchAll(new RegExp(strict.source, "g"))];
-          return { key: m.key, at: all.length ? all[all.length - 1].index! : -1 };
-        }
-        return { key: m.key, at: firstIndex(t, m.patterns) };
-      })
-      .filter((h) => h.at >= 0)
-      .sort((a, b) => b.at - a.at);
-    for (const h of hits) if (!found.includes(h.key)) found.push(h.key);
+      .map((m) => ({ key: m.key, where: locate(raw, t, m) }))
+      .filter((h): h is { key: string; where: { at: number; origin: boolean } } => h.where !== null)
+      .sort((a, b) => b.where.at - a.where.at);
+    for (const h of hits) {
+      const seen = found.find((f) => f.key === h.key);
+      if (!seen) found.push({ key: h.key, origin: h.where.origin });
+      else if (!h.where.origin) seen.origin = false;
+    }
   }
   return found;
 }
+
+type Places = { universityIds: string[]; cities: Hit[]; countries: Hit[] };
+const scan = (texts: string[]): Places => ({
+  universityIds: detect(texts, uniMatchers).map((h) => h.key),
+  cities: detect(texts, cityMatchers),
+  countries: detect(texts, countryMatchers),
+});
+const namesAnything = (p: Places) => p.universityIds.length > 0 || p.cities.length > 0 || p.countries.length > 0;
+const namesDestination = (p: Places) => p.universityIds.length > 0 || p.cities.some((h) => !h.origin) || p.countries.some((h) => !h.origin);
 
 export type ChatTurn = { role: "user" | "assistant"; content: string };
 
@@ -264,25 +352,39 @@ export function routeConversation(messages: ChatTurn[], pinnedUniversityId?: str
     .map((m) => m.content);
   const userTexts = allUserTexts.slice(0, LOOKBACK);
 
-  let universityIds = detect(userTexts, uniMatchers);
-  let cities = detect(userTexts, cityMatchers);
-  let countries = detect(userTexts, countryMatchers);
+  let places = scan(userTexts);
 
   // The student named the place once and then asked follow-ups that never
   // repeat it ("and the deadline?", "is it enough to live on?", or a click on a
   // quick-option chip, which also counts as a user message). After LOOKBACK of
   // those the window above is empty, the knowledge base records were dropped
   // and the assistant asked "where do you want to go?" in the middle of a
-  // conversation about Maastricht. So when the window names nothing, fall back
-  // to the most recent earlier message that did.
-  if (universityIds.length === 0 && cities.length === 0 && countries.length === 0) {
+  // conversation about Maastricht. So when the window names no destination,
+  // fall back to the most recent earlier message that did; failing that, to
+  // the most recent place named at all, even if only as where the student is from.
+  if (!namesDestination(places)) {
+    let originOnly = namesAnything(places) ? places : undefined;
     for (const text of allUserTexts.slice(LOOKBACK)) {
-      universityIds = detect([text], uniMatchers);
-      cities = detect([text], cityMatchers);
-      countries = detect([text], countryMatchers);
-      if (universityIds.length > 0 || cities.length > 0 || countries.length > 0) break;
+      const older = scan([text]);
+      if (namesDestination(older)) {
+        places = older;
+        originOnly = undefined;
+        break;
+      }
+      if (!originOnly && namesAnything(older)) originOnly = older;
     }
+    if (originOnly) places = originOnly;
   }
+
+  // "I'm from Spain and want to study in Germany": Spain is not where the
+  // student is going. Once a destination is known, places named only as the
+  // origin are left out, so their records neither take one of the few country
+  // slots nor stand in for the destination. With no destination they stay:
+  // "I live in Amsterdam, can I get huurtoeslag?" is about Amsterdam.
+  const wanted = namesDestination(places) ? (h: Hit) => !h.origin : () => true;
+  const universityIds = places.universityIds;
+  const cities = places.cities.filter(wanted).map((h) => h.key);
+  const countries = places.countries.filter(wanted).map((h) => h.key);
 
   if (pinnedUniversityId && uniById.has(pinnedUniversityId)) {
     const i = universityIds.indexOf(pinnedUniversityId);
