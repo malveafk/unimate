@@ -3,6 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { findUniversity, listUniversities } from "../../../utils/universities";
 import { costSources, type CostSource } from "../../data/costSources";
+import { universityMeta } from "../../data/universityMeta";
+import { bannerForCity } from "../../data/cityBanners";
+import { getUniversityCosts, formatMoney } from "../../../utils/universityCosts";
+import DeadlineCountdown from "../../components/DeadlineCountdown";
+import ReadMore from "../../components/ReadMore";
 
 // Server Component: the catalogue is a static module (utils/universities.ts),
 // so the page is built ahead of time with the university already in the HTML.
@@ -79,11 +84,50 @@ export default async function UniversityDetail({ params }: { params: Promise<{ i
   const uni = findUniversity(id);
   if (!uni) notFound();
 
+  const banner = bannerForCity(uni.city);
+  const meta = universityMeta[uni.id];
+  const costs = getUniversityCosts(uni);
+  const englishCount = uni.bachelors.filter((b) => /english/i.test(b.language)).length;
+
+  type Glance = { label: string; icon: string; value: string; sub?: string; rgb: string; highlight?: boolean; deadline?: string };
+  const glance: Glance[] = [
+    {
+      label: "Total per year", icon: "💶", highlight: true, rgb: "201,163,92",
+      value: costs.total ? formatMoney(costs.total) : "See below",
+      sub: costs.total ? "Tuition + 12 months of living costs" : "Tuition and living costs are in different currencies",
+    },
+    {
+      label: "Tuition", icon: "🎓", rgb: "52,211,153",
+      value: costs.tuition ? formatMoney(costs.tuition) : "See below",
+      sub: costs.tuition ? "Per year, EU/EEA rate" : undefined,
+    },
+    {
+      label: "Living costs", icon: "🏠", rgb: "96,165,250",
+      value: costs.living ? `${formatMoney(costs.living)}` : "See below",
+      sub: costs.living ? "Per month: rent, food, transport" : undefined,
+    },
+    {
+      label: "Apply by", icon: "📅", rgb: "244,114,182",
+      value: meta ? meta.applicationDeadline : "Check the website",
+      sub: meta ? "Main deadline. Some programmes differ" : undefined,
+      deadline: meta?.applicationDeadline,
+    },
+    {
+      label: "Language", icon: "🗣️", rgb: "167,139,250",
+      value: englishCount > 0 ? "English-taught" : uni.languages[0] ?? "—",
+      sub: uni.bachelors.length > 0
+        ? englishCount > 0
+          ? `${englishCount} of ${uni.bachelors.length} programme${uni.bachelors.length === 1 ? "" : "s"} on 4UNI in English`
+          : `Programmes on 4UNI are taught in ${uni.languages.join(" / ")}`
+        : undefined,
+    },
+  ];
+
   return (
     <div className="max-w-4xl mx-auto px-6 py-12">
       <Link
         href="/universities"
-        className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-zinc-500 hover:text-white transition-colors mb-12"
+        className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-zinc-500 hover:text-white transition-colors mb-6"
       >
         <svg
           width="14"
@@ -101,25 +145,86 @@ export default async function UniversityDetail({ params }: { params: Promise<{ i
         Back to universities
       </Link>
 
-      <header className="mb-16">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-8">
-          <div>
-            <div className="text-4xl mb-4">{uni.flag}</div>
-            <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-gradient mb-2">{uni.name}</h1>
-            <p className="text-zinc-500 font-medium">
-              {uni.city}, {uni.country}
+      {/* ── Hero: city photo with the name on top ───────────────── */}
+      <header className="mb-10">
+        <div
+          style={{
+            position: "relative", overflow: "hidden", borderRadius: 22,
+            height: "clamp(200px, 30vw, 300px)",
+            border: "1px solid var(--border)",
+            background: "linear-gradient(135deg, rgba(201,163,92,0.35), rgba(244,114,182,0.22) 50%, rgba(96,165,250,0.3))",
+          }}
+        >
+          {banner && (
+            /* eslint-disable-next-line @next/next/no-img-element -- remote Commons photo, sized by the URL */
+            <img
+              src={banner.src}
+              alt={banner.caption || `${uni.city}`}
+              style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
+            />
+          )}
+          {/* Darkens the bottom so the name stays readable on any photo. */}
+          <div aria-hidden style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.25) 45%, rgba(0,0,0,0.85) 100%)" }} />
+
+          {uni.ranking && (
+            <div style={{ position: "absolute", top: 14, right: 14, maxWidth: "60%", padding: "5px 11px", borderRadius: 999, background: "rgba(10,10,10,0.6)", backdropFilter: "blur(8px)", border: "1px solid rgba(255,255,255,0.18)", fontSize: 11.5, fontFamily: "var(--font-mono)", color: "#f5f5f5" }}>
+              🏆 {uni.ranking}
+            </div>
+          )}
+
+          <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, padding: "clamp(16px, 3vw, 28px)" }}>
+            <div style={{ fontSize: 34, lineHeight: 1, marginBottom: 8 }}>{uni.flag}</div>
+            <h1 style={{ fontSize: "clamp(30px, 5vw, 52px)", fontWeight: 800, letterSpacing: "-1px", color: "#fff", margin: 0, lineHeight: 1.05, textShadow: "0 2px 18px rgba(0,0,0,0.5)" }}>
+              {uni.name}
+            </h1>
+            <p style={{ margin: "6px 0 0", color: "rgba(255,255,255,0.85)", fontWeight: 600, fontSize: 15 }}>
+              📍 {uni.city}, {uni.country}
             </p>
           </div>
-          {uni.ranking && (
-            <div className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-zinc-400">
-              {uni.ranking}
-            </div>
+
+          {banner && (
+            <a
+              href={banner.credit}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ position: "absolute", right: 12, bottom: 8, fontSize: 10, color: "rgba(255,255,255,0.6)", textDecoration: "none" }}
+            >
+              {banner.caption ? `${banner.caption} · ` : ""}Photo: Wikimedia Commons
+            </a>
           )}
         </div>
 
-        <p className="text-zinc-400 text-lg leading-relaxed max-w-3xl">{uni.description}</p>
+        {/* ── At a glance: the numbers students and parents look for first ── */}
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(160px, 100%), 1fr))", gap: 10, marginTop: 16 }}>
+          {glance.map((g) => (
+            <div
+              key={g.label}
+              style={{
+                borderRadius: 16, padding: "16px 16px 14px",
+                background: g.highlight
+                  ? "linear-gradient(150deg, rgba(201,163,92,0.22), rgba(201,163,92,0.05))"
+                  : `linear-gradient(150deg, rgba(${g.rgb},0.12), rgba(${g.rgb},0.03))`,
+                border: `1px solid ${g.highlight ? "rgba(201,163,92,0.45)" : `rgba(${g.rgb},0.28)`}`,
+              }}
+            >
+              <div style={{ fontSize: 10, fontFamily: "var(--font-mono)", textTransform: "uppercase", letterSpacing: "0.12em", color: g.highlight ? "var(--accent)" : `rgb(${g.rgb})`, marginBottom: 6 }}>
+                {g.icon} {g.label}
+              </div>
+              <div style={{ fontSize: g.highlight ? 22 : 18, fontWeight: 800, color: "var(--text-1)", letterSpacing: "-0.4px", lineHeight: 1.2 }}>
+                {g.value}
+              </div>
+              {g.sub && <div style={{ fontSize: 11.5, color: "var(--text-3)", marginTop: 5, lineHeight: 1.4 }}>{g.sub}</div>}
+              {g.deadline && <div style={{ marginTop: 8 }}><DeadlineCountdown deadline={g.deadline} /></div>}
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-10">
+          <ReadMore text={uni.description} />
+        </div>
       </header>
 
+      <h3 className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 mb-4">Costs in detail, with sources</h3>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-16">
         {[
           { label: "Tuition", value: uni.tuition, color: "text-emerald-400", sources: costSources[uni.id]?.tuition, sourced: true },

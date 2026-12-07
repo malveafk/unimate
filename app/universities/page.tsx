@@ -14,6 +14,7 @@ import {
   getBestFor,
 } from "../../utils/universityCosts";
 import dynamic from "next/dynamic";
+import DeadlineCountdown from "../components/DeadlineCountdown";
 
 const UniversityMap = dynamic(() => import("../components/UniversityMap"), { ssr: false });
 
@@ -595,6 +596,9 @@ export default function Universities() {
                         <div style={{ fontSize: 12, fontWeight: 700, color: "rgba(251,191,36,0.9)", letterSpacing: "-0.1px", lineHeight: 1.3 }}>
                           {meta ? (meta.applicationDeadlineMonth === null ? "Rolling" : meta.applicationDeadline) : "—"}
                         </div>
+                        {meta && meta.applicationDeadlineMonth !== null && (
+                          <div style={{ marginTop: 6 }}><DeadlineCountdown deadline={meta.applicationDeadline} compact /></div>
+                        )}
                       </div>
                     </div>
 
@@ -681,6 +685,9 @@ export default function Universities() {
                         <div style={{ fontSize: 12, fontWeight: 800, color: "rgba(251,191,36,0.9)", lineHeight: 1.3 }}>
                           {meta ? (meta.applicationDeadlineMonth === null ? "Rolling" : meta.applicationDeadline) : "—"}
                         </div>
+                        {meta && meta.applicationDeadlineMonth !== null && (
+                          <div style={{ marginTop: 6 }}><DeadlineCountdown deadline={meta.applicationDeadline} compact /></div>
+                        )}
                       </div>
                     </div>
 

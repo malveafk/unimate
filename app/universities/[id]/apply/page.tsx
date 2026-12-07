@@ -7,6 +7,7 @@ import { universities } from "../../../data/universities";
 import { universityMeta } from "../../../data/universityMeta";
 import { getUniversityCosts, formatMoney } from "../../../../utils/universityCosts";
 import ApplyPageLayout from "../../../components/ApplyPageLayout";
+import { daysUntilDeadline } from "../../../components/DeadlineCountdown";
 
 // ── Helpers ───────────────────────────────────────────────────────
 
@@ -15,12 +16,11 @@ const MONTH_NAMES = ["","January","February","March","April","May","June","July"
 // Countdown only for confirmed dates written as "D Month YYYY". Estimates such
 // as "Expected June 2027" would otherwise be parsed by V8 as 1 June and shown as
 // an exact number of days; past dates would show a negative count.
+// Same count as the countdown chips on the university pages, so the two
+// never disagree by a day.
 function daysUntil(deadline: string): number | null {
-  if (!/^\d{1,2} [A-Z][a-z]+ \d{4}$/.test(deadline)) return null;
-  const d = new Date(deadline);
-  if (isNaN(d.getTime())) return null;
-  const days = Math.ceil((d.getTime() - Date.now()) / 86_400_000);
-  return days >= 0 ? days : null;
+  const days = daysUntilDeadline(deadline);
+  return days !== null && days >= 0 ? days : null;
 }
 
 // Lines of the admission requirements that are about language proof: a test,

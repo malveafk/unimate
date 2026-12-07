@@ -104,6 +104,30 @@ function onTiltLeave(e: React.MouseEvent<HTMLDivElement>) {
   el.style.transform = "";
 }
 
+/* ─── Home sections content ───────────────────────── */
+// Kept short on purpose: students skim, so each card is one idea and one line.
+// Only describe what the site really does today.
+const HOW_IT_WORKS = [
+  { rgb: "52,211,153", title: "Find your university", text: "Browse European universities by country, subject or language, and shortlist the ones that fit." },
+  { rgb: "201,163,92", title: "Check the real numbers", text: "Tuition, living costs, deadlines, entry requirements and where the degree can take you." },
+  { rgb: "96,165,250", title: "Find a place to live", text: "Rooms and flats from our housing partners in your new city, with tips to stay safe." },
+];
+
+const FEATURES = [
+  { rgb: "52,211,153", emoji: "🎓", title: "Universities", text: "{unis}+ universities with real tuition, living costs and programmes.", cta: "Explore universities", href: "/universities" },
+  { rgb: "34,211,238", emoji: "⚖️", title: "Compare", text: "Put two universities side by side and see which one wins on cost and teaching.", cta: "Compare now", href: "/compare" },
+  { rgb: "201,163,92", emoji: "📝", title: "Apply guide", text: "Step-by-step: documents, language tests and deadline countdowns.", cta: "Start your application", href: "/apply" },
+  { rgb: "244,114,182", emoji: "🚀", title: "Career outcomes", text: "The jobs, employers and career paths each degree leads to.", cta: "See where it leads", href: "/careers" },
+  { rgb: "96,165,250", emoji: "🏠", title: "Housing", text: "Rooms and flats from partner providers across Europe, on a map.", cta: "Browse housing", href: "/housing" },
+  { rgb: "167,139,250", emoji: "💬", title: "AI assistant", text: "Ask anything about deadlines, paperwork, scholarships or visas.", cta: "Ask a question", href: "/chat" },
+];
+
+const TRUST = [
+  { rgb: "52,211,153", emoji: "✓", title: "Checked against official sources", text: "University costs and requirements link to the official pages, with the date we checked them." },
+  { rgb: "96,165,250", emoji: "🤝", title: "Housing from partner providers", text: "ClubHouse, helpHousing and Place to Stay. You book directly with them." },
+  { rgb: "251,191,36", emoji: "🔒", title: "Safety first", text: "Never pay a deposit before you've seen the place and signed a contract." },
+];
+
 /* ─── Main page ───────────────────────────────────── */
 export default function Home() {
   const heroContentRef = useRef<HTMLDivElement>(null);
@@ -354,58 +378,86 @@ export default function Home() {
               Studying abroad really comes down to two things: <span style={{ color: "rgb(52,211,153)" }}>the right school</span>, and <span style={{ color: "rgb(96,165,250)" }}>somewhere decent to live</span>.
             </h2>
             <p style={{ fontSize: 15, color: "var(--text-2)", margin: "16px 0 0", lineHeight: 1.7, maxWidth: 460 }}>
-              We've got both covered — real numbers, not forty open tabs and a group chat full of rumours.
+              We&apos;ve got both covered — real numbers, not forty open tabs and a group chat full of rumours.
             </p>
           </div>
 
-          <div className="home-two-col" style={{ display: "grid", gap: 56 }}>
-            {/* Find Your University column */}
-            <div className="reveal">
-              <div style={{ borderLeft: "2px solid rgb(52,211,153)", paddingLeft: 20, marginBottom: 8 }}>
-                <h3 style={{ fontSize: 22, fontWeight: 800, color: "var(--text-1)", letterSpacing: "-0.4px", margin: "0 0 8px" }}>Find Your University</h3>
-                <p style={{ fontSize: 14, color: "var(--text-2)", lineHeight: 1.7, margin: 0 }}>Filter through {totalUniversities}+ European universities by country, faculty or language, and see real tuition, living costs and entry requirements before you commit to anything.</p>
-                <TransitionLink href="/universities" style={{ display: "inline-flex", alignItems: "center", gap: 6, marginTop: 16, fontSize: 13, fontWeight: 600, color: "rgb(52,211,153)", textDecoration: "none" }} onMouseEnter={e => (e.currentTarget.style.opacity = "0.75")} onMouseLeave={e => (e.currentTarget.style.opacity = "1")}>Explore universities →</TransitionLink>
-              </div>
-              <div>
-                {[
-                  { title: "Side-by-side Compare", desc: "Line up two universities and see which one actually wins on cost, teaching style, and what they're known for." },
-                  { title: "Ask Anything, Anytime", desc: "Deadlines, paperwork, scholarships, whatever's stressing you out — just ask. You'll get a real answer, not a template." },
-                  { title: "Costs & Application Requirements", desc: "Every profile lays out tuition, monthly costs, required documents and language certificates, so you're not digging through five university websites at 1am." },
-                ].map(({ title, desc }) => (
-                  <div key={title} style={{ padding: "18px 0", borderTop: "1px solid var(--border)" }}>
-                    <div style={{ fontSize: 14, fontWeight: 700, color: "var(--text-1)", marginBottom: 4 }}>{title}</div>
-                    <div style={{ fontSize: 13, color: "var(--text-2)", lineHeight: 1.6 }}>{desc}</div>
-                  </div>
-                ))}
-              </div>
+          {/* ── How it works: three steps ─────────────────── */}
+          <div className="reveal" style={{ marginBottom: 72 }}>
+            <div style={{ fontSize: 11, fontWeight: 700, fontFamily: "var(--font-mono)", textTransform: "uppercase", letterSpacing: "0.14em", color: "var(--accent)", marginBottom: 18 }}>How it works</div>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))", gap: 14 }}>
+              {HOW_IT_WORKS.map((step, i) => (
+                <div key={step.title} style={{
+                  position: "relative", borderRadius: 20, padding: "22px 22px 20px",
+                  background: `linear-gradient(150deg, rgba(${step.rgb},0.16), rgba(${step.rgb},0.03) 70%)`,
+                  border: `1px solid rgba(${step.rgb},0.3)`,
+                }}>
+                  <div style={{
+                    width: 38, height: 38, borderRadius: "50%", marginBottom: 14,
+                    display: "flex", alignItems: "center", justifyContent: "center",
+                    background: `rgb(${step.rgb})`, color: "#0a0a0a", fontWeight: 800, fontSize: 17,
+                    boxShadow: `0 6px 22px rgba(${step.rgb},0.45)`,
+                  }}>{i + 1}</div>
+                  <div style={{ fontSize: 17, fontWeight: 800, color: "var(--text-1)", letterSpacing: "-0.3px", marginBottom: 6 }}>{step.title}</div>
+                  <div style={{ fontSize: 13.5, color: "var(--text-2)", lineHeight: 1.55 }}>{step.text}</div>
+                </div>
+              ))}
             </div>
+          </div>
 
-            {/* Find Your Apartment column */}
-            <div className="reveal reveal-d1">
-              <div style={{ borderLeft: "2px solid rgb(96,165,250)", paddingLeft: 20, marginBottom: 8 }}>
-                <h3 style={{ fontSize: 22, fontWeight: 800, color: "var(--text-1)", letterSpacing: "-0.4px", margin: "0 0 8px" }}>Find Your Apartment</h3>
-                <p style={{ fontSize: 14, color: "var(--text-2)", lineHeight: 1.7, margin: 0 }}>Finding a place to live is genuinely the hardest part of moving abroad. Here's what actually works — the best platforms, real average costs per city, and how to spot a scam before you wire anyone a deposit.</p>
-                <TransitionLink href="/housing" style={{ display: "inline-flex", alignItems: "center", gap: 6, marginTop: 16, fontSize: 13, fontWeight: 600, color: "rgb(96,165,250)", textDecoration: "none" }} onMouseEnter={e => (e.currentTarget.style.opacity = "0.75")} onMouseLeave={e => (e.currentTarget.style.opacity = "1")}>Browse housing →</TransitionLink>
-              </div>
-              <div>
-                {[
-                  { filters: null, title: "City Cost Guides", desc: "Real rent, utility and transport numbers for Amsterdam, Berlin, Paris, Barcelona and more, broken down by neighbourhood — so you know where you can actually afford to live." },
-                  { filters: null, title: "Best Platforms by Country", desc: "Kamernet, HousingAnywhere, Uniplaces, student halls — we'll tell you which ones are actually worth your time in each country, and which ones are full of scams." },
-                  { filters: null, title: "Waiting Lists & Timelines", desc: "Some student housing waitlists run 6 to 12 months. We tell you exactly when to sign up so you're not still hunting for a room the week before term starts." },
-                  { filters: ["City", "Budget", "Size", "Furnished", "Distance to uni"], title: "Find an Apartment — with Filters", desc: "Filter by city, budget, size, furnished or not, and how far you're willing to be from campus. We only show listings from platforms we actually trust." },
-                ].map(({ filters, title, desc }) => (
-                  <div key={title} style={{ padding: "18px 0", borderTop: "1px solid var(--border)" }}>
-                    <div style={{ fontSize: 14, fontWeight: 700, color: "var(--text-1)", marginBottom: 4 }}>{title}</div>
-                    <div style={{ fontSize: 13, color: "var(--text-2)", lineHeight: 1.6 }}>{desc}</div>
-                    {filters && (
-                      <div style={{ fontSize: 12, color: "var(--text-3)", marginTop: 8 }}>
-                        {filters.join(" · ")}
-                      </div>
-                    )}
+          {/* ── Everything on 4UNI, as cards ───────────────── */}
+          <div className="reveal" style={{ fontSize: 11, fontWeight: 700, fontFamily: "var(--font-mono)", textTransform: "uppercase", letterSpacing: "0.14em", color: "var(--text-3)", marginBottom: 18 }}>
+            Everything in one place
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(250px, 100%), 1fr))", gap: 14 }}>
+            {FEATURES.map((f, i) => (
+              <TransitionLink key={f.title} href={f.href} style={{ textDecoration: "none" }}>
+                <div
+                  className={`reveal${i % 3 === 1 ? " reveal-d1" : ""}`}
+                  onMouseMove={onTiltMove}
+                  onMouseLeave={(e) => { onTiltLeave(e); e.currentTarget.style.borderColor = `rgba(${f.rgb},0.25)`; e.currentTarget.style.boxShadow = "none"; }}
+                  onMouseEnter={(e) => { e.currentTarget.style.borderColor = `rgba(${f.rgb},0.6)`; e.currentTarget.style.boxShadow = `0 18px 44px rgba(${f.rgb},0.18)`; }}
+                  style={{
+                    height: "100%", boxSizing: "border-box", borderRadius: 20, padding: "22px 22px 20px",
+                    background: "var(--surface)", border: `1px solid rgba(${f.rgb},0.25)`,
+                    display: "flex", flexDirection: "column", gap: 10, cursor: "pointer",
+                  }}
+                >
+                  <div style={{
+                    width: 46, height: 46, borderRadius: 14, fontSize: 23,
+                    display: "flex", alignItems: "center", justifyContent: "center",
+                    background: `rgba(${f.rgb},0.14)`, border: `1px solid rgba(${f.rgb},0.35)`,
+                  }}>{f.emoji}</div>
+                  <div style={{ fontSize: 17, fontWeight: 800, color: "var(--text-1)", letterSpacing: "-0.3px" }}>{f.title}</div>
+                  <div style={{ fontSize: 13.5, color: "var(--text-2)", lineHeight: 1.55, flex: 1 }}>
+                    {f.text.replace("{unis}", String(totalUniversities))}
                   </div>
-                ))}
+                  <div style={{ fontSize: 13, fontWeight: 700, color: `rgb(${f.rgb})` }}>{f.cta} →</div>
+                </div>
+              </TransitionLink>
+            ))}
+          </div>
+
+          {/* ── Trust strip: why students (and parents) can rely on it ── */}
+          <div className="reveal" style={{
+            marginTop: 56, borderRadius: 20, padding: "20px 22px",
+            background: "linear-gradient(120deg, rgba(52,211,153,0.08), rgba(96,165,250,0.06) 50%, rgba(201,163,92,0.08))",
+            border: "1px solid var(--border-strong)",
+            display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(230px, 100%), 1fr))", gap: "16px 26px",
+          }}>
+            {TRUST.map((t) => (
+              <div key={t.title} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
+                <span aria-hidden style={{
+                  flexShrink: 0, width: 30, height: 30, borderRadius: "50%", fontSize: 15,
+                  display: "flex", alignItems: "center", justifyContent: "center",
+                  background: `rgba(${t.rgb},0.15)`, border: `1px solid rgba(${t.rgb},0.4)`,
+                }}>{t.emoji}</span>
+                <div>
+                  <div style={{ fontSize: 13.5, fontWeight: 700, color: "var(--text-1)", marginBottom: 2 }}>{t.title}</div>
+                  <div style={{ fontSize: 12.5, color: "var(--text-2)", lineHeight: 1.5 }}>{t.text}</div>
+                </div>
               </div>
-            </div>
+            ))}
           </div>
         </div>
 
