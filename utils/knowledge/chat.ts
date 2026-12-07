@@ -12,8 +12,24 @@ import { routeConversation, getUniversityById, type ChatTurn, type Route } from 
 import { buildContext, globalIndex, type ContextStats } from "./context";
 import { systemPrompt, type ChatMode, type ChatFormat } from "./prompts";
 
-export const CHAT_MODEL = "claude-sonnet-4-6";
-const MAX_TOKENS = 1024;
+// Claude Haiku 5.5 since December 2026 (Sonnet 4.6 before): at list price a
+// token costs about a thirtieth, and replies come back faster.
+export const CHAT_MODEL = "claude-haiku-5-5";
+// How much the model reasons before it answers. "medium" is this model's own
+// default, written out so that a change of level is a visible decision: pick
+// another one only after scripts/knowledge/run-tests.ts has compared them.
+const CHAT_EFFORT = "medium";
+// Was 1024 on Sonnet 4.6, which did not reason before answering. On Haiku 5.5
+// the reasoning counts against this cap and the same text is about 30% more
+// tokens. Measured on the 93 test cases (7 Dec 2026): 2,229 output tokens on
+// average, 3,732 at the 95th percentile, and with a cap of 4096 one reply was
+// cut off in the middle of a word. Only the tokens actually written are billed.
+const MAX_TOKENS = 16000;
+// Sent when the model's safety checks decline a request (HTTP 200 with
+// stop_reason "refusal" and no text). Without it the student would be told to
+// "try again in a few minutes", which would never work.
+const REFUSAL_REPLY =
+  "I can't help with that request. I can answer questions about studying abroad in Europe: universities, costs, housing, applications and paperwork.";
 const MAX_CHARS_PER_MESSAGE = 4000;
 
 let client: Anthropic | null = null;
@@ -45,6 +61,16 @@ export function sanitizeMessages(raw: unknown): ChatTurn[] {
   return first >= 0 ? turns.slice(first) : [];
 }
 
+/**
+ * The page shows a reply as raw text, so a bold marker would appear as two
+ * asterisks around the words. The prompt forbids them, but Haiku 5.5 still
+ * wrote them in 9 of 93 test replies (7 Dec 2026): they are removed here, the
+ * words stay.
+ */
+export function stripBold(text: string): string {
+  return text.replace(/\*\*([^*\n]+)\*\*/g, "$1");
+}
+
 export function assembleSystem(req: ChatRequest): { system: Anthropic.TextBlockParam[]; route: Route; stats: ContextStats } {
   const mode: ChatMode = req.mode === "apply" && req.universityId && getUniversityById(req.universityId) ? "apply" : "general";
   const pinned = mode === "apply" ? req.universityId : undefined;
@@ -74,10 +100,13 @@ export async function answer(req: ChatRequest): Promise<ChatResult> {
   const response = await getClient().messages.create({
     model: CHAT_MODEL,
     max_tokens: MAX_TOKENS,
+    output_config: { effort: CHAT_EFFORT },
     system,
     messages: req.messages,
   });
-  const text = response.content.filter((b): b is Anthropic.TextBlock => b.type === "text").map((b) => b.text).join("\n").trim();
+  // The reply can start with reasoning blocks: only the text ones are the answer.
+  const written = stripBold(response.content.filter((b): b is Anthropic.TextBlock => b.type === "text").map((b) => b.text).join("\n").trim());
+  const text = response.stop_reason === "refusal" ? REFUSAL_REPLY : written;
   return {
     text,
     route,
