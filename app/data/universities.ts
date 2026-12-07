@@ -1943,7 +1943,7 @@ export const universities: University[] = [
     city: "Barcelona",
     country: "Spain",
     flag: "🇪🇸",
-    tuition: "€1,061/year, 2026-27 (EU) + ~€141 admin fees, ~€1,202 in total",
+    tuition: "€1,202/year, 2026-27 (EU, including registration fees and student insurance)",
     livingCost: "€900–€1,200/month",
     teaching: "Lectures + small-group seminars",
     languages: ["Catalan", "Spanish", "English"],

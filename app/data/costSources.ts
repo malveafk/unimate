@@ -148,6 +148,9 @@ export const costSources: Record<string, UniversityCostSources> = {
   polito: {
     tuition: [{ url: "https://www.polito.it/sites/default/files/2026-10/ENG_Regolamento%20L%20imma%2025_26%20+%20LM_LS.pdf", label: "polito.it (PDF)", checkedOn: "26 November 2026" }],
   },
+  "pompeu-fabra": {
+    tuition: [{ url: "https://www.upf.edu/en/web/graus/preus", label: "Tuition fees - Bachelor's degrees (UPF), first year 2026-2027", checkedOn: "7 December 2026", figures: ["1,202.32"], note: "The UPF price for EU citizens, first year 2026-2027; it includes registration and transcript charges, publications and academic forms, and student insurance." }],
+  },
   psl: {
     tuition: [{ url: "https://psl.eu/en/education/international-bachelor-science-ai", label: "International Bachelor of Science in AI | PSL", checkedOn: "26 November 2026" }],
   },
