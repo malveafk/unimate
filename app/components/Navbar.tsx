@@ -289,8 +289,14 @@ export default function Navbar() {
     return () => subscription.unsubscribe();
   }, [supabase]);
 
-  // Close when route changes
-  useEffect(() => { setOpen(false); }, [pathname]);
+  // Close when the route changes. Done while rendering, by comparing with the
+  // path of the previous render, so the new page never paints with the menu
+  // still open (an effect would close it one frame later).
+  const [lastPathname, setLastPathname] = useState(pathname);
+  if (lastPathname !== pathname) {
+    setLastPathname(pathname);
+    setOpen(false);
+  }
 
   // Escape key
   useEffect(() => {

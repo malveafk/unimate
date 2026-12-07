@@ -15,6 +15,10 @@ const eslintConfig = defineConfig([
     // Stray nested duplicate of the whole project (own .git/node_modules/.next);
     // not part of this app and must not be linted.
     "unimate/**",
+    // Working copies of this same repository (git worktrees), each with its own
+    // .next build: linting them reported some 64,000 problems that are not in
+    // this checkout, which buried the 25 that were.
+    ".claude/**",
   ]),
 ]);
 
