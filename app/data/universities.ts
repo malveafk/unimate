@@ -2015,7 +2015,7 @@ export const universities: University[] = [
           { name: "Humanities I", credits: "3 ECTS", year: 2 },
           { name: "Demography", credits: "6 ECTS", year: 2 },
           { name: "International Organizations", credits: "6 ECTS", year: 2 },
-          { name: "Security, Peace and Conflict Resolution", credits: "6 ECTS", year: 2 },
+          { name: "Security, Peace and Conflicts Resolution", credits: "6 ECTS", year: 2 },
           { name: "Conflict and Violence", credits: "6 ECTS", year: 2 },
           { name: "European Politics and Society", credits: "6 ECTS", year: 2 },
           { name: "Human Rights", credits: "6 ECTS", year: 3 },
