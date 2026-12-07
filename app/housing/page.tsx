@@ -198,6 +198,18 @@ const PARTNERS: Partner[] = [
     url: "https://www.helphousing.com",
     offer: "rooms",
   },
+  {
+    key: "placetostay",
+    name: "Place to Stay",
+    initials: "PS",
+    theme: PARTNER_THEMES.placetostay,
+    // What the 235 imported listings are (December 2026): all furnished, in
+    // Lisbon, mostly rooms, some studios and whole flats.
+    description: "Furnished rooms, studios and flats all over Lisbon. Pick the one you like and book it with them.",
+    cities: ["Lisbon"],
+    url: "https://placetostay.pt",
+    offer: "rooms",
+  },
 ];
 
 function PartnersSection({ cityFilter }: { cityFilter: string }) {
