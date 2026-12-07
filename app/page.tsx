@@ -354,7 +354,7 @@ export default function Home() {
               Studying abroad really comes down to two things: <span style={{ color: "rgb(52,211,153)" }}>the right school</span>, and <span style={{ color: "rgb(96,165,250)" }}>somewhere decent to live</span>.
             </h2>
             <p style={{ fontSize: 15, color: "var(--text-2)", margin: "16px 0 0", lineHeight: 1.7, maxWidth: 460 }}>
-              We've got both covered — real numbers, not forty open tabs and a group chat full of rumours.
+              We&apos;ve got both covered — real numbers, not forty open tabs and a group chat full of rumours.
             </p>
           </div>
 
@@ -384,7 +384,7 @@ export default function Home() {
             <div className="reveal reveal-d1">
               <div style={{ borderLeft: "2px solid rgb(96,165,250)", paddingLeft: 20, marginBottom: 8 }}>
                 <h3 style={{ fontSize: 22, fontWeight: 800, color: "var(--text-1)", letterSpacing: "-0.4px", margin: "0 0 8px" }}>Find Your Apartment</h3>
-                <p style={{ fontSize: 14, color: "var(--text-2)", lineHeight: 1.7, margin: 0 }}>Finding a place to live is genuinely the hardest part of moving abroad. Here's what actually works — the best platforms, real average costs per city, and how to spot a scam before you wire anyone a deposit.</p>
+                <p style={{ fontSize: 14, color: "var(--text-2)", lineHeight: 1.7, margin: 0 }}>Finding a place to live is genuinely the hardest part of moving abroad. Here&apos;s what actually works — the best platforms, real average costs per city, and how to spot a scam before you wire anyone a deposit.</p>
                 <TransitionLink href="/housing" style={{ display: "inline-flex", alignItems: "center", gap: 6, marginTop: 16, fontSize: 13, fontWeight: 600, color: "rgb(96,165,250)", textDecoration: "none" }} onMouseEnter={e => (e.currentTarget.style.opacity = "0.75")} onMouseLeave={e => (e.currentTarget.style.opacity = "1")}>Browse housing →</TransitionLink>
               </div>
               <div>

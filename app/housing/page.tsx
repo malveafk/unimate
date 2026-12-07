@@ -325,7 +325,7 @@ function SelectFiltersPrompt({ cityFilter }: {
         </div>
         <div>
           <div style={{ fontSize: 18, fontWeight: 800, color: "var(--text-1)", marginBottom: 8, letterSpacing: "-0.3px" }}>
-            Tell us what you're looking for
+            Tell us what you&apos;re looking for
           </div>
           <p style={{ fontSize: 14, color: "var(--text-3)", lineHeight: 1.7, maxWidth: 400, margin: "0 auto" }}>
             Select a city above to see all its apartment listings. Budget and move-in are optional filters to narrow them down.
@@ -808,7 +808,7 @@ function HousingPageInner() {
         <div>
           <div style={{ fontSize: 14, fontWeight: 700, color: "var(--text-1)", marginBottom: 5 }}>Safety reminder</div>
           <p style={{ fontSize: 13, color: "var(--text-2)", lineHeight: 1.65, margin: 0 }}>
-            Never pay a deposit before viewing a property. Legitimate landlords won't ask for a wire transfer upfront.
+            Never pay a deposit before viewing a property. Legitimate landlords won&apos;t ask for a wire transfer upfront.
             Never share your personal contact details until you feel comfortable.{" "}
             <Link href="/chat?q=What are common rental scams for students in Europe?" style={{ color: "rgb(52,211,153)", textDecoration: "none", fontWeight: 600 }}>Ask the AI assistant →</Link>
           </p>

@@ -11,9 +11,13 @@ export default function HousingMap({ apartmentPins }: Props) {
   const iframeRef  = useRef<HTMLIFrameElement>(null);
   const readyRef   = useRef(false);
 
-  // Always keep a ref to the current props so listeners never go stale
+  // Always keep a ref to the current props so listeners never go stale.
+  // Updated in an effect with no dependency list: it runs after every render
+  // and, being declared first, before the effect below that sends the pins.
   const propsRef = useRef({ apartmentPins });
-  propsRef.current = { apartmentPins };
+  useEffect(() => {
+    propsRef.current = { apartmentPins };
+  });
 
   /* ── Build derived data ──────────────────────────────────────────── */
   function buildPayload() {
