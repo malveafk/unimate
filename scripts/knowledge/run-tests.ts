@@ -28,8 +28,10 @@ const routeOnly = args.includes("--route-only");
 // --only takes one or more comma-separated id prefixes: --only trap-,clarify-
 const only = args.includes("--only") ? args[args.indexOf("--only") + 1].split(",") : undefined;
 
-// Claude Sonnet 4.6 list prices, USD per million tokens (check before relying on them).
-const PRICE = { input: 3, cacheWrite: 3.75, cacheRead: 0.3, output: 15 };
+// Claude Haiku 5.5 list prices, USD per million tokens, for prompts up to
+// 100,000 tokens (longer ones cost five times as much; ours are far below).
+// Read from the Anthropic pricing page on 7 Dec 2026: check before relying on them.
+const PRICE = { input: 0.1, cacheWrite: 0.125, cacheRead: 0.01, output: 0.5 };
 
 const DONT_KNOW = /non (ho|dispongo|trovo|abbiamo|posso confermare|è presente|sono presenti|risulta)|non (lo )?so\b|nessun[ao]? (informazion|dato|record)|non (è|sono) (nella|nel|nei|tra)|non (ho|abbiamo) (dati|informazioni)|don'?t have|do not have|not (in|part of) (my|the|our)|no (information|data|record)|i don'?t know|not available|not covered|non (è|sono) coperto|non copr/i;
 const SOURCE_LINE = /https?:\/\/\S+/;
