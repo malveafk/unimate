@@ -4,6 +4,36 @@ import { createAdminClient } from "@/utils/supabase/admin";
 import { isAdminEmail } from "@/utils/adminEmails";
 import { approveListing, rejectListing, actionReport, dismissReport } from "./actions";
 import { REPORT_REASONS } from "@/utils/reportReasons";
+import { PARTNER_THEMES } from "@/app/data/housing-partners";
+import { PARTNER_CLICK_PLACEMENTS, type PartnerClickPlacement } from "@/utils/partnerClicks";
+
+// One row of partner_click_counts().
+type PartnerClickCount = { partner: string; placement: string; clicks: number | string };
+
+// The moment `days` days before this request, for the "last 30 days" column.
+// Outside the component: the page renders once per request, so reading the
+// clock here is what is meant, not a render that could repeat.
+function daysAgo(days: number): string {
+  return new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();
+}
+
+// One line per partner, every partner listed even with no clicks yet, so a
+// zero reads as zero and not as a partner that was forgotten.
+function partnerClickTable(all: PartnerClickCount[], last30: PartnerClickCount[]) {
+  const sum = (rows: PartnerClickCount[], partner: string, placement?: string) =>
+    rows
+      .filter(r => r.partner === partner && (!placement || r.placement === placement))
+      .reduce((n, r) => n + Number(r.clicks), 0);
+  return Object.entries(PARTNER_THEMES).map(([partner, theme]) => ({
+    partner,
+    name: theme.name,
+    all: Object.fromEntries(
+      PARTNER_CLICK_PLACEMENTS.map(pl => [pl, sum(all, partner, pl)])
+    ) as Record<PartnerClickPlacement, number>,
+    total30: sum(last30, partner),
+    totalAll: sum(all, partner),
+  }));
+}
 
 // A listing waiting in the review queue, with the photo an admin needs in
 // order to decide.
@@ -113,6 +143,20 @@ export default async function AdminPage() {
     .select("action, ip, created_at")
     .order("created_at", { ascending: false })
     .limit(100);
+
+  // ── Clicks sent to housing partners ─────────────────────────────────────────
+  // Totals from partner_click_counts() (supabase/migrations/
+  // 20261207094500_partner_clicks.sql). Until that file is run the call fails
+  // and the section says so.
+  const since30 = daysAgo(30);
+  const [clicksAll, clicks30] = await Promise.all([
+    admin.rpc("partner_click_counts", { p_since: null }),
+    admin.rpc("partner_click_counts", { p_since: since30 }),
+  ]);
+  const clickRows = partnerClickTable(
+    (clicksAll.data ?? []) as PartnerClickCount[],
+    (clicks30.data ?? []) as PartnerClickCount[],
+  );
 
   // ── The review queue ───────────────────────────────────────────────────────
   // `status` arrives with supabase/housing_listing_review.sql. If that file has
@@ -514,6 +558,44 @@ export default async function AdminPage() {
           ))}
         </tbody>
       </table>
+
+      {/* ── Partner clicks ────────────────────────────────────────────────── */}
+      <SectionTitle>Clicks to housing partners</SectionTitle>
+      <p style={{ fontSize: 13, color: "var(--text-2)", marginBottom: 12 }}>
+        Students sent to each partner from the partner box on /housing, &quot;View full listing&quot; and
+        &quot;Chat on WhatsApp&quot;. Counted in the browser, so ad blockers and right-click &quot;open in new
+        tab&quot; are missed: treat the numbers as a floor, not an exact figure.
+      </p>
+      {clicksAll.error ? (
+        <p style={{ fontSize: 13, color: "var(--text-3)", marginBottom: 44 }}>
+          Not available: run supabase/migrations/20261207094500_partner_clicks.sql on this database.
+        </p>
+      ) : (
+        <table style={{ width: "100%", borderCollapse: "collapse", marginBottom: 44, fontSize: 13 }}>
+          <thead>
+            <tr style={{ borderBottom: "1px solid var(--border-strong)" }}>
+              <th style={th}>Partner</th>
+              <th style={th}>Partner box</th>
+              <th style={th}>View listing</th>
+              <th style={th}>WhatsApp</th>
+              <th style={th}>Total, last 30 days</th>
+              <th style={th}>Total, all time</th>
+            </tr>
+          </thead>
+          <tbody>
+            {clickRows.map(r => (
+              <tr key={r.partner} style={{ borderBottom: "1px solid var(--border)" }}>
+                <td style={{ padding: "8px 12px", color: "var(--text-1)" }}>{r.name}</td>
+                <td style={{ padding: "8px 12px", color: "var(--text-2)" }}>{r.all.banner}</td>
+                <td style={{ padding: "8px 12px", color: "var(--text-2)" }}>{r.all.listing}</td>
+                <td style={{ padding: "8px 12px", color: "var(--text-2)" }}>{r.all.whatsapp}</td>
+                <td style={{ padding: "8px 12px", color: "var(--text-2)" }}>{r.total30}</td>
+                <td style={{ padding: "8px 12px", color: "var(--text-1)", fontWeight: 600 }}>{r.totalAll}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
 
       {/* ── Recent activity ───────────────────────────────────────────────── */}
       <SectionTitle>Recent activity</SectionTitle>

@@ -44,3 +44,4 @@ later without renaming anything.
 | `20261201100300_technical_data_retention.sql` | Adds `purge_technical_data` and schedules it daily: logs older than 90 days and stale quota rows are deleted, as the privacy policy says. The first run deletes what is already past its date (28 log rows on 1 December 2026). |
 | `20261201100400_drop_user_activity.sql` | Drops `user_activity`, the browsing history that was written and never read. Irreversible: 135 rows on 1 December 2026. |
 | `20261201100500_refund_message_quota.sql` | Adds `refund_message_quota`: a chat message that got no answer is given back to the student. |
+| `20261207094500_partner_clicks.sql` | Creates `partner_clicks` and `partner_click_counts`: the clicks that send students to a housing partner (partner box, "View full listing", WhatsApp), with no data about the visitor. Until it is run, `POST /api/partner-click` answers 500 and the admin page says the counts are not available. |
