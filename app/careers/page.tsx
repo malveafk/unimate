@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { listUniversities, type University } from "../../utils/universities";
 import {
   fields,
@@ -13,6 +14,29 @@ import {
   type Field,
   type ReportedOutcome,
 } from "../data/careerOutcomes";
+
+/* ─── Colours ───────────────────────────────────── */
+// Every field gets its own colour ("r,g,b"), used for its picker tile, its
+// heading, the employer chips and the career-path steps, so switching field
+// visibly changes the page. Unknown ids fall back to the site's gold.
+const FIELD_RGB: Record<string, string> = {
+  economics: "96,165,250",    // blue
+  business: "201,163,92",     // gold
+  quant: "34,211,238",        // cyan
+  computing: "167,139,250",   // violet
+  engineering: "251,146,60",  // orange
+  law: "248,113,113",         // red
+  medicine: "52,211,153",     // green
+  psychology: "244,114,182",  // pink
+  politics: "129,140,248",    // indigo
+  society: "251,191,36",      // amber
+  sciences: "163,230,53",     // lime
+};
+const rgbFor = (fieldId: string) => FIELD_RGB[fieldId] ?? "201,163,92";
+const rgba = (rgb: string, a: number) => `rgba(${rgb},${a})`;
+
+// Headline gradient: gold → pink → blue, the site's accent colours.
+const HEADLINE_GRADIENT = "linear-gradient(90deg, rgb(201,163,92) 0%, rgb(244,114,182) 50%, rgb(96,165,250) 100%)";
 
 /* ─── Shared styles ─────────────────────────────── */
 const MONO: React.CSSProperties = {
@@ -26,7 +50,7 @@ const MONO: React.CSSProperties = {
 const CARD: React.CSSProperties = {
   background: "var(--surface)",
   border: "1px solid var(--border)",
-  borderRadius: 12,
+  borderRadius: 14,
 };
 
 const SELECT: React.CSSProperties = {
@@ -46,25 +70,51 @@ const SELECT: React.CSSProperties = {
   width: "100%",
 };
 
-const ENTRY_COLOR: Record<Entry, { fg: string; bg: string; border: string }> = {
-  bachelor: { fg: "var(--green)", bg: "rgba(52,211,153,0.1)", border: "rgba(52,211,153,0.3)" },
-  master: { fg: "var(--accent)", bg: "var(--accent-dim)", border: "var(--accent-border)" },
-  licence: { fg: "#93a5ff", bg: "rgba(147,165,255,0.1)", border: "rgba(147,165,255,0.3)" },
+const ENTRY_RGB: Record<Entry, string> = {
+  bachelor: "52,211,153",   // green: you can start straight away
+  master: "201,163,92",     // gold
+  licence: "147,165,255",   // periwinkle
 };
 
-function SectionTitle({ kicker, title, note }: { kicker: string; title: string; note?: string }) {
+/* ─── Motion ────────────────────────────────────── */
+// Sections slide up gently the first time they scroll into view. Turned off
+// for people who ask their system for reduced motion.
+function Reveal({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
+  const reduce = useReducedMotion();
+  if (reduce) return <>{children}</>;
   return (
-    <div style={{ margin: "56px 0 18px" }}>
-      <div style={{ ...MONO, color: "var(--accent)", marginBottom: 8 }}>{kicker}</div>
-      <h2 style={{ fontSize: 24, fontWeight: 700, letterSpacing: "-0.4px", color: "var(--text-1)", margin: 0 }}>{title}</h2>
-      {note && <p style={{ fontSize: 13, color: "var(--text-2)", margin: "8px 0 0", lineHeight: 1.6 }}>{note}</p>}
+    <motion.div
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ duration: 0.45, delay, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+function SectionTitle({ kicker, title, note, rgb }: { kicker: string; title: string; note?: string; rgb: string }) {
+  return (
+    <div style={{ margin: "60px 0 20px" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
+        <span aria-hidden style={{ width: 22, height: 3, borderRadius: 2, background: `rgb(${rgb})` }} />
+        <span style={{ ...MONO, color: `rgb(${rgb})` }}>{kicker}</span>
+      </div>
+      <h2 style={{ fontSize: 26, fontWeight: 800, letterSpacing: "-0.5px", color: "var(--text-1)", margin: 0 }}>{title}</h2>
+      {note && <p style={{ fontSize: 13.5, color: "var(--text-2)", margin: "8px 0 0", lineHeight: 1.6, maxWidth: 720 }}>{note}</p>}
     </div>
   );
 }
 
-function Chip({ children }: { children: React.ReactNode }) {
+function Chip({ children, rgb }: { children: React.ReactNode; rgb?: string }) {
   return (
-    <span style={{ padding: "4px 10px", borderRadius: 6, background: "var(--chip)", border: "1px solid var(--border)", fontSize: 12.5, color: "var(--text-2)" }}>
+    <span style={{
+      padding: "5px 11px", borderRadius: 999, fontSize: 12.5,
+      background: rgb ? rgba(rgb, 0.1) : "var(--chip)",
+      border: `1px solid ${rgb ? rgba(rgb, 0.28) : "var(--border)"}`,
+      color: rgb ? "var(--text-1)" : "var(--text-2)",
+    }}>
       {children}
     </span>
   );
@@ -77,10 +127,15 @@ type CatalogueEntry = { uni: University; bachelorId: string; name: string; field
 
 /* ─── Reported outcomes card ────────────────────── */
 function ReportedCard({ outcome, picked }: { outcome: ReportedOutcome; picked: Picked }) {
+  const g = "52,211,153";
   return (
-    <div style={{ ...CARD, padding: "28px 28px 24px", borderColor: "rgba(52,211,153,0.3)" }}>
-      <div style={{ ...MONO, color: "var(--green)", marginBottom: 8 }}>Reported by the source · checked {outcome.checkedOn}</div>
-      <h3 style={{ fontSize: 20, fontWeight: 700, color: "var(--text-1)", margin: "0 0 8px", letterSpacing: "-0.3px" }}>
+    <div style={{
+      ...CARD, padding: "28px 28px 24px", borderColor: rgba(g, 0.35),
+      background: `linear-gradient(160deg, ${rgba(g, 0.1)} 0%, var(--surface) 55%)`,
+      boxShadow: `0 18px 50px ${rgba(g, 0.08)}`,
+    }}>
+      <div style={{ ...MONO, color: "var(--green)", marginBottom: 8 }}>✓ Reported by the source · checked {outcome.checkedOn}</div>
+      <h3 style={{ fontSize: 21, fontWeight: 800, color: "var(--text-1)", margin: "0 0 8px", letterSpacing: "-0.3px" }}>
         Published graduate outcomes · {picked.uni.name}
       </h3>
       {/* The population line says exactly who was measured: the programme, a
@@ -91,8 +146,8 @@ function ReportedCard({ outcome, picked }: { outcome: ReportedOutcome; picked: P
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(170px, 1fr))", gap: 10, marginBottom: 24 }}>
         {outcome.figures.map((f) => (
-          <div key={f.label} style={{ background: "var(--surface-2)", borderRadius: 10, padding: "16px 16px 14px" }}>
-            <div style={{ fontSize: 26, fontWeight: 800, color: "var(--text-1)", letterSpacing: "-0.6px", lineHeight: 1.1 }}>{f.value}</div>
+          <div key={f.label} style={{ background: rgba(g, 0.07), border: `1px solid ${rgba(g, 0.2)}`, borderRadius: 12, padding: "16px 16px 14px" }}>
+            <div style={{ fontSize: 30, fontWeight: 800, color: "var(--green)", letterSpacing: "-0.8px", lineHeight: 1.1 }}>{f.value}</div>
             <div style={{ fontSize: 12.5, color: "var(--text-2)", marginTop: 6, lineHeight: 1.45 }}>{f.label}</div>
           </div>
         ))}
@@ -106,8 +161,8 @@ function ReportedCard({ outcome, picked }: { outcome: ReportedOutcome; picked: P
               <div key={s.name} style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) 56px", gap: 12, alignItems: "center" }}>
                 <div>
                   <div style={{ fontSize: 13, color: "var(--text-1)", marginBottom: 5 }}>{s.name}</div>
-                  <div style={{ height: 6, borderRadius: 3, background: "var(--chip-strong)", overflow: "hidden" }}>
-                    <div style={{ width: s.share, height: "100%", background: "var(--green)", borderRadius: 3 }} />
+                  <div style={{ height: 7, borderRadius: 4, background: "var(--chip-strong)", overflow: "hidden" }}>
+                    <div style={{ width: s.share, height: "100%", background: "linear-gradient(90deg, rgb(52,211,153), rgb(34,211,238))", borderRadius: 4 }} />
                   </div>
                 </div>
                 <span style={{ fontSize: 13, fontWeight: 700, color: "var(--text-1)", textAlign: "right" }}>{s.share}</span>
@@ -120,21 +175,21 @@ function ReportedCard({ outcome, picked }: { outcome: ReportedOutcome; picked: P
       {outcome.roles && (
         <div style={{ marginBottom: 20 }}>
           <div style={{ ...MONO, marginBottom: 10 }}>Job titles</div>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>{outcome.roles.map((r) => <Chip key={r}>{r}</Chip>)}</div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>{outcome.roles.map((r) => <Chip key={r} rgb={g}>{r}</Chip>)}</div>
         </div>
       )}
 
       {outcome.employers && (
         <div style={{ marginBottom: 20 }}>
           <div style={{ ...MONO, marginBottom: 10 }}>Top employers, most frequent first</div>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>{outcome.employers.map((e) => <Chip key={e}>{e}</Chip>)}</div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>{outcome.employers.map((e) => <Chip key={e} rgb={g}>{e}</Chip>)}</div>
         </div>
       )}
 
       {outcome.caveat && (
         <p style={{ fontSize: 12.5, color: "var(--text-3)", margin: "0 0 10px", lineHeight: 1.6 }}>{outcome.caveat}</p>
       )}
-      <a href={outcome.url} target="_blank" rel="noopener noreferrer" style={{ fontSize: 12.5, color: "var(--accent)", textDecoration: "none" }}>
+      <a href={outcome.url} target="_blank" rel="noopener noreferrer" style={{ fontSize: 12.5, color: "var(--green)", textDecoration: "none" }}>
         Source: {outcome.source} ↗
       </a>
     </div>
@@ -142,69 +197,141 @@ function ReportedCard({ outcome, picked }: { outcome: ReportedOutcome; picked: P
 }
 
 /* ─── Field detail ──────────────────────────────── */
-function FieldDetail({ field }: { field: Field }) {
+function RoleCard({ title, what, entry }: { title: string; what: string; entry: Entry }) {
+  const c = ENTRY_RGB[entry];
+  const [hover, setHover] = useState(false);
+  return (
+    <div
+      onMouseEnter={() => setHover(true)}
+      onMouseLeave={() => setHover(false)}
+      style={{
+        ...CARD, padding: "20px 18px 16px", display: "flex", flexDirection: "column", gap: 8,
+        position: "relative", overflow: "hidden", height: "100%", boxSizing: "border-box",
+        borderColor: hover ? rgba(c, 0.45) : "var(--border)",
+        transform: hover ? "translateY(-3px)" : "none",
+        boxShadow: hover ? `0 14px 36px ${rgba(c, 0.14)}` : "none",
+        transition: "transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease",
+      }}
+    >
+      <span aria-hidden style={{ position: "absolute", top: 0, left: 0, right: 0, height: 3, background: `linear-gradient(90deg, rgb(${c}), ${rgba(c, 0.2)})` }} />
+      <div style={{ fontSize: 15.5, fontWeight: 700, color: "var(--text-1)", letterSpacing: "-0.2px" }}>{title}</div>
+      <div style={{ fontSize: 13, color: "var(--text-2)", lineHeight: 1.55, flex: 1 }}>{what}</div>
+      <span style={{ alignSelf: "flex-start", fontSize: 11, fontWeight: 700, padding: "3px 9px", borderRadius: 999, color: `rgb(${c})`, background: rgba(c, 0.12), border: `1px solid ${rgba(c, 0.32)}` }}>
+        {ENTRY_LABEL[entry]}
+      </span>
+    </div>
+  );
+}
+
+function FieldDetail({ field, rgb }: { field: Field; rgb: string }) {
   return (
     <>
-      <SectionTitle kicker="Roles" title="What graduates actually do" note="The jobs graduates of this field hold, and what each one realistically requires beyond the bachelor." />
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 10 }}>
-        {field.roles.map((r) => {
-          const c = ENTRY_COLOR[r.entry];
-          return (
-            <div key={r.title} style={{ ...CARD, padding: "18px 18px 16px", display: "flex", flexDirection: "column", gap: 8 }}>
-              <div style={{ fontSize: 15, fontWeight: 700, color: "var(--text-1)", letterSpacing: "-0.2px" }}>{r.title}</div>
-              <div style={{ fontSize: 13, color: "var(--text-2)", lineHeight: 1.55, flex: 1 }}>{r.what}</div>
-              <span style={{ alignSelf: "flex-start", fontSize: 11, fontWeight: 600, padding: "3px 8px", borderRadius: 5, color: c.fg, background: c.bg, border: `1px solid ${c.border}` }}>
-                {ENTRY_LABEL[r.entry]}
-              </span>
+      <SectionTitle rgb={rgb} kicker="Roles" title="What graduates actually do" note="The jobs graduates of this field hold, and what each one realistically requires beyond the bachelor." />
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(280px, 100%), 1fr))", gap: 12 }}>
+        {field.roles.map((r, i) => (
+          <Reveal key={r.title} delay={Math.min(i, 6) * 0.05}>
+            <RoleCard title={r.title} what={r.what} entry={r.entry} />
+          </Reveal>
+        ))}
+      </div>
+
+      <SectionTitle rgb={rgb} kicker="Employers" title="Who hires them" note="Examples of organisations that recruit graduates of this field across Europe, grouped by sector. They are not a claim about any single university." />
+      <Reveal>
+        <div style={{ ...CARD, overflow: "hidden" }}>
+          {field.employers.map((g, i) => (
+            <div key={g.sector} style={{ padding: "16px 20px", borderBottom: i === field.employers.length - 1 ? "none" : "1px solid var(--border)", display: "flex", flexWrap: "wrap", gap: "10px 20px", alignItems: "baseline" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 9, fontSize: 13.5, fontWeight: 700, color: "var(--text-1)", minWidth: "min(220px, 100%)", flex: "0 0 auto" }}>
+                <span aria-hidden style={{ width: 8, height: 8, borderRadius: "50%", background: `rgb(${rgb})`, boxShadow: `0 0 10px ${rgba(rgb, 0.6)}`, flexShrink: 0 }} />
+                {g.sector}
+              </div>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 6, flex: 1, minWidth: 0 }}>
+                {g.examples.map((e) => <Chip key={e} rgb={rgb}>{e}</Chip>)}
+              </div>
             </div>
-          );
-        })}
-      </div>
+          ))}
+        </div>
+      </Reveal>
 
-      <SectionTitle kicker="Employers" title="Who hires them" note="Examples of organisations that recruit graduates of this field across Europe, grouped by sector. They are not a claim about any single university." />
-      <div style={{ ...CARD, overflow: "hidden" }}>
-        {field.employers.map((g, i) => (
-          <div key={g.sector} style={{ padding: "16px 20px", borderBottom: i === field.employers.length - 1 ? "none" : "1px solid var(--border)", display: "flex", flexWrap: "wrap", gap: "10px 20px", alignItems: "baseline" }}>
-            <div style={{ fontSize: 13.5, fontWeight: 600, color: "var(--text-1)", minWidth: 220, flex: "0 0 auto" }}>{g.sector}</div>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 6, flex: 1, minWidth: 0 }}>
-              {g.examples.map((e) => <Chip key={e}>{e}</Chip>)}
+      <SectionTitle rgb={rgb} kicker="Careers" title="Realistic career paths" note="Typical progressions from first job to senior level. Timing varies with country, employer and performance." />
+      <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+        {field.paths.map((p, pi) => (
+          <Reveal key={p.name} delay={Math.min(pi, 4) * 0.06}>
+            <div style={{ ...CARD, padding: "18px 20px", borderLeft: `3px solid rgb(${rgb})` }}>
+              <div style={{ ...MONO, color: `rgb(${rgb})`, marginBottom: 12 }}>{p.name}</div>
+              <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
+                {p.stages.map((s, i) => {
+                  const last = i === p.stages.length - 1;
+                  // Each step a little stronger than the one before: the path
+                  // literally "levels up" towards the senior role.
+                  const strength = p.stages.length > 1 ? i / (p.stages.length - 1) : 1;
+                  return (
+                    <li key={s} style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                      <span style={{
+                        fontSize: 13, padding: "6px 13px", borderRadius: 999, fontWeight: last ? 700 : 500,
+                        background: last ? `rgb(${rgb})` : rgba(rgb, 0.06 + strength * 0.16),
+                        border: `1px solid ${last ? `rgb(${rgb})` : rgba(rgb, 0.2 + strength * 0.25)}`,
+                        color: last ? "#0a0a0a" : "var(--text-1)",
+                        boxShadow: last ? `0 6px 22px ${rgba(rgb, 0.35)}` : "none",
+                      }}>{last ? `★ ${s}` : s}</span>
+                      {!last && <span aria-hidden style={{ color: `rgb(${rgb})`, fontWeight: 700 }}>→</span>}
+                    </li>
+                  );
+                })}
+              </ol>
             </div>
-          </div>
+          </Reveal>
         ))}
       </div>
 
-      <SectionTitle kicker="Careers" title="Realistic career paths" note="Typical progressions from first job to senior level. Timing varies with country, employer and performance." />
-      <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-        {field.paths.map((p) => (
-          <div key={p.name} style={{ ...CARD, padding: "16px 20px" }}>
-            <div style={{ ...MONO, marginBottom: 12 }}>{p.name}</div>
-            <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
-              {p.stages.map((s, i) => (
-                <li key={s} style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                  <span style={{
-                    fontSize: 13, padding: "6px 12px", borderRadius: 8,
-                    background: i === p.stages.length - 1 ? "var(--accent-dim)" : "var(--surface-2)",
-                    border: `1px solid ${i === p.stages.length - 1 ? "var(--accent-border)" : "var(--border)"}`,
-                    color: i === p.stages.length - 1 ? "var(--accent)" : "var(--text-1)",
-                  }}>{s}</span>
-                  {i < p.stages.length - 1 && <span aria-hidden style={{ color: "var(--text-3)" }}>→</span>}
-                </li>
-              ))}
-            </ol>
-          </div>
-        ))}
-      </div>
-
-      <SectionTitle kicker="Reality check" title="What to know before you choose" />
-      <div style={{ ...CARD, padding: "8px 20px" }}>
-        {field.realityCheck.map((r, i) => (
-          <div key={i} style={{ display: "flex", gap: 12, padding: "12px 0", borderBottom: i === field.realityCheck.length - 1 ? "none" : "1px solid var(--border)" }}>
-            <span style={{ color: "var(--accent)", fontWeight: 700, flexShrink: 0, lineHeight: 1.6 }}>!</span>
-            <span style={{ fontSize: 14, color: "var(--text-2)", lineHeight: 1.6 }}>{r}</span>
-          </div>
-        ))}
-      </div>
+      <SectionTitle rgb="251,191,36" kicker="Reality check" title="What to know before you choose" />
+      <Reveal>
+        <div style={{ ...CARD, padding: "8px 20px", borderColor: rgba("251,191,36", 0.25), background: `linear-gradient(160deg, ${rgba("251,191,36", 0.06)} 0%, var(--surface) 60%)` }}>
+          {field.realityCheck.map((r, i) => (
+            <div key={i} style={{ display: "flex", gap: 12, padding: "13px 0", borderBottom: i === field.realityCheck.length - 1 ? "none" : "1px solid var(--border)" }}>
+              <span aria-hidden style={{
+                width: 22, height: 22, borderRadius: "50%", flexShrink: 0, marginTop: 1,
+                display: "flex", alignItems: "center", justifyContent: "center",
+                background: rgba("251,191,36", 0.15), border: `1px solid ${rgba("251,191,36", 0.4)}`,
+                color: "rgb(251,191,36)", fontWeight: 800, fontSize: 12,
+              }}>!</span>
+              <span style={{ fontSize: 14, color: "var(--text-2)", lineHeight: 1.6 }}>{r}</span>
+            </div>
+          ))}
+        </div>
+      </Reveal>
     </>
+  );
+}
+
+/* ─── Field tile (picker) ───────────────────────── */
+function FieldTile({ f, active, count, onPick }: { f: Field; active: boolean; count: number; onPick: () => void }) {
+  const rgb = rgbFor(f.id);
+  const [hover, setHover] = useState(false);
+  return (
+    <button
+      onClick={onPick}
+      aria-pressed={active}
+      onMouseEnter={() => setHover(true)}
+      onMouseLeave={() => setHover(false)}
+      style={{
+        textAlign: "left", fontFamily: "inherit", cursor: "pointer",
+        padding: "14px 14px 12px", borderRadius: 12, position: "relative", overflow: "hidden",
+        background: active ? `linear-gradient(150deg, ${rgba(rgb, 0.22)} 0%, ${rgba(rgb, 0.06)} 100%)` : hover ? rgba(rgb, 0.06) : "var(--surface)",
+        border: `1px solid ${active ? rgba(rgb, 0.6) : hover ? rgba(rgb, 0.35) : "var(--border)"}`,
+        boxShadow: active ? `0 10px 30px ${rgba(rgb, 0.2)}` : "none",
+        transform: hover && !active ? "translateY(-2px)" : "none",
+        transition: "border-color 0.15s, background 0.15s, transform 0.15s, box-shadow 0.15s",
+      }}
+    >
+      <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
+        <span aria-hidden style={{ width: 9, height: 9, borderRadius: "50%", background: `rgb(${rgb})`, boxShadow: active ? `0 0 12px rgb(${rgb})` : "none", flexShrink: 0 }} />
+        <span style={{ fontSize: 14, fontWeight: 700, color: active ? `rgb(${rgb})` : "var(--text-1)" }}>{f.name}</span>
+      </div>
+      <div style={{ fontSize: 12, color: "var(--text-2)", lineHeight: 1.45 }}>{f.short}</div>
+      <div style={{ fontSize: 11, color: active ? `rgb(${rgb})` : "var(--text-3)", marginTop: 8, fontWeight: active ? 600 : 400 }}>
+        {count} programme{count === 1 ? "" : "s"} on 4UNI
+      </div>
+    </button>
   );
 }
 
@@ -258,6 +385,7 @@ export default function CareersPage() {
 
   // A picked programme decides the field; otherwise the field chip does.
   const field = picked ? fieldForProgramme(picked.uni.id, picked.bachelorId, picked.bachelorName) : fieldById[fieldId];
+  const rgb = rgbFor(field.id);
   const reported = picked ? reportedOutcomeFor(picked.uni.id, picked.bachelorId) : undefined;
   const inField = catalogue.filter((c) => c.field.id === field.id);
 
@@ -297,46 +425,50 @@ export default function CareersPage() {
   return (
     <div style={{ maxWidth: 1100, margin: "0 auto", padding: "0 clamp(16px, 4vw, 32px) 96px" }}>
       {/* ── Header ──────────────────────────────── */}
-      <div style={{ padding: "72px 0 40px", borderBottom: "1px solid var(--border)" }}>
-        <div style={{ ...MONO, color: "var(--accent)", marginBottom: 14 }}>Career outcomes</div>
-        <h1 style={{ fontSize: "clamp(32px, 4vw, 52px)", fontWeight: 800, letterSpacing: "-1px", color: "var(--text-1)", margin: "0 0 12px", lineHeight: 1.05 }}>
-          Where does this degree lead?
-        </h1>
-        <p style={{ fontSize: 16, color: "var(--text-2)", margin: 0, maxWidth: 680, lineHeight: 1.6 }}>
-          Choosing a university is choosing a career. Pick a field or a specific programme to see the roles graduates hold, the employers that hire them and the careers they can realistically build.
-        </p>
+      <div style={{ position: "relative", padding: "72px 0 44px", borderBottom: "1px solid var(--border)" }}>
+        {/* Soft coloured glows behind the headline. Clipped by their own box so
+            they never widen the page on phones. */}
+        <div aria-hidden style={{ position: "absolute", inset: 0, overflow: "hidden", pointerEvents: "none" }}>
+          <div style={{ position: "absolute", top: 10, left: "-6%", width: 340, height: 220, borderRadius: "50%", background: "radial-gradient(circle, rgba(201,163,92,0.20), transparent 70%)", filter: "blur(10px)" }} />
+          <div style={{ position: "absolute", top: 40, left: "38%", width: 320, height: 200, borderRadius: "50%", background: "radial-gradient(circle, rgba(244,114,182,0.14), transparent 70%)", filter: "blur(10px)" }} />
+          <div style={{ position: "absolute", top: 0, right: "-4%", width: 320, height: 220, borderRadius: "50%", background: "radial-gradient(circle, rgba(96,165,250,0.16), transparent 70%)", filter: "blur(10px)" }} />
+        </div>
+        <div style={{ position: "relative" }}>
+          <span style={{
+            display: "inline-block", ...MONO, color: "#0a0a0a", fontWeight: 700,
+            background: HEADLINE_GRADIENT, padding: "5px 11px", borderRadius: 999, marginBottom: 18,
+          }}>
+            Career outcomes
+          </span>
+          <h1 style={{ fontSize: "clamp(34px, 4.6vw, 60px)", fontWeight: 800, letterSpacing: "-1.2px", color: "var(--text-1)", margin: "0 0 14px", lineHeight: 1.04 }}>
+            Where does this degree{" "}
+            <span style={{ background: HEADLINE_GRADIENT, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>
+              take you?
+            </span>
+          </h1>
+          <p style={{ fontSize: 16.5, color: "var(--text-2)", margin: 0, maxWidth: 680, lineHeight: 1.6 }}>
+            Choosing a university is choosing a career. Pick a field or a specific programme to see the roles graduates hold, the employers that hire them and the careers they can realistically build.
+          </p>
+        </div>
       </div>
 
       {/* ── Pickers ─────────────────────────────── */}
       <div style={{ padding: "32px 0 8px" }}>
         <div style={{ ...MONO, marginBottom: 12 }}>Start from a field</div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(150px, 45%), 1fr))", gap: 8 }}>
-          {fields.map((f) => {
-            const active = f.id === field.id;
-            const count = catalogue.filter((c) => c.field.id === f.id).length;
-            return (
-              <button
-                key={f.id}
-                onClick={() => pickField(f.id)}
-                aria-pressed={active}
-                style={{
-                  textAlign: "left", fontFamily: "inherit", cursor: "pointer",
-                  padding: "14px 14px 12px", borderRadius: 10,
-                  background: active ? "var(--accent-dim)" : "var(--surface)",
-                  border: `1px solid ${active ? "var(--accent-border)" : "var(--border)"}`,
-                  transition: "border-color 0.15s, background 0.15s",
-                }}
-              >
-                <div style={{ fontSize: 14, fontWeight: 700, color: active ? "var(--accent)" : "var(--text-1)", marginBottom: 4 }}>{f.name}</div>
-                <div style={{ fontSize: 12, color: "var(--text-2)", lineHeight: 1.45 }}>{f.short}</div>
-                <div style={{ fontSize: 11, color: "var(--text-3)", marginTop: 8 }}>{count} programme{count === 1 ? "" : "s"} on 4UNI</div>
-              </button>
-            );
-          })}
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(160px, 45%), 1fr))", gap: 10 }}>
+          {fields.map((f) => (
+            <FieldTile
+              key={f.id}
+              f={f}
+              active={f.id === field.id}
+              count={catalogue.filter((c) => c.field.id === f.id).length}
+              onPick={() => pickField(f.id)}
+            />
+          ))}
         </div>
 
         <div style={{ ...MONO, margin: "28px 0 12px" }}>Or a specific programme</div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 10 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(260px, 100%), 1fr))", gap: 10 }}>
           <select
             aria-label="University"
             value={uniId}
@@ -364,63 +496,90 @@ export default function CareersPage() {
       </div>
 
       {/* ── Selected field / programme ──────────── */}
-      <div style={{ marginTop: 40, paddingTop: 40, borderTop: "1px solid var(--border)" }}>
-        {picked && (
-          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 10, marginBottom: 10 }}>
-            <span style={{ fontSize: 18 }}>{picked.uni.flag}</span>
-            <span style={{ fontSize: 14, color: "var(--text-2)" }}>{picked.uni.name} · {picked.bachelorName}</span>
-            <Link href={`/universities/${picked.uni.id}/${picked.bachelorId}`} style={{ fontSize: 12.5, color: "var(--accent)", textDecoration: "none" }}>Programme page →</Link>
+      {/* Keyed on the field so the whole block re-animates when it changes. */}
+      <div key={`${field.id}/${picked?.uni.id ?? ""}/${picked?.bachelorId ?? ""}`} style={{ marginTop: 40, paddingTop: 40, borderTop: "1px solid var(--border)" }}>
+        <Reveal>
+          {picked && (
+            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 10, marginBottom: 12 }}>
+              <span style={{ fontSize: 18 }}>{picked.uni.flag}</span>
+              <span style={{ fontSize: 14, color: "var(--text-2)" }}>{picked.uni.name} · {picked.bachelorName}</span>
+              <Link href={`/universities/${picked.uni.id}/${picked.bachelorId}`} style={{ fontSize: 12.5, color: `rgb(${rgb})`, textDecoration: "none", fontWeight: 600 }}>Programme page →</Link>
+            </div>
+          )}
+          <div style={{
+            position: "relative", overflow: "hidden", borderRadius: 18, padding: "26px 26px 24px", marginBottom: 28,
+            border: `1px solid ${rgba(rgb, 0.35)}`,
+            background: `linear-gradient(135deg, ${rgba(rgb, 0.18)} 0%, ${rgba(rgb, 0.04)} 55%, transparent 100%)`,
+          }}>
+            <div style={{ ...MONO, color: `rgb(${rgb})`, marginBottom: 8 }}>Field</div>
+            <h2 style={{ fontSize: "clamp(28px, 3.4vw, 40px)", fontWeight: 800, letterSpacing: "-0.9px", color: "var(--text-1)", margin: "0 0 10px" }}>{field.name}</h2>
+            <p style={{ fontSize: 15.5, color: "var(--text-2)", margin: 0, maxWidth: 760, lineHeight: 1.7 }}>{field.summary}</p>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 18 }}>
+              {[
+                `${field.roles.length} roles`,
+                `${field.employers.length} employer sectors`,
+                `${field.paths.length} career paths`,
+                `${inField.length} programmes on 4UNI`,
+              ].map((s) => (
+                <span key={s} style={{ fontSize: 12, fontWeight: 600, padding: "4px 10px", borderRadius: 999, color: `rgb(${rgb})`, background: rgba(rgb, 0.12), border: `1px solid ${rgba(rgb, 0.3)}` }}>{s}</span>
+              ))}
+            </div>
           </div>
-        )}
-        <h2 style={{ fontSize: "clamp(26px, 3vw, 36px)", fontWeight: 800, letterSpacing: "-0.8px", color: "var(--text-1)", margin: "0 0 12px" }}>{field.name}</h2>
-        <p style={{ fontSize: 15.5, color: "var(--text-2)", margin: "0 0 28px", maxWidth: 760, lineHeight: 1.7 }}>{field.summary}</p>
+        </Reveal>
 
-        {picked && reported && <ReportedCard outcome={reported} picked={picked} />}
+        {picked && reported && <Reveal><ReportedCard outcome={reported} picked={picked} /></Reveal>}
         {picked && !reported && (
-          <div style={{ ...CARD, padding: "16px 20px", fontSize: 13.5, color: "var(--text-2)", lineHeight: 1.6 }}>
+          <div style={{ ...CARD, padding: "16px 20px", fontSize: 13.5, color: "var(--text-2)", lineHeight: 1.6, borderLeft: `3px solid ${rgba(rgb, 0.7)}` }}>
             {picked.uni.name} does not publish graduate outcomes for this programme that we have been able to verify yet. Below is what {field.name.toLowerCase()} graduates go on to do across Europe.
           </div>
         )}
 
-        <FieldDetail field={field} />
+        <FieldDetail field={field} rgb={rgb} />
 
         {/* ── Where to study it ──────────────────── */}
         <SectionTitle
+          rgb={rgb}
           kicker="Where to study it"
           title={`${inField.length} ${field.name} programme${inField.length === 1 ? "" : "s"} on 4UNI`}
           note="Programmes marked with published outcomes have figures reported by the university or by official graduate surveys."
         />
-        <div style={{ ...CARD, overflow: "hidden" }}>
-          {inField
-            .slice()
-            .sort((a, b) => Number(b.reported) - Number(a.reported) || a.uni.country.localeCompare(b.uni.country) || a.uni.name.localeCompare(b.uni.name))
-            .map((c, i, arr) => {
-              const active = picked?.uni.id === c.uni.id && picked?.bachelorId === c.bachelorId;
-              return (
-                <button
-                  key={`${c.uni.id}/${c.bachelorId}`}
-                  onClick={() => pickProgramme(c.uni.id, c.bachelorId)}
-                  style={{
-                    width: "100%", textAlign: "left", fontFamily: "inherit", cursor: "pointer",
-                    display: "flex", alignItems: "center", gap: 12, padding: "12px 20px",
-                    background: active ? "var(--accent-dim)" : "transparent",
-                    border: "none", borderBottom: i === arr.length - 1 ? "none" : "1px solid var(--border)",
-                  }}
-                >
-                  <span style={{ fontSize: 16, flexShrink: 0 }}>{c.uni.flag}</span>
-                  <span style={{ flex: 1, minWidth: 0 }}>
-                    <span style={{ display: "block", fontSize: 14, color: "var(--text-1)", fontWeight: 600 }}>{c.name}</span>
-                    <span style={{ display: "block", fontSize: 12.5, color: "var(--text-3)" }}>{c.uni.name} · {c.uni.city}</span>
-                  </span>
-                  {c.reported && (
-                    <span style={{ flexShrink: 0, fontSize: 10.5, fontWeight: 700, color: "var(--green)", background: "rgba(52,211,153,0.12)", border: "1px solid rgba(52,211,153,0.3)", padding: "3px 8px", borderRadius: 5 }}>
-                      Published outcomes
+        <Reveal>
+          <div style={{ ...CARD, overflow: "hidden" }}>
+            {inField
+              .slice()
+              .sort((a, b) => Number(b.reported) - Number(a.reported) || a.uni.country.localeCompare(b.uni.country) || a.uni.name.localeCompare(b.uni.name))
+              .map((c, i, arr) => {
+                const active = picked?.uni.id === c.uni.id && picked?.bachelorId === c.bachelorId;
+                return (
+                  <button
+                    key={`${c.uni.id}/${c.bachelorId}`}
+                    onClick={() => pickProgramme(c.uni.id, c.bachelorId)}
+                    style={{
+                      width: "100%", textAlign: "left", fontFamily: "inherit", cursor: "pointer",
+                      display: "flex", alignItems: "center", gap: 12, padding: "12px 20px",
+                      background: active ? rgba(rgb, 0.12) : "transparent",
+                      border: "none", borderBottom: i === arr.length - 1 ? "none" : "1px solid var(--border)",
+                      borderLeft: `3px solid ${active ? `rgb(${rgb})` : "transparent"}`,
+                      transition: "background 0.15s",
+                    }}
+                    onMouseEnter={(e) => { if (!active) e.currentTarget.style.background = rgba(rgb, 0.05); }}
+                    onMouseLeave={(e) => { if (!active) e.currentTarget.style.background = "transparent"; }}
+                  >
+                    <span style={{ fontSize: 16, flexShrink: 0 }}>{c.uni.flag}</span>
+                    <span style={{ flex: 1, minWidth: 0 }}>
+                      <span style={{ display: "block", fontSize: 14, color: "var(--text-1)", fontWeight: 600 }}>{c.name}</span>
+                      <span style={{ display: "block", fontSize: 12.5, color: "var(--text-3)" }}>{c.uni.name} · {c.uni.city}</span>
                     </span>
-                  )}
-                </button>
-              );
-            })}
-        </div>
+                    {c.reported && (
+                      <span style={{ flexShrink: 0, fontSize: 10.5, fontWeight: 700, color: "var(--green)", background: "rgba(52,211,153,0.12)", border: "1px solid rgba(52,211,153,0.3)", padding: "3px 9px", borderRadius: 999 }}>
+                        ✓ Published outcomes
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+          </div>
+        </Reveal>
 
         {/* ── Method ─────────────────────────────── */}
         <div style={{ marginTop: 56, padding: "20px 22px", borderRadius: 12, background: "var(--panel)", border: "1px solid var(--border)" }}>
