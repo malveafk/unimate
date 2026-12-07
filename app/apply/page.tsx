@@ -154,10 +154,13 @@ export default function ApplyGuidePicker() {
 
   const uni = useMemo(() => universities.find((u) => u.id === uniId) ?? null, [universities, uniId]);
 
-  // Reset the programme choice whenever the university changes.
-  useEffect(() => {
-    setProgrammeId("");
-  }, [uniId]);
+  // A programme belongs to one university: choosing another university clears
+  // it in the same update, so there is never a render with the new university
+  // and the old programme still selected.
+  function chooseUniversity(id: string) {
+    setUniId(id);
+    if (id !== uniId) setProgrammeId("");
+  }
 
   const canContinue = !!uniId && !!programmeId;
 
@@ -207,7 +210,7 @@ export default function ApplyGuidePicker() {
             <span style={{ fontSize: 11, fontWeight: 700, fontFamily: "var(--font-mono)", color: "var(--text-3)", letterSpacing: "0.1em", textTransform: "uppercase" }}>
               1. Choose your university
             </span>
-            <UniversityPicker universities={universities} value={uniId} onChange={setUniId} />
+            <UniversityPicker universities={universities} value={uniId} onChange={chooseUniversity} />
           </div>
 
           {/* Step 2 — programme */}

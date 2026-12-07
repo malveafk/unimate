@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const VALUES = [
   {
     title: "Built from experience",
@@ -67,8 +69,8 @@ export default function About() {
 
       {/* ── CTA ───────────────────────────────────── */}
       <div style={{ padding: "32px 0 0", display: "flex", gap: 12, flexWrap: "wrap" }}>
-        <a href="/universities" className="btn-primary">Browse universities →</a>
-        <a href="/contact" className="btn-ghost">Get in touch</a>
+        <Link href="/universities" className="btn-primary">Browse universities →</Link>
+        <Link href="/contact" className="btn-ghost">Get in touch</Link>
       </div>
     </div>
   );

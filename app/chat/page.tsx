@@ -80,6 +80,11 @@ export default function Chat() {
     const prefill = q
       || (headline ? `Tell me more about this news: "${headline}". What does it mean for international students?` : "");
     if (!prefill) return;
+    // The question comes from the address bar, which exists only in the
+    // browser: the server renders an empty box, and filling it any earlier
+    // (in the initial state) would make the first client render differ from
+    // the server's HTML. Reading it once after mount is the intended use.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setInput(prefill);
     textareaRef.current?.focus();
   }, []);
@@ -190,6 +195,9 @@ export default function Chat() {
 
   // Keep the sidebar list in sync: load it as soon as we know who the user is.
   useEffect(() => {
+    // loadConversations only sets state after its request has answered, never
+    // while the effect is running; the rule cannot see past the await.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (userId) loadConversations();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userId]);

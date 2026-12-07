@@ -68,7 +68,7 @@ export default function ResetPasswordPage() {
         <>
           <h1 className="text-2xl font-bold text-white mb-4">Password updated</h1>
           <p className="text-sm text-zinc-400 mb-6">
-            Your password has been changed. You're signed in with your new password.
+            Your password has been changed. You&apos;re signed in with your new password.
           </p>
           <button
             onClick={() => router.push("/")}

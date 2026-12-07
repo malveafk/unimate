@@ -72,6 +72,10 @@ export default function ApplyPageLayout({
       if (!raw) return;
       const parsed = JSON.parse(raw) as Sizes;
       if (typeof parsed.left === "number" && typeof parsed.right === "number") {
+        // The saved widths live in localStorage, which the server does not
+        // have: it renders the defaults, and so must the first client render.
+        // Applying the saved ones once after mount is the intended use.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setSizes(parsed);
       }
     } catch { /* ignore malformed JSON */ }
@@ -87,7 +91,11 @@ export default function ApplyPageLayout({
   const dragging     = useRef<DragSide | null>(null);
   const startX       = useRef(0);
   const startSizes   = useRef<Sizes>(DEFAULTS);
-  const [draggingActive, setDraggingActive] = useState(false);
+  // The side being dragged, as state: the handles are drawn from it. The ref
+  // above holds the same value for the pointer handlers, which must read it
+  // without waiting for a render.
+  const [draggingSide, setDraggingSide] = useState<DragSide | null>(null);
+  const draggingActive = draggingSide !== null;
 
   /** Capture pointer on the handle — all subsequent events routed to it */
   const onPointerDown = useCallback(
@@ -97,7 +105,7 @@ export default function ApplyPageLayout({
       dragging.current   = side;
       startX.current     = e.clientX;
       startSizes.current = sizes;
-      setDraggingActive(true);
+      setDraggingSide(side);
     },
     [sizes],
   );
@@ -127,7 +135,7 @@ export default function ApplyPageLayout({
 
   const onPointerUp = useCallback(() => {
     dragging.current = null;
-    setDraggingActive(false);
+    setDraggingSide(null);
   }, []);
 
   // ── Reset to default (double-click on handle) ─────────────────────────────
@@ -224,7 +232,7 @@ export default function ApplyPageLayout({
         {/* ── HANDLE: between left and center ─────────────────────────────── */}
         <Handle
           side="left"
-          active={draggingActive && dragging.current === "left"}
+          active={draggingSide === "left"}
           onPointerDown={onPointerDown("left")}
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
@@ -240,7 +248,7 @@ export default function ApplyPageLayout({
         {/* ── HANDLE: between center and right ─────────────────────────── */}
         <Handle
           side="right"
-          active={draggingActive && dragging.current === "right"}
+          active={draggingSide === "right"}
           onPointerDown={onPointerDown("right")}
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
