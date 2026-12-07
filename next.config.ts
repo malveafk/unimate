@@ -43,8 +43,10 @@ const contentSecurityPolicy = [
   // unpkg: Leaflet, for public/housing-map.html and for the srcDoc iframe in
   // app/components/UniversityMap.tsx, which inherits this policy and runs an
   // inline <script>. 'unsafe-eval' never ships: only React's dev tooling
-  // needs it.
-  `script-src 'self' 'unsafe-inline' https://unpkg.com${isProd ? "" : " 'unsafe-eval'"}`,
+  // needs it. Vercel Web Analytics (app/layout.tsx) loads from this origin in
+  // production; under `next dev` it loads a debug build from
+  // va.vercel-scripts.com instead, which only logs to the console.
+  `script-src 'self' 'unsafe-inline' https://unpkg.com${isProd ? "" : " 'unsafe-eval' https://va.vercel-scripts.com"}`,
   // The app styles with inline style attributes everywhere; unpkg: Leaflet CSS.
   "style-src 'self' 'unsafe-inline' https://unpkg.com",
   // Any https image, on purpose. Listing photos are hot-linked from the

@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import Link from "next/link";
+// Vercel Web Analytics: page views only, no third-party cookies, visitors
+// counted by a hash that Vercel discards after 24 hours. The script and its
+// intake are served from this site's own origin, so the CSP in next.config.ts
+// ('self') already allows them. It does nothing until Web Analytics is turned
+// on for the project in the Vercel dashboard. Described in app/privacy.
+import { Analytics } from "@vercel/analytics/next";
 import Navbar from "./components/Navbar";
 import TopBar from "./components/TopBar";
 import { PageTransitionProvider } from "./components/PageTransition";
@@ -95,6 +101,7 @@ export default function RootLayout({
           </div>
         </footer>
         </PageTransitionProvider>
+        <Analytics />
       </body>
     </html>
   );

@@ -41,7 +41,7 @@ export default function PrivacyPage() {
         Privacy Policy
       </h1>
       <p style={{ fontSize: 13, color: "var(--text-3)", marginBottom: 32 }}>
-        Last updated: 2 December 2026
+        Last updated: 7 December 2026
       </p>
 
       <p style={body}>
@@ -77,6 +77,13 @@ export default function PrivacyPage() {
         signing up, asking for a password reset), used to prevent abuse and to apply the daily AI
         message limit. We do not keep a history of the pages or universities you look at.
         <br />
+        <strong>Anonymous visit statistics.</strong>{" "}To know how many people use 4UNI and which
+        pages they find useful, we count visits with Vercel Web Analytics. For each page view it
+        records the page address, the site you came from, your country and city, and your type of
+        device, operating system and browser. It uses no cookies and does not link these figures
+        to you, your account or your IP address: visits are counted with a code computed from the
+        request, which Vercel deletes after 24 hours. We only ever see totals.
+        <br />
         <strong>Stored on your device only.</strong>{" "}Your quiz answers and some layout preferences
         are saved in your browser&apos;s local storage. They never leave your device.
       </p>
@@ -90,7 +97,8 @@ export default function PrivacyPage() {
       <p style={body}>
         We use your data to provide the service you signed up for (performance of a contract,
         art. 6(1)(b) GDPR), to keep the platform safe and prevent fraud and abuse
-        (our legitimate interest, art. 6(1)(f)), and to meet legal obligations (art. 6(1)(c)). We do
+        (our legitimate interest, art. 6(1)(f)), to count visits anonymously so we can improve the
+        site (also our legitimate interest, art. 6(1)(f)), and to meet legal obligations (art. 6(1)(c)). We do
         not sell your data and we do not use it for advertising.
       </p>
 
@@ -100,7 +108,7 @@ export default function PrivacyPage() {
       </p>
       <ul style={list}>
         <li><strong>Supabase</strong>{" "}— database, sign-in and file storage (accounts, listings and photos).</li>
-        <li><strong>Vercel</strong>{" "}— hosting of the website.</li>
+        <li><strong>Vercel</strong>{" "}— hosting of the website and the anonymous visit statistics.</li>
         <li><strong>Google</strong>{" "}— only if you choose &quot;Continue with Google&quot; to sign in.</li>
         <li><strong>Anthropic</strong>{" "}— generates the AI assistant&apos;s replies.</li>
         <li><strong>Esri, OpenStreetMap and unpkg</strong>{" "}— the maps on 4UNI load map images and the map library from these providers, which means your browser shares your IP address with them.</li>
