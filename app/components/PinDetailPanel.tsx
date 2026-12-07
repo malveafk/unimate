@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { type ApartmentPin } from "../data/housing-cities";
 import { PARTNER_THEMES, partnerTheme, partnerTint, partnerStripe } from "../data/housing-partners";
 import { reportListing, type ReportReason } from "@/utils/moderation";
+import { partnerLinkHandlers } from "@/utils/partnerClicks";
 import ReportDialog from "./ReportDialog";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
@@ -99,6 +100,11 @@ function ApartmentDetail({ data }: { data: ApartmentPin }) {
   const partnerBadge = partnerTheme(data.source)?.badge;
   // wa.me wants the number with country code and digits only (no "+").
   const whatsappDigits = data.whatsapp?.replace(/\D/g, "");
+  // Clicks are counted only on partner listings (utils/partnerClicks): a
+  // student's own post sends nobody to a partner.
+  const partnerKey = partnerTheme(data.source) ? data.source : undefined;
+  const countClick = (placement: "listing" | "whatsapp") =>
+    partnerKey ? partnerLinkHandlers({ partner: partnerKey, placement, city: data.city, listingId: data.id }) : {};
 
   // Photo gallery — partner listings ship several photos, a user post one.
   // Photos that fail to load are dropped so the gallery never shows a hole.
@@ -255,6 +261,7 @@ function ApartmentDetail({ data }: { data: ApartmentPin }) {
             href={data.link}
             target="_blank"
             rel="noopener noreferrer"
+            {...countClick("listing")}
             style={{
               display: "flex", alignItems: "center", justifyContent: "space-between",
               padding: "16px 18px", borderRadius: 14, textDecoration: "none",
@@ -308,6 +315,7 @@ function ApartmentDetail({ data }: { data: ApartmentPin }) {
             href={`https://wa.me/${whatsappDigits}`}
             target="_blank"
             rel="noopener noreferrer"
+            {...countClick("whatsapp")}
             style={{
               display: "flex", alignItems: "center", justifyContent: "center", gap: 8,
               padding: "13px 18px", borderRadius: 14, textDecoration: "none",

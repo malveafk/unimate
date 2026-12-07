@@ -8,6 +8,7 @@ import { type ApartmentPin } from "../data/housing-cities";
 import PinDetailPanel, { type ActivePin } from "../components/PinDetailPanel";
 import { fetchApartmentPins, fetchApartmentDetails } from "@/utils/housing";
 import { PARTNER_THEMES, partnerTheme, partnerTint, partnerStripe, type PartnerTheme } from "../data/housing-partners";
+import { partnerLinkHandlers } from "@/utils/partnerClicks";
 
 const HousingMap = dynamic(() => import("../components/HousingMap"), { ssr: false });
 
@@ -166,6 +167,7 @@ function ListingsStatus({ failed, onRetry }: { failed: boolean; onRetry: () => v
 // ── Housing partners ───────────────────────────────
 // Add a new partner by adding an entry here — nothing else to change.
 type Partner = {
+  key: string;         // the partner's key in data/housing-partners, for click counting
   name: string;
   initials: string;
   theme: PartnerTheme; // the partner's two colours, same as on its listings
@@ -177,6 +179,7 @@ type Partner = {
 
 const PARTNERS: Partner[] = [
   {
+    key: "clubhouse",
     name: "ClubHouse",
     initials: "CH",
     theme: PARTNER_THEMES.clubhouse,
@@ -186,12 +189,25 @@ const PARTNERS: Partner[] = [
     offer: "flats",
   },
   {
+    key: "helphousing",
     name: "helpHousing",
     initials: "hH",
     theme: PARTNER_THEMES.helphousing,
     description: "Furnished rooms in shared flats for students and young professionals, managed directly by helpHousing. Pick a room and book it with them.",
     cities: ["Madrid", "Barcelona", "Valencia", "Milan", "Florence"],
     url: "https://www.helphousing.com",
+    offer: "rooms",
+  },
+  {
+    key: "placetostay",
+    name: "Place to Stay",
+    initials: "PS",
+    theme: PARTNER_THEMES.placetostay,
+    // What the 235 imported listings are (December 2026): all furnished, in
+    // Lisbon, mostly rooms, some studios and whole flats.
+    description: "Furnished rooms, studios and flats all over Lisbon. Pick the one you like and book it with them.",
+    cities: ["Lisbon"],
+    url: "https://placetostay.pt",
     offer: "rooms",
   },
 ];
@@ -263,6 +279,11 @@ function PartnersSection({ cityFilter }: { cityFilter: string }) {
                 href={p.url}
                 target="_blank"
                 rel="noopener noreferrer"
+                {...partnerLinkHandlers({
+                  partner: p.key,
+                  placement: "banner",
+                  city: cityFilter !== "All cities" ? cityFilter : undefined,
+                })}
                 style={{
                   marginTop: "auto", padding: "11px 16px", borderRadius: 10, textDecoration: "none",
                   background: `rgb(${p.color})`, color: p.theme.onPrimary,

@@ -36,6 +36,9 @@ const PRIVATE_TABLES = [
   "messages",
   "housing_reports",
   "user_activity",
+  // Holds no personal data, but the counts are shown to partners: nobody may
+  // read or edit them from the browser.
+  "partner_clicks",
 ];
 
 for (const table of PRIVATE_TABLES) {
@@ -72,6 +75,7 @@ for (const [label, filter] of [
 // before it evaluates any argument, so:
 //   42501 (permission denied)  the anon key may not call it          -> PASS
 //   22P02 (invalid integer)    it got as far as the arguments: it may -> FAIL
+//   22007 (invalid datetime)   the same, for a timestamp argument      -> FAIL
 // In neither case does the function body run, so nothing is written.
 //
 // refund_message_quota only takes text, so that trick is not available. It is
@@ -83,6 +87,9 @@ for (const [name, args, style] of [
   ["consume_rate_limit", { p_key: "audit-probe-no-write", p_max: "not-a-number", p_window_seconds: "not-a-number" }, "bad-number"],
   ["purge_technical_data", { p_log_days: "not-a-number", p_quota_days: "not-a-number" }, "bad-number"],
   ["refund_message_quota", { p_identifier: "audit-probe-matches-no-row" }, "no-op"],
+  // Takes a timestamp: "not-a-timestamp" fails with 22007 once past the
+  // privilege check, the same role 22P02 plays for the numbers above.
+  ["partner_click_counts", { p_since: "not-a-timestamp" }, "bad-timestamp"],
 ]) {
   const response = await call(env, ANON, `/rest/v1/rpc/${name}`, {
     method: "POST",
@@ -92,7 +99,7 @@ for (const [name, args, style] of [
   const code = response.body?.code;
   if (code === "42501") record("PASS", `function ${name}`, "the anon key is refused (permission denied)");
   else if (code === "PGRST202" || response.status === 404) record("INFO", `function ${name}`, "does not exist on the live database");
-  else if (code === "22P02" || (style === "no-op" && response.status >= 200 && response.status < 300)) record("FAIL", `function ${name}`, "callable with the anon key");
+  else if (code === "22P02" || code === "22007" || (style === "no-op" && response.status >= 200 && response.status < 300)) record("FAIL", `function ${name}`, "callable with the anon key");
   else record("WARN", `function ${name}`, `unexpected answer (HTTP ${response.status}, code ${code ?? "none"}): check by hand`);
 }
 

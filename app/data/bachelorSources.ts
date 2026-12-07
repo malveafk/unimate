@@ -286,7 +286,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://synapses.polytechnique.fr/catalogue/2026-2027/parcours/76/BS-S1-bachelor-of-sciences-semestre-1", label: "BX-S1 - Bachelor of Sciences - Semestre 1 | Catalogue 2026-2027 | SynapseS" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "7 December 2026",
   },
   "edinburgh/computer-science": {
     sources: [
@@ -304,7 +304,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.ens-lyon.fr/sites/default/files/2024-12/Fiche-parcours-CPES-Parc-ENS-2025.pdf", label: "ens-lyon.fr (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "7 December 2026",
   },
   "epfl/computer-science": {
     sources: [
@@ -457,19 +457,19 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.ie.edu/university/studies/academic-programs/bachelor-business-administration/the-program/", label: "Study Plan - Bachelor in Business Administration | IE University" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "7 December 2026",
   },
   "ie-university/computer-science-ai": {
     sources: [
       { url: "https://www.ie.edu/university/studies/academic-programs/bachelor-computer-science-artificial-intelligence/the-program/", label: "Study Plan - Bachelor in Computer Science & AI | IE University" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "7 December 2026",
   },
   "ie-university/international-relations": {
     sources: [
       { url: "https://www.ie.edu/university/studies/academic-programs/bachelor-international-relations/the-program/", label: "Study Plan - Bachelor in International Relations | IE University" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "7 December 2026",
   },
   "imperial/computing": {
     sources: [
@@ -764,7 +764,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.universite-paris-saclay.fr/formation/licence/informatique/l1-portail-mathematiques-informatique-mi", label: "L1 Portail Mathématiques, Informatique (MI) | Université Paris-Saclay (programme)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "7 December 2026",
   },
   "polimi/computer-science-engineering": {
     sources: [
@@ -796,7 +796,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.upf.edu/en/web/grau-obert/estudis-globals", label: "Global Studies - Open Bachelor's Degree Programme (UPF), first-year subjects" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "7 December 2026",
   },
   "porto/economics": {
     sources: [
@@ -814,7 +814,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://static.psl.eu/sites/default/files/plaquette_bsai_psl_2025.pdf", label: "static.psl.eu (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "7 December 2026",
   },
   "queen-mary/computer-science": {
     sources: [
@@ -883,7 +883,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.sciencespo.fr/en/news/what-do-undergraduates-study-at-sciences-po/", label: "What Do Undergraduates Study at Sciences Po? | Sciences Po Go to content" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "7 December 2026",
   },
   "semmelweis/general-medicine": {
     sources: [
@@ -908,13 +908,13 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://formations-lettres.sorbonne-universite.fr/plugins/odf-web/www/_content/program-llett1l-603-2/main/LICENCE%20Lettres%20_%20Lettres%20Modernes.pdf", label: "formations-lettres.sorbonne-universite.fr (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "7 December 2026",
   },
   "sorbonne/medicine": {
     sources: [
       { url: "https://actesreglementaires.sorbonne-universite.fr/_resources/CAC/ComFVU/DEL/Sorbonne-Universite-CFVU-Delib-20250925.pdf?download=true", label: "Sorbonne Université, MCC PASS et LAS de la Faculté de Santé 2025-2026 (CFVU, 25 September 2025)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "7 December 2026",
   },
   "southampton/computer-science": {
     sources: [
@@ -1093,20 +1093,21 @@ export const bachelorSources: Record<string, BachelorSource> = {
   "uab/business-administration-and-management": {
     sources: [
       { url: "https://www.uab.cat/web/estudiar/ehea-degrees/study-plan/study-guides/business-administration-english-1345467897127.html?param1=1299656909532", label: "Study guides: Bachelor's Degree in Business Administration - English - UAB Barcelona" },
+      { url: "https://www.uab.cat/web/estudiar/ehea-degrees/study-plan/study-plan-and-timetables/business-administration-english-1345467897115.html?param1=1299656909532", label: "Study plan and timetables: Bachelor's Degree in Business Administration - English - UAB Barcelona" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "7 December 2026",
   },
   "uam/economics-bilingual": {
     sources: [
       { url: "https://www.uam.es/uam/media/doc/1607020282293/g-eco-bilin-26-27-final.pdf", label: "uam.es (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "7 December 2026",
   },
   "uc3m/international-studies": {
     sources: [
       { url: "https://uc3m.es/bachelor-degree/international-studies", label: "Bachelor in International Studies | UC3M" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "7 December 2026",
   },
   "ucc/commerce": {
     sources: [

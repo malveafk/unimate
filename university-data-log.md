@@ -1,5 +1,32 @@
 # University data log
 
+## 2026-12-07 — Controllo giornaliero (curricula 15, costi 10 atenei + UPF)
+
+### Piani di studio (15 controllati)
+- **Confermati in automatico (6)**: uam/economics-bilingual, sorbonne/lettres-modernes, sorbonne/medicine, ecole-polytechnique/bachelor-of-science, psl/international-bachelor-ai, ens-lyon/cpes-science-society-sciences.
+- **Confermati a mano (8)**, data portata al 7/12 (erano fermi al 26/11, giorno in cui sono state collegate le fonti):
+  - ie-university/business-administration: la pagina "The program" carica la tabella via JavaScript; letta nel browser: 36 righe, nomi e crediti coincidono. I nostri "Specialization Electives" 36 ECTS sono le due righe della fonte (30 + 6).
+  - ie-university/international-relations: tutte le voci presenti con anno e crediti; "Research Methods for Final Project" (3 ECTS, anno 4) c'è ma senza PDF; "IR Skills I and II" (6) unisce le due righe da 3. La pagina scrive "Languages NI/NIII/NIV/NV" (refuso dell'università): noi "Languages I", ecc.
+  - ie-university/computer-science-ai: 38 voci su 38 con lo stesso nome e anno. Unica differenza: la pagina dà a "Reinforcement Learning" 21 ECTS, noi 6. Con 21 il 2° semestre del 3° anno farebbe 45 ECTS e il totale non tornerebbe ai 240 dichiarati sulla stessa pagina: lo tratto come refuso dell'università e non cambio il dato. Da ricontrollare quando IE aggiorna la pagina.
+  - pompeu-fabra/global-studies: la pagina risponde 403 da riga di comando; nel browser tutte e 10 le materie del primo anno ci sono.
+  - uc3m/international-studies: 33 voci su 33; corretto il nome di una: la UC3M scrive "Security, peace and conflicts resolution", noi avevamo "Security, Peace and Conflict Resolution" → ora "Security, Peace and Conflicts Resolution" (stesse maiuscole del resto del piano).
+  - uab/business-administration-and-management: la voce "Electives (optional 18 ECTS work placement)" 48 ECTS è confermata dalla pagina "Study plan and timetables" (tabella crediti: 4° anno 48 optional + 12 TFG; "Internship (18 credits)" tra le optional). Aggiunta come seconda fonte.
+  - sciences-po/social-sciences: l'intervista alla Dean (9/10/2025) descrive le cinque discipline del primo anno, i due major dal 2026-27 con gli stessi gruppi, il Civic Learning Programme con due tirocini e il Capstone Project, il terzo anno all'estero: le 4 voci "mancanti" sono nostre etichette di struttura.
+  - paris-saclay/mathematics-computer-science: l'elenco dei corsi si carica a parte (program-courses-ajax); letto nel browser: 9 UE su 9 con gli stessi ECTS (5.5, 6, 6, 5, 6, 6, 5.5, 5.5, 4).
+- **leipzig/psychology**: ancora senza fonte. Sito ancora in emergenza (avviso IT-Krisenstab del 4/12; termine prorogato all'8/12); la pagina del corso dà 404.
+
+### Tasse e costo della vita
+Lo script ha ripescato ancora gli stessi 10 atenei tedeschi (humboldt-berlin, goettingen, cologne, rwth-aachen, kit-karlsruhe, muenster, leipzig, mainz, wuerzburg, bochum): le correzioni sono nelle pull request #3 e #5, non ancora approvate, quindi non rifatte. Lo script non ha un'opzione per saltarli: finché #3 e #5 restano aperte ogni giorno ripescherà questi. Lavorato a mano sui successivi senza fonte:
+- **pompeu-fabra tuition** (modifica grande, in pull request): la pagina ufficiale "Tuition fees" della UPF dà per il primo anno 2026-2027 €1,202.32 (UE; Global Studies e Open Bachelor's Degree), con la nota "(*) Includes the charges for handling the registration and transcription, publications and academic forms and student insurance". La nostra cifra principale €1,061 (+ ~€141) non compare su nessuna pagina 2026-27 (la pagina del corso che la scomponeva ora rimanda all'elenco dei corsi). Proposta: "€1,202/year, 2026-27 (EU, including registration fees and student insurance)".
+- **barcelona tuition**: la UB conferma che i prezzi 2026-27 li fissa il Decret 96/2026 del 16 giugno, ma nessuna pagina UB leggibile riporta la cifra annua né lo sconto "up to 80%": lasciata senza fonte, da controllare.
+- pompeu-fabra livingCost, complutense, ie-university, uc3m: non fatti oggi.
+
+### Scadenze
+Nessuna scadenza in universityMeta.ts è passata senza essere già scritta come tale (Utrecht UCU early round 1/12 e la finestra 1/12-31/3 sono già formulate al passato/come periodo). Le voci "Expected" non riverificate oggi.
+
+### Controlli
+`check-universities.ts`: 5 segnalazioni, le stesse dei giorni precedenti. `tsc --noEmit`: un solo errore, app/layout.tsx non trova `@vercel/analytics/next`: il pacchetto è in package.json (commit 788e78b) ma non è installato nella node_modules condivisa della cartella principale. Non dipende dai dati; non ho lanciato npm install per non toccare la cartella delle altre sessioni.
+
 ## 2026-12-06 — Controllo giornaliero (curricula 15, costi 10 atenei)
 
 ### Piani di studio (15 controllati)

@@ -84,6 +84,11 @@ export default function PrivacyPage() {
         to you, your account or your IP address: visits are counted with a code computed from the
         request, which Vercel deletes after 24 hours. We only ever see totals.
         <br />
+        <strong>Clicks to our housing partners.</strong>{" "}When you open a partner&apos;s website
+        or WhatsApp from 4UNI, we count the click so we can tell the partner how many students we
+        send them. We record only the partner, the listing, the city and the time: nothing about
+        you, your account or your IP address.
+        <br />
         <strong>Stored on your device only.</strong>{" "}Your quiz answers and some layout preferences
         are saved in your browser&apos;s local storage. They never leave your device.
       </p>
