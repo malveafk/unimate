@@ -150,7 +150,12 @@ export default async function UniversityDetail({ params }: { params: Promise<{ i
         <div
           style={{
             position: "relative", overflow: "hidden", borderRadius: 22,
-            height: "clamp(200px, 30vw, 300px)",
+            // The ranking, the name and the photo credit are stacked one under
+            // the other, so on a phone they push each other down and the box
+            // grows. Before, each was pinned to its own corner of a box of
+            // fixed height, and on a narrow screen they landed on top of each other.
+            minHeight: "clamp(200px, 30vw, 300px)",
+            display: "flex", flexDirection: "column",
             border: "1px solid var(--border)",
             background: "linear-gradient(135deg, rgba(201,163,92,0.35), rgba(244,114,182,0.22) 50%, rgba(96,165,250,0.3))",
           }}
@@ -167,12 +172,13 @@ export default async function UniversityDetail({ params }: { params: Promise<{ i
           <div aria-hidden style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.25) 45%, rgba(0,0,0,0.85) 100%)" }} />
 
           {uni.ranking && (
-            <div style={{ position: "absolute", top: 14, right: 14, maxWidth: "60%", padding: "5px 11px", borderRadius: 999, background: "rgba(10,10,10,0.6)", backdropFilter: "blur(8px)", border: "1px solid rgba(255,255,255,0.18)", fontSize: 11.5, fontFamily: "var(--font-mono)", color: "#f5f5f5" }}>
+            <div style={{ position: "relative", alignSelf: "flex-end", margin: "14px 14px 0", maxWidth: "max(60%, 300px)", padding: "5px 11px", borderRadius: 14, background: "rgba(10,10,10,0.6)", backdropFilter: "blur(8px)", border: "1px solid rgba(255,255,255,0.18)", fontSize: 11.5, fontFamily: "var(--font-mono)", color: "#f5f5f5" }}>
               🏆 {uni.ranking}
             </div>
           )}
 
-          <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, padding: "clamp(16px, 3vw, 28px)" }}>
+          {/* The photo credit sits under this block, where its bottom padding used to be. */}
+          <div style={{ position: "relative", marginTop: "auto", padding: "clamp(16px, 3vw, 28px)", paddingBottom: banner ? 0 : undefined }}>
             <div style={{ fontSize: 34, lineHeight: 1, marginBottom: 8 }}>{uni.flag}</div>
             <h1 style={{ fontSize: "clamp(30px, 5vw, 52px)", fontWeight: 800, letterSpacing: "-1px", color: "#fff", margin: 0, lineHeight: 1.05, textShadow: "0 2px 18px rgba(0,0,0,0.5)" }}>
               {uni.name}
@@ -187,7 +193,7 @@ export default async function UniversityDetail({ params }: { params: Promise<{ i
               href={banner.credit}
               target="_blank"
               rel="noopener noreferrer"
-              style={{ position: "absolute", right: 12, bottom: 8, fontSize: 10, color: "rgba(255,255,255,0.6)", textDecoration: "none" }}
+              style={{ position: "relative", alignSelf: "flex-end", margin: "8px 12px", fontSize: 10, lineHeight: "12px", textAlign: "right", color: "rgba(255,255,255,0.6)", textDecoration: "none" }}
             >
               {banner.caption ? `${banner.caption} · ` : ""}Photo: Wikimedia Commons
             </a>
