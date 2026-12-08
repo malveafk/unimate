@@ -55,6 +55,9 @@ export const costSources: Record<string, UniversityCostSources> = {
     tuition: [{ url: "https://studsek.uni-koeln.de/studium/rueckmeldung__semesterbeitrag/uebersicht_semesterbeitraege_seit_dem_sommersemester_2015/index_ger.html", label: "Übersicht Semesterbeiträge - Universität zu Köln (Wintersemester 2026/27)", checkedOn: "1 December 2026" }],
     livingCost: [{ url: "https://uni-koeln.de/en/studying-teaching/international/study-in-cologne/costs-financing", label: "Costs & Financing - University of Cologne", checkedOn: "1 December 2026" }],
   },
+  complutense: {
+    tuition: [{ url: "https://www.ucm.es/informacion/precios-de-grado", label: "Precios de Grado, curso 2026/2027 - Universidad Complutense de Madrid", checkedOn: "8 December 2026", figures: ["16,92", "20,68"], note: "Price per credit in first enrolment: €16.92 to €20.68 depending on the programme's level; ours is 60 credits a year (€1,015.20 to €1,240.80), before secretariat fees." }],
+  },
   durham: {
     tuition: [{ url: "https://www.durham.ac.uk/business/courses/economics-l100/", label: "Economics L100 - Durham University", checkedOn: "26 November 2026" }],
   },
@@ -118,6 +121,9 @@ export const costSources: Record<string, UniversityCostSources> = {
     tuition: [{ url: "https://www.lmu.de/de/workspace-fuer-studierende/1x1-des-studiums/rueckmeldung/index.html", label: "Rückmeldung zum Wintersemester 2026/27 - LMU München", checkedOn: "26 November 2026" }],
     livingCost: [{ url: "https://www.lmu.de/en/workspace-for-students/international-student-guide/living-costs/", label: "Living costs - LMU Munich", checkedOn: "26 November 2026" }],
   },
+  lyon: {
+    tuition: [{ url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F2865", label: "Frais d'inscription à l'université publique, année 2026-2027 | Service Public", checkedOn: "8 December 2026", note: "National licence fee and student life contribution (CVEC), the same at every French public university." }],
+  },
   maastricht: {
     tuition: [{ url: "https://www.maastrichtuniversity.nl/study/admission-enrolment/tuition-fees", label: "Tuition fees - Maastricht University (EU/EEA statutory fee 2027/28)", checkedOn: "26 November 2026" }],
     livingCost: [{ url: "https://www.maastrichtuniversity.nl/study/student-life/cost-studying-financial-assistance", label: "Cost of studying & financial assistance - Maastricht University (Nibud 2024 table)", checkedOn: "26 November 2026", figures: ["561", "272", "53", "67", "238", "60", "156", "55"], note: "Sum of the monthly items in the Nibud 2024 national student survey table shown by the university (a Netherlands average, not Maastricht-specific)." }],
@@ -163,6 +169,9 @@ export const costSources: Record<string, UniversityCostSources> = {
   semmelweis: {
     tuition: [{ url: "https://semmelweis.hu/admission/2025/04/16/fees-and-costs-of-the-application-and-enrollment-procedure-5/", label: "semmelweis.hu", checkedOn: "26 November 2026" }],
   },
+  sorbonne: {
+    tuition: [{ url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F2865", label: "Frais d'inscription à l'université publique, année 2026-2027 | Service Public", checkedOn: "8 December 2026", figures: ["178", "105"], note: "National licence fee (€178) plus the student life contribution, CVEC (€105), the same at every French public university." }],
+  },
   "st-andrews": {
     tuition: [{ url: "https://www.st-andrews.ac.uk/subjects/economics/economics-ma/", label: "Economics MA - Subjects - University of St Andrews", checkedOn: "26 November 2026" }],
   },
@@ -189,6 +198,15 @@ export const costSources: Record<string, UniversityCostSources> = {
       { url: "https://uni-tuebingen.de/studium/studienorganisation/beitraege-und-gebuehren/semesterbeitraege/", label: "Semesterbeiträge - Universität Tübingen (Wintersemester 2026/2027)", checkedOn: "26 November 2026" },
       { url: "https://uni-tuebingen.de/studium/studienorganisation/beitraege-und-gebuehren/studiengebuehren/studiengebuehren-fuer-internationale-studierende/", label: "Studiengebühren für Internationale Studierende - Universität Tübingen", checkedOn: "26 November 2026" },
     ],
+  },
+  uab: {
+    tuition: [{ url: "https://www.uab.cat/web/estudiar/grau/matricula/preus-dels-estudis-1345662202708.html", label: "Preus dels estudis - Universitat Autònoma de Barcelona (graus, curs 2026-2027)", checkedOn: "8 December 2026", figures: ["17,69"], note: "€17.69 per credit; ours is 60 credits a year (€1,061.40), before other charges such as academic record management." }],
+  },
+  uam: {
+    tuition: [{ url: "https://www.uam.es/uam/media/doc/1606853272016/precios-por-credito-en-grados.pdf", label: "Precios por crédito para estudios de grado - UAM (PDF, April 2026)", checkedOn: "8 December 2026", figures: ["16,92", "20,68"], note: "Price per credit in first enrolment: €16.92 to €20.68 depending on the programme's level; ours is 60 credits a year (€1,015.20 to €1,240.80)." }],
+  },
+  uc3m: {
+    tuition: [{ url: "https://www.uc3m.es/grado/admision/solicitud/matricula/precios-matricula", label: "Precios de matrícula en titulaciones de Grado del curso 2026/27 - UC3M", checkedOn: "8 December 2026", figures: ["1.015,20", "1.240,80"], note: "Total for a 60-credit year in first enrolment, rounded; administrative fees are added on top." }],
   },
   vub: {
     tuition: [{ url: "https://www.vub.be/sites/default/files/2026-05/2025_Studiegeld_tarieven_EER_2627_ENG.pdf", label: "vub.be (PDF)", checkedOn: "26 November 2026" }],
