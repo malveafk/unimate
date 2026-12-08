@@ -3,6 +3,41 @@
 Registro delle esecuzioni della skill `news-curator` su `app/data/news.ts`.
 Voce più recente in cima.
 
+## 2026-12-08
+
+Pulizia generale su richiesta: prima una ricerca ampia sulle novità di novembre-dicembre 2026 per studenti europei, poi la scelta delle notizie più importanti, poi la verifica di ogni articolo esistente. 15 → 19 articoli. Fonti primarie lette per ogni dato nuovo; dove la fonte ufficiale era illeggibile o il dato non reggeva, il dato è stato tolto.
+
+### Aggiunte
+- **id 16** — Parcoursup 2027 (France, Admissions): piattaforma aperta dal 17/12/2026, iscrizioni dal 18/01/2027, voti entro 11/03, conferma entro 01/04, proposte da inizio giugno. Fonte: service-public.gouv.fr/particuliers/actualites/A17923 (parcoursup.gouv.fr blocca i fetch automatici).
+- **id 17** — Erasmus+ 2027 (Europe, Updates): bando pubblicato il 18/11/2026, ultimo del ciclo 2021-2027; Regno Unito di nuovo dentro dal 01/01/2027, Svizzera attesa, termini negli accordi di associazione ancora da firmare. Fonti: oph.fi (linee guida KA131 2027), service-public A18800. Il budget "€5,3 mld" girava solo su fonti secondarie: **non inserito**.
+- **id 18** — TU Munich, tasse non-UE (Germany, Tuition): oggi €2.000 o €3.000/semestre, da WS 2027/28 €2.300 o €3.400 per i nuovi; chi è già iscritto mantiene la tariffa; UE/SEE esenti. Fonte: tum.de/en/studies/fees/tuition. FAU (tasse non-UE da SS 2027) **non inserita**: pagine dietro bot-check, non verificabile.
+- **id 19** — Francia, tasse differenziate non-UE (France, Tuition): €2.902 licence / €3.950 master nel 2026-27 (contro €178/€255); decreto 2026-385 del 19/05/2026 limita le esenzioni al 30% (2026-27), 25% (2027-28), 20% a regime. Fonte: service-public A18927.
+
+### Aggiornate (`updated` = 8 December 2026)
+- **id 14** (NL, bachelor in inglese a numero chiuso) → dati concreti 2027-28: UvA Business Administration 500 posti, cap anche su Political Science e Psychology; UT Psychology 250 posti; scadenza Studielink 15/01/2027; massimo due corsi a numero chiuso per anno. Fonti: uva.nl (BA), utwente.nl (Psychology).
+- **id 15** (BAföG) → **tolta la cifra "supplemento assicurazioni €137 → €160"**, che non risulta dalla fonte ufficiale. Stato reale: 1ª lettura 15/10, audizione 11/11/2026, voto finale non ancora in calendario; alloggio €380 → €440 dal semestre estivo 2027, base €503 da WS 2027/28. Fonte: bundestag.de (kw46).
+- **id 5** (UvA alloggi) → la finestra "lotteria ott-nov 2026" era passata. Ora: round per settembre 2027 atteso fine maggio-inizio giugno 2027, date esatte in primavera; ~50-60% dei candidati riceve una stanza. Fonte: student.uva.nl (aggiornata 04/12/2026).
+- **id 7** (Sciences Po) → tolta la scadenza del 4/11/2026 ormai passata.
+- **id 10** (Copenhagen) → il portale extra-UE "apre il 15/11" è diventato "aperto il 15/11".
+- **id 2** (BAföG) → titolo corretto: "rises to €992" era un aumento del 2024, ora "pays up to €992".
+
+### Verificate e lasciate invariate
+- id 11, 13, 1, 4, 6, 8, 9, 3, 12: nessuna novità che li renda falsi.
+
+### Considerate e non pubblicate
+- **Tasse UK-UE**: vertice del 20/11 senza accordo, solo l'impegno a lavorarci. Irrisolto.
+- **Legge olandese WIB** (bachelor in inglese): stato al Senato non verificabile.
+- **Italia, semestre filtro di Medicina**: corso in italiano, rilevanza bassa per un pubblico internazionale.
+- **Borse spagnole 2026-27**: legate alla residenza in Spagna.
+
+### Nuovi tag o paesi introdotti
+- Aggiunto country **"Europe"** (label "Europe-wide", bandiera UE) a `newsCountries`, per le notizie a livello UE (id 17).
+
+### Note tecniche
+- `npx tsc --noEmit` → 0 errori (worktree pulita, senza la cache `.next` stantia della cartella principale).
+- Lavoro in worktree `news/cleanup-2026-12` da origin/main; nessun `id` esistente cambiato; nuovi id 16-19.
+- Ordine: 16 · 14 · 17 · 18 · 19 · 11 · 15 · 5 · 7 · 13 · 1 · 4 · 6 · 10 · 2 · 8 · 9 · 3 · 12.
+
 ## 2026-11-25
 
 Giro periodico (trigger "aggiorna news"), **solo 13 giorni** dopo il round del 12/11. Niente 4+5 meccanico: verificata la staleness con `updated ?? date` — freschi gli 8 articoli del 12/11, stantii solo i 7 fermi al 18/08. Verificati quelli: quasi tutti **ancora validi** (congelamenti tasse, scadenze 2027 future, bachelor evergreen) → non toccati. **Una sola modifica reale.**
