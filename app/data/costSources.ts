@@ -204,9 +204,11 @@ export const costSources: Record<string, UniversityCostSources> = {
   },
   uam: {
     tuition: [{ url: "https://www.uam.es/uam/media/doc/1606853272016/precios-por-credito-en-grados.pdf", label: "Precios por crédito para estudios de grado - UAM (PDF, April 2026)", checkedOn: "8 December 2026", figures: ["16,92", "20,68"], note: "Price per credit in first enrolment: €16.92 to €20.68 depending on the programme's level; ours is 60 credits a year (€1,015.20 to €1,240.80)." }],
+    livingCost: [{ url: "https://www.uam.es/uam/en/internacional/estudiantes/alojamiento", label: "Alojamiento - Universidad Autónoma de Madrid (gasto mensual de un estudiante)", checkedOn: "8 December 2026", note: "The UAM estimate: €800–€1,200 a month on a tight budget, €1,200–€1,600 or more depending on housing and lifestyle." }],
   },
   uc3m: {
     tuition: [{ url: "https://www.uc3m.es/grado/admision/solicitud/matricula/precios-matricula", label: "Precios de matrícula en titulaciones de Grado del curso 2026/27 - UC3M", checkedOn: "8 December 2026", figures: ["1.015,20", "1.240,80"], note: "Total for a 60-credit year in first enrolment, rounded; administrative fees are added on top." }],
+    livingCost: [{ url: "https://www.uc3m.es/living-madrid/need-know/social-cost-life", label: "Social cost life - Living in Madrid | UC3M", checkedOn: "8 December 2026" }],
   },
   vub: {
     tuition: [{ url: "https://www.vub.be/sites/default/files/2026-05/2025_Studiegeld_tarieven_EER_2627_ENG.pdf", label: "vub.be (PDF)", checkedOn: "26 November 2026" }],
