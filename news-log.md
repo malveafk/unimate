@@ -3,6 +3,35 @@
 Registro delle esecuzioni della skill `news-curator` su `app/data/news.ts`.
 Voce più recente in cima.
 
+## 2026-12-09
+
+Pubblicazione diretta su main (nuova regola: niente PR, niente revisione di Nicolò, ma tre controlli: pertinenza → fonti → testo). Rilettura completa dei 19 testi prima di metterli online: trovati errori veri, corretti con fonte primaria o tolti.
+
+### Correzioni di sostanza
+- **id 13** (online dal 12/11, **era sbagliato**): diceva che il primo anno paga metà (halvering collegegeld). Lo schema è **finito con il 2024-2025** (Rijksoverheid). Riscritto: €2.771 nel 2027-28 e nessuno sconto al primo anno. Fonte: rijksoverheid.nl/…/recht-op-halvering-collegegeld.
+- **id 7** (Sciences Po): la scala UE/SEE ufficiale 2026-27 arriva a **€12.363**, non €14.900 (che è la tariffa fissa extra-SEE). Fonte: sciencespo.fr/students/en/fees-funding/tuition-fees.
+- **id 4** (APL): tolto il "congelamento 2026" (fonti secondarie). Sostituito con la notizia ufficiale: dal 01/07/2026 (decreto 2026-552) gli studenti extra-UE/SEE/Svizzera con permesso da studente hanno l'APL solo se borsisti su criteri sociali; esenti lavoratori, apprendisti, rifugiati, apolidi. Fonti: service-public A18981, caf.fr.
+- **id 6** (Portogallo): "pochi bachelor in inglese" ora con dato ufficiale: a Porto sono due (Economics, Business Administration, dal 2026/27). Fonte: up.pt (FEP).
+
+### Frasi tolte perché senza fonte
+- id 11: costi della vita a Stoccolma/Lund/Uppsala (dal testo del 2025, mai verificati).
+- id 10: "B2/C1" → "proof of Danish proficiency".
+- id 1: "International Business e Law si riempiono prima della scadenza".
+- id 8: "tra le più basse in Spagna".
+- id 3: "a growing number".
+- id 17: "grant e nessuna tassa nell'università ospite" (regola Erasmus nota ma non verificata in questo giro).
+- id 5: "50-60% dei candidati ottiene una stanza" (letto solo in un riassunto della pagina).
+
+### Ritocchi di testo (senza cambiare i fatti)
+- id 16, 17: titoli più precisi ("wishes due by 11 March"; il Regno Unito "prepares to rejoin", visto che gli accordi non sono ancora firmati).
+- id 14: tolto un "2027-2028" attribuito ai 500 posti UvA che la pagina non datava.
+- id 15: "nessun voto in calendario" → "il voto finale non c'è ancora stato" (la pagina non dice nulla del calendario).
+- id 2: allineato a id 15 (aumento "in Parlamento", non "rinviato").
+
+### Date
+- id 16-19 pubblicati oggi: `date` = 9 December 2026.
+- Articoli già online con correzioni di contenuto (1, 3, 4, 6, 8, 9, 11, 13): `updated` = 9 December 2026.
+
 ## 2026-12-08
 
 Pulizia generale su richiesta: prima una ricerca ampia sulle novità di novembre-dicembre 2026 per studenti europei, poi la scelta delle notizie più importanti, poi la verifica di ogni articolo esistente. 15 → 19 articoli. Fonti primarie lette per ogni dato nuovo; dove la fonte ufficiale era illeggibile o il dato non reggeva, il dato è stato tolto.
