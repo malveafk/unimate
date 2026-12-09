@@ -1,5 +1,88 @@
 # University data log
 
+## 2026-12-09 — Controllo giornaliero (curricula 15, costi 10 atenei)
+
+### Piani di studio (15 controllati)
+- **Confermati in automatico (5)**: polito/computer-engineering, lisbon/economics, porto/engineering-informatics, tu-delft/aerospace-engineering, utrecht/global-sustainability-science.
+- **Confermati a mano (6)**, data portata al 9/12, nessun dato cambiato:
+  - padua/information-engineering: la pagina apply.unipd.it non elenca "English for STEM" al 1° anno e scrive "Electric Circuit". La pagina del Dipartimento di Ingegneria dell'Informazione (degrees.dei.unipd.it/information-engineering) elenca per anno "English for STEM" (1° anno) ed "Electric circuits" (2° anno): coincide con noi. Aggiunta come seconda fonte. Nota: il DEI chiama "Control theory" il corso che apply.unipd.it e noi chiamiamo "Control systems"; lasciato com'è. Il catalogo didattica.unipd.it non risponde (né da riga di comando né dal browser).
+  - tu-delft/computer-science: "In jaar 2 en 3 mag je 5 vakken kiezen" conferma la nostra voce "Electives (five courses across years 2 and 3)".
+  - utrecht/liberal-arts-sciences: le due voci "mancanti" sono etichette di struttura, confermate dalla pagina Study programme ("general academic skills courses that help develop writing, presentation and methodological skills") e dall'ARR 2026-2027 (corsi di metodologia per i domini del major).
+  - porto/economics: pagina FEP letta nel browser (da riga di comando HTTP 000): 27 voci su 27 con gli stessi ECTS; le tre elettive del 3° anno (12 + 12 + 6) = i nostri 30.
+  - leiden/international-relations: prospectus 2026-2027 letto nel browser (tabelle a scomparsa): 25 voci su 25 con gli stessi EC.
+  - tilburg/economics: pagina letta nel browser (403 da riga di comando): curriculum "start September 2026-2027", 26 voci su 26 con gli stessi ECTS ("Skills: Communicating Societal Problems with Data" = la nostra voce senza il prefisso di categoria).
+- **Correzione proposta in pull request (modifica grande)**:
+  - polito/mechanical-engineering: il Politecnico scrive "Methodologies for Inspection and quality control" (01VUGYI, 2° anno, 6 ECTS); noi "Inspection & Quality Control Methodologies". Le altre 18 voci coincidono.
+- **Bloccati**:
+  - nova-lisbon/economics e nova-lisbon/management: novasbe.unl.pt risponde con un blocco anti-bot (Incapsula) anche nel browser. Non aggirato; restano al 26/11.
+  - leipzig/psychology: ancora senza fonte (sito in emergenza nei giorni scorsi), non riprovato oggi.
+
+### Tasse e costo della vita
+Lo script ha preso humboldt-berlin, leipzig, barcelona, ie-university, paris-saclay, ens-lyon, bologna, sapienza, lisbon, porto (20 voci, tutte senza fonte).
+
+**Tasse documentate (coincidono, fonte aggiunta):**
+- bologna: pagina "Tasse ed esenzioni" a.a. 2026/27 (quota fissa 157,04 €) e PDF "Importo massimo di contributo onnicomprensivo A.A. 2026/2027" (primo ciclo 2.040,00 €; Genomics 2.805,00 €).
+- sapienza: "Importi ordinari dei contributi di iscrizione" (gruppo 1 €2.821, gruppo 2 €2.924) e "Infostud: Immatricolazione" (Isee fino a 24.000 €: solo tassa regionale 140 € + bollo 16 €).
+- porto: up.pt "Funcionamento e Propinas" (2026/2027: 697,00 € per studenti nazionali/UE) e Notícias U.Porto del 30/12/2025 (internazionali "entre os 3.500 euros e os 16.500 euros", fissata da ogni facoltà). La pagina FEP conferma 3.500 € per Economics.
+- paris-saclay: Service Public, "Frais d'inscription pour l'année 2026-2027" (178 €; CVEC 105 €), come per Sorbonne e Lyon.
+- ens-lyon: pagina ENS "Inscription et réinscription au CPES Sciences et Société", sezione "Droits d'inscription 2026": "178 euros" per i tre anni; CVEC obbligatoria (105 € da Service Public).
+
+**Tasse da correggere, in pull request (modifiche grandi):**
+- lisbon: noi "~€4,500/year (non-EU)". ISEG (pagina del corso Economics e "Tuition Fees Academic Year 2026/2027"): €697 UE, **€7,500** per gli studenti internazionali in tutti e tre gli anni; i €4,500 valgono solo per gli studenti del 3° anno entrati prima. Proposta: "€697/year, 2026-27 (EU) / €7,500/year (non-EU)".
+- ie-university: noi "€26,500–€29,000/year, 2026-27 (rises about 3% each year)". La pagina "Tuition Fees by Program" ora mostra solo il 2027-2028: BBA 29,880 €, International Relations e Computer Science and AI 27,300 €; dice "adjusted annually" senza percentuale. I nostri 26,500/29,000 coincidono oggi solo con le tariffe semestrali del Visiting Student Program (13,250/14,500 € × 2). Proposta: "€27,300–€29,880/year, 2027-28".
+
+**Non fatti / bloccati:**
+- costo della vita di tutti e 10: non fatto oggi.
+- barcelona tuition: come nei giorni scorsi, nessuna pagina UB con la cifra annua.
+- humboldt-berlin (Anubis) e leipzig: non riprovati.
+
+### Scadenze
+Nessuna scadenza confermata in universityMeta.ts è passata; le 16 voci "Expected" non riverificate oggi.
+
+### Controlli
+`check-universities.ts`: 5 segnalazioni, le stesse dei giorni precedenti (tasse documentate: 58 su 124). `tsc --noEmit`: nessun errore.
+
+## 2026-12-08 — Controllo giornaliero (curricula 15, costi 10 atenei)
+
+### Piani di studio (15 controllati)
+- **Confermati in automatico (9)**: ens-lyon/cpes-science-society-economics, bocconi/management, bocconi/finance, bocconi/economics, bocconi/management-computer-science, bocconi/international-politics-government, bologna/engineering-energy, sapienza/applied-computer-science-ai, padua/psychological-science.
+- **Confermati a mano (5)**, data portata all'8/12, nessun dato cambiato:
+  - pantheon-sorbonne/economics-international-track: Fiche licence Economie 2026-2027, International Track, S4 UE 5: la Sorbonne scrive "Writting in English: Economic Dissertation and Data" (refuso dell'università); noi "Writing in English: ...", anno 2. Le altre 36 voci coincidono.
+  - pantheon-sorbonne/law: Fiche licence Droit 2027-2028, S6 UE 1 "Projet personnel au choix : Projet de recherche juridique (...) - Stage - Mobilité internationale - Activités bénévoles": la nostra voce è la stessa scelta scritta come elenco.
+  - bologna/law: regolamento 2026/27, terzo anno, gruppo 3 "Un insegnamento a scelta tra" Diritto del lavoro digitale, Diritto del rapporto di lavoro, Labour Law, 8 CFU ciascuno: coincide con la nostra voce unica.
+  - polimi/computer-science-engineering: il manifesto risponde 202 da riga di comando; nel browser (sezioni IT1 e I3I, a.a. 2026/27) 21 voci su 21 con gli stessi CFU.
+  - polimi/design: manifesto 2026/27 (1° e 2° anno) e regolamento 2026/27 (3° anno: Laboratorio di sintesi finale 12, Laboratorio di sviluppo esecutivo del prodotto 6, Critica del design 6, Strategia, economia e gestione del progetto 6, Prova finale 3) letti nel browser: 19 voci su 19 con gli stessi CFU.
+- **leipzig/psychology**: ancora senza fonte. Il sito è ancora in emergenza (avviso IT-Krisenstab del 4/12; termine prorogato all'8/12); la pagina del corso dà 404.
+
+### Tasse e costo della vita
+Le pull request #3 e #5 sono state approvate, quindi lo script è passato ad altri atenei: humboldt-berlin, leipzig, barcelona, complutense, ie-university, uc3m, uab, uam, sorbonne, lyon (20 voci, tutte senza fonte).
+
+**Tasse documentate (coincidono, fonte aggiunta):**
+- complutense: "Precios de Grado, curso 2026/2027" (ucm.es): €16,92 / €19,43 / €20,68 a credito secondo il livello; su 60 crediti €1.015,20–€1.240,80 = i nostri €1,015–€1,241.
+- uc3m: "Precios de matrícula en titulaciones de Grado del curso 2026/27": 1.015,20 € / 1.165,80 € / 1.240,80 € per 60 crediti in prima iscrizione (a cui si somma la tassa amministrativa).
+- uam: PDF "Precios por crédito para estudios de grado" (creato aprile 2026, collegato dalla pagina "Precios públicos"): stessi prezzi a credito (16,92 / 19,43 / 20,68). Il PDF non scrive l'anno accademico; coincide con le tabelle 2026/27 di UCM e UC3M (stesso decreto della Comunidad de Madrid).
+- uab: pagina "Preus dels estudis" (graus, con i documenti del curs 2026-2027): "El preu del crèdit és de 17,69 €"; × 60 = €1.061,40 = i nostri €1,061.
+- sorbonne e lyon: Service Public, "Frais d'inscription pour l'année 2026-2027": licence 178 € (taux normal), CVEC rentrée 2026-2027 105 €.
+
+**Costo della vita: non coincide, correzioni proposte in pull request (modifiche grandi):**
+- uc3m: pagina UC3M "Social cost life": "between €600 and €1,200 a month (housing and living expenses)". I nostri €800–€1,100 non compaiono. Proposta: €600–€1,200/month.
+- uam: pagina UAM "Alojamiento" (Oficina internacional): "entre 800 € y 1.200 € en opciones más ajustadas, y entre 1.200 € y 1.600 € o superiores". Proposta: €800–€1,600/month.
+
+**Bloccati / da fare:**
+- complutense livingCost: la pagina spagnola "Coste de la vida" dà solo le singole voci (piso 900–1.200, habitación 300–500, comida 250–400, abono joven 20 €), senza totale; quella inglese "Cost of Living" dà "about €900-1,300" ma riporta l'abbonamento mensile a €54,6, cioè prezzi vecchi. Non usata; i nostri €800–€1,100 restano senza fonte.
+- barcelona tuition: come il 7/12, nessuna pagina UB leggibile con la cifra annua (probabilmente gli stessi 17,69 €/credito del decreto catalano, non verificato sulla UB).
+- barcelona, uab, ie-university, sorbonne, lyon livingCost e ie-university tuition: non fatti oggi.
+- humboldt-berlin: hu-berlin.de dietro Anubis, non aggirato. leipzig: sito in emergenza.
+
+### Scadenze
+Nessuna scadenza confermata in universityMeta.ts è passata; le voci "Expected" non riverificate oggi.
+
+### Controlli
+`check-universities.ts`: 5 segnalazioni, le stesse dei giorni precedenti. `tsc --noEmit`: nessun errore.
+
+### Nota sullo script
+Il commento in testa a `costSources.ts` dice che check.py cerca i numeri di `figures` al posto dei nostri, ma check.py non legge `figures`: confronta sempre le cifre del nostro testo. Per le voci derivate (prezzo a credito × 60, somme) lo script darà MISMATCH anche se il dato è giusto.
+
 ## 2026-12-07 — Controllo giornaliero (curricula 15, costi 10 atenei + UPF)
 
 ### Piani di studio (15 controllati)

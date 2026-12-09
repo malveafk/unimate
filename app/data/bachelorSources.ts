@@ -111,31 +111,31 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.unibocconi.it/en/programs/bachelor-science/economics/study-plan", label: "Study Plan | Bocconi University" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "8 December 2026",
   },
   "bocconi/finance": {
     sources: [
       { url: "https://www.unibocconi.it/en/programs/bachelor-science/finance/study-plan", label: "Study Plan | Bocconi University" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "8 December 2026",
   },
   "bocconi/international-politics-government": {
     sources: [
       { url: "https://www.unibocconi.it/en/programs/bachelor-science/international-politics-and-government/study-plan", label: "Study Plan | Bocconi University" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "8 December 2026",
   },
   "bocconi/management": {
     sources: [
       { url: "https://www.unibocconi.it/en/programs/bachelor-science/management/study-plan", label: "Study Plan | Bocconi University" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "8 December 2026",
   },
   "bocconi/management-computer-science": {
     sources: [
       { url: "https://www.unibocconi.it/en/programs/bachelor-science/management-and-computer-science/study-plan", label: "Study Plan | Bocconi University" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "8 December 2026",
   },
   "bochum/it-security": {
     sources: [
@@ -147,13 +147,13 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://corsi.unibo.it/laurea/IngegneriaEnergetica/insegnamenti/piano/2026/6678/B13/000/2026", label: "Insegnamenti: piano didattico - A.A. 2026/2027 — Ingegneria energetica - Laurea - Bologna" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "8 December 2026",
   },
   "bologna/law": {
     sources: [
       { url: "https://corsi.unibo.it/magistralecu/Giurisprudenza-Bologna/il-corso/all-e-regolamento-parte-normativa-26-27.pdf", label: "corsi.unibo.it (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "8 December 2026",
   },
   "bonn/economics": {
     sources: [
@@ -298,7 +298,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.ens-lyon.fr/sites/default/files/2024-12/Fiche-parcours-CPES-Parc-ENS-2025.pdf", label: "ens-lyon.fr (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "8 December 2026",
   },
   "ens-lyon/cpes-science-society-sciences": {
     sources: [
@@ -553,13 +553,13 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://studiegids.universiteitleiden.nl/studies/BA-POWE-IRO?tab=study-structure&year=2261", label: "Leiden University prospectus 2026-2027, International Relations and Organisations" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "9 December 2026",
   },
   "lisbon/economics": {
     sources: [
       { url: "https://www.iseg.ulisboa.pt/en/study/undergraduate/economics", label: "Economics - ISEG" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "9 December 2026",
   },
   "liverpool/computer-science": {
     sources: [
@@ -739,26 +739,27 @@ export const bachelorSources: Record<string, BachelorSource> = {
   "padua/information-engineering": {
     sources: [
       { url: "https://apply.unipd.it/courses/course/182-information-engineering", label: "Information Engineering - University of Padua" },
+      { url: "https://degrees.dei.unipd.it/information-engineering/", label: "Information Engineering - Department of Information Engineering, University of Padua (course list by year)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "9 December 2026",
   },
   "padua/psychological-science": {
     sources: [
       { url: "https://apply.unipd.it/courses/course/27-psychological-science", label: "Psychological Science - University of Padua" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "8 December 2026",
   },
   "pantheon-sorbonne/economics-international-track": {
     sources: [
       { url: "https://www.pantheonsorbonne.fr/sites/default/files/2026-03/Fiche%20licence%20Economie%202026%202027.pdf", label: "pantheonsorbonne.fr (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "8 December 2026",
   },
   "pantheon-sorbonne/law": {
     sources: [
       { url: "https://www.pantheonsorbonne.fr/sites/default/files/2026-10/Fiche%20licence%20Droit%202027%202028.pdf", label: "pantheonsorbonne.fr (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "8 December 2026",
   },
   "paris-saclay/mathematics-computer-science": {
     sources: [
@@ -771,20 +772,20 @@ export const bachelorSources: Record<string, BachelorSource> = {
       { url: "https://onlineservices.polimi.it/manifesti/manifesti/controller/ManifestoPublic.do?evn_default=EVENTO&aa=2026&k_cf=225&k_corso_la=531&ac_ins=0&k_indir=IT1&lang=IT&tipoCorso=ALL_TIPO_CORSO&semestre=ALL_SEMESTRI", label: "Manifesti degli Studi" },
       { url: "https://onlineservices.polimi.it/manifesti/manifesti/controller/ManifestoPublic.do?evn_default=EVENTO&aa=2026&k_cf=225&k_corso_la=531&ac_ins=0&k_indir=I3I&lang=IT&tipoCorso=ALL_TIPO_CORSO&semestre=ALL_SEMESTRI", label: "Manifesti degli Studi" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "8 December 2026",
   },
   "polimi/design": {
     sources: [
       { url: "https://onlineservices.polimi.it/manifesti/manifesti/controller/ManifestoPublic.do?evn_default=EVENTO&aa=2026&k_cf=19&k_corso_la=1020&ac_ins=0&k_indir=P1&lang=IT&tipoCorso=ALL_TIPO_CORSO&semestre=ALL_SEMESTRI", label: "Politecnico di Milano, Manifesto degli studi 2026/27, Design del prodotto industriale" },
       { url: "https://onlineservices.polimi.it/manifesti/manifesti/controller/extra/RegolamentoPublic.do?jaf_currentWFID=main&EVN_DEFAULT=evento&aa=2026&k_corso_la=1020&lang=IT", label: "Regolamento didattico 2026/27, Design del prodotto industriale" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "8 December 2026",
   },
   "polito/computer-engineering": {
     sources: [
       { url: "https://www.polito.it/en/education/bachelor-s-degree-programmes/computer-engineering/programme-curriculum", label: "Programme curriculum | Politecnico di Torino" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "9 December 2026",
   },
   "polito/mechanical-engineering": {
     sources: [
@@ -802,13 +803,13 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://programmes.fep.up.pt/bachelors/economics/", label: "Bachelor in Economics | FEP" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "9 December 2026",
   },
   "porto/engineering-informatics": {
     sources: [
       { url: "https://fe.up.pt/estudar/wp-content/uploads/2024/07/LEIC-65460_folha-de-curso-feup-5.pdf", label: "fe.up.pt (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "9 December 2026",
   },
   "psl/international-bachelor-ai": {
     sources: [
@@ -877,7 +878,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://corsidilaurea.uniroma1.it/en/course/33502/study-plan", label: "Applied Computer Science and Artificial Intelligence | Course catalogue" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "8 December 2026",
   },
   "sciences-po/social-sciences": {
     sources: [
@@ -992,7 +993,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.tilburguniversity.edu/education/bachelors-programs/economics/program-and-courses", label: "Program and courses Economics BSc | Tilburg University (start September 2026)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "9 December 2026",
   },
   "tilburg/international-business-administration": {
     sources: [
@@ -1022,13 +1023,13 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.tudelft.nl/onderwijs/opleidingen/bachelors/ae/bsc-aerospace-engineering/about-the-programme/what-will-i-learn", label: "TU Delft BSc Aerospace Engineering: What will I learn? (curriculum from September 2027)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "9 December 2026",
   },
   "tu-delft/computer-science": {
     sources: [
       { url: "https://www.tudelft.nl/onderwijs/opleidingen/bachelors/cse/bsc-computer-science-and-engineering/over-de-opleiding/wat-ga-ik-leren", label: "TU Delft BSc Computer Science and Engineering: Wat ga ik leren?" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "9 December 2026",
   },
   "tu-dresden/computer-science": {
     sources: [
@@ -1173,14 +1174,14 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.uu.nl/en/bachelors/global-sustainability-science/study-programme", label: "Study programme - Global Sustainability Science - Utrecht University Skip to main content" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "9 December 2026",
   },
   "utrecht/liberal-arts-sciences": {
     sources: [
       { url: "https://students.uu.nl/sites/default/files/ARR%202026-2027%20-%20for%20publication%2022%20July%202027.pdf", label: "UCU Academic Rules and Regulations 2026-2027" },
       { url: "https://www.uu.nl/en/bachelors/university-college-utrecht/study-programme", label: "Study programme | University College Utrecht" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "9 December 2026",
   },
   "uzh/business-administration": {
     sources: [
