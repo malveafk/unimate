@@ -119,6 +119,9 @@ export const costSources: Record<string, UniversityCostSources> = {
     ],
     livingCost: [{ url: "https://www.uni-heidelberg.de/en/study/international-studies/study-in-heidelberg/financing-your-studies", label: "Financing your studies - Heidelberg University", checkedOn: "26 November 2026", note: "Minimum stated by the university (\"min. EUR 992 per month\")." }],
   },
+  "ie-university": {
+    tuition: [{ url: "https://www.ie.edu/university/admission/payment-methods/", label: "Tuition Fees by Program and Payment Methods, 2027-2028 | IE University", checkedOn: "9 December 2026", figures: ["27,300", "29,880"], note: "First-year fees 2027-28: €29,880 for Business Administration, €27,300 for International Relations and for Computer Science and Artificial Intelligence; adjusted annually." }],
+  },
   imperial: {
     tuition: [{ url: "https://www.imperial.ac.uk/study/courses/undergraduate/computing-beng/", label: "Computing BEng | Study | Imperial College London", checkedOn: "26 November 2026" }],
   },
@@ -128,6 +131,9 @@ export const costSources: Record<string, UniversityCostSources> = {
       { url: "https://www.intl.kit.edu/istudies/3363.php", label: "General and Tuition Fees - KIT International Students Office", checkedOn: "1 December 2026" },
     ],
     livingCost: [{ url: "https://www.studienstart.kit.edu/english/financing-part-time-job.php", label: "Financing & part-time job - Starting your studies at KIT", checkedOn: "1 December 2026" }],
+  },
+  lisbon: {
+    tuition: [{ url: "https://www.iseg.ulisboa.pt/en/to-study-2/degree/economy", label: "Economics - ISEG, Universidade de Lisboa (tuition fees)", checkedOn: "9 December 2026", figures: ["697", "7,500"], note: "ISEG Economics: €697 a year for EU students, €7,500 for international students, in each of the three years." }],
   },
   "lmu-munich": {
     tuition: [{ url: "https://www.lmu.de/de/workspace-fuer-studierende/1x1-des-studiums/rueckmeldung/index.html", label: "Rückmeldung zum Wintersemester 2026/27 - LMU München", checkedOn: "26 November 2026" }],

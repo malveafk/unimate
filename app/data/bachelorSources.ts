@@ -791,7 +791,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.polito.it/en/education/bachelor-s-degree-programmes/mechanical-engineering/programme-curriculum", label: "Programme curriculum | Politecnico di Torino" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "9 December 2026",
   },
   "pompeu-fabra/global-studies": {
     sources: [
