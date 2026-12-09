@@ -1,20 +1,18 @@
 # Schema di `app/data/news.ts`
 
-Documento di riferimento per la skill `news-curator`. Leggilo prima di scrivere o modificare articoli.
+Riferimento per la skill `news-curator`. Leggilo prima di scrivere o modificare articoli.
 
 ## Struttura del file
 
-Il file contiene tre export, in quest'ordine:
+In quest'ordine:
 
-1. `type NewsItem` — il tipo di un articolo
-2. `const news: NewsItem[]` — l'array degli articoli
-3. `const newsTags` e `const newsCountries` — le liste che alimentano i filtri della pagina
-
-Tutti e tre vanno tenuti coerenti tra loro.
+1. `newsTags` e `newsCountries` (`as const`): le liste che alimentano i filtri della pagina.
+2. I tipi `NewsTag` e `NewsCountry`, derivati da quelle liste, e il tipo `NewsItem`.
+3. `news: NewsItem[]`: l'array degli articoli.
 
 ## Il tipo
 
-`tag` e `country` sono **union types** derivati dagli array dei filtri `newsTags` / `newsCountries` (marcati `as const` in cima al file), non più semplici `string`:
+`tag` e `country` sono **union types** derivati dalle liste dei filtri, non semplici `string`:
 
 ```ts
 export type NewsTag = Exclude<(typeof newsTags)[number], "All">;
@@ -24,7 +22,7 @@ export type NewsItem = {
   id: string;
   title: string;
   summary: string;
-  date: string;         // data di pubblicazione originale
+  date: string;         // data di pubblicazione, non cambia mai
   updated?: string;     // data dell'ultima revisione (REFRESH), stesso formato di date
   country: NewsCountry; // un code di newsCountries diverso da "all"
   flag: string;
@@ -35,144 +33,141 @@ export type NewsItem = {
 };
 ```
 
-Conseguenza pratica: usare un `tag`/`country` non dichiarato negli array è un **errore di compilazione** (`npx tsc --noEmit` fallisce), non più una sparizione silenziosa dai filtri a runtime.
+Un `tag` o un `country` non dichiarato è un **errore di compilazione** (`npx tsc --noEmit` fallisce), non una sparizione silenziosa dai filtri.
 
 ## Campo per campo
 
 ### `id` (obbligatorio)
-Stringa contenente un numero intero, es. `"14"`. **Non** uno slug.
-
-- È l'URL dell'articolo: `/news/14`. La pagina fa `news.find(n => n.id === id)`.
-- Un articolo nuovo prende il massimo degli id esistenti + 1.
-- **Non riassegnare mai gli id degli articoli esistenti**, nemmeno riordinando l'array. Gli id non devono seguire l'ordine dell'array.
-- Non riusare l'id di un articolo rimosso.
+Stringa con un numero intero, es. `"16"`. **Non** uno slug.
+- È l'URL dell'articolo: `/news/16`.
+- Un articolo nuovo prende il massimo degli id esistenti + 1, ovunque finisca nell'array.
+- **Mai riassegnare** gli id esistenti, nemmeno riordinando l'array, e mai riusare l'id di un articolo rimosso.
 
 ### `title` (obbligatorio)
-Inglese. Soggetto in testa (università o paese), poi il fatto. Senza punto finale.
-
-Buoni esempi presenti nel file:
-- `"Germany: BAföG now accessible to EU students from day one"`
-- `"University of Amsterdam: housing crisis — 8-month waiting list"`
+Inglese. Soggetto in testa (paese, ateneo o programma), poi il fatto. Senza punto finale. Esempi buoni dal file:
+- `"Netherlands: statutory tuition rises to €2,771 for 2027-2028, with no first-year discount"`
+- `"France: Parcoursup opens on 17 December, with 2027 wishes due by 11 March"`
+- `"Germany: BAföG reform still in Parliament, housing allowance set to rise to €440"`
 
 ### `summary` (obbligatorio)
-Inglese, 2-4 frasi, circa 40-70 parole. È l'intero corpo dell'articolo — la pagina `/news/[id]` non ha altro testo. Deve contenere i dati operativi: importi, scadenze, requisiti, a chi si applica. Scritto con parole tue, mai copiato dalla fonte.
+Inglese, 2-4 frasi, **40-70 parole**. È l'intero corpo dell'articolo: la pagina `/news/[id]` non ha altro testo. Contiene i dati operativi (importi, scadenze, requisiti, a chi si applica), scritti con parole tue. **Ogni frase deve reggersi sulla fonte**: niente superlativi, confronti o tendenze che la fonte non dice.
 
 ### `date` (obbligatorio)
-Stringa in formato inglese `D Month YYYY`, senza zero iniziale e senza virgole:
+Formato inglese `D Month YYYY`, senza zero iniziale e senza virgole:
 
 ```
-"2 May 2025"    ✅
-"28 April 2025" ✅
-"02/05/2025"    ❌
-"May 2, 2025"   ❌
+"9 December 2026"  ✅
+"28 April 2025"    ✅
+"09/12/2026"       ❌
+"December 9, 2026" ❌
 ```
 
-È solo visualizzata, non parsata: nessun codice la converte in `Date`. Quindi **non determina l'ordine** — vedi sotto.
+È il giorno di pubblicazione: in ADD è oggi, in REFRESH **non si tocca**. È solo visualizzata, non ordinata: **non determina l'ordine** (vedi sotto).
 
 ### `updated` (opzionale)
-Data dell'**ultima revisione** dell'articolo, stesso formato di `date` (`D Month YYYY`). Separa la data di pubblicazione (`date`, che in revisione non cambia più) da quella dell'ultima modifica. **In modalità REFRESH aggiorni `updated`, mai `date`.** Un articolo appena creato in ADD non ha `updated` (nasce con la sola `date`). Le pagine `/news` e `/news/[id]` mostrano "Updated on X" sotto la data quando il campo è presente.
+Giorno dell'**ultima revisione**, stesso formato di `date`. In REFRESH si aggiorna questo, mai `date`. Un articolo nuovo non ce l'ha. Le pagine `/news` e `/news/[id]` mostrano "Updated on X" sotto la data. Il REFRESH periodico sceglie gli articoli con `updated` più vecchio (o `date`, se `updated` manca).
 
 ### `country` (obbligatorio)
-Nome del paese in inglese, es. `"Netherlands"`. Deve corrispondere **esattamente** a un `code` presente in `newsCountries` (il filtro confronta `n.country === selectedCountry`). È un **union type** (`NewsCountry`): un valore non tra i `code` di `newsCountries` è un errore di compilazione, non passa più inosservato.
+Uguale a un `code` di `newsCountries` (il filtro confronta `n.country === selectedCountry`). Per le notizie a livello UE (Erasmus+, direttive) si usa `"Europe"`.
 
 ### `flag` (obbligatorio)
-Emoji della bandiera del paese, coerente con `country` e con quella usata in `newsCountries`.
+Emoji della bandiera, la stessa usata per quel `country` in `newsCountries` (`"Europe"` → bandiera UE).
 
 ### `tag` (obbligatorio)
-Una stringa scelta tra quelle in `newsTags`. Valori attualmente in uso:
+Uno dei valori di `newsTags`:
 
 | Tag | Quando usarlo |
 |---|---|
-| `Admissions` | Scadenze, requisiti, processi di ammissione |
-| `Tuition` | Tasse universitarie e loro variazioni |
-| `Scholarships` | Borse di studio erogate da università o enti |
-| `Grants` | Sussidi statali e aiuti pubblici (BAföG, CAF, studiefinanciering) |
-| `Housing` | Alloggi studenteschi, affitti, liste d'attesa |
-| `Updates` | Nuovi programmi, cambi di lingua o offerta formativa |
-| `Trends` | Dati e tendenze sulla mobilità studentesca |
+| `Admissions` | Scadenze, requisiti, procedure di ammissione, numero chiuso |
+| `Tuition` | Tasse universitarie, loro variazioni ed esenzioni |
+| `Scholarships` | Borse di università o enti |
+| `Grants` | Sussidi e aiuti pubblici (BAföG, SU, APL/CAF, DUO) |
+| `Housing` | Alloggi, affitti, lotterie, liste d'attesa |
+| `Updates` | Programmi nuovi o chiusi, cambi di lingua, Erasmus+ |
+| `Trends` | Dati e tendenze sulla mobilità studentesca, con fonte |
 
-`"All"` è presente in `newsTags` solo come opzione del filtro: **non usarlo mai come `tag` di un articolo.**
-
-Preferisci sempre riusare un tag esistente. Introducine uno nuovo solo se nessuno dei sette descrive la notizia, e in quel caso aggiungilo **prima** a `newsTags`: essendo `tag` un union type (`NewsTag`), usarne uno non ancora nell'array è un errore di compilazione.
+`"All"` esiste solo come opzione del filtro: **mai** come `tag` di un articolo. Riusa sempre un tag esistente; per uno nuovo aggiungilo **prima** a `newsTags`.
 
 ### `university` (opzionale)
-Solo se la notizia riguarda un ateneo specifico. Usa il nome per esteso, e se l'ateneo è già presente in `app/data/universities.ts` **usa esattamente la stessa stringa del campo `name`** di quel record, così i due dataset restano allineati per usi futuri. Ometti il campo per notizie di respiro nazionale o europeo.
+Solo se la notizia riguarda un ateneo specifico. Se l'ateneo è in `app/data/universities.ts`, usa **la stessa stringa del campo `name`** di quel record. Si omette per notizie nazionali o europee.
 
 ### `link` (opzionale, ma da compilare sempre)
-URL della fonte primaria. Attualmente non renderizzato da nessuna pagina, ma va inserito comunque per tracciabilità.
+URL della fonte primaria usata. Nessuna pagina lo mostra ancora, ma serve per la tracciabilità.
 
 ### `image` (obbligatorio)
-URL Unsplash nel formato già usato in tutto il file:
+URL Unsplash nel formato già usato nel file:
 
 ```
 https://images.unsplash.com/photo-<ID>?w=900&auto=format&fit=crop&q=80
 ```
 
-I parametri query vanno lasciati identici. **Non inventare un `photo-<ID>`**: se non hai verificato che quell'ID esista, un'immagine rotta è peggio di una generica. La soluzione sicura è riusare l'URL già presente in un articolo dello stesso paese o dello stesso tema.
+Parametri invariati. **Non inventare un `photo-<ID>`**: un'immagine rotta è peggio di una generica. Riusa l'URL di un articolo dello stesso paese o tema già presente nel file.
 
-## Ordine dell'array (la regola più importante)
+## Ordine dell'array
 
-Nessun file del progetto ordina questo array. `app/news/page.tsx` fa:
+Nessun file ordina l'array. `app/news/page.tsx` fa:
 
 ```ts
 const filtered = news.filter(...);
-const lead = filtered[0];              // notizia in evidenza, grande
+const lead = filtered[0];               // notizia in evidenza, grande
 const secondary = filtered.slice(1, 4); // le tre sotto
 ```
 
 Quindi:
-- **La posizione 0 dell'array è la notizia in evidenza del sito.**
-- Un articolo nuovo va inserito **in cima**, non in fondo.
-- Un articolo aggiornato in modalità REFRESH va **spostato in cima** insieme alla sua `date` aggiornata.
-- `date` è puramente decorativa: se metti un articolo nuovo in fondo, resta in fondo anche con la data di oggi.
+- **la posizione 0 è la notizia in evidenza**;
+- un articolo nuovo va **in cima**;
+- un articolo rivisto in modo sostanziale può salire in cima, una correzione minore lo lascia dov'è;
+- conviene variare i paesi nelle prime 4 posizioni (è il blocco visibile).
 
 ## Le liste dei filtri
 
-In **cima** al file, marcati `as const` (è ciò che permette di derivare gli union types `NewsTag` / `NewsCountry`):
+In **cima** al file, marcate `as const` (è ciò che permette di derivare `NewsTag` e `NewsCountry`):
 
 ```ts
 export const newsTags = ["All", "Admissions", "Grants", "Housing", "Scholarships", "Updates", "Trends", "Tuition"] as const;
 
 export const newsCountries = [
   { code: "all", name: "All", flag: "🌍" },
+  { code: "Europe", name: "Europe-wide", flag: "🇪🇺" },
   { code: "Netherlands", name: "Netherlands", flag: "🇳🇱" },
   // ...
 ] as const;
 ```
 
-Paesi già presenti: Netherlands, Germany, France, Spain, Portugal, Italy, Denmark, Sweden.
+Paesi presenti: Europe (livello UE), Netherlands, Germany, France, Spain, Portugal, Italy, Denmark, Sweden.
 
-Per un paese nuovo, aggiungi **prima** una riga a `newsCountries` con `code` e `name` uguali al `country` dell'articolo, e la stessa emoji usata nel campo `flag`; solo dopo potrai usare quel `country` in un articolo (altrimenti `tsc` fallisce). Le voci `"all"` e `"All"` restano sempre in testa alle rispettive liste. **Non rimuovere `as const`**: senza, gli union types tornano a essere `string` e sparisce il controllo a compile-time.
+Per un paese nuovo aggiungi **prima** una riga a `newsCountries` (`code` e `name` uguali al `country` dell'articolo, stessa emoji del campo `flag`), poi usalo. `"all"` e `"All"` restano in testa. **Non togliere `as const`**: senza, i tipi tornano `string` e il controllo sparisce.
 
-## Esempio di record completo
+## Esempio di record (id 13, com'è online)
 
 ```ts
 {
-  id: "14",
-  title: "Netherlands: statutory tuition fee rises to €2,730 for 2026-2027",
-  summary: "The Dutch government has set the statutory tuition fee at €2,730 per year for 2026-2027, up from €2,694. The rate applies to EU/EEA students enrolling in a first bachelor's degree who do not already hold an equivalent Dutch qualification. First-year students still pay half the amount under the halvering collegegeld scheme.",
-  date: "12 August 2026",
+  id: "13",
+  title: "Netherlands: statutory tuition rises to €2,771 for 2027-2028, with no first-year discount",
+  summary: "The Dutch statutory tuition fee rises to €2,771 for 2027-2028, up from €2,694. It applies to EU/EEA students enrolling in a first bachelor's who don't already hold an equivalent Dutch degree. The first-year half-price scheme (halvering collegegeld) no longer exists: it ended with the 2024-2025 academic year, so first-year students pay the full rate. Non-EU students pay higher institutional fees set by each university.",
+  date: "12 November 2026",
+  updated: "9 December 2026",
   country: "Netherlands",
   flag: "🇳🇱",
   tag: "Tuition",
-  link: "https://www.duo.nl/particulier/collegegeld/",
-  image: "https://images.unsplash.com/photo-1562774053-701939374585?w=900&auto=format&fit=crop&q=80",
+  link: "https://www.rijksoverheid.nl/onderwerpen/hoger-onderwijs/vraag-en-antwoord/recht-op-halvering-collegegeld",
+  image: "https://images.unsplash.com/photo-1512470876302-972faa2aa9a4?w=900&auto=format&fit=crop&q=80",
 },
 ```
 
-(`university` omesso perché la notizia è nazionale.)
+(`university` omesso: la notizia è nazionale.)
 
-## Checklist prima di chiudere
+## Checklist prima di pubblicare
 
-- [ ] Il nuovo articolo è in cima all'array
-- [ ] `id` = max esistente + 1, e nessun id preesistente è cambiato
-- [ ] `tag` compare in `newsTags` e non è `"All"`
-- [ ] `country` compare come `code` in `newsCountries`, e `flag` coincide
-- [ ] `date` nel formato `D Month YYYY` (in ADD = oggi; in REFRESH la `date` **non cambia**)
-- [ ] Se è un REFRESH: `updated` impostato (stesso formato di `date`), `date` lasciata invariata
-- [ ] `image` è un URL Unsplash esistente, con i parametri query standard
-- [ ] `summary` in inglese, 40-70 parole, con numeri e scadenze
-- [ ] `link` compilato
-- [ ] File sintatticamente valido e `npx tsc --noEmit` passa (gli union types bloccano `tag`/`country` non validi)
-- [ ] Voce aggiunta a `news-log.md`
-- [ ] **Nessun seed lanciato** — le news non passano da Supabase
+- [ ] **Pertinenza**: la notizia interessa a uno studente all'estero in Europa
+- [ ] **Verifica**: ogni fatto ha una fonte letta ora, primaria quando possibile; nessun dato dalla memoria
+- [ ] **Testo**: riletto frase per frase contro la fonte, niente superlativi o confronti senza fonte, inglese corretto
+- [ ] Articolo nuovo in cima, `id` = max + 1, nessun id esistente cambiato
+- [ ] `tag` in `newsTags` (non `"All"`), `country` in `newsCountries`, `flag` coerente
+- [ ] `date` in formato `D Month YYYY`; in REFRESH `date` invariata e `updated` impostato
+- [ ] `image` riusato da un articolo esistente, con i parametri standard
+- [ ] `summary` in inglese, 40-70 parole, con cifre e scadenze
+- [ ] `link` compilato con la fonte primaria
+- [ ] `npx tsc --noEmit` a 0 errori
+- [ ] Voce in `news-log.md`, comprese le notizie scartate
+- [ ] **Nessun seed lanciato**: le news non passano da Supabase
