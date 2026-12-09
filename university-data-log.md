@@ -1,5 +1,47 @@
 # University data log
 
+## 2026-12-09 — Controllo giornaliero (curricula 15, costi 10 atenei)
+
+### Piani di studio (15 controllati)
+- **Confermati in automatico (5)**: polito/computer-engineering, lisbon/economics, porto/engineering-informatics, tu-delft/aerospace-engineering, utrecht/global-sustainability-science.
+- **Confermati a mano (6)**, data portata al 9/12, nessun dato cambiato:
+  - padua/information-engineering: la pagina apply.unipd.it non elenca "English for STEM" al 1° anno e scrive "Electric Circuit". La pagina del Dipartimento di Ingegneria dell'Informazione (degrees.dei.unipd.it/information-engineering) elenca per anno "English for STEM" (1° anno) ed "Electric circuits" (2° anno): coincide con noi. Aggiunta come seconda fonte. Nota: il DEI chiama "Control theory" il corso che apply.unipd.it e noi chiamiamo "Control systems"; lasciato com'è. Il catalogo didattica.unipd.it non risponde (né da riga di comando né dal browser).
+  - tu-delft/computer-science: "In jaar 2 en 3 mag je 5 vakken kiezen" conferma la nostra voce "Electives (five courses across years 2 and 3)".
+  - utrecht/liberal-arts-sciences: le due voci "mancanti" sono etichette di struttura, confermate dalla pagina Study programme ("general academic skills courses that help develop writing, presentation and methodological skills") e dall'ARR 2026-2027 (corsi di metodologia per i domini del major).
+  - porto/economics: pagina FEP letta nel browser (da riga di comando HTTP 000): 27 voci su 27 con gli stessi ECTS; le tre elettive del 3° anno (12 + 12 + 6) = i nostri 30.
+  - leiden/international-relations: prospectus 2026-2027 letto nel browser (tabelle a scomparsa): 25 voci su 25 con gli stessi EC.
+  - tilburg/economics: pagina letta nel browser (403 da riga di comando): curriculum "start September 2026-2027", 26 voci su 26 con gli stessi ECTS ("Skills: Communicating Societal Problems with Data" = la nostra voce senza il prefisso di categoria).
+- **Correzione proposta in pull request (modifica grande)**:
+  - polito/mechanical-engineering: il Politecnico scrive "Methodologies for Inspection and quality control" (01VUGYI, 2° anno, 6 ECTS); noi "Inspection & Quality Control Methodologies". Le altre 18 voci coincidono.
+- **Bloccati**:
+  - nova-lisbon/economics e nova-lisbon/management: novasbe.unl.pt risponde con un blocco anti-bot (Incapsula) anche nel browser. Non aggirato; restano al 26/11.
+  - leipzig/psychology: ancora senza fonte (sito in emergenza nei giorni scorsi), non riprovato oggi.
+
+### Tasse e costo della vita
+Lo script ha preso humboldt-berlin, leipzig, barcelona, ie-university, paris-saclay, ens-lyon, bologna, sapienza, lisbon, porto (20 voci, tutte senza fonte).
+
+**Tasse documentate (coincidono, fonte aggiunta):**
+- bologna: pagina "Tasse ed esenzioni" a.a. 2026/27 (quota fissa 157,04 €) e PDF "Importo massimo di contributo onnicomprensivo A.A. 2026/2027" (primo ciclo 2.040,00 €; Genomics 2.805,00 €).
+- sapienza: "Importi ordinari dei contributi di iscrizione" (gruppo 1 €2.821, gruppo 2 €2.924) e "Infostud: Immatricolazione" (Isee fino a 24.000 €: solo tassa regionale 140 € + bollo 16 €).
+- porto: up.pt "Funcionamento e Propinas" (2026/2027: 697,00 € per studenti nazionali/UE) e Notícias U.Porto del 30/12/2025 (internazionali "entre os 3.500 euros e os 16.500 euros", fissata da ogni facoltà). La pagina FEP conferma 3.500 € per Economics.
+- paris-saclay: Service Public, "Frais d'inscription pour l'année 2026-2027" (178 €; CVEC 105 €), come per Sorbonne e Lyon.
+- ens-lyon: pagina ENS "Inscription et réinscription au CPES Sciences et Société", sezione "Droits d'inscription 2026": "178 euros" per i tre anni; CVEC obbligatoria (105 € da Service Public).
+
+**Tasse da correggere, in pull request (modifiche grandi):**
+- lisbon: noi "~€4,500/year (non-EU)". ISEG (pagina del corso Economics e "Tuition Fees Academic Year 2026/2027"): €697 UE, **€7,500** per gli studenti internazionali in tutti e tre gli anni; i €4,500 valgono solo per gli studenti del 3° anno entrati prima. Proposta: "€697/year, 2026-27 (EU) / €7,500/year (non-EU)".
+- ie-university: noi "€26,500–€29,000/year, 2026-27 (rises about 3% each year)". La pagina "Tuition Fees by Program" ora mostra solo il 2027-2028: BBA 29,880 €, International Relations e Computer Science and AI 27,300 €; dice "adjusted annually" senza percentuale. I nostri 26,500/29,000 coincidono oggi solo con le tariffe semestrali del Visiting Student Program (13,250/14,500 € × 2). Proposta: "€27,300–€29,880/year, 2027-28".
+
+**Non fatti / bloccati:**
+- costo della vita di tutti e 10: non fatto oggi.
+- barcelona tuition: come nei giorni scorsi, nessuna pagina UB con la cifra annua.
+- humboldt-berlin (Anubis) e leipzig: non riprovati.
+
+### Scadenze
+Nessuna scadenza confermata in universityMeta.ts è passata; le 16 voci "Expected" non riverificate oggi.
+
+### Controlli
+`check-universities.ts`: 5 segnalazioni, le stesse dei giorni precedenti (tasse documentate: 58 su 124). `tsc --noEmit`: nessun errore.
+
 ## 2026-12-08 — Controllo giornaliero (curricula 15, costi 10 atenei)
 
 ### Piani di studio (15 controllati)
