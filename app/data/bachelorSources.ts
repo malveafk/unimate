@@ -553,13 +553,13 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://studiegids.universiteitleiden.nl/studies/BA-POWE-IRO?tab=study-structure&year=2261", label: "Leiden University prospectus 2026-2027, International Relations and Organisations" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "9 December 2026",
   },
   "lisbon/economics": {
     sources: [
       { url: "https://www.iseg.ulisboa.pt/en/study/undergraduate/economics", label: "Economics - ISEG" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "9 December 2026",
   },
   "liverpool/computer-science": {
     sources: [
@@ -739,8 +739,9 @@ export const bachelorSources: Record<string, BachelorSource> = {
   "padua/information-engineering": {
     sources: [
       { url: "https://apply.unipd.it/courses/course/182-information-engineering", label: "Information Engineering - University of Padua" },
+      { url: "https://degrees.dei.unipd.it/information-engineering/", label: "Information Engineering - Department of Information Engineering, University of Padua (course list by year)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "9 December 2026",
   },
   "padua/psychological-science": {
     sources: [
@@ -784,7 +785,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.polito.it/en/education/bachelor-s-degree-programmes/computer-engineering/programme-curriculum", label: "Programme curriculum | Politecnico di Torino" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "9 December 2026",
   },
   "polito/mechanical-engineering": {
     sources: [
@@ -802,13 +803,13 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://programmes.fep.up.pt/bachelors/economics/", label: "Bachelor in Economics | FEP" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "9 December 2026",
   },
   "porto/engineering-informatics": {
     sources: [
       { url: "https://fe.up.pt/estudar/wp-content/uploads/2024/07/LEIC-65460_folha-de-curso-feup-5.pdf", label: "fe.up.pt (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "9 December 2026",
   },
   "psl/international-bachelor-ai": {
     sources: [
@@ -992,7 +993,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.tilburguniversity.edu/education/bachelors-programs/economics/program-and-courses", label: "Program and courses Economics BSc | Tilburg University (start September 2026)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "9 December 2026",
   },
   "tilburg/international-business-administration": {
     sources: [
@@ -1022,13 +1023,13 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.tudelft.nl/onderwijs/opleidingen/bachelors/ae/bsc-aerospace-engineering/about-the-programme/what-will-i-learn", label: "TU Delft BSc Aerospace Engineering: What will I learn? (curriculum from September 2027)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "9 December 2026",
   },
   "tu-delft/computer-science": {
     sources: [
       { url: "https://www.tudelft.nl/onderwijs/opleidingen/bachelors/cse/bsc-computer-science-and-engineering/over-de-opleiding/wat-ga-ik-leren", label: "TU Delft BSc Computer Science and Engineering: Wat ga ik leren?" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "9 December 2026",
   },
   "tu-dresden/computer-science": {
     sources: [
@@ -1173,14 +1174,14 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.uu.nl/en/bachelors/global-sustainability-science/study-programme", label: "Study programme - Global Sustainability Science - Utrecht University Skip to main content" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "9 December 2026",
   },
   "utrecht/liberal-arts-sciences": {
     sources: [
       { url: "https://students.uu.nl/sites/default/files/ARR%202026-2027%20-%20for%20publication%2022%20July%202027.pdf", label: "UCU Academic Rules and Regulations 2026-2027" },
       { url: "https://www.uu.nl/en/bachelors/university-college-utrecht/study-programme", label: "Study programme | University College Utrecht" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "9 December 2026",
   },
   "uzh/business-administration": {
     sources: [
