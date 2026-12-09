@@ -1,5 +1,46 @@
 # University data log
 
+## 2026-12-08 — Controllo giornaliero (curricula 15, costi 10 atenei)
+
+### Piani di studio (15 controllati)
+- **Confermati in automatico (9)**: ens-lyon/cpes-science-society-economics, bocconi/management, bocconi/finance, bocconi/economics, bocconi/management-computer-science, bocconi/international-politics-government, bologna/engineering-energy, sapienza/applied-computer-science-ai, padua/psychological-science.
+- **Confermati a mano (5)**, data portata all'8/12, nessun dato cambiato:
+  - pantheon-sorbonne/economics-international-track: Fiche licence Economie 2026-2027, International Track, S4 UE 5: la Sorbonne scrive "Writting in English: Economic Dissertation and Data" (refuso dell'università); noi "Writing in English: ...", anno 2. Le altre 36 voci coincidono.
+  - pantheon-sorbonne/law: Fiche licence Droit 2027-2028, S6 UE 1 "Projet personnel au choix : Projet de recherche juridique (...) - Stage - Mobilité internationale - Activités bénévoles": la nostra voce è la stessa scelta scritta come elenco.
+  - bologna/law: regolamento 2026/27, terzo anno, gruppo 3 "Un insegnamento a scelta tra" Diritto del lavoro digitale, Diritto del rapporto di lavoro, Labour Law, 8 CFU ciascuno: coincide con la nostra voce unica.
+  - polimi/computer-science-engineering: il manifesto risponde 202 da riga di comando; nel browser (sezioni IT1 e I3I, a.a. 2026/27) 21 voci su 21 con gli stessi CFU.
+  - polimi/design: manifesto 2026/27 (1° e 2° anno) e regolamento 2026/27 (3° anno: Laboratorio di sintesi finale 12, Laboratorio di sviluppo esecutivo del prodotto 6, Critica del design 6, Strategia, economia e gestione del progetto 6, Prova finale 3) letti nel browser: 19 voci su 19 con gli stessi CFU.
+- **leipzig/psychology**: ancora senza fonte. Il sito è ancora in emergenza (avviso IT-Krisenstab del 4/12; termine prorogato all'8/12); la pagina del corso dà 404.
+
+### Tasse e costo della vita
+Le pull request #3 e #5 sono state approvate, quindi lo script è passato ad altri atenei: humboldt-berlin, leipzig, barcelona, complutense, ie-university, uc3m, uab, uam, sorbonne, lyon (20 voci, tutte senza fonte).
+
+**Tasse documentate (coincidono, fonte aggiunta):**
+- complutense: "Precios de Grado, curso 2026/2027" (ucm.es): €16,92 / €19,43 / €20,68 a credito secondo il livello; su 60 crediti €1.015,20–€1.240,80 = i nostri €1,015–€1,241.
+- uc3m: "Precios de matrícula en titulaciones de Grado del curso 2026/27": 1.015,20 € / 1.165,80 € / 1.240,80 € per 60 crediti in prima iscrizione (a cui si somma la tassa amministrativa).
+- uam: PDF "Precios por crédito para estudios de grado" (creato aprile 2026, collegato dalla pagina "Precios públicos"): stessi prezzi a credito (16,92 / 19,43 / 20,68). Il PDF non scrive l'anno accademico; coincide con le tabelle 2026/27 di UCM e UC3M (stesso decreto della Comunidad de Madrid).
+- uab: pagina "Preus dels estudis" (graus, con i documenti del curs 2026-2027): "El preu del crèdit és de 17,69 €"; × 60 = €1.061,40 = i nostri €1,061.
+- sorbonne e lyon: Service Public, "Frais d'inscription pour l'année 2026-2027": licence 178 € (taux normal), CVEC rentrée 2026-2027 105 €.
+
+**Costo della vita: non coincide, correzioni proposte in pull request (modifiche grandi):**
+- uc3m: pagina UC3M "Social cost life": "between €600 and €1,200 a month (housing and living expenses)". I nostri €800–€1,100 non compaiono. Proposta: €600–€1,200/month.
+- uam: pagina UAM "Alojamiento" (Oficina internacional): "entre 800 € y 1.200 € en opciones más ajustadas, y entre 1.200 € y 1.600 € o superiores". Proposta: €800–€1,600/month.
+
+**Bloccati / da fare:**
+- complutense livingCost: la pagina spagnola "Coste de la vida" dà solo le singole voci (piso 900–1.200, habitación 300–500, comida 250–400, abono joven 20 €), senza totale; quella inglese "Cost of Living" dà "about €900-1,300" ma riporta l'abbonamento mensile a €54,6, cioè prezzi vecchi. Non usata; i nostri €800–€1,100 restano senza fonte.
+- barcelona tuition: come il 7/12, nessuna pagina UB leggibile con la cifra annua (probabilmente gli stessi 17,69 €/credito del decreto catalano, non verificato sulla UB).
+- barcelona, uab, ie-university, sorbonne, lyon livingCost e ie-university tuition: non fatti oggi.
+- humboldt-berlin: hu-berlin.de dietro Anubis, non aggirato. leipzig: sito in emergenza.
+
+### Scadenze
+Nessuna scadenza confermata in universityMeta.ts è passata; le voci "Expected" non riverificate oggi.
+
+### Controlli
+`check-universities.ts`: 5 segnalazioni, le stesse dei giorni precedenti. `tsc --noEmit`: nessun errore.
+
+### Nota sullo script
+Il commento in testa a `costSources.ts` dice che check.py cerca i numeri di `figures` al posto dei nostri, ma check.py non legge `figures`: confronta sempre le cifre del nostro testo. Per le voci derivate (prezzo a credito × 60, somme) lo script darà MISMATCH anche se il dato è giusto.
+
 ## 2026-12-07 — Controllo giornaliero (curricula 15, costi 10 atenei + UPF)
 
 ### Piani di studio (15 controllati)
