@@ -100,12 +100,12 @@ function NavCard({ section, index, onNavigate }: { section: NavSection; index: n
       <button
         onClick={() => (hasChildren ? setExpanded(v => !v) : onNavigate(section.href!))}
         aria-expanded={hasChildren ? expanded : undefined}
+        // Gap and padding: .nav-row in globals.css (smaller on a phone).
+        className="nav-row"
         style={{
           display: "flex",
           alignItems: "center",
-          gap: 28,
           width: "100%",
-          padding: "22px 0",
           background: "none",
           border: "none",
           borderBottom: "1px solid var(--border)",
@@ -118,7 +118,7 @@ function NavCard({ section, index, onNavigate }: { section: NavSection; index: n
         onMouseLeave={() => setHovered(false)}
       >
         {/* Accent dot */}
-        <span style={{ flexShrink: 0, width: 28, display: "flex" }}>
+        <span className="nav-row-dot" style={{ flexShrink: 0, display: "flex" }}>
           <span style={{
             width: 8, height: 8, borderRadius: "50%",
             background: hovered || expanded ? `rgb(${rgb})` : "var(--text-3)",
@@ -137,8 +137,8 @@ function NavCard({ section, index, onNavigate }: { section: NavSection; index: n
           {section.label}
         </span>
 
-        {/* Description — visible on hover */}
-        <span style={{
+        {/* Description — visible on hover, so not shown on a phone (no hover) */}
+        <span className="nav-row-desc" style={{
           fontSize: 13, color: "var(--text-2)",
           lineHeight: 1.6, maxWidth: 260, textAlign: "right",
           opacity: hovered ? 1 : 0,
@@ -205,12 +205,12 @@ function NavSubCard({ child, index, rgb, onNavigate }: { child: NavChild; index:
     >
       <button
         onClick={() => onNavigate(child.href)}
+        // Gap and padding: .nav-subrow in globals.css (smaller on a phone).
+        className="nav-subrow"
         style={{
           display: "flex",
           alignItems: "center",
-          gap: 20,
           width: "100%",
-          padding: "16px 0 16px 56px",
           background: "none",
           border: "none",
           borderBottom: "1px solid var(--border)",
@@ -240,8 +240,8 @@ function NavSubCard({ child, index, rgb, onNavigate }: { child: NavChild; index:
           {child.label}
         </span>
 
-        {/* Description — visible on hover */}
-        <span style={{
+        {/* Description — visible on hover, so not shown on a phone (no hover) */}
+        <span className="nav-row-desc" style={{
           fontSize: 12, color: "var(--text-2)",
           lineHeight: 1.6, maxWidth: 240, textAlign: "right",
           opacity: hovered ? 1 : 0,
@@ -316,6 +316,8 @@ export default function Navbar() {
     <>
       {/* ── Minimal top bar ─────────────────────────────────────── */}
       <nav
+        // Side padding: .site-nav in globals.css (narrower on a phone).
+        className="site-nav"
         style={{
           position: "sticky",
           top: 36,
@@ -324,7 +326,6 @@ export default function Navbar() {
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          padding: "0 32px",
           background: open ? "transparent" : "rgba(10,10,10,0.88)",
           backdropFilter: open ? "none" : "blur(16px)",
           WebkitBackdropFilter: open ? "none" : "blur(16px)",
@@ -478,6 +479,10 @@ export default function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
+            // Padding and vertical alignment: .nav-overlay in globals.css. On a
+            // phone the list starts under the top bars instead of being centred,
+            // because a centred list taller than the screen loses its top.
+            className="nav-overlay"
             style={{
               position: "fixed",
               inset: 0,
@@ -487,8 +492,7 @@ export default function Navbar() {
               WebkitBackdropFilter: "blur(28px)",
               display: "flex",
               flexDirection: "column",
-              justifyContent: "center",
-              padding: "80px 64px 64px",
+              overflowX: "hidden",
               overflowY: "auto",
             }}
           >
@@ -526,6 +530,8 @@ export default function Navbar() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.35, delay: 0.38 }}
+                // A phone has no Esc key: hidden there (globals.css).
+                className="nav-esc-hint"
                 style={{
                   marginTop: 32,
                   fontSize: 12,

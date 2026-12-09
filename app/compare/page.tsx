@@ -142,7 +142,7 @@ function Row({ label, children, last, note }: { label: string; children: React.R
       borderBottom: last ? "none" : "1px solid var(--border)",
     }}>
       <div style={{ ...MONO, marginBottom: 10 }}>{label}</div>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)" }}>
         {Children.map(children, (child, i) => (
           <div style={{
             paddingRight: i === 0 ? 20 : 0,
@@ -403,8 +403,10 @@ export default function Compare() {
       {/* ── Selectors ───────────────────────────── */}
       <div style={{ padding: "32px 0 36px", borderBottom: "1px solid var(--border)", display: "flex", flexDirection: "column", gap: 16 }}>
 
-        {/* University search pickers */}
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+        {/* University search pickers. Columns: .compare-pickers in globals.css
+            (one under the other on a phone, where side by side each field is
+            too narrow to read the placeholder or a result). */}
+        <div className="compare-pickers" style={{ display: "grid", gap: 12 }}>
           {([0, 1] as const).map((idx) => (
             <div key={idx} style={{ display: "flex", flexDirection: "column", gap: 6 }}>
               <span style={MONO}>University {String.fromCharCode(65 + idx)}</span>
@@ -421,7 +423,7 @@ export default function Compare() {
 
         {/* Programme selectors — only shown when at least one uni selected */}
         {colCount >= 1 && (
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, paddingTop: 4 }}>
+          <div className="compare-pickers" style={{ display: "grid", gap: 12, paddingTop: 4 }}>
             {([0, 1] as const).map((idx) => {
               const uni = unis[idx];
               return (
@@ -469,7 +471,7 @@ export default function Compare() {
         <div style={{ paddingTop: 40, display: "flex", flexDirection: "column", gap: 4 }}>
 
           {/* ── University headers ─────────────────── */}
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 20 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)", gap: 16, marginBottom: 20 }}>
             {unis.map((uni, idx) => {
               if (!uni) return (
                 <div key={idx} style={{ borderRadius: 12, border: "1px solid var(--border)", padding: "20px", display: "flex", alignItems: "center", justifyContent: "center", minHeight: 100 }}>
@@ -484,8 +486,11 @@ export default function Compare() {
                   borderRadius: 12,
                   border: "1px solid var(--border)",
                 }}>
-                  <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 8, marginBottom: 12 }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                  {/* flexWrap: a ranking that does not fit next to the name goes
+                      under it, and wraps inside the card, instead of widening
+                      the column and the whole page. */}
+                  <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-start", justifyContent: "space-between", gap: 8, marginBottom: 12 }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 12, minWidth: 0 }}>
                       <span style={{ fontSize: 28, lineHeight: 1 }}>{uni.flag}</span>
                       <div>
                         <div style={{ fontSize: 16, fontWeight: 700, color: "var(--text-1)", letterSpacing: "-0.3px", lineHeight: 1.2 }}>{uni.name}</div>
@@ -493,7 +498,7 @@ export default function Compare() {
                       </div>
                     </div>
                     {uni.ranking && (
-                      <span style={{ padding: "2px 8px", borderRadius: 5, background: "var(--accent-dim)", border: "1px solid var(--accent-border)", fontSize: 10, fontWeight: 600, color: "var(--accent)", flexShrink: 0 }}>
+                      <span style={{ padding: "2px 8px", borderRadius: 5, background: "var(--accent-dim)", border: "1px solid var(--accent-border)", fontSize: 10, fontWeight: 600, color: "var(--accent)", maxWidth: "100%" }}>
                         {uni.ranking}
                       </span>
                     )}
@@ -862,7 +867,7 @@ export default function Compare() {
           )}
 
           {/* ── CTA ──────────────────────────────── */}
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginTop: 8 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)", gap: 16, marginTop: 8 }}>
             {unis.map((uni, idx) => (
               <div key={uni?.id ?? idx} style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                 {uni ? (

@@ -171,8 +171,9 @@ export default function Home() {
       {/* Fixed quick-action bar — Universities / Housing icons, up near the top.
           Below 768px it is made compact in globals.css (.home-quickbar*). */}
       <div className="home-quickbar" style={{
-        position: "fixed",
-        top: 100,
+        // position and top: .home-quickbar in globals.css. Fixed on a computer;
+        // on a phone it stays in the hero and scrolls away with it, instead of
+        // covering the page under the two top bars.
         left: "50%",
         transform: "translateX(-50%)",
         // Explicit, so the global `main > * { width: 100% }` rule in

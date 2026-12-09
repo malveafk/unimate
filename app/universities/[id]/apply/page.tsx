@@ -434,10 +434,15 @@ export default function ApplyPage({ params }: { params: Promise<{ id: string }> 
   return (
     <div style={{ minHeight: "100vh", background: "var(--bg)" }}>
       {/* Top bar */}
-      <div style={{ borderBottom: "1px solid var(--border)", padding: "16px 32px", display: "flex", alignItems: "center", gap: 16 }}>
+      {/* Padding, gaps and wrapping: .apply-topbar in globals.css. On a phone the
+          deadline goes on a line of its own instead of running off the screen.
+          The crumbs stay on one line: they shrink as a group, and only the
+          university name gives way, cut with an ellipsis. */}
+      <div className="apply-topbar" style={{ borderBottom: "1px solid var(--border)", display: "flex", alignItems: "center" }}>
+        <div className="apply-topbar-crumbs" style={{ display: "flex", alignItems: "center", flex: "1 1 auto", minWidth: 0 }}>
         <Link
           href="/apply"
-          style={{ display: "flex", alignItems: "center", gap: 6, color: "var(--text-3)", fontSize: 13, fontWeight: 600, textDecoration: "none", transition: "color 0.15s" }}
+          style={{ display: "flex", alignItems: "center", gap: 6, color: "var(--text-3)", fontSize: 13, fontWeight: 600, textDecoration: "none", transition: "color 0.15s", whiteSpace: "nowrap" }}
           onMouseEnter={e => ((e.currentTarget as HTMLAnchorElement).style.color = "var(--text-1)")}
           onMouseLeave={e => ((e.currentTarget as HTMLAnchorElement).style.color = "var(--text-3)")}
           title="Back to the university &amp; programme picker"
@@ -450,7 +455,8 @@ export default function ApplyPage({ params }: { params: Promise<{ id: string }> 
         <span style={{ color: "var(--border)", fontSize: 14 }}>/</span>
         <Link
           href="/universities"
-          style={{ fontSize: 13, color: "var(--text-3)", textDecoration: "none" }}
+          // A long name is cut with an ellipsis rather than pushing the row wider.
+          style={{ fontSize: 13, color: "var(--text-3)", textDecoration: "none", minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}
           onMouseEnter={e => ((e.currentTarget as HTMLAnchorElement).style.color = "var(--text-1)")}
           onMouseLeave={e => ((e.currentTarget as HTMLAnchorElement).style.color = "var(--text-3)")}
         >
@@ -458,7 +464,8 @@ export default function ApplyPage({ params }: { params: Promise<{ id: string }> 
         </Link>
         <span style={{ color: "var(--border)", fontSize: 14 }}>/</span>
         <span style={{ fontSize: 13, fontWeight: 700, color: "var(--text-1)" }}>Apply</span>
-        <div style={{ marginLeft: "auto", display: "flex", gap: 10, alignItems: "center" }}>
+        </div>
+        <div className="apply-topbar-deadline" style={{ display: "flex", gap: 10, alignItems: "center" }}>
           <span style={{ fontSize: 12, color: "var(--text-3)" }}>Deadline: <strong style={{ color: "var(--text-1)" }}>{deadline}</strong></span>
           {days !== null && (
             <span style={{ fontSize: 11, padding: "3px 9px", borderRadius: 5, fontFamily: "var(--font-mono)", fontWeight: 700, letterSpacing: "0.06em", background: days < 30 ? "rgba(248,113,113,0.12)" : "rgba(52,211,153,0.1)", border: days < 30 ? "1px solid rgba(248,113,113,0.3)" : "1px solid rgba(52,211,153,0.25)", color: days < 30 ? "rgb(248,113,113)" : "rgb(52,211,153)" }}>
