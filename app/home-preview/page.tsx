@@ -24,6 +24,9 @@ const C = {
   text2: "#aaa398",
   text3: "#8a847a",
   accent: "#c9a35c",
+  // Key-word colours: green = universities, blue = housing, gold = numbers and dates
+  uni: "#74c69d",
+  home: "#7fb2e5",
   onAccent: "#161513",
 };
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
@@ -156,22 +159,22 @@ function DeadlineBoard() {
 
 /* ─── Content ─────────────────────────────────────────── */
 const STEPS = [
-  { title: "Shortlist universities", text: "Filter by country, subject or language and keep the ones that fit." },
-  { title: "Check the real numbers", text: "Tuition, living costs, deadlines and entry requirements, each with its official source." },
-  { title: "Find a place to live", text: "Rooms and flats from our housing partners in your new city." },
+  { color: "uni", title: "Shortlist universities", text: "Filter by country, subject or language and keep the ones that fit." },
+  { color: "accent", title: "Check the real numbers", text: "Tuition, living costs, deadlines and entry requirements, each with its official source." },
+  { color: "home", title: "Find a place to live", text: "Rooms and flats from our housing partners in your new city." },
 ];
 
 const MORE = [
-  { icon: I.compare, title: "Compare", text: "Two universities side by side", href: "/compare" },
-  { icon: I.apply, title: "Apply guide", text: "Documents, tests and deadlines", href: "/apply" },
-  { icon: I.career, title: "Career outcomes", text: "Where each degree leads", href: "/careers" },
-  { icon: I.chat, title: "Ask the assistant", text: "Visas, paperwork, scholarships", href: "/chat" },
+  { color: "#6cc5d6", icon: I.compare, title: "Compare", text: "Two universities side by side", href: "/compare" },
+  { color: "#c9a35c", icon: I.apply, title: "Apply guide", text: "Documents, tests and deadlines", href: "/apply" },
+  { color: "#e59ab8", icon: I.career, title: "Career outcomes", text: "Where each degree leads", href: "/careers" },
+  { color: "#ab9bea", icon: I.chat, title: "Ask the assistant", text: "Visas, paperwork, scholarships", href: "/chat" },
 ];
 
 const TRUST = [
-  { icon: I.shield, title: "Checked against official sources", text: "Costs and requirements link to the university's own pages, with the date we checked them." },
-  { icon: I.people, title: "Housing from partner providers", text: "ClubHouse, helpHousing and Place to Stay. You book directly with them." },
-  { icon: I.lock, title: "Never pay before viewing", text: "Don't send a deposit until you've seen the place and signed a contract." },
+  { color: "#74c69d", icon: I.shield, title: "Checked against official sources", text: "Costs and requirements link to the university's own pages, with the date we checked them." },
+  { color: "#7fb2e5", icon: I.people, title: "Housing from partner providers", text: "ClubHouse, helpHousing and Place to Stay. You book directly with them." },
+  { color: "#c9a35c", icon: I.lock, title: "Never pay before viewing", text: "Don't send a deposit until you've seen the place and signed a contract." },
 ];
 
 /* ─── Page ────────────────────────────────────────────── */
@@ -231,10 +234,10 @@ export default function HomePreview() {
         <div className="hp-hero-grid" style={{ position: "relative", width: "100%", maxWidth: 1200, margin: "0 auto", display: "grid", gap: 64, alignItems: "center" }}>
           <div className="hp-in">
             <h1 className="hp-h1" style={{ fontSize: "clamp(40px, 5.4vw, 64px)", fontWeight: 500, lineHeight: 1.06, letterSpacing: "-0.03em", margin: 0, color: C.text1, maxWidth: 620 }}>
-              Choose your university in Europe, and find somewhere to live there
+              Choose your <span style={{ color: C.uni }}>university</span> in Europe, and find somewhere to <span style={{ color: C.home }}>live</span> there
             </h1>
             <p style={{ fontSize: 19, lineHeight: 1.55, color: "rgba(239,233,222,0.8)", margin: "24px 0 0", maxWidth: 520 }}>
-              Tuition, living costs and deadlines for {n} universities in {totalCountries} countries,
+              Tuition, living costs and deadlines for <span style={{ color: C.text1 }}>{n} universities</span> in <span style={{ color: C.text1 }}>{totalCountries} countries</span>,
               each checked against the university&apos;s own pages. Then rooms from our housing partners
               in your new city.
             </p>
@@ -263,7 +266,7 @@ export default function HomePreview() {
       {/* ── Two things to sort out ── */}
       <section style={{ maxWidth: 1200, margin: "0 auto", padding: "96px 32px 0" }}>
         <h2 style={{ fontSize: "clamp(28px, 3.2vw, 36px)", fontWeight: 500, lineHeight: 1.15, letterSpacing: "-0.02em", margin: 0, maxWidth: 640 }}>
-          Two things to sort out before you move: the right university, and a place to live
+          Two things to sort out before you move: <span style={{ color: C.uni }}>the right university</span>, and <span style={{ color: C.home }}>a place to live</span>
         </h2>
         <p style={{ fontSize: 16, lineHeight: 1.6, color: C.text2, margin: "16px 0 0", maxWidth: 560 }}>
           Both are here, with real numbers instead of forty open tabs and a group chat full of rumours.
@@ -271,8 +274,8 @@ export default function HomePreview() {
 
         <div className="hp-steps" style={{ display: "grid", gap: 32, marginTop: 48 }}>
           {STEPS.map((s, k) => (
-            <div key={s.title} style={{ borderTop: `1px solid ${C.line}`, paddingTop: 20 }}>
-              <div style={{ fontSize: 12, fontFamily: "var(--font-mono)", color: C.text3, fontVariantNumeric: "tabular-nums" }}>0{k + 1}</div>
+            <div key={s.title} style={{ borderTop: `1px solid ${C[s.color as "uni" | "accent" | "home"]}55`, paddingTop: 20 }}>
+              <div style={{ fontSize: 12, fontFamily: "var(--font-mono)", color: C[s.color as "uni" | "accent" | "home"], fontVariantNumeric: "tabular-nums" }}>0{k + 1}</div>
               <div style={{ fontSize: 17, fontWeight: 500, margin: "12px 0 8px" }}>{s.title}</div>
               <div style={{ fontSize: 14, lineHeight: 1.55, color: C.text2 }}>{s.text}</div>
             </div>
@@ -285,17 +288,17 @@ export default function HomePreview() {
         <div className="hp-main" style={{ display: "grid", gap: 16 }}>
           <TransitionLink href="/universities" style={{ textDecoration: "none", color: "inherit" }}>
             <div className="hp-card" style={{ height: "100%", boxSizing: "border-box", background: C.card, border: `1px solid ${C.line}`, borderRadius: 16, padding: 32, display: "flex", flexDirection: "column" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 10, color: C.text3, fontSize: 14 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 10, color: C.uni, fontSize: 14 }}>
                 <Icon d={I.cap} /> Universities
               </div>
               <div style={{ display: "flex", alignItems: "baseline", gap: 12, marginTop: 32 }}>
-                <span style={{ fontSize: 56, fontWeight: 500, letterSpacing: "-0.03em", lineHeight: 1, fontVariantNumeric: "tabular-nums" }}>{n}</span>
+                <span style={{ fontSize: 56, fontWeight: 500, letterSpacing: "-0.03em", lineHeight: 1, fontVariantNumeric: "tabular-nums", color: C.uni }}>{n}</span>
                 <span style={{ fontSize: 15, color: C.text2 }}>universities in {totalCountries} countries</span>
               </div>
               <p style={{ fontSize: 15, lineHeight: 1.6, color: C.text2, margin: "16px 0 0", maxWidth: 460, flex: 1 }}>
                 Real tuition and living costs, programmes taught in English, entry requirements and the date each one was checked.
               </p>
-              <span style={{ display: "inline-flex", alignItems: "center", gap: 6, marginTop: 24, fontSize: 14, fontWeight: 500, color: C.accent }}>
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 6, marginTop: 24, fontSize: 14, fontWeight: 500, color: C.uni }}>
                 Explore universities <Icon d={I.arrow} size={16} />
               </span>
             </div>
@@ -303,16 +306,16 @@ export default function HomePreview() {
 
           <TransitionLink href="/housing" style={{ textDecoration: "none", color: "inherit" }}>
             <div className="hp-card" style={{ height: "100%", boxSizing: "border-box", background: C.card, border: `1px solid ${C.line}`, borderRadius: 16, padding: 32, display: "flex", flexDirection: "column" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 10, color: C.text3, fontSize: 14 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 10, color: C.home, fontSize: 14 }}>
                 <Icon d={I.house} /> Housing
               </div>
               <div style={{ fontSize: 24, fontWeight: 500, lineHeight: 1.3, letterSpacing: "-0.01em", marginTop: 32 }}>
-                Rooms and flats from partner providers, on a map
+                Rooms and flats from <span style={{ color: C.home }}>partner providers</span>, on a map
               </div>
               <p style={{ fontSize: 15, lineHeight: 1.6, color: C.text2, margin: "16px 0 0", flex: 1 }}>
                 ClubHouse, helpHousing and Place to Stay. Filter by city and budget, then contact them directly.
               </p>
-              <span style={{ display: "inline-flex", alignItems: "center", gap: 6, marginTop: 24, fontSize: 14, fontWeight: 500, color: C.text1 }}>
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 6, marginTop: 24, fontSize: 14, fontWeight: 500, color: C.home }}>
                 Browse housing <Icon d={I.arrow} size={16} />
               </span>
             </div>
@@ -323,7 +326,7 @@ export default function HomePreview() {
           {MORE.map((m) => (
             <TransitionLink key={m.href} href={m.href} style={{ textDecoration: "none", color: "inherit" }}>
               <div className="hp-card" style={{ height: "100%", boxSizing: "border-box", background: C.card, border: `1px solid ${C.line}`, borderRadius: 12, padding: "16px 20px", display: "flex", gap: 12, alignItems: "flex-start" }}>
-                <span style={{ color: C.text3, marginTop: 1, flexShrink: 0 }}><Icon d={m.icon} /></span>
+                <span style={{ color: m.color, marginTop: 1, flexShrink: 0 }}><Icon d={m.icon} /></span>
                 <div>
                   <div style={{ fontSize: 15, fontWeight: 500 }}>{m.title}</div>
                   <div style={{ fontSize: 13, color: C.text2, marginTop: 4 }}>{m.text}</div>
@@ -339,7 +342,7 @@ export default function HomePreview() {
         <div className="hp-trust" style={{ display: "grid", gap: 32, borderTop: `1px solid ${C.line}`, borderBottom: `1px solid ${C.line}`, padding: "32px 0" }}>
           {TRUST.map((t) => (
             <div key={t.title} style={{ display: "flex", gap: 12 }}>
-              <span style={{ color: C.text3, flexShrink: 0, marginTop: 1 }}><Icon d={t.icon} /></span>
+              <span style={{ color: t.color, flexShrink: 0, marginTop: 1 }}><Icon d={t.icon} /></span>
               <div>
                 <div style={{ fontSize: 14, fontWeight: 500 }}>{t.title}</div>
                 <div style={{ fontSize: 13, lineHeight: 1.55, color: C.text2, marginTop: 4 }}>{t.text}</div>
