@@ -364,7 +364,87 @@ body.is-resizing .resize-handle {
 }
 .home-two-col { grid-template-columns: 1fr 1fr; }
 
+/* Top bars (TopBar, Navbar): side padding */
+.site-topbar,
+.site-nav { padding: 0 32px; }
+
+/* Navbar — full-screen menu */
+.nav-overlay {
+  justify-content: center;
+  padding: 80px 64px 64px;
+}
+.nav-row {
+  gap: 28px;
+  padding: 22px 0;
+}
+.nav-row-dot { width: 28px; }
+.nav-subrow {
+  gap: 20px;
+  padding: 16px 0 16px 56px;
+}
+
+/* /universities/[id]/apply — bar above the guide */
+.apply-topbar {
+  gap: 16px;
+  padding: 16px 32px;
+}
+.apply-topbar-crumbs { gap: 16px; }
+.apply-topbar-deadline { margin-left: auto; }
+
+/* /compare — the two pickers */
+.compare-pickers { grid-template-columns: 1fr 1fr; }
+
 @media (max-width: 767px) {
+  /* iOS Safari zooms the whole page in when a field with text smaller than
+     16px gets the focus, and leaves it zoomed. Every field on the site is 14
+     or 15px, set inline, so only !important can reach it. */
+  input,
+  textarea,
+  select { font-size: 16px !important; }
+
+  /* Footer links: 18px tall, too small to hit with a finger. */
+  .footer-link {
+    display: inline-block;
+    padding: 12px 0;
+  }
+
+  .site-topbar,
+  .site-nav { padding: 0 20px; }
+
+  /* Menu: starts under the two top bars (36 + 60px) instead of centred, and
+     the rows are tighter. The hover descriptions are hidden: a phone has no
+     hover, and even invisible they took space and squeezed each name into a
+     narrow column, making every row about 220px tall. */
+  .nav-overlay {
+    justify-content: flex-start;
+    padding: 108px 20px 40px;
+  }
+  .nav-row {
+    gap: 14px;
+    padding: 18px 0;
+  }
+  .nav-row-dot { width: 12px; }
+  .nav-subrow {
+    gap: 12px;
+    padding: 14px 0 14px 26px;
+  }
+  .nav-row-desc,
+  .nav-esc-hint { display: none; }
+
+  /* Apply bar: the deadline on its own line. */
+  .apply-topbar {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 20px;
+  }
+  .apply-topbar-crumbs { gap: 10px; }
+  .apply-topbar-deadline {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .compare-pickers { grid-template-columns: minmax(0, 1fr); }
+
   /* Expanded card: the columns stack at full width, the divider between them
      turns from a vertical line into a horizontal one, and the right column is
      no longer a 660px box that scrolls inside the page. */
