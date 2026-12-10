@@ -1661,4 +1661,733 @@ export const bachelorSources: Record<string, BachelorSource> = {
     ],
     checkedOn: "10 December 2026",
   },
+  "padua/animal-care": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/9774", label: "Università di Padova course catalogue 2026/27: Animal Care" },
+      { url: "https://www.unipd.it/corsi-di-laurea/animal-care", label: "Animal care | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/archaeology": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/9561", label: "Università di Padova course catalogue 2026/27: Archeologia" },
+      { url: "https://www.unipd.it/corsi-di-laurea/archeologia", label: "Archeologia | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/health-assistance": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/878", label: "Università di Padova course catalogue 2026/27: Assistenza sanitaria (abilitante alla professione sanitaria di assistente sanitario)" },
+      { url: "https://www.unipd.it/corsi-di-laurea/assistenza-sanitaria-abilitante-alla-professione-sanitaria-di-assistente-0", label: "Assistenza sanitaria (abilitante alla professione sanitaria di assistente sanitario) | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/health-assistance-bolzano": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/4915", label: "Università di Padova course catalogue 2026/27: Assistenza sanitaria (abilitante alla professione sanitaria di assistente sanitario)" },
+      { url: "https://www.unipd.it/corsi-di-laurea/assistenza-sanitaria-abilitante-alla-professione-sanitaria-di-assistente-sanitario", label: "Assistenza sanitaria (abilitante alla professione sanitaria di assistente sanitario) | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/astronomy": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/11971", label: "Università di Padova course catalogue 2026/27: Astronomia" },
+      { url: "https://www.unipd.it/corsi-di-laurea/astronomia", label: "Astronomia | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/biology": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/11970", label: "Università di Padova course catalogue 2026/27: Biologia" },
+      { url: "https://www.unipd.it/corsi-di-laurea/biologia", label: "Biologia | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/molecular-biology": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/9764", label: "Università di Padova course catalogue 2026/27: Biologia molecolare" },
+      { url: "https://www.unipd.it/corsi-di-laurea/biologia-molecolare", label: "Biologia molecolare | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/biology-of-human-and-environmental-health": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/11976", label: "Università di Padova course catalogue 2026/27: Biology of Human and Environmental Health" },
+      { url: "https://www.unipd.it/corsi-di-laurea/biology-human-and-environmental-health", label: "Biology of human and environmental health | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/biotechnology": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/9762", label: "Università di Padova course catalogue 2026/27: Biotecnologie" },
+      { url: "https://www.unipd.it/corsi-di-laurea/biotecnologie", label: "Biotecnologie | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/chemistry": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/11974", label: "Università di Padova course catalogue 2026/27: Chimica" },
+      { url: "https://www.unipd.it/corsi-di-laurea/chimica", label: "Chimica | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/industrial-chemistry": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/11975", label: "Università di Padova course catalogue 2026/27: Chimica industriale" },
+      { url: "https://www.unipd.it/corsi-di-laurea/chimica-industriale", label: "Chimica industriale | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/communication": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/11981", label: "Università di Padova course catalogue 2026/27: Comunicazione" },
+      { url: "https://www.unipd.it/corsi-di-laurea/comunicazione", label: "Comunicazione | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/employment-consultancy": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/12572", label: "Università di Padova course catalogue 2026/27: Consulente del lavoro" },
+      { url: "https://www.unipd.it/corsi-di-laurea/consulente-del-lavoro", label: "Consulente del lavoro | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/dietistic": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/794", label: "Università di Padova course catalogue 2026/27: Dietistica (abilitante alla professione sanitaria di dietista)" },
+      { url: "https://www.unipd.it/corsi-di-laurea/dietistica-abilitante-alla-professione-sanitaria-di-dietista", label: "Dietistica (abilitante alla professione sanitaria di dietista) | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/economic-law": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/12361", label: "Università di Padova course catalogue 2026/27: Diritto dell'economia" },
+      { url: "https://www.unipd.it/corsi-di-laurea/diritto-delleconomia", label: "Diritto dell'economia | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/law-and-technology": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/12571", label: "Università di Padova course catalogue 2026/27: Diritto e tecnologia" },
+      { url: "https://www.unipd.it/corsi-di-laurea/diritto-e-tecnologia", label: "Diritto e tecnologia | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/visual-and-performing-arts": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/12581", label: "Università di Padova course catalogue 2026/27: Discipline delle arti, della musica e dello spettacolo" },
+      { url: "https://www.unipd.it/corsi-di-laurea/discipline-delle-arti-della-musica-e-dello-spettacolo", label: "Discipline delle arti, della musica e dello spettacolo | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/earth-and-climate-dynamics": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/9771", label: "Università di Padova course catalogue 2026/27: Earth and Climate Dynamics" },
+      { url: "https://www.unipd.it/corsi-di-laurea/earth-and-climate-dynamics", label: "Earth and climate dynamics | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/economics": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/11961", label: "Università di Padova course catalogue 2026/27: Economia" },
+      { url: "https://www.unipd.it/corsi-di-laurea/economia", label: "Economia | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/economics-governance-and-decision-making": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/15185", label: "Università di Padova course catalogue 2026/27: Economics, Governance and Decision-Making" },
+      { url: "https://www.unipd.it/corsi-di-laurea/economics-governance-and-decision-making", label: "Economics, governance and decision-making | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/professional-education": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/807", label: "Università di Padova course catalogue 2026/27: Educazione professionale (abilitante alla professione sanitaria di educatore professionale)" },
+      { url: "https://www.unipd.it/corsi-di-laurea/educazione-professionale-abilitante-alla-professione-sanitaria-di-educatore", label: "Educazione professionale (abilitante alla professione sanitaria di educatore professionale) | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/philosophy": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/12588", label: "Università di Padova course catalogue 2026/27: Filosofia" },
+      { url: "https://www.unipd.it/corsi-di-laurea/filosofia", label: "Filosofia | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/physics": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/11972", label: "Università di Padova course catalogue 2026/27: Fisica" },
+      { url: "https://www.unipd.it/corsi-di-laurea/fisica", label: "Fisica | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/physiotherapy": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/11376", label: "Università di Padova course catalogue 2026/27: Fisioterapia (abilitante alla professione sanitaria di fisioterapista)" },
+      { url: "https://www.unipd.it/corsi-di-laurea/fisioterapia-abilitante-alla-professione-sanitaria-di-fisioterapista", label: "Fisioterapia (abilitante alla professione sanitaria di fisioterapista) | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/third-sector-legal-advisor": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/12573", label: "Università di Padova course catalogue 2026/27: Giurista del terzo settore" },
+      { url: "https://www.unipd.it/corsi-di-laurea/giurista-del-terzo-settore", label: "Giurista del terzo settore | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/dental-hygiene": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/795", label: "Università di Padova course catalogue 2026/27: Igiene dentale (abilitante alla professione sanitaria di igienista dentale)" },
+      { url: "https://www.unipd.it/corsi-di-laurea/igiene-dentale-abilitante-alla-professione-sanitaria-di-igienista-dentale", label: "Igiene dentale (abilitante alla professione sanitaria di igienista dentale) | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/nursing": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/11361", label: "Università di Padova course catalogue 2026/27: Infermieristica (abilitante alla professione sanitaria di infermiere)" },
+      { url: "https://www.unipd.it/corsi-di-laurea/infermieristica-abilitante-alla-professione-sanitaria-di-infermiere", label: "Infermieristica (abilitante alla professione sanitaria di infermiere) | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/computer-science": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/11979", label: "Università di Padova course catalogue 2026/27: Informatica" },
+      { url: "https://www.unipd.it/corsi-di-laurea/informatica", label: "Informatica | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/aerospace-engineering": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/12373", label: "Università di Padova course catalogue 2026/27: Ingegneria aerospaziale" },
+      { url: "https://www.unipd.it/corsi-di-laurea/ingegneria-aerospaziale", label: "Ingegneria aerospaziale | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/biomedical-engineering": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/12568", label: "Università di Padova course catalogue 2026/27: Ingegneria biomedica" },
+      { url: "https://www.unipd.it/corsi-di-laurea/ingegneria-biomedica", label: "Ingegneria biomedica | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/chemical-and-materials-engineering": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/12374", label: "Università di Padova course catalogue 2026/27: Ingegneria chimica e dei materiali" },
+      { url: "https://www.unipd.it/corsi-di-laurea/ingegneria-chimica-e-dei-materiali", label: "Ingegneria chimica e dei materiali | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/civil-engineering": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/12383", label: "Università di Padova course catalogue 2026/27: Ingegneria civile" },
+      { url: "https://www.unipd.it/corsi-di-laurea/ingegneria-civile", label: "Ingegneria civile | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/automation-and-system-engineering": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/12369", label: "Università di Padova course catalogue 2026/27: Ingegneria dell'automazione e dei sistemi" },
+      { url: "https://www.unipd.it/corsi-di-laurea/ingegneria-dellautomazione-e-dei-sistemi", label: "Ingegneria dell'automazione e dei sistemi | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/energy-engineering": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/12375", label: "Università di Padova course catalogue 2026/27: Ingegneria dell'energia" },
+      { url: "https://www.unipd.it/corsi-di-laurea/ingegneria-dellenergia", label: "Ingegneria dell'energia | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/product-innovation-engineering": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/12376", label: "Università di Padova course catalogue 2026/27: Ingegneria dell'innovazione del prodotto" },
+      { url: "https://www.unipd.it/corsi-di-laurea/ingegneria-dellinnovazione-del-prodotto", label: "Ingegneria dell'innovazione del prodotto | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/internet-multimedia-and-telecommunications-engineering": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/12368", label: "Università di Padova course catalogue 2026/27: Ingegneria delle telecomunicazioni, Internet e multimedia" },
+      { url: "https://www.unipd.it/corsi-di-laurea/ingegneria-delle-telecomunicazioni-internet-e-multimedia", label: "Ingegneria delle telecomunicazioni, Internet e multimedia | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/electronic-engineering": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/12370", label: "Università di Padova course catalogue 2026/27: Ingegneria elettronica" },
+      { url: "https://www.unipd.it/corsi-di-laurea/ingegneria-elettronica", label: "Ingegneria elettronica | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/management-engineering": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/12377", label: "Università di Padova course catalogue 2026/27: Ingegneria gestionale" },
+      { url: "https://www.unipd.it/corsi-di-laurea/ingegneria-gestionale", label: "Ingegneria gestionale | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/computer-engineering": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/12162", label: "Università di Padova course catalogue 2026/27: Ingegneria informatica" },
+      { url: "https://www.unipd.it/corsi-di-laurea/ingegneria-informatica", label: "Ingegneria informatica | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/mechanical-engineering": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/12576", label: "Università di Padova course catalogue 2026/27: Ingegneria meccanica" },
+      { url: "https://www.unipd.it/corsi-di-laurea/ingegneria-meccanica", label: "Ingegneria meccanica | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/mechatronics-engineering": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/12371", label: "Università di Padova course catalogue 2026/27: Ingegneria meccatronica" },
+      { url: "https://www.unipd.it/corsi-di-laurea/ingegneria-meccatronica", label: "Ingegneria meccatronica | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/environmental-and-land-planning-engineering": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/12384", label: "Università di Padova course catalogue 2026/27: Ingegneria per l'ambiente e il territorio" },
+      { url: "https://www.unipd.it/corsi-di-laurea/ingegneria-lambiente-e-il-territorio", label: "Ingegneria per l'ambiente e il territorio | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/italian-medieval-and-renaissance-studies": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/12584", label: "Università di Padova course catalogue 2026/27: Italian Medieval and Renaissance Studies" },
+      { url: "https://www.unipd.it/corsi-di-laurea/italian-medieval-and-renaissance-studies", label: "Italian medieval and renaissance studies | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/humanities": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/12585", label: "Università di Padova course catalogue 2026/27: Lettere" },
+      { url: "https://www.unipd.it/corsi-di-laurea/lettere", label: "Lettere | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/language-literature-and-cultural-communication": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/12586", label: "Università di Padova course catalogue 2026/27: Lingue, letterature e mediazione culturale" },
+      { url: "https://www.unipd.it/corsi-di-laurea/lingue-letterature-e-mediazione-culturale", label: "Lingue, letterature e mediazione culturale | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/speech-and-language-therapy": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/802", label: "Università di Padova course catalogue 2026/27: Logopedia (abilitante alla professione sanitaria di logopedista)" },
+      { url: "https://www.unipd.it/corsi-di-laurea/logopedia-abilitante-alla-professione-sanitaria-di-logopedista", label: "Logopedia (abilitante alla professione sanitaria di logopedista) | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/mathematics": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/11980", label: "Università di Padova course catalogue 2026/27: Matematica" },
+      { url: "https://www.unipd.it/corsi-di-laurea/matematica", label: "Matematica | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/orthoptics-and-ophthalmologic-assistance": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/810", label: "Università di Padova course catalogue 2026/27: Ortottica ed assistenza oftalmologica (abilitante alla professione sanitaria di ortottista ed assistente di oftalmologia)" },
+      { url: "https://www.unipd.it/corsi-di-laurea/ortottica-ed-assistenza-oftalmologica", label: "Ortottica ed assistenza oftalmologica (abilitante alla professione sanitaria di ortottista ed assistente di oftalmologia) | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/osteopathy": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/10161", label: "Università di Padova course catalogue 2026/27: Osteopatia" },
+      { url: "https://www.unipd.it/corsi-di-laurea/osteopatia", label: "Osteopatia | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/midwifery": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/11373", label: "Università di Padova course catalogue 2026/27: Ostetricia (abilitante alla professione sanitaria di ostetrica/o)" },
+      { url: "https://www.unipd.it/corsi-di-laurea/ostetricia", label: "Ostetricia (abilitante alla professione sanitaria di ostetrica/o) | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/optics-and-optometry": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/11973", label: "Università di Padova course catalogue 2026/27: Ottica e optometria" },
+      { url: "https://www.unipd.it/corsi-di-laurea/ottica-e-optometria", label: "Ottica e optometria | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/management-and-planning-of-land-and-green-infrastructures": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/12171", label: "Università di Padova course catalogue 2026/27: Pianificazione e gestione del territorio e del verde" },
+      { url: "https://www.unipd.it/corsi-di-laurea/pianificazione-e-gestione-del-territorio-e-del-verde", label: "Pianificazione e gestione del territorio e del verde | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/cultural-tourism-planning-and-management": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/12580", label: "Università di Padova course catalogue 2026/27: Progettazione e gestione del turismo culturale" },
+      { url: "https://www.unipd.it/corsi-di-laurea/progettazione-e-gestione-del-turismo-culturale", label: "Progettazione e gestione del turismo culturale | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/materials-science": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/5722", label: "Università di Padova course catalogue 2026/27: Scienza dei materiali" },
+      { url: "https://www.unipd.it/corsi-di-laurea/scienza-dei-materiali", label: "Scienza dei materiali | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/educational-sciences-rovigo": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/9560", label: "Università di Padova course catalogue 2026/27: Scienze dell'educazione" },
+      { url: "https://www.unipd.it/corsi-di-laurea/scienze-delleducazione", label: "Scienze dell'educazione | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/educational-sciences": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/9765", label: "Università di Padova course catalogue 2026/27: Scienze dell'educazione e della formazione" },
+      { url: "https://www.unipd.it/corsi-di-laurea/scienze-delleducazione-e-della-formazione", label: "Scienze dell'educazione e della formazione | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/science-and-culture-of-gastronomy": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/9779", label: "Università di Padova course catalogue 2026/27: Scienze e cultura della gastronomia" },
+      { url: "https://www.unipd.it/corsi-di-laurea/scienze-e-cultura-della-gastronomia", label: "Scienze e cultura della gastronomia | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/psychological-sciences-and-techniques": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/11967", label: "Università di Padova course catalogue 2026/27: Scienze e tecniche psicologiche" },
+      { url: "https://www.unipd.it/corsi-di-laurea/scienze-e-tecniche-psicologiche", label: "Scienze e tecniche psicologiche | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/agricultural-science-and-technology": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/12164", label: "Università di Padova course catalogue 2026/27: Scienze e tecnologie agrarie" },
+      { url: "https://www.unipd.it/corsi-di-laurea/scienze-e-tecnologie-agrarie", label: "Scienze e tecnologie agrarie | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/food-science-and-technology": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/12166", label: "Università di Padova course catalogue 2026/27: Scienze e tecnologie alimentari" },
+      { url: "https://www.unipd.it/corsi-di-laurea/scienze-e-tecnologie-alimentari", label: "Scienze e tecnologie alimentari | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/animal-science-and-technology": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/12161", label: "Università di Padova course catalogue 2026/27: Scienze e tecnologie animali" },
+      { url: "https://www.unipd.it/corsi-di-laurea/scienze-e-tecnologie-animali", label: "Scienze e tecnologie animali | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/herbal-sciences-and-technologies": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/11963", label: "Università di Padova course catalogue 2026/27: Scienze e tecnologie erboristiche" },
+      { url: "https://www.unipd.it/corsi-di-laurea/scienze-e-tecnologie-erboristiche", label: "Scienze e tecnologie erboristiche | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/environmental-sciences-and-technology": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/9768", label: "Università di Padova course catalogue 2026/27: Scienze e tecnologie per l'ambiente" },
+      { url: "https://www.unipd.it/corsi-di-laurea/scienze-e-tecnologie-lambiente", label: "Scienze e tecnologie per l'ambiente | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/viticulture-and-enology-science-and-technology": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/12165", label: "Università di Padova course catalogue 2026/27: Scienze e tecnologie viticole ed enologiche" },
+      { url: "https://www.unipd.it/corsi-di-laurea/scienze-e-tecnologie-viticole-ed-enologiche", label: "Scienze e tecnologie viticole ed enologiche | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/geological-science": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/11978", label: "Università di Padova course catalogue 2026/27: Scienze geologiche" },
+      { url: "https://www.unipd.it/corsi-di-laurea/scienze-geologiche", label: "Scienze geologiche | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/human-movement-sciences-rovigo": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/15183", label: "Università di Padova course catalogue 2026/27: Scienze motorie" },
+      { url: "https://www.unipd.it/corsi-di-laurea/scienze-motorie", label: "Scienze motorie | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/human-movement-sciences": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/12394", label: "Università di Padova course catalogue 2026/27: Scienze motorie" },
+      { url: "https://www.unipd.it/corsi-di-laurea/scienze-motorie", label: "Scienze motorie | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/natural-and-environmental-sciences": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/9770", label: "Università di Padova course catalogue 2026/27: Scienze naturali e ambientali" },
+      { url: "https://www.unipd.it/corsi-di-laurea/scienze-naturali-e-ambientali", label: "Scienze naturali e ambientali | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/political-science": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/12363", label: "Università di Padova course catalogue 2026/27: Scienze politiche" },
+      { url: "https://www.unipd.it/corsi-di-laurea/scienze-politiche", label: "Scienze politiche | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/political-sciences-international-relations-human-rights": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/12364", label: "Università di Padova course catalogue 2026/27: Scienze politiche, relazioni internazionali, diritti umani" },
+      { url: "https://www.unipd.it/corsi-di-laurea/scienze-politiche-relazioni-internazionali-diritti-umani", label: "Scienze politiche, relazioni internazionali, diritti umani | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/cognitive-psychology-and-psychobiology": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/11965", label: "Università di Padova course catalogue 2026/27: Scienze psicologiche cognitive e psicobiologiche" },
+      { url: "https://www.unipd.it/corsi-di-laurea/scienze-psicologiche-cognitive-e-psicobiologiche", label: "Scienze psicologiche cognitive e psicobiologiche | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/developmental-personality-and-interpersonal-relationships-psychology": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/11968", label: "Università di Padova course catalogue 2026/27: Scienze psicologiche dello sviluppo, della personalità e delle relazioni interpersonali" },
+      { url: "https://www.unipd.it/corsi-di-laurea/scienze-psicologiche-dello-sviluppo-della-personalita-e-delle-relazioni", label: "Scienze psicologiche dello sviluppo, della personalità e delle relazioni interpersonali | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/social-and-work-psychology": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/11969", label: "Università di Padova course catalogue 2026/27: Scienze psicologiche sociali e del lavoro" },
+      { url: "https://www.unipd.it/corsi-di-laurea/scienze-psicologiche-sociali-e-del-lavoro", label: "Scienze psicologiche sociali e del lavoro | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/sociological-sciences": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/11982", label: "Università di Padova course catalogue 2026/27: Scienze sociologiche" },
+      { url: "https://www.unipd.it/corsi-di-laurea/scienze-sociologiche", label: "Scienze sociologiche | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/veterinary-technical-assistance-sciences": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/9776", label: "Università di Padova course catalogue 2026/27: Scienze tecnico assistenziali veterinarie" },
+      { url: "https://www.unipd.it/corsi-di-laurea/scienze-tecnico-assistenziali-veterinarie", label: "Scienze tecnico assistenziali veterinarie | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/social-work": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/11962", label: "Università di Padova course catalogue 2026/27: Servizio sociale" },
+      { url: "https://www.unipd.it/corsi-di-laurea/servizio-sociale", label: "Servizio sociale | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/food-safety-and-security": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/9769", label: "Università di Padova course catalogue 2026/27: Sicurezza alimentare" },
+      { url: "https://www.unipd.it/corsi-di-laurea/sicurezza-alimentare", label: "Sicurezza alimentare | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/statistics-for-economics-and-business": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/11977", label: "Università di Padova course catalogue 2026/27: Statistica per l'economia e l'impresa" },
+      { url: "https://www.unipd.it/corsi-di-laurea/statistica-leconomia-e-limpresa", label: "Statistica per l'economia e l'impresa | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/statistics-for-technology-and-science": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/12577", label: "Università di Padova course catalogue 2026/27: Statistica per le tecnologie e le scienze" },
+      { url: "https://www.unipd.it/corsi-di-laurea/statistica-le-tecnologie-e-le-scienze", label: "Statistica per le tecnologie e le scienze | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/history": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/9777", label: "Università di Padova course catalogue 2026/27: Storia" },
+      { url: "https://www.unipd.it/corsi-di-laurea/storia", label: "Storia | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/history-and-conservation-of-the-artistic-and-musical-heritage": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/12579", label: "Università di Padova course catalogue 2026/27: Storia e tutela dei beni artistici e musicali" },
+      { url: "https://www.unipd.it/corsi-di-laurea/storia-e-tutela-dei-beni-artistici-e-musicali", label: "Storia e tutela dei beni artistici e musicali | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/techniques-and-methods-in-psychological-science": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/11966", label: "Università di Padova course catalogue 2026/27: Techniques and Methods in Psychological Science" },
+      { url: "https://www.unipd.it/corsi-di-laurea/techniques-and-methods-psychological-science", label: "Techniques and methods in psychological science | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/psychiatric-rehabilitation-technique": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/2271", label: "Università di Padova course catalogue 2026/27: Tecnica della riabilitazione psichiatrica (abilitante alla professione sanitaria di tecnico della riabilitazione psichiatrica)" },
+      { url: "https://www.unipd.it/corsi-di-laurea/tecnica-della-riabilitazione-psichiatrica", label: "Tecnica della riabilitazione psichiatrica (abilitante alla professione sanitaria di tecnico della riabilitazione psichiatrica) | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/audiometric-techniques": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/2313", label: "Università di Padova course catalogue 2026/27: Tecniche audiometriche (abilitante alla professione sanitaria di audiometrista)" },
+      { url: "https://www.unipd.it/corsi-di-laurea/tecniche-audiometriche", label: "Tecniche audiometriche (abilitante alla professione sanitaria di audiometrista) | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/audioprosthetic-techniques": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/11380", label: "Università di Padova course catalogue 2026/27: Tecniche audioprotesiche (abilitante alla professione sanitaria di audioprotesista)" },
+      { url: "https://www.unipd.it/corsi-di-laurea/tecniche-audioprotesiche", label: "Tecniche audioprotesiche (abilitante alla professione sanitaria di audioprotesista) | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/environment-and-workplace-prevention-techniques": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/11382", label: "Università di Padova course catalogue 2026/27: Tecniche della prevenzione nell'ambiente e nei luoghi di lavoro (abilitante alla professione sanitaria di tecnico della prevenzione nell'ambiente e nei luoghi di lavoro)" },
+      { url: "https://www.unipd.it/corsi-di-laurea/tecniche-della-prevenzione-nellambiente-e-nei-luoghi-di-lavoro-abilitante-alla", label: "Tecniche della prevenzione nell'ambiente e nei luoghi di lavoro (abilitante alla professione sanitaria di tecnico della prevenzione nell'ambiente e nei luoghi di lavoro) | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/biomedical-laboratory-techniques": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/11372", label: "Università di Padova course catalogue 2026/27: Tecniche di laboratorio biomedico (abilitante alla professione sanitaria di tecnico di laboratorio biomedico)" },
+      { url: "https://www.unipd.it/corsi-di-laurea/tecniche-di-laboratorio-biomedico", label: "Tecniche di laboratorio biomedico (abilitante alla professione sanitaria di tecnico di laboratorio biomedico) | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/neurophysiopathology-techniques": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/800", label: "Università di Padova course catalogue 2026/27: Tecniche di neurofisiopatologia (abilitante alla professione sanitaria di tecnico di neurofisiopatologia)" },
+      { url: "https://www.unipd.it/corsi-di-laurea/tecniche-di-neurofisiopatologia-abilitante-alla-professione-sanitaria-di-tecnico-di", label: "Tecniche di neurofisiopatologia (abilitante alla professione sanitaria di tecnico di neurofisiopatologia) | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/imaging-and-radiotherapy-techniques": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/11370", label: "Università di Padova course catalogue 2026/27: Tecniche di radiologia medica, per immagini e radioterapia (abilitante alla professione sanitaria di tecnico di radiologia medica)" },
+      { url: "https://www.unipd.it/corsi-di-laurea/tecniche-di-radiologia-medica-immagini-e-radioterapia-abilitante-alla-professione", label: "Tecniche di radiologia medica, per immagini e radioterapia (abilitante alla professione sanitaria di tecnico di radiologia medica) | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/digital-technologies-for-building-and-land": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/2512", label: "Università di Padova course catalogue 2026/27: Tecnologie digitali per l'edilizia e il territorio" },
+      { url: "https://www.unipd.it/corsi-di-laurea/tecnologie-digitali-ledilizia-e-il-territorio", label: "Tecnologie digitali per l'edilizia e il territorio | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/forestry-and-environmental-technology": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/9767", label: "Università di Padova course catalogue 2026/27: Tecnologie forestali e ambientali" },
+      { url: "https://www.unipd.it/corsi-di-laurea/tecnologie-forestali-e-ambientali", label: "Tecnologie forestali e ambientali | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/childhood-neuro-and-psychomotricity": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/881", label: "Università di Padova course catalogue 2026/27: Terapia della neuro e psicomotricità dell'età evolutiva (abilitante alla professione sanitaria di terapista della neuro e psicomotricità dell'età evolutiva)" },
+      { url: "https://www.unipd.it/corsi-di-laurea/terapia-della-neuro-e-psicomotricita-delleta-evolutiva", label: "Terapia della neuro e psicomotricità dell'età evolutiva (abilitante alla professione sanitaria di terapista della neuro e psicomotricità dell'età evolutiva) | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/occupational-therapy": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/876", label: "Università di Padova course catalogue 2026/27: Terapia occupazionale (abilitante alla professione sanitaria di terapista occupazionale)" },
+      { url: "https://www.unipd.it/corsi-di-laurea/terapia-occupazionale-abilitante-alla-professione-sanitaria-di-terapista", label: "Terapia occupazionale (abilitante alla professione sanitaria di terapista occupazionale) | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/chemistry-and-pharmaceutical-techniques": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/9789", label: "Università di Padova course catalogue 2026/27: Chimica e tecnologia farmaceutiche" },
+      { url: "https://www.unipd.it/corsi-di-laurea/chimica-e-tecnologia-farmaceutiche", label: "Chimica e tecnologia farmaceutiche | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/pharmacy": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/9790", label: "Università di Padova course catalogue 2026/27: Farmacia" },
+      { url: "https://www.unipd.it/corsi-di-laurea/farmacia", label: "Farmacia | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/law-treviso": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/12575", label: "Università di Padova course catalogue 2026/27: Giurisprudenza" },
+      { url: "https://www.unipd.it/corsi-di-laurea/giurisprudenza-treviso", label: "Giurisprudenza | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/law": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/12574", label: "Università di Padova course catalogue 2026/27: Giurisprudenza" },
+      { url: "https://www.unipd.it/corsi-di-laurea/giurisprudenza", label: "Giurisprudenza | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/building-engineering-and-architecture": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/12163", label: "Università di Padova course catalogue 2026/27: Ingegneria edile-architettura" },
+      { url: "https://www.unipd.it/corsi-di-laurea/ingegneria-edile-architettura", label: "Ingegneria edile-architettura | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/medicine-and-surgery": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/12386", label: "Università di Padova course catalogue 2026/27: Medicina e chirurgia" },
+      { url: "https://www.unipd.it/corsi-di-laurea/medicina-e-chirurgia", label: "Medicina e chirurgia | Università di Padova" },
+      { url: "https://www.unipd.it/corsi-di-laurea/medicina-e-chirurgia-treviso", label: "Medicina e chirurgia | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/veterinary-medicine": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/9964", label: "Università di Padova course catalogue 2026/27: Medicina veterinaria" },
+      { url: "https://www.unipd.it/corsi-di-laurea/medicina-veterinaria", label: "Medicina veterinaria | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/medicine-and-surgery-english": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/10361", label: "Università di Padova course catalogue 2026/27: Medicine and Surgery" },
+      { url: "https://www.unipd.it/corsi-di-laurea/medicine-and-surgery", label: "Medicine and surgery | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/medicine-and-surgery-medtech": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/15181", label: "Università di Padova course catalogue 2026/27: Medicine and Surgery – Medtech" },
+      { url: "https://www.unipd.it/corsi-di-laurea/medicine-and-surgery-medtech", label: "Medicine and surgery – medtech | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/dentistry-and-dental-prosthodontics": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/12393", label: "Università di Padova course catalogue 2026/27: Odontoiatria e protesi dentaria" },
+      { url: "https://www.unipd.it/corsi-di-laurea/odontoiatria-e-protesi-dentaria", label: "Odontoiatria e protesi dentaria | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "padua/primary-teacher-education": {
+    sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/895", label: "Università di Padova course catalogue 2026/27: Scienze della formazione primaria" },
+      { url: "https://www.unipd.it/corsi-di-laurea/scienze-della-formazione-primaria", label: "Scienze della formazione primaria | Università di Padova" },
+    ],
+    checkedOn: "10 December 2026",
+  },
 };
