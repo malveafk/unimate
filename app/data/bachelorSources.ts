@@ -745,9 +745,10 @@ export const bachelorSources: Record<string, BachelorSource> = {
   },
   "padua/psychological-science": {
     sources: [
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/11964", label: "Università di Padova course catalogue 2026/27: Psychological Science" },
       { url: "https://apply.unipd.it/courses/course/27-psychological-science", label: "Psychological Science - University of Padua" },
     ],
-    checkedOn: "8 December 2026",
+    checkedOn: "10 December 2026",
   },
   "pantheon-sorbonne/economics-international-track": {
     sources: [
