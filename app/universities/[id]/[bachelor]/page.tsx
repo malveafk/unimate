@@ -60,6 +60,28 @@ export async function generateMetadata(
   };
 }
 
+function ElectiveIcon() {
+  // Two branches from one path: the student picks one of several options.
+  return (
+    <svg
+      aria-hidden="true"
+      width="12"
+      height="12"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="text-amber-400 shrink-0"
+    >
+      <path d="M3 14V9a3 3 0 0 1 3-3h7" />
+      <path d="M3 9V2" />
+      <path d="M10 3l3 3-3 3" />
+    </svg>
+  );
+}
+
 export default async function BachelorDetail({ params }: { params: Promise<{ id: string; bachelor: string }> }) {
   const { id, bachelor: bachelorId } = await params;
   const uni = findUniversity(id);
@@ -74,6 +96,7 @@ export default async function BachelorDetail({ params }: { params: Promise<{ id:
     return acc;
   }, {});
   const source = bachelorSources[`${uni.id}/${bachelor.id}`];
+  const hasElectives = courses.some((c) => c.elective);
 
   return (
     <div className="max-w-4xl mx-auto px-6 py-12">
@@ -139,6 +162,12 @@ export default async function BachelorDetail({ params }: { params: Promise<{ id:
               "Official source for this course list not yet documented: check the university's website before relying on it."
             )}
           </p>
+          {hasElectives && (
+            <p className="flex items-center gap-2 text-[11px] text-zinc-400 mb-6">
+              <ElectiveIcon />
+              Elective: one of the options you choose from, not a course everyone takes.
+            </p>
+          )}
           <div className="flex flex-col gap-8">
             {Object.entries(coursesByYear)
               .sort(([a], [b]) => Number(a) - Number(b))
@@ -154,6 +183,12 @@ export default async function BachelorDetail({ params }: { params: Promise<{ id:
                         className="flex items-center justify-between gap-4 text-sm text-zinc-300 border-b border-white/5 pb-2"
                       >
                         <span>
+                          {course.elective && (
+                            <span className="inline-flex align-[-2px] mr-2" title="Elective">
+                              <ElectiveIcon />
+                              <span className="sr-only">Elective: </span>
+                            </span>
+                          )}
                           {course.name}
                           {course.nameEn && (
                             <span className="block text-[11px] text-zinc-500">{course.nameEn}</span>

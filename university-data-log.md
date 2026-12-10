@@ -21,6 +21,47 @@ Regole usate per tutti: solo corsi che accettano iscritti al primo anno; nome uf
 - **bocconi/economia-aziendale**: potrebbe essere la versione italiana di "management" (Bocconi le raggruppa come "Management - Economia aziendale"); tenuta separata perché ha direttore, pagina e corsi diversi dal 2° anno. Nicolò ha deciso il 10/12 di tenerla separata.
 - **bologna/law** e **bologna/engineering-energy**: secondo il piano 2026 sono superati (Law: alcuni obbligatori sono a scelta tra due; Engineering Energy: esami uniti in corsi integrati). Nicolò ha deciso il 10/12 di lasciarli così per ora.
 
+## 2026-12-10 — Amsterdam (UvA): 39 bachelor in olandese aggiunti
+
+Completa l'elenco di uva.nl/bachelor/bacheloropleidingen (64 bachelor): con questi la UvA ha 64 bachelor sul sito, tutti quelli ufficiali. Non aggiunte come voci separate le tracce olandesi dei bachelor bilingui già presenti con la traccia inglese (Psychologie, Communicatiewetenschap, Sociologie, ecc.).
+
+Fonti: per ogni bachelor la scheda olandese (Diploma, Studielast "180 EC, 36 maanden" o "240 EC, 48 maanden" per la Pabo, Voertaal, Locatie) e la pagina "studieprogramma" con le tabelle per anno. Insegnamenti a scelta: stessa regola delle pagine inglesi (marcati "elective" o "specialisation" dalla UvA).
+
+Nomi: ufficiali come li scrive la UvA (olandese, ma anche tedesco, francese, spagnolo, italiano nei bachelor di lingua); la traduzione inglese in nameEn è nostra, perché la studiegids UvA non ha pagine in inglese per questi corsi (verificato: le pagine /en/courses dei corsi in olandese danno 404). "Lieux de mémoire" lasciato senza traduzione. Refusi dell'università corretti: "Poject" -> "Project" (Bèta-gamma), "Immuniologie" -> "Immunologie" (Biomedische wetenschappen), "Minoriäten" -> "Minoritäten" (Duitslandstudies), "Evironments" -> "Environments" (Future Planet Studies), "Algortimen" -> "Algoritmen" (Kunstmatige intelligentie), "Gebondenkeuze" -> "Gebonden keuze" (Theaterwetenschap). Una riga senza nome (Interdisciplinaire sociale wetenschap) è stata tolta.
+
+Arabische taal en cultuur e Hebreeuwse taal en cultuur hanno due major (Arabische studies / Joodse studies en Hebreeuws, e Middle Eastern Studies): elencato solo il primo, l'altro è citato nella descrizione. Tandheelkunde (ACTA): senza piano, la pagina UvA non ha la tabella.
+
+Lingua: "Dutch" o, per i bachelor di lingua (Voertaal "Nederlands, Taal van opleiding"), "Dutch and the language studied". Descrizioni in inglese scritte dalla scheda ufficiale.
+
+## 2026-12-10 — Amsterdam (UvA): 22 bachelor in inglese aggiunti
+
+Elenco ufficiale: uva.nl/bachelor/bacheloropleidingen (64 bachelor; ne avevamo 3) e uva.nl/en/bachelors/bachelorsprogrammes (36 pagine in inglese). Questa PR aggiunge i 22 bachelor insegnati in inglese; i circa 39 insegnati in olandese seguiranno in una PR a parte (la studiegids UvA non ha i nomi inglesi dei loro corsi, vanno tradotti in nameEn).
+
+Fonti: per ogni bachelor la scheda inglese (lingua, sede, titolo, "180 EC, 36 months") e la pagina "study programme" con le tabelle per anno. PPLE: pagina "studieprogramma" del sito olandese (il sito inglese non ha la tabella; i nomi dei corsi sono gli stessi, in inglese). La UvA marca ogni corso come "Compulsory course", "Elective" o "Specialisation": segnati come a scelta "Elective" e "Specialisation", tranne "Specialisation + Thesis" (Business Administration), che fanno tutti. Human Geography and Planning: i corsi sotto le righe "Specialisation - ...:" sono segnati a scelta e le righe-etichetta sono tolte.
+
+Aggiunti: actuarial-science, liberal-arts-and-sciences (Amsterdam University College, senza piano: il programma è su auc.nl), ancient-studies, archaeology, business-administration, business-analytics, communication-science (Global Communication Science), computational-social-science, cultural-anthropology-and-development-sociology, econometrics-and-data-science, english-language-and-culture, european-studies e media-and-information (solo il primo anno comune: la pagina dice che i corsi delle specializzazioni del 2° e 3° anno sono nella studiegids), global-arts-culture-and-politics, human-geography-and-planning, linguistics, literary-and-cultural-analysis, media-and-culture, politics-psychology-law-and-economics, psychology (traccia inglese), sign-language-linguistics, sociology.
+
+Ancora segnalato: PPLE anno 3 (132 ECTS). La pagina dice "Jaar 2 en 3: majors" ma marca tutti i corsi come obbligatori e non dice a quale major appartiene ciascuno; non segnati.
+
+## 2026-12-10 — Maastricht: 21 bachelor aggiunti (richiesta di Nicolò: completare i corsi di laurea)
+
+Fonte dell'elenco: maastrichtuniversity.nl/education/bachelor/programmes (26 bachelor; ne avevamo 5). Per ogni programma: lingua, sede, titolo e durata dalla scheda ufficiale; piano dal catalogo corsi 2026-2027 (courserepository.maastrichtuniversity.nl, letto nel browser) o, per Business Analytics e Business Engineering, dall'Outline Study Programme SBE 2026-2027 (sbeosp.maastrichtuniversity.nl).
+
+Aggiunti: arts-and-culture, biomedical-sciences, brain-science, business-analytics, business-engineering, circular-engineering, computer-science, data-science-and-artificial-intelligence, digital-society, european-public-health, european-studies, global-studies, health-sciences (in olandese), maastricht-science-programme, medicine (in olandese), rechtsgeleerdheid (in olandese), regenerative-medicine-and-technology, sustainable-bioscience (Venlo), university-college-maastricht, university-college-venlo (Venlo, senza piano), urban-sustainability-studies (Heerlen).
+
+Regole applicate:
+- Corsi: tutti quelli che il catalogo elenca sotto First/Second/Third year courses e sotto le elettive con anno dichiarato; esclusi i minor (offerti da altre facoltà). Anno solo se il catalogo lo indica (Biomedical Sciences, Health Sciences, MSP e UCM sono organizzati per competenze o a curriculum aperto: anno vuoto).
+- Crediti: come nel catalogo; dove il catalogo scrive 0 ECTS (componenti valutate altrove, es. Mentor Programme, quasi tutta Medicine) il credito è lasciato vuoto. Business Analytics e Business Engineering: crediti dalle regole scritte nella stessa pagina (corsi 6,5 e skills 4 ECTS; corsi, skills e progetti 5 ECTS; Thesis Research Project 20 ECTS).
+- Nomi in olandese (Medicine, Rechtsgeleerdheid, alcuni di Health Sciences) con traduzione in nameEn; per Medicine le traduzioni seguono i nomi della traccia inglese dello stesso catalogo dove esistono.
+- Refusi dell'università corretti: "policital" -> "political" (European Studies), "Implemention" -> "Implementation" (Health Sciences).
+- Arts and Culture: il catalogo elenca anche le versioni in olandese di tre corsi (Onderzoeks- en Schrijfvaardigheden I/II, Onderzoeksvoorstel Schrijven, Bachelor Scriptie); lasciate come sono.
+- Durata: "three-year" dalla scheda per la maggior parte; Circular Engineering, Computer Science, Urban Sustainability Studies, Sustainable Bioscience ("six semesters") e UCM ("three years") dalla pagina del curriculum; Data Science and AI dalla struttura del catalogo (corsi del 1°, 2° e 3° anno); MSP e UCV dai 180 ECTS dell'EER 2025-2026 di UCM/MSP/UCV (a 60 ECTS l'anno). Questi ultimi tre sono ricavati, non scritti.
+- University College Venlo: il catalogo corsi pubblicato è del 2025-2026, quindi niente piano.
+
+Corsi a scelta (decisione di Nicolò, 10/12): nuovo campo `elective: true` sul corso, mostrato sulla pagina con un'icona e una legenda; check-universities conta per anno solo i corsi obbligatori. Segnati come a scelta solo quelli che la fonte dichiara tali: gruppi "Electives"/"Elective courses" del catalogo (Arts and Culture, Brain Science, Computer Science, Data Science and AI, Digital Society, Urban Sustainability Studies), le concentrazioni del 3° anno (Circular Engineering, Sustainable Bioscience; esclusa "Ethical and Philosophical Reflections", presente in tutte e quattro le concentrazioni di Circular Engineering), il 2° anno di Circular Engineering ("You'll create your own curriculum with electives and skills training", progetti esclusi), le "Elective courses" di MSP e le concentrazioni di UCM ("choosing from almost 200 different courses within 3 concentrations"), le righe "Elective" di Business Analytics e Business Engineering.
+
+Ancora segnalati (la fonte non dice quali sono a scelta, quindi non segnati): Arts and Culture anno 1 (67 ECTS: il catalogo elenca versione inglese e olandese dello stesso corso di scrittura), Regenerative Medicine and Technology anno 2 (67: "Design Project: Clinical Track" e "Technological Track"), Rechtsgeleerdheid anno 3 (173: gruppo "Semester 6 onderdelen" senza indicazione di scelta).
+
 ## 2026-12-10 — Controllo giornaliero (curricula 15, costi 10 atenei)
 
 ### Piani di studio (15 controllati)

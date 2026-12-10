@@ -1,5 +1,9 @@
 # Partner listings data log
 
+## 2026-12-10 11:58 — IMPORT (source: placetostay)
+
+Run: `npx tsx scripts/placetostay/import.ts --apply` → **housing_listings**. 0 nuovi, 76 aggiornati, 159 invariati, 0 disattivati (scomparsi dal sito). Catalogo: 235 attivi (Lisbon 235), scrape del 2026-12-10T11:57:51.409Z.
+
 ## 2026-12-07 10:05 — IMPORT (source: clubhouse)
 
 Run: `npx tsx scripts/clubhouse/import.ts --apply` → **housing_listings**. 11 nuovi, 72 aggiornati, 432 invariati, 6 disattivati (scomparsi dal sito), 0 demo disattivati. Catalogo: 515 attivi (Berlin 156, Madrid 193, Paris 166), scrape del 2026-12-07T09:55:03.332Z.

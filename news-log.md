@@ -3,6 +3,31 @@
 Registro delle esecuzioni della skill `news-curator` su `app/data/news.ts`.
 Voce più recente in cima.
 
+## 2026-12-10
+
+Giro del giorno dopo la pulizia generale: ricerca sulle novità degli ultimi giorni e controllo dei fronti aperti (BAföG, tasse UK-UE, legge olandese) e dell'articolo rivisto meno di recente (id 12, fermo ad agosto). 19 → 20 articoli. Pubblicato direttamente su main dopo i tre controlli.
+
+### Aggiunte
+- **id 20** — Deutschlandsemesterticket (Germany, Tuition): Deutschlandticket €63 → €66,80/mese dal 01/01/2027; tariffa studenti €37,80 → €40,08/mese, ma solo per i semestri che iniziano dal 01/06/2027 (WS 2026/27 e SS 2027 restano al prezzo vecchio). Fonti: semesterticket.deutschlandticket.de/legal/tariff (condizioni tariffarie ufficiali), bahn.de/bahnbusiness/faq/deutschlandsemesterticket, stmb.bayern.de (comunicato del 30/09/2026). **Errore evitato dalla verifica**: un titolo "sale da gennaio" sarebbe stato falso per gli studenti.
+
+### Aggiornate (`updated` = 10 December 2026)
+- **id 9** (Danimarca, SU) → tariffa 2027 pubblicata: **DKK 7.608/mese** (da 7.426); dal 2027 chi ha iniziato dal 01/07/2025 ha al massimo 58 mensilità invece di 70. Fonti: su.dk/satser (tariffa), ku.dk/studier/studieliv/su (riforma). Tolta la conversione "about €1,000".
+- **id 12** (KTH) → ciclo autunno 2027: extra-UE entro 15/01/2027, UE/SEE/Svizzera 15/03–15/04/2027; inglese English 6 o IELTS 6,5 (nessuna sezione sotto 5,5); nel 2024 ammesso il 10% dei candidati idonei. Tolte due frasi non confermate dalle pagine KTH di oggi ("gli altri bachelor richiedono lo svedese", "la maggior parte dei master è in inglese"). Fonte: pagine KTH del BSc ICT. Risalito in quarta posizione (scadenza vicina).
+
+### Considerate e non pubblicate
+- **Francia, pasto a €1 nelle mense CROUS per tutti** (dal 04/05/2026): verificato, ma il ministro ha detto che senza la legge di bilancio 2027 approvata entro fine anno non potrà essere garantito, e lo stato del voto non è verificabile oggi. **Da riprendere dopo il voto del bilancio.** Fonti: lescrous.fr, etudiant.gouv.fr, lcp.fr.
+- **Francia, borse indicizzate all'inflazione dal 2027**: approvata solo dall'Assemblea, manca il Senato.
+- **BAföG**: nessuna 2ª/3ª lettura al Bundestag; l'id 15 resta corretto.
+- **Tasse UK-UE**: nessun accordo; negoziato aperto per sei mesi.
+- **Legge olandese WIB**: il governo vuole inviarla al Consiglio di Stato entro fine 2026; nessun effetto ancora sugli studenti.
+- **Spagna 2027-28**: prezzi e borse non ancora pubblicati.
+
+### Nuovi tag o paesi introdotti
+- Nessuno.
+
+### Ordine
+20 · 16 · 14 · 12 · 17 · 18 · 19 · 9 · 11 · 15 · 5 · 7 · 13 · 1 · 4 · 6 · 10 · 2 · 8 · 3
+
 ## 2026-12-09
 
 Pubblicazione diretta su main (nuova regola: niente PR, niente revisione di Nicolò, ma tre controlli: pertinenza → fonti → testo). Rilettura completa dei 19 testi prima di metterli online: trovati errori veri, corretti con fonte primaria o tolti.

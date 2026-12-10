@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
 import { createAdminClient } from "@/utils/supabase/admin";
 import { isAdminEmail } from "@/utils/adminEmails";
-import { approveListing, rejectListing, actionReport, dismissReport } from "./actions";
+import { approveListing, rejectListing, actionReport, dismissReport, addAgency, removeAgency, assignListing } from "./actions";
 import { REPORT_REASONS } from "@/utils/reportReasons";
 import { PARTNER_THEMES } from "@/app/data/housing-partners";
 import { PARTNER_CLICK_PLACEMENTS, type PartnerClickPlacement } from "@/utils/partnerClicks";
@@ -84,6 +84,21 @@ const card = {
   borderRadius: 12,
 } as const;
 
+const field: React.CSSProperties = {
+  padding: "9px 12px", borderRadius: 8, border: "1px solid var(--border)", background: "var(--surface-2)",
+  color: "var(--text-1)", fontSize: 13, fontFamily: "inherit", outline: "none", minWidth: 0,
+};
+
+const primaryButton: React.CSSProperties = {
+  padding: "9px 18px", borderRadius: 10, border: "none", cursor: "pointer",
+  background: "var(--text-1)", color: "var(--bg)", fontSize: 13, fontWeight: 700, fontFamily: "inherit",
+};
+
+const smallButton: React.CSSProperties = {
+  padding: "6px 12px", borderRadius: 8, cursor: "pointer", background: "transparent",
+  color: "#f87171", border: "1px solid rgba(248,113,113,0.5)", fontSize: 12, fontWeight: 600, fontFamily: "inherit",
+};
+
 const th = {
   textAlign: "left" as const,
   padding: "8px 12px",
@@ -123,7 +138,13 @@ function Stat({ label, value, highlight }: { label: string; value: number | stri
   );
 }
 
-export default async function AdminPage() {
+export default async function AdminPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
+  // Message left by the agency actions in ./actions.ts after a redirect.
+  const { agency: agencyMessage } = await searchParams;
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
 
@@ -180,6 +201,8 @@ export default async function AdminPage() {
         .select("id, title, city, price, status, reviewed_at, created_by")
         .in("status", ["approved", "rejected"])
         .not("created_by", "is", null)
+        // An agency's listings are approved without a decision: no reviewed_at.
+        .not("reviewed_at", "is", null)
         .order("reviewed_at", { ascending: false, nullsFirst: false })
         .limit(8);
 
@@ -267,6 +290,24 @@ export default async function AdminPage() {
   );
 
   const decided = (decidedResult.data ?? []) as DecidedListing[];
+
+  // ── Agencies ───────────────────────────────────────────────────────────────
+  // supabase/migrations/20261210120000_housing_agencies.sql. Until it is run
+  // the select fails and the section says so.
+  const agenciesResult = await admin
+    .from("housing_agencies")
+    .select("user_id, source, name, created_at")
+    .order("created_at", { ascending: true });
+  const agenciesMissing = Boolean(agenciesResult.error);
+  const agencies = await Promise.all(
+    ((agenciesResult.data ?? []) as { user_id: string; source: string; name: string; created_at: string }[]).map(async a => {
+      const { count } = await admin
+        .from("housing_listings")
+        .select("id", { count: "exact", head: true })
+        .eq("created_by", a.user_id);
+      return { ...a, email: emailOf.get(a.user_id) ?? "unknown account", listings: count ?? 0 };
+    })
+  );
 
   const counts = (logs ?? []).reduce<Record<string, number>>((acc, log) => {
     acc[log.action] = (acc[log.action] ?? 0) + 1;
@@ -533,6 +574,85 @@ export default async function AdminPage() {
             </tbody>
           </table>
         </>
+      )}
+
+      {/* ── Agencies ──────────────────────────────────────────────────────── */}
+      <div id="agencies" />
+      <SectionTitle count={agencies.length}>Agencies</SectionTitle>
+      <p style={{ fontSize: 13, color: "var(--text-2)", marginBottom: 16, lineHeight: 1.6 }}>
+        A sponsored agency manages its listings from its account page: what it
+        changes or adds goes on the map at once, with its badge, and the import
+        script of its key stops, so nothing it changed is overwritten. The agency
+        must sign up on the site first. Use an existing partner key
+        ({Object.keys(PARTNER_THEMES).join(", ")}) to keep that partner&apos;s colours.
+      </p>
+      {typeof agencyMessage === "string" && (
+        <div style={{ ...card, padding: 14, marginBottom: 16, fontSize: 13, color: "var(--text-1)" }}>{agencyMessage}</div>
+      )}
+      {agenciesMissing ? (
+        <p style={{ fontSize: 13, color: "var(--text-3)", marginBottom: 44 }}>
+          Not available: run supabase/migrations/20261210120000_housing_agencies.sql on this database.
+        </p>
+      ) : (
+        <div style={{ display: "flex", flexDirection: "column", gap: 14, marginBottom: 44 }}>
+          {agencies.length > 0 && (
+            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
+              <thead>
+                <tr style={{ borderBottom: "1px solid var(--border-strong)" }}>
+                  <th style={th}>Agency</th>
+                  <th style={th}>Key</th>
+                  <th style={th}>Account</th>
+                  <th style={th}>Listings</th>
+                  <th style={th}></th>
+                </tr>
+              </thead>
+              <tbody>
+                {agencies.map(a => (
+                  <tr key={a.user_id} style={{ borderBottom: "1px solid var(--border)" }}>
+                    <td style={{ padding: "8px 12px", color: "var(--text-1)", fontWeight: 600 }}>{a.name}</td>
+                    <td style={{ padding: "8px 12px", color: "var(--text-2)" }}><code>{a.source}</code></td>
+                    <td style={{ padding: "8px 12px", color: "var(--text-2)" }}>{a.email}</td>
+                    <td style={{ padding: "8px 12px", color: "var(--text-2)" }}>{a.listings}</td>
+                    <td style={{ padding: "8px 12px", textAlign: "right" }}>
+                      <form action={removeAgency}>
+                        <input type="hidden" name="userId" value={a.user_id} />
+                        <button type="submit" style={smallButton}>Remove agency</button>
+                      </form>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+
+          <form action={addAgency} style={{ ...card, padding: 16, display: "flex", flexDirection: "column", gap: 10 }}>
+            <div style={{ fontSize: 14, fontWeight: 600, color: "var(--text-1)" }}>Add an agency</div>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 10 }}>
+              <input name="email" type="email" required placeholder="Account email" style={field} />
+              <input name="name" required maxLength={80} placeholder="Agency name, e.g. Place to Stay" style={field} />
+              <input name="source" required pattern="[a-z0-9-]{2,40}" placeholder="Key, e.g. placetostay" style={field} />
+            </div>
+            <label style={{ fontSize: 13, color: "var(--text-2)", display: "flex", gap: 8, alignItems: "center" }}>
+              <input type="checkbox" name="move" defaultChecked />
+              Move the imported listings with this key to the account
+            </label>
+            <div><button type="submit" style={primaryButton}>Add agency</button></div>
+          </form>
+
+          <form action={assignListing} style={{ ...card, padding: 16, display: "flex", flexDirection: "column", gap: 10 }}>
+            <div style={{ fontSize: 14, fontWeight: 600, color: "var(--text-1)" }}>Give one listing to an account</div>
+            <div style={{ fontSize: 12, color: "var(--text-3)", lineHeight: 1.6 }}>
+              For a flat an owner emailed us: once it is on the site, it shows in the
+              owner&apos;s account page, where they can hide it or edit it (edits go
+              back to the review queue unless the owner is an agency).
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 10 }}>
+              <input name="listingId" required placeholder="Listing id (uuid)" style={field} />
+              <input name="email" type="email" required placeholder="Owner's account email" style={field} />
+            </div>
+            <div><button type="submit" style={primaryButton}>Give listing</button></div>
+          </form>
+        </div>
       )}
 
       {/* ── Users ─────────────────────────────────────────────────────────── */}
