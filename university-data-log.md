@@ -16,7 +16,8 @@ Regole usate per tutti: solo corsi che accettano iscritti al primo anno; nome uf
 
 ### Da controllare a mano
 - **padua**: in 9 corsi un anno supera i 60 CFU (es. Scienze e cultura della gastronomia, anno 1 = 84, con il tirocinio da 15 CFU messo al primo anno) e in Osteopatia (189) e Neuropsicomotricità (183) gli obbligatori superano i 180 CFU: sono i numeri del catalogo ufficiale, lasciati come sono.
-- **bocconi/economia-aziendale**: potrebbe essere la versione italiana di "management" (Bocconi le raggruppa come "Management - Economia aziendale"); tenuta separata perché ha direttore, pagina e corsi diversi dal 2° anno.
+- **bocconi/economia-aziendale**: potrebbe essere la versione italiana di "management" (Bocconi le raggruppa come "Management - Economia aziendale"); tenuta separata perché ha direttore, pagina e corsi diversi dal 2° anno. Nicolò ha deciso il 10/12 di tenerla separata.
+- **bologna/law** e **bologna/engineering-energy**: secondo il piano 2026 sono superati (Law: alcuni obbligatori sono a scelta tra due; Engineering Energy: esami uniti in corsi integrati). Nicolò ha deciso il 10/12 di lasciarli così per ora.
 
 ## 2026-12-10 — Controllo giornaliero (curricula 15, costi 10 atenei)
 
