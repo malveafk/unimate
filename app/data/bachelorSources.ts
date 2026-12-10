@@ -781,6 +781,188 @@ export const bachelorSources: Record<string, BachelorSource> = {
     ],
     checkedOn: "8 December 2026",
   },
+  "polimi/aerospace-engineering": {
+    sources: [
+      { url: "https://onlineservices.polimi.it/manifesti/manifesti/controller/ManifestoPublic.do?evn_default=EVENTO&aa=2026&k_cf=225&k_corso_la=514&ac_ins=0&k_indir=AER&lang=IT&tipoCorso=ALL_TIPO_CORSO&semestre=ALL_SEMESTRI", label: "Politecnico di Milano, Manifesto degli studi 2026/27, Ingegneria Aerospaziale" },
+      { url: "https://www.polimi.it/formazione/corsi-di-laurea/dettaglio-corso/ingegneria-aerospaziale", label: "Ingegneria Aerospaziale - Corso di laurea, Politecnico di Milano" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "polimi/biomedical-engineering": {
+    sources: [
+      { url: "https://onlineservices.polimi.it/manifesti/manifesti/controller/ManifestoPublic.do?evn_default=EVENTO&aa=2026&k_cf=225&k_corso_la=516&ac_ins=0&k_indir=BIO&lang=IT&tipoCorso=ALL_TIPO_CORSO&semestre=ALL_SEMESTRI", label: "Politecnico di Milano, Manifesto degli studi 2026/27, Ingegneria Biomedica" },
+      { url: "https://www.polimi.it/formazione/corsi-di-laurea/dettaglio-corso/ingegneria-biomedica", label: "Ingegneria Biomedica - Corso di laurea, Politecnico di Milano" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "polimi/chemical-engineering": {
+    sources: [
+      { url: "https://onlineservices.polimi.it/manifesti/manifesti/controller/ManifestoPublic.do?evn_default=EVENTO&aa=2026&k_cf=225&k_corso_la=517&ac_ins=0&k_indir=N1L&lang=IT&tipoCorso=ALL_TIPO_CORSO&semestre=ALL_SEMESTRI", label: "Politecnico di Milano, Manifesto degli studi 2026/27, Ingegneria Chimica" },
+      { url: "https://www.polimi.it/formazione/corsi-di-laurea/dettaglio-corso/ingegneria-chimica", label: "Ingegneria Chimica - Corso di laurea, Politecnico di Milano" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "polimi/civil-engineering": {
+    sources: [
+      { url: "https://onlineservices.polimi.it/manifesti/manifesti/controller/ManifestoPublic.do?evn_default=EVENTO&aa=2026&k_cf=1&k_corso_la=507&ac_ins=0&k_indir=OAI&lang=IT&tipoCorso=ALL_TIPO_CORSO&semestre=ALL_SEMESTRI", label: "Politecnico di Milano, Manifesto degli studi 2026/27, Ingegneria Civile" },
+      { url: "https://www.polimi.it/formazione/corsi-di-laurea/dettaglio-corso/ingegneria-civile", label: "Ingegneria Civile - Corso di laurea, Politecnico di Milano" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "polimi/materials-nanotechnology-engineering": {
+    sources: [
+      { url: "https://onlineservices.polimi.it/manifesti/manifesti/controller/ManifestoPublic.do?evn_default=EVENTO&aa=2026&k_cf=225&k_corso_la=518&ac_ins=0&k_indir=U1L&lang=IT&tipoCorso=ALL_TIPO_CORSO&semestre=ALL_SEMESTRI", label: "Politecnico di Milano, Manifesto degli studi 2026/27, Ingegneria dei Materiali e delle Nanotecnologie" },
+      { url: "https://www.polimi.it/formazione/corsi-di-laurea/dettaglio-corso/ingegneria-dei-materiali-e-delle-nanotecnologie", label: "Ingegneria dei Materiali e delle Nanotecnologie - Corso di laurea, Politecnico di Milano" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "polimi/industrial-production-engineering": {
+    sources: [
+      { url: "https://onlineservices.polimi.it/manifesti/manifesti/controller/ManifestoPublic.do?evn_default=EVENTO&aa=2026&k_cf=225&k_corso_la=521&ac_ins=0&k_indir=PGG&lang=IT&tipoCorso=ALL_TIPO_CORSO&semestre=ALL_SEMESTRI", label: "Politecnico di Milano, Manifesto degli studi 2026/27, Ingegneria della Produzione Industriale" },
+      { url: "https://www.polimi.it/formazione/corsi-di-laurea/dettaglio-corso/ingegneria-della-produzione-industriale", label: "Ingegneria della Produzione Industriale - Corso di laurea, Politecnico di Milano" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "polimi/automation-engineering": {
+    sources: [
+      { url: "https://onlineservices.polimi.it/manifesti/manifesti/controller/ManifestoPublic.do?evn_default=EVENTO&aa=2026&k_cf=225&k_corso_la=519&ac_ins=0&k_indir=A1A&lang=IT&tipoCorso=ALL_TIPO_CORSO&semestre=ALL_SEMESTRI", label: "Politecnico di Milano, Manifesto degli studi 2026/27, Ingegneria dell'Automazione" },
+      { url: "https://www.polimi.it/formazione/corsi-di-laurea/dettaglio-corso/ingegneria-dellautomazione", label: "Ingegneria dell'Automazione - Corso di laurea, Politecnico di Milano" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "polimi/electrical-engineering": {
+    sources: [
+      { url: "https://onlineservices.polimi.it/manifesti/manifesti/controller/ManifestoPublic.do?evn_default=EVENTO&aa=2026&k_cf=225&k_corso_la=522&ac_ins=0&k_indir=R1O&lang=IT&tipoCorso=ALL_TIPO_CORSO&semestre=ALL_SEMESTRI", label: "Politecnico di Milano, Manifesto degli studi 2026/27, Ingegneria Elettrica" },
+      { url: "https://www.polimi.it/formazione/corsi-di-laurea/dettaglio-corso/ingegneria-elettrica", label: "Ingegneria Elettrica - Corso di laurea, Politecnico di Milano" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "polimi/electronic-engineering": {
+    sources: [
+      { url: "https://onlineservices.polimi.it/manifesti/manifesti/controller/ManifestoPublic.do?evn_default=EVENTO&aa=2026&k_cf=225&k_corso_la=523&ac_ins=0&k_indir=E1A&lang=IT&tipoCorso=ALL_TIPO_CORSO&semestre=ALL_SEMESTRI", label: "Politecnico di Milano, Manifesto degli studi 2026/27, Ingegneria Elettronica" },
+      { url: "https://www.polimi.it/formazione/corsi-di-laurea/dettaglio-corso/ingegneria-elettronica", label: "Ingegneria Elettronica - Corso di laurea, Politecnico di Milano" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "polimi/energy-engineering": {
+    sources: [
+      { url: "https://onlineservices.polimi.it/manifesti/manifesti/controller/ManifestoPublic.do?evn_default=EVENTO&aa=2026&k_cf=225&k_corso_la=524&ac_ins=0&k_indir=ENN&lang=IT&tipoCorso=ALL_TIPO_CORSO&semestre=ALL_SEMESTRI", label: "Politecnico di Milano, Manifesto degli studi 2026/27, Ingegneria Energetica" },
+      { url: "https://www.polimi.it/formazione/corsi-di-laurea/dettaglio-corso/ingegneria-energetica", label: "Ingegneria Energetica - Corso di laurea, Politecnico di Milano" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "polimi/physics-engineering": {
+    sources: [
+      { url: "https://onlineservices.polimi.it/manifesti/manifesti/controller/ManifestoPublic.do?evn_default=EVENTO&aa=2026&k_cf=225&k_corso_la=526&ac_ins=0&k_indir=F1A&lang=IT&tipoCorso=ALL_TIPO_CORSO&semestre=ALL_SEMESTRI", label: "Politecnico di Milano, Manifesto degli studi 2026/27, Ingegneria Fisica" },
+      { url: "https://www.polimi.it/formazione/corsi-di-laurea/dettaglio-corso/ingegneria-fisica", label: "Ingegneria Fisica - Corso di laurea, Politecnico di Milano" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "polimi/management-engineering": {
+    sources: [
+      { url: "https://onlineservices.polimi.it/manifesti/manifesti/controller/ManifestoPublic.do?evn_default=EVENTO&aa=2026&k_cf=225&k_corso_la=530&ac_ins=0&k_indir=PND&lang=IT&tipoCorso=ALL_TIPO_CORSO&semestre=ALL_SEMESTRI", label: "Politecnico di Milano, Manifesto degli studi 2026/27, Ingegneria Gestionale" },
+      { url: "https://www.polimi.it/formazione/corsi-di-laurea/dettaglio-corso/ingegneria-gestionale", label: "Ingegneria Gestionale - Corso di laurea, Politecnico di Milano" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "polimi/mathematical-engineering": {
+    sources: [
+      { url: "https://onlineservices.polimi.it/manifesti/manifesti/controller/ManifestoPublic.do?evn_default=EVENTO&aa=2026&k_cf=225&k_corso_la=532&ac_ins=0&k_indir=MTM&lang=IT&tipoCorso=ALL_TIPO_CORSO&semestre=ALL_SEMESTRI", label: "Politecnico di Milano, Manifesto degli studi 2026/27, Ingegneria Matematica" },
+      { url: "https://www.polimi.it/formazione/corsi-di-laurea/dettaglio-corso/ingegneria-matematica", label: "Ingegneria Matematica - Corso di laurea, Politecnico di Milano" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "polimi/mechanical-engineering": {
+    sources: [
+      { url: "https://onlineservices.polimi.it/manifesti/manifesti/controller/ManifestoPublic.do?evn_default=EVENTO&aa=2026&k_cf=225&k_corso_la=534&ac_ins=0&k_indir=MEC&lang=IT&tipoCorso=ALL_TIPO_CORSO&semestre=ALL_SEMESTRI", label: "Politecnico di Milano, Manifesto degli studi 2026/27, Ingegneria Meccanica" },
+      { url: "https://www.polimi.it/formazione/corsi-di-laurea/dettaglio-corso/ingegneria-meccanica", label: "Ingegneria Meccanica - Corso di laurea, Politecnico di Milano" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "polimi/environmental-land-planning-engineering": {
+    sources: [
+      { url: "https://onlineservices.polimi.it/manifesti/manifesti/controller/ManifestoPublic.do?evn_default=EVENTO&aa=2026&k_cf=1&k_corso_la=508&ac_ins=0&k_indir=M1A&lang=IT&tipoCorso=ALL_TIPO_CORSO&semestre=ALL_SEMESTRI", label: "Politecnico di Milano, Manifesto degli studi 2026/27, Ingegneria per l'Ambiente e il Territorio" },
+      { url: "https://www.polimi.it/formazione/corsi-di-laurea/dettaglio-corso/ingegneria-per-lambiente-e-il-territorio", label: "Ingegneria per l'Ambiente e il Territorio - Corso di laurea, Politecnico di Milano" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "polimi/building-construction-engineering": {
+    sources: [
+      { url: "https://onlineservices.polimi.it/manifesti/manifesti/controller/ManifestoPublic.do?evn_default=EVENTO&aa=2026&k_cf=222&k_corso_la=1030&ac_ins=0&k_indir=IE1&lang=IT&tipoCorso=ALL_TIPO_CORSO&semestre=ALL_SEMESTRI", label: "Politecnico di Milano, Manifesto degli studi 2026/27, Ingegneria Edile e delle Costruzioni" },
+      { url: "https://www.polimi.it/formazione/corsi-di-laurea/dettaglio-corso/ingegneria-edile-e-delle-costruzioni", label: "Ingegneria Edile e delle Costruzioni - Corso di laurea, Politecnico di Milano" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "polimi/building-engineering-architecture": {
+    sources: [
+      { url: "https://onlineservices.polimi.it/manifesti/manifesti/controller/ManifestoPublic.do?evn_default=EVENTO&aa=2026&k_cf=222&k_corso_la=1033&ac_ins=0&k_indir=EQ2&lang=IT&tipoCorso=ALL_TIPO_CORSO&semestre=ALL_SEMESTRI", label: "Politecnico di Milano, Manifesto degli studi 2026/27, Ingegneria Edile-Architettura" },
+      { url: "https://www.polimi.it/formazione/corsi-di-laurea/dettaglio-corso/ingegneria-edile-architettura", label: "Ingegneria Edile-Architettura - Corso di laurea, Politecnico di Milano" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "polimi/architectural-design": {
+    sources: [
+      { url: "https://onlineservices.polimi.it/manifesti/manifesti/controller/ManifestoPublic.do?evn_default=EVENTO&aa=2026&k_cf=222&k_corso_la=1031&ac_ins=0&k_indir=MIA&lang=IT&tipoCorso=ALL_TIPO_CORSO&semestre=ALL_SEMESTRI", label: "Politecnico di Milano, Manifesto degli studi 2026/27, Progettazione dell'Architettura" },
+      { url: "https://www.polimi.it/formazione/corsi-di-laurea/dettaglio-corso/progettazione-dellarchitettura", label: "Progettazione dell'Architettura - Corso di laurea, Politecnico di Milano" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "polimi/urban-planning": {
+    sources: [
+      { url: "https://onlineservices.polimi.it/manifesti/manifesti/controller/ManifestoPublic.do?evn_default=EVENTO&aa=2026&k_cf=222&k_corso_la=1032&ac_ins=0&k_indir=CAP&lang=IT&tipoCorso=ALL_TIPO_CORSO&semestre=ALL_SEMESTRI", label: "Politecnico di Milano, Manifesto degli studi 2026/27, Urbanistica: Città Ambiente Paesaggio" },
+      { url: "https://www.polimi.it/formazione/corsi-di-laurea/dettaglio-corso/urbanistica-citta-ambiente-paesaggio", label: "Urbanistica: Città Ambiente Paesaggio - Corso di laurea, Politecnico di Milano" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "polimi/interior-design": {
+    sources: [
+      { url: "https://onlineservices.polimi.it/manifesti/manifesti/controller/ManifestoPublic.do?evn_default=EVENTO&aa=2026&k_cf=19&k_corso_la=1019&ac_ins=0&k_indir=I1&lang=IT&tipoCorso=ALL_TIPO_CORSO&semestre=ALL_SEMESTRI", label: "Politecnico di Milano, Manifesto degli studi 2026/27, Design degli Interni" },
+      { url: "https://www.polimi.it/formazione/corsi-di-laurea/dettaglio-corso/design-degli-interni", label: "Design degli Interni - Corso di laurea, Politecnico di Milano" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "polimi/communication-design": {
+    sources: [
+      { url: "https://onlineservices.polimi.it/manifesti/manifesti/controller/ManifestoPublic.do?evn_default=EVENTO&aa=2026&k_cf=19&k_corso_la=1021&ac_ins=0&k_indir=C1&lang=IT&tipoCorso=ALL_TIPO_CORSO&semestre=ALL_SEMESTRI", label: "Politecnico di Milano, Manifesto degli studi 2026/27, Design della Comunicazione" },
+      { url: "https://www.polimi.it/formazione/corsi-di-laurea/dettaglio-corso/design-della-comunicazione", label: "Design della Comunicazione - Corso di laurea, Politecnico di Milano" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "polimi/fashion-design": {
+    sources: [
+      { url: "https://onlineservices.polimi.it/manifesti/manifesti/controller/ManifestoPublic.do?evn_default=EVENTO&aa=2026&k_cf=19&k_corso_la=1022&ac_ins=0&k_indir=M1&lang=IT&tipoCorso=ALL_TIPO_CORSO&semestre=ALL_SEMESTRI", label: "Politecnico di Milano, Manifesto degli studi 2026/27, Design della Moda" },
+      { url: "https://www.polimi.it/formazione/corsi-di-laurea/dettaglio-corso/design-della-moda", label: "Design della Moda - Corso di laurea, Politecnico di Milano" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "polimi/interaction-design": {
+    sources: [
+      { url: "https://onlineservices.polimi.it/manifesti/manifesti/controller/ManifestoPublic.do?evn_default=EVENTO&aa=2026&k_cf=19&k_corso_la=1014&ac_ins=0&k_indir=IDE&lang=IT&tipoCorso=ALL_TIPO_CORSO&semestre=ALL_SEMESTRI", label: "Politecnico di Milano, Manifesto degli studi 2026/27, Interaction Design" },
+      { url: "https://www.polimi.it/formazione/corsi-di-laurea/dettaglio-corso/interaction-design", label: "Interaction Design - Corso di laurea, Politecnico di Milano" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "polimi/engineering-science": {
+    sources: [
+      { url: "https://onlineservices.polimi.it/manifesti/manifesti/controller/ManifestoPublic.do?evn_default=EVENTO&aa=2026&k_cf=225&k_corso_la=571&ac_ins=0&k_indir=ENS&lang=IT&tipoCorso=ALL_TIPO_CORSO&semestre=ALL_SEMESTRI", label: "Politecnico di Milano, Manifesto degli studi 2026/27, Engineering Science" },
+      { url: "https://www.polimi.it/formazione/corsi-di-laurea/dettaglio-corso/engineering-science", label: "Engineering Science - Corso di laurea, Politecnico di Milano" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "polimi/industrial-engineering": {
+    sources: [
+      { url: "https://onlineservices.polimi.it/manifesti/manifesti/controller/ManifestoPublic.do?evn_default=EVENTO&aa=2026&k_cf=225&k_corso_la=572&ac_ins=0&k_indir=IND&lang=IT&tipoCorso=ALL_TIPO_CORSO&semestre=ALL_SEMESTRI", label: "Politecnico di Milano, Manifesto degli studi 2026/27, Industrial Engineering" },
+      { url: "https://www.polimi.it/formazione/corsi-di-laurea/dettaglio-corso/industrial-engineering", label: "Industrial Engineering - Corso di laurea, Politecnico di Milano" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "polimi/process-engineering": {
+    sources: [
+      { url: "https://onlineservices.polimi.it/manifesti/manifesti/controller/ManifestoPublic.do?evn_default=EVENTO&aa=2026&k_cf=225&k_corso_la=573&ac_ins=0&k_indir=PRS&lang=IT&tipoCorso=ALL_TIPO_CORSO&semestre=ALL_SEMESTRI", label: "Politecnico di Milano, Manifesto degli studi 2026/27, Process Engineering" },
+      { url: "https://www.polimi.it/formazione/corsi-di-laurea/dettaglio-corso/process-engineering", label: "Process Engineering - Corso di laurea, Politecnico di Milano" },
+    ],
+    checkedOn: "10 December 2026",
+  },
   "polito/computer-engineering": {
     sources: [
       { url: "https://www.polito.it/en/education/bachelor-s-degree-programmes/computer-engineering/programme-curriculum", label: "Programme curriculum | Politecnico di Torino" },
