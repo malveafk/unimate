@@ -1,5 +1,26 @@
 # University data log
 
+## 2026-12-10 — Atenei italiani: tutti i corsi di laurea (branch uni/italia-corsi, PR)
+
+Regole usate per tutti: solo corsi che accettano iscritti al primo anno; nome ufficiale (inglese se l'ateneo ne ha uno, altrimenti italiano con traduzione in nameEn); solo insegnamenti obbligatori, gruppi a scelta esclusi e dichiarati nella descrizione; anni che dipendono dal percorso omessi e dichiarati; fonte e data 10/12/2026 su ogni corso.
+
+### Aggiunte
+- **polimi** (26): manifesto degli studi 2026/27 (onlineservices.polimi.it, letto nel browser per il WAF) + pagine corso polimi.it. Esclusa MEDTEC School (laurea di Humanitas, senza manifesto Polimi). Interaction Design, Engineering Science, Industrial Engineering e Process Engineering sono nuovi: solo anno 1. Biomedica, Produzione industriale, Energetica, Fisica e Meccanica: anni 1-2 (l'anno 3 dipende dal piano di studi). Rinominato il corso esistente "Computer Engineering" in "Engineering of Computing Systems (BSc)", nome inglese ufficiale di Ingegneria Informatica.
+- **polito** (22): piano coorte 2026/27 dal Portale della Didattica (p_coorte=2027); le pagine polito.it mostrano già il 2027/28 "provvisorio", non usato. Esclusi due interateneo con iscrizione presso il partner (Design sostenibile per il sistema alimentare con Parma, Food Tech con UNISG). Dove si sceglie lo stesso insegnamento in italiano o in inglese (15 casi) è elencata la versione italiana. Gestionale esiste in L-8 e L-9: elencato L-8. 30 nomi inglesi tradotti da me, 5 refusi inglesi corretti.
+- **bocconi** (6): Economia aziendale, Management for the Arts and Cultures (piani 2027/28 mostrati ai candidati), BAI, Global Law (BA), Law a ciclo unico (piano 2027/28 = coorte 2026/27 salvo il seminario rinominato "Critical thinking and AI"), World Bachelor in Business senza elenco corsi (nessun piano pubblicato per chi entra ora). Scelto il 2027/28 perché i 5 corsi Bocconi già online usano quell'anno.
+- **padua** (104): catalogo di Ateneo unipd.coursecatalogue.cineca.it, coorte 2026 (didattica.unipd.it irraggiungibile). Corsi con piano uguale su più sedi uniti in una voce; omonimi distinti dalla sede nel nome (Treviso, Bolzano, Rovigo, Venice).
+- **bologna** (116): piani didattici 2026/27 dalle pagine corso unibo.it; con più curricula elencato il primo, gli altri nominati nella descrizione. Omonimi distinti dalla sede. Biologia della salute umana e ambientale (interateneo con Padova) senza corsi: "Il Piano didattico non è disponibile". 363 nomi inglesi tradotti da noi (nessun nome inglese ufficiale).
+- **sapienza** (131): catalogo corsidilaurea.uniroma1.it, percorso formativo 2026/2027. Le 77 sedi delle professioni sanitarie con piano identico unite in una voce che elenca le sedi (182 voci -> 131); restano separate le sedi con piano diverso (di solito Sant'Andrea). Esclusi 4 codici a ciclo unico senza piano né accesso (sostituiti da codici attivi, inclusi). Infermieristica pediatrica senza corsi (piano "in aggiornamento"). Corretto "oral cable" -> "oral cavity" nel nome inglese ufficiale. 713 nomi inglesi tradotti da noi.
+
+### Verifiche
+- Campioni ricontrollati da me sulla fonte viva: Polito 4 corsi (85 insegnamenti, 0 differenze), Bocconi 5 (124, i 4 nomi completi dei moduli di Giurisprudenza trovati nella Guida, aggiunta come fonte), Padova 4 (90, 0 differenze sui nomi italiani), Bologna 4 (70, 0 differenze), Sapienza 4 (101, 0 differenze).
+- **padua/psychological-science** corretto: 100 posti (non 55) e piano coorte 2026 con CFU; tolto "Introduction to Statistical Methods in Psychology", non più nel piano.
+
+### Da controllare a mano
+- **padua**: in 9 corsi un anno supera i 60 CFU (es. Scienze e cultura della gastronomia, anno 1 = 84, con il tirocinio da 15 CFU messo al primo anno) e in Osteopatia (189) e Neuropsicomotricità (183) gli obbligatori superano i 180 CFU: sono i numeri del catalogo ufficiale, lasciati come sono.
+- **bocconi/economia-aziendale**: potrebbe essere la versione italiana di "management" (Bocconi le raggruppa come "Management - Economia aziendale"); tenuta separata perché ha direttore, pagina e corsi diversi dal 2° anno. Nicolò ha deciso il 10/12 di tenerla separata.
+- **bologna/law** e **bologna/engineering-energy**: secondo il piano 2026 sono superati (Law: alcuni obbligatori sono a scelta tra due; Engineering Energy: esami uniti in corsi integrati). Nicolò ha deciso il 10/12 di lasciarli così per ora.
+
 ## 2026-12-10 — Amsterdam (UvA): 39 bachelor in olandese aggiunti
 
 Completa l'elenco di uva.nl/bachelor/bacheloropleidingen (64 bachelor): con questi la UvA ha 64 bachelor sul sito, tutti quelli ufficiali. Non aggiunte come voci separate le tracce olandesi dei bachelor bilingui già presenti con la traccia inglese (Psychologie, Communicatiewetenschap, Sociologie, ecc.).
