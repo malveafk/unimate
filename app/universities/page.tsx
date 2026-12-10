@@ -15,6 +15,8 @@ import {
 } from "../../utils/universityCosts";
 import dynamic from "next/dynamic";
 import DeadlineCountdown from "../components/DeadlineCountdown";
+import CountryGuideBox from "../components/CountryGuideBox";
+import { countryGuides } from "../data/countryGuides";
 
 const UniversityMap = dynamic(() => import("../components/UniversityMap"), { ssr: false });
 
@@ -492,6 +494,11 @@ export default function Universities() {
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
           </button>
         </div>
+      )}
+
+      {/* ── Local guidance contact for the chosen country, above list and map ── */}
+      {browsingCountry && countryGuides[browsingCountry] && (
+        <CountryGuideBox guide={countryGuides[browsingCountry]} country={browsingCountry} />
       )}
 
       {/* ── Map view (only when country selected) ── */}
