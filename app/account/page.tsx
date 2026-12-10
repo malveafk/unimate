@@ -24,6 +24,9 @@ type MyListing = {
   address?: string | null;
   // From supabase/migrations/20261210130000_housing_listing_ical.sql.
   ical_url?: string | null;
+  // From supabase/migrations/20261210150000_housing_ical_sync.sql: the daily sync.
+  ical_synced_at?: string | null;
+  ical_error?: string | null;
   description: string | null;
   link: string | null;
   photo_path: string | null;
@@ -36,6 +39,7 @@ type MyListing = {
 const LISTING_COLS = "id, title, city, price, available_from, description, link, photo_path, is_active, created_at";
 const PARTNER_COLS = "available_to, image, address";
 const ICAL_COL = "ical_url";
+const ICAL_SYNC_COLS = "ical_synced_at, ical_error";
 
 // A sponsored agency (supabase/migrations/20261210120000_housing_agencies.sql).
 type Agency = { source: string; name: string };
@@ -134,7 +138,8 @@ export default function AccountPage() {
         if (res.data.length < 1000) return { error: null, rows };
       }
     };
-    let res = await fetchAll(`${LISTING_COLS}, ${PARTNER_COLS}, ${ICAL_COL}, status`);
+    let res = await fetchAll(`${LISTING_COLS}, ${PARTNER_COLS}, ${ICAL_COL}, ${ICAL_SYNC_COLS}, status`);
+    if (res.error) res = await fetchAll(`${LISTING_COLS}, ${PARTNER_COLS}, ${ICAL_COL}, status`);
     setIcalSupported(!res.error);
     if (res.error) res = await fetchAll(`${LISTING_COLS}, ${PARTNER_COLS}, status`);
     if (res.error) res = await fetchAll(`${LISTING_COLS}, status`);
@@ -561,7 +566,7 @@ function ListingFields({ form, setForm, userId, busy, cityLocked, icalSupported 
         <label style={label}>Calendar link (iCal, optional)
           <input style={inputStyle} value={form.ical} onChange={e => setForm(f => ({ ...f, ical: e.target.value }))} placeholder="https://… .ics, from Airbnb, Booking or your booking system" />
           <span style={{ lineHeight: 1.5 }}>
-            The export link of this room&apos;s booking calendar. Soon the dates of this listing will follow it automatically; until then, keep them up to date above.
+            The export link of this room&apos;s booking calendar. Once a day 4UNI reads it and sets the dates above from it (and hides the room if it has no free month in the next 18 months), so changes you type in the dates are replaced at the next check.
           </span>
         </label>
       )}
@@ -704,11 +709,7 @@ function ListingRow({ userId, agency, icalSupported, listing, onChanged }: {
           <div style={{ fontSize: 13, color: "var(--text-2)", marginTop: 3 }}>
             {listing.city} · €{listing.price}/month{dates ? ` · ${dates}` : ""}
           </div>
-          {icalSupported && (
-            <div style={{ fontSize: 12, marginTop: 4, color: listing.ical_url ? "var(--green)" : "var(--text-3)" }}>
-              {listing.ical_url ? "Calendar linked" : "No calendar linked"}
-            </div>
-          )}
+          {icalSupported && <CalendarStatus listing={listing} />}
           <div style={{ fontSize: 12, color: "var(--text-3)", marginTop: 6, lineHeight: 1.5 }}>{status.note}</div>
         </div>
       </div>
@@ -734,6 +735,28 @@ function ListingRow({ userId, agency, icalSupported, listing, onChanged }: {
         </div>
       )}
       {error && <p style={{ margin: 0, fontSize: 13, color: "#f87171" }}>{error}</p>}
+    </div>
+  );
+}
+
+/** One line under a listing: whether its calendar is linked, last read, or failing. */
+function CalendarStatus({ listing }: { listing: MyListing }) {
+  if (!listing.ical_url) {
+    return <div style={{ fontSize: 12, marginTop: 4, color: "var(--text-3)" }}>No calendar linked: keep the dates up to date by hand.</div>;
+  }
+  if (listing.ical_error) {
+    return (
+      <div style={{ fontSize: 12, marginTop: 4, color: "#f87171" }}>
+        Calendar linked, but the last check failed ({listing.ical_error}). The dates were left as they were.
+      </div>
+    );
+  }
+  const when = listing.ical_synced_at
+    ? new Date(listing.ical_synced_at).toLocaleDateString("en-GB", { day: "numeric", month: "short" })
+    : null;
+  return (
+    <div style={{ fontSize: 12, marginTop: 4, color: "var(--green)" }}>
+      {when ? `Dates follow your calendar · last checked ${when}` : "Calendar linked · first check within a day"}
     </div>
   );
 }
