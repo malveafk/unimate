@@ -3202,4 +3202,972 @@ export const bachelorSources: Record<string, BachelorSource> = {
     ],
     checkedOn: "10 December 2026",
   },
+  "sapienza/technical-professions-for-construction-and-land": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/34179/study-plan", label: "Professioni tecniche per l'edilizia e il territorio – corso professionalizzante - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/34179", label: "Technical professions for construction and land - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/project-management-in-building-construction": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33428/study-plan", label: "Gestione del Processo Edilizio - Project Management - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33428", label: "Project Management in Building Construction - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/design": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33426/study-plan", label: "Design - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33426", label: "Design - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/architectural-sciences": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33427/study-plan", label: "Scienze dell'architettura - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33427", label: "Architectural Sciences - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/international-economic-and-financial-relations": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33617/study-plan", label: "Relazioni Economiche e Finanziarie Internazionali - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33617", label: "International Economic and Financial Relations - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/business-administration-and-management": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/34175/study-plan", label: "Economia aziendale e Management - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/34175", label: "Business Administration and Management - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/economics-and-finance": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/34177/study-plan", label: "Economia e finanza - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/34177", label: "Economics and Finance - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/economics-of-innovation-rieti": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/34173/study-plan", label: "Economia dell'innovazione (sede di Rieti) - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/34173", label: "Economics of Innovation (Campus Rieti) - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/economics-distance-learning": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/34176/study-plan", label: "Economia - erogato in modalità integralmente a distanza - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/34176", label: "Economics - delivered entirely via distance learning - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/management-and-corporate-law-latina": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/34174/study-plan", label: "Management e diritto d'impresa (sede di Latina) - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/34174", label: "Management and Corporate Law (Campus Latina) - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/geographical-sciences-and-technologies-for-environment-and-health": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33527/study-plan", label: "Scienze e tecnologie geografiche per l'ambiente e la salute - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33527", label: "Geographical Sciences and technologies for environment and health - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/sustainable-tourism-science": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33536/study-plan", label: "Scienze del turismo sostenibile - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33536", label: "Sustainable tourism science - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/computer-science": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33503/study-plan", label: "Informatica - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33503", label: "Computer Science - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/computer-science-distance-learning": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33504/study-plan", label: "Informatica - erogato in modalità prevalentemente a distanza - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33504", label: "Computer Science - delivered predominantly via distance learning - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/philosophy-and-artificial-intelligence": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33526/study-plan", label: "Filosofia e Intelligenza Artificiale - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33526", label: "Philosophy and Artificial Intelligence - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/information-engineering-latina": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33498/study-plan", label: "Ingegneria dell'Informazione (sede di Latina) - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33498", label: "Information Engineering - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/bioinformatics": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33455/study-plan", label: "Bioinformatics - Bioinformatica - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33455", label: "Bioinformatics - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/electronics-engineering": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33499/study-plan", label: "Ingegneria Elettronica - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33499", label: "Electronics Engineering - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/computer-and-control-engineering": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33501/study-plan", label: "Ingegneria Informatica e Automatica - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33501", label: "Computer and Control Engineering - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/management-engineering": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33500/study-plan", label: "Ingegneria Gestionale - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33500", label: "Management Engineering - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/telecommunication-engineering": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33497/study-plan", label: "Ingegneria delle Telecomunicazioni - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33497", label: "Telecommunication Engineering - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/environmental-engineering-for-sustainable-development-latina": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33472/study-plan", label: "Ingegneria dell'Ambiente per lo Sviluppo Sostenibile - Environmental Engineering for Sustainable Development (sede di Latina) - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33472", label: "Environmental Engineering for Sustainable Development (Latina Campus) - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/civil-engineering": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33471/study-plan", label: "Ingegneria Civile - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33471", label: "Civil Engineering - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/environmental-engineering": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33473/study-plan", label: "Ingegneria per l'Ambiente e il Territorio - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33473", label: "Environmental Engineering - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/sustainable-building-engineering-rieti": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33482/study-plan", label: "Sustainable Building Engineering - Ingegneria per l'Edilizia Sostenibile (sede di Rieti) - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33482", label: "Sustainable Building Engineering (Rieti Campus) - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/technological-digital-innovation-engineering-built-environment-rieti": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33481/study-plan", label: "Ingegneria dell’Innovazione Tecnologica e Digitale per l’Ambiente Costruito (sede di Rieti) - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33481", label: "Technological and Digital Innovation Engineering applied to the Built Environment (Campus Rieti) - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/clinical-engineering": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33476/study-plan", label: "Ingegneria Clinica - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33476", label: "Clinical Engineering - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/energy-engineering": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33478/study-plan", label: "Ingegneria Energetica - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33478", label: "Energy Engineering - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/chemical-engineering": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33475/study-plan", label: "Ingegneria Chimica - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33475", label: "Chemical Engineering - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/mechanical-engineering": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33479/study-plan", label: "Ingegneria Meccanica - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33479", label: "Mechanical Engineering - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/aerospace-engineering": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33474/study-plan", label: "Ingegneria Aerospaziale - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33474", label: "Aerospace engineering - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/mechanical-engineering-for-the-green-transition-latina": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33480/study-plan", label: "Ingegneria Meccanica per la Transizione Verde (sede di Latina) - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33480", label: "Mechanical Engineering for the Green Transition - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/electrical-engineering": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33477/study-plan", label: "Ingegneria dell'Energia Elettrica - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33477", label: "Electrical Engineering - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/global-humanities": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33537/study-plan", label: "Global Humanities - Studi umanistici globali - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33537", label: "Global Humanities - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/modern-humanities": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33531/study-plan", label: "Lettere moderne - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33531", label: "Modern humanities - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/classics-italian-taught": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33530/study-plan", label: "Lettere classiche - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33530", label: "Classics - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/classics": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33528/study-plan", label: "Classics - Civiltà e Letterature Classiche - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33528", label: "Classics - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/literature-music-performing-arts": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33529/study-plan", label: "Letteratura Musica Spettacolo - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33529", label: "Literature Music Performing Arts - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/philosophy": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33525/study-plan", label: "Filosofia - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33525", label: "Philosophy - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/history-anthropology-religions": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33538/study-plan", label: "Storia, Antropologia, Religioni - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33538", label: "History, Anthropology, Religions - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/intercultural-and-linguistic-mediation": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33535/study-plan", label: "Mediazione linguistica e interculturale - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33535", label: "Intercultural and Linguistic Mediation - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/oriental-languages-and-civilizations": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33534/study-plan", label: "Lingue e civiltà orientali - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33534", label: "Oriental languages and civilizations - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/communication-and-interpretation-in-italian-sign-language-lis-and-list": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33532/study-plan", label: "Comunicazione e Interpretariato in Lingua dei segni italiana (LIS e LISt) - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33532", label: "Communication and Interpretation in Italian Sign Language (LIS and LISt) - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/languages-cultures-literature-translation": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33533/study-plan", label: "Lingue, Culture, Letterature, Traduzione - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33533", label: "Languages, Cultures, Literature, Translation - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/food-and-industrial-biotechnology": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33585/study-plan", label: "Biotecnologie Agro-Alimentari e Industriali - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33585", label: "Food and Industrial Biotechnology - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/gastronomic-and-wellness-sciences-cultures-and-politics": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33565/study-plan", label: "Scienze, culture e politiche gastronomiche per il benessere - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33565", label: "Gastronomic and wellness sciences, cultures and politics - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/archaeological-sciences": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33521/study-plan", label: "Scienze Archeologiche - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33521", label: "Archaeological Sciences - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/fashion-studies": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33524/study-plan", label: "Scienze della moda e del costume - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33524", label: "Fashion studies - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/studies-in-art-history": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33522/study-plan", label: "Studi storico-artistici - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33522", label: "Studies in Art History - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/theater-film-and-media": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33523/study-plan", label: "Teatro, Cinema, Media - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33523", label: "Theater, Film and Media - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/environmental-sciences": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33589/study-plan", label: "Scienze Ambientali - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33589", label: "Environmental Sciences - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/geological-sciences": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33591/study-plan", label: "Scienze geologiche - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33591", label: "Geological Sciences - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/natural-sciences": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33590/study-plan", label: "Scienze Naturali - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33590", label: "Natural Sciences - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/technologies-for-conservation-and-restoration-of-cultural-heritage": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33594/study-plan", label: "Tecnologie per la Conservazione e il Restauro dei Beni Culturali - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33594", label: "Technologies for Conservation and Restoration of Cultural Heritage - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/chemical-sciences": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33587/study-plan", label: "Scienze Chimiche - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33587", label: "Chemical Sciences - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/biology": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33586/study-plan", label: "Scienze Biologiche - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33586", label: "Biology - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/biotechnologies": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33456/study-plan", label: "Biotecnologie - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33456", label: "Biotechnologies - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/applied-pharmaceutical-sciences": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33458/study-plan", label: "Scienze Farmaceutiche Applicate - erogato in modalità mista - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33458", label: "Applied Pharmaceutical Sciences - delivered in blended mode - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/molecular-biology-medicinal-chemistry-computer-science-pharmaceutical-latina": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33457/study-plan", label: "Molecular Biology, Medicinal Chemistry and Computer Science for Pharmaceutical Applications - Biologia molecolare, Chimica farmaceutica e Informatica per applicazioni farmaceutiche - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33457", label: "Molecular Biology, Medicinal Chemistry and Computer Science for Pharmaceutical Applications - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/education-and-training-science": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33568/study-plan", label: "Scienze dell'educazione e della formazione - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33568", label: "Education and Training Science - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/social-work": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33572/study-plan", label: "Servizio Sociale - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33572", label: "Social Work - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/sciences-and-techniques-of-social-work": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33620/study-plan", label: "Scienze e tecniche del servizio sociale - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33620", label: "Sciences and techniques of social work - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/corporate-and-public-administration-communication": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33615/study-plan", label: "Comunicazione pubblica e d'impresa - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33615", label: "Corporate and Public Administration Communication - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/communication-technologies-and-digital-culture": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33616/study-plan", label: "Comunicazione, tecnologie e culture digitali - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33616", label: "Communication, technologies and digital culture - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/environment-and-workplace-prevention-techniques": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/30003/study-plan", label: "Tecniche della prevenzione nell'ambiente e nei luoghi di lavoro (abilitante alla professione sanitaria di Tecnico della prevenzione nell'ambiente e nei luoghi di lavoro) - Corso di laurea B - ASL Rieti - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/34184/study-plan", label: "Tecniche della prevenzione nell’ambiente e nei luoghi di lavoro (abilitante alla professione sanitaria di Tecnico della prevenzione nell'ambiente e nei luoghi di lavoro) - Corso di laurea A - Roma Azienda Policlinico Umberto I - ASL Roma 1 - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29886/study-plan", label: "Tecniche della prevenzione nell’ambiente e nei luoghi di lavoro (abilitante alla professione sanitaria di Tecnico della prevenzione nell'ambiente e nei luoghi di lavoro) - Corso di laurea C - ASL Frosinone - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/30003", label: "Environment and Workplace Prevention Techniques - Course B - ASL Rieti - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/environment-and-workplace-prevention-techniques-sant-andrea": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/30024/study-plan", label: "Tecniche della prevenzione nell'ambiente e nei luoghi di lavoro (abilitante alla professione sanitaria di Tecnico della prevenzione nell'ambiente e nei luoghi di lavoro) - Roma Azienda Ospedaliera Sant’Andrea - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/30024", label: "Environment and Workplace Prevention Techniques - Roma Azienda Ospedaliera Sant’Andrea - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/health-assistance": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/34178/study-plan", label: "Assistenza sanitaria (abilitante alla professione sanitaria di Assistente sanitario) - Roma Azienda Policlinico Umberto I - ASL Roma 1 - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/34178", label: "Health Assistance - Roma Azienda Policlinico Umberto I - ASL Roma 1 - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/physiotherapy": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/31836/study-plan", label: "Fisioterapia (abilitante alla professione sanitaria di Fisioterapista) - Corso di laurea B - ASL Rieti - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29983/study-plan", label: "Fisioterapia (abilitante alla professione sanitaria di Fisioterapista) - Corso di laurea H - ASL Roma 4 - Bracciano (RM) - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29873/study-plan", label: "Fisioterapia (abilitante alla professione sanitaria di Fisioterapista) - Corso di laurea I - Regione Molise–IRCCS Neuromed Pozzilli - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29871/study-plan", label: "Fisioterapia (abilitante alla professione sanitaria di Fisioterapista) - Corso di laurea D - Roma Azienda S.Camillo Forlanini - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29872/study-plan", label: "Fisioterapia (abilitante alla professione sanitaria di Fisioterapista) - Corso di laurea F - ASL Latina (distretto nord) - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29874/study-plan", label: "Fisioterapia (abilitante alla professione sanitaria di Fisioterapista) - Corso di laurea M - Roma Azienda San Filippo Neri - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29981/study-plan", label: "Fisioterapia (abilitante alla professione sanitaria di Fisioterapista) - Corso di laurea A - Roma Azienda Policlinico Umberto I - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29982/study-plan", label: "Fisioterapia (abilitante alla professione sanitaria di Fisioterapista) - Corso di laurea E - ASL Roma 6 - Ariccia (RM) - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29870/study-plan", label: "Fisioterapia (abilitante alla professione sanitaria di Fisioterapista) - Corso di laurea C - Roma Azienda S.Giovanni Addolorata - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/31836", label: "Physiotherapy - Course B - ASL Rieti - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/physiotherapy-sant-andrea": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/30017/study-plan", label: "Fisioterapia (abilitante alla professione sanitaria di Fisioterapista) - Roma Azienda Ospedaliera Sant’Andrea - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/30017", label: "Physiotherapy - Roma Azienda Ospedaliera Sant’Andrea - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/psychiatric-rehabilitation-technique-umberto-i": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29987/study-plan", label: "Tecnica della riabilitazione psichiatrica (abilitante alla professione sanitaria di Tecnico della riabilitazione psichiatrica) - Roma Azienda Policlinico Umberto I - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/29987", label: "Psychiatric Rehabilitation Technique - Roma Azienda Policlinico Umberto I - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/psychiatric-rehabilitation-technique-asl-roma-1": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/30019/study-plan", label: "Tecnica della riabilitazione psichiatrica (abilitante alla professione sanitaria di Tecnico della riabilitazione psichiatrica) - Roma ASL Roma 1 - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/30019", label: "Psychiatric Rehabilitation Technique - Roma ASL Roma 1 - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/occupational-therapy-sant-andrea": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/30458/study-plan", label: "Terapia occupazionale (abilitante alla professione sanitaria di Terapista occupazionale) - Roma Azienda Ospedaliera Sant’Andrea - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/30458", label: "Occupational therapy - Roma Azienda Ospedaliera Sant’Andrea - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/occupational-therapy-a": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29989/study-plan", label: "Terapia occupazionale (abilitante alla professione sanitaria di Terapista occupazionale) - Corso di laurea A - Roma Azienda Policlinico Umberto I - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/29989", label: "Occupational therapy - Course A - Roma Azienda Policlinico Umberto I - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/orthoptic-and-ophtalmologic-assistance": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29986/study-plan", label: "Ortottica ed assistenza oftalmologica (abilitante alla professione sanitaria di Ortottista ed assistente di oftalmologia) - Roma Azienda Policlinico Umberto I - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/29986", label: "Orthoptic and ophtalmologic assistance - Roma Azienda Policlinico Umberto I - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/developmental-neuro-and-psychomotor-therapy": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29988/study-plan", label: "Terapia della neuro e psicomotricità dell’età evolutiva (abilitante alla professione sanitaria di Terapista della neuro e psicomotricità dell'età evolutiva) - Corso di laurea A -Roma Azienda Policlinico Umberto I - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29875/study-plan", label: "Terapia della neuro e psicomotricità dell’età evolutiva (abilitante alla professione sanitaria di Terapista della neuro e psicomotricità dell'età evolutiva) - Corso di laurea B - Priverno (LT) ASL Latina (distretto nord) - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/29988", label: "Developmental Neuro and Psychomotor Therapy - Course A - Roma Azienda Policlinico Umberto I - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/speech-and-language-therapy": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/30440/study-plan", label: "Logopedia (abilitante alla professione sanitaria di Logopedista) - Corso di laurea B - ASL Roma 6 - Ariccia (RM) - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/32347/study-plan", label: "Logopedia (abilitante alla professione sanitaria di Logopedista) - ASL Rieti - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/30439/study-plan", label: "Logopedia (abilitante alla professione sanitaria di Logopedista) - Corso di laurea A - Roma Azienda Policlinico Umberto I - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/30440", label: "Speech and Language Therapy - Course B - ASL Roma 6 - Ariccia (RM) - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/podiatry-sant-andrea": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/30018/study-plan", label: "Podologia (abilitante alla professione sanitaria di Podologo) - Roma Azienda Ospedaliera Sant’Andrea - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/30018", label: "Podiatry - Roma Azienda Ospedaliera Sant’Andrea - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/nursing": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29971/study-plan", label: "Infermieristica (abilitante alla professione sanitaria di Infermiere) - Corso di laurea D - Roma Azienda Policlinico Umberto I/Aeronautica Militare - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29972/study-plan", label: "Infermieristica (abilitante alla professione sanitaria di Infermiere) - Corso di laurea F - ASL Roma 4 - Civitavecchia (RM) - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29970/study-plan", label: "Infermieristica (abilitante alla professione sanitaria di Infermiere) - Corso di laurea C - Roma Azienda Policlinico Umberto I - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29864/study-plan", label: "Infermieristica (abilitante alla professione sanitaria di Infermiere) - Corso di laurea Q - ASL Latina (distretto nord) - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29865/study-plan", label: "Infermieristica (abilitante alla professione sanitaria di Infermiere) - Corso di laurea R - ASL Latina-Terracina - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29866/study-plan", label: "Infermieristica (abilitante alla professione sanitaria di Infermiere) - Corso di laurea T - Regione Molise ASL 2– Pentria Isernia - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29868/study-plan", label: "Infermieristica (abilitante alla professione sanitaria di Infermiere) - Corso di laurea W - ASL Latina Formia – Gaeta - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29858/study-plan", label: "Infermieristica (abilitante alla professione sanitaria di Infermiere) - Corso di laurea G - ASL Roma 5 - Colleferro (RM) - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/30870/study-plan", label: "Infermieristica (abilitante alla professione sanitaria di Infermiere) - Corso di laurea P - Cassino/Pontecorvo - in collaborazione con l’Università degli studi di Cassino - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29862/study-plan", label: "Infermieristica (abilitante alla professione sanitaria di Infermiere) - Corso di laurea O - Frosinone ASL Frosinone Umberto I - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29861/study-plan", label: "Infermieristica (abilitante alla professione sanitaria di Infermiere) - Corso di laurea M - Roma Azienda S. Camillo-Forlanini (S. Camillo) - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29867/study-plan", label: "Infermieristica (abilitante alla professione sanitaria di Infermiere) - Corso di laurea U - Regione Molise - IRCCS Neuromed Pozzilli - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29976/study-plan", label: "Infermieristica (abilitante alla professione sanitaria di Infermiere) - Corso di laurea S - ASL Rieti - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29975/study-plan", label: "Infermieristica (abilitante alla professione sanitaria di Infermiere) - Corso di laurea N - ASL Roma 4 - Bracciano (RM) - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29973/study-plan", label: "Infermieristica (abilitante alla professione sanitaria di Infermiere) - Corso di laurea H - ASL Roma 6 - Nettuno (RM) - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29977/study-plan", label: "Infermieristica (abilitante alla professione sanitaria di Infermiere) - Corso di laurea V - ASL Viterbo - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29974/study-plan", label: "Infermieristica (abilitante alla professione sanitaria di Infermiere) - Corso di laurea I - Roma IFO - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29969/study-plan", label: "Infermieristica (abilitante alla professione sanitaria di Infermiere) - Corso di laurea A - Roma Azienda Policlinico Umberto I - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29856/study-plan", label: "Infermieristica (abilitante alla professione sanitaria di Infermiere) - Corso di laurea B – Roma Azienda Policlinico Umberto I - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29860/study-plan", label: "Infermieristica (abilitante alla professione sanitaria di Infermiere) - Corso di laurea L - Roma Azienda S. Giovanni Addolorata - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/34351/study-plan", label: "Infermieristica (abilitante alla professione sanitaria di Infermiere) - Corso di Laurea J - ASL Roma 1/Ospedale Santo Spirito - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/29971", label: "Nursing - Course D - Roma Azienda Policlinico Umberto I/Aeronautica Militare - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/nursing-sant-andrea": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/30010/study-plan", label: "Infermieristica (abilitante alla professione sanitaria di Infermiere) - Roma Azienda Ospedaliera Sant’Andrea - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/34235/study-plan", label: "Infermieristica (abilitante alla professione sanitaria di Infermiere) - Roma ASL Roma 2/Ospedale Sandro Pertini - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/30011/study-plan", label: "Infermieristica (abilitante alla professione sanitaria di Infermiere) - Roma Centro Studi “San Giovanni di Dio” Ospedale San Pietro - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/30015/study-plan", label: "Infermieristica (abilitante alla professione sanitaria di Infermiere) - Roma Celio - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/30013/study-plan", label: "Infermieristica (abilitante alla professione sanitaria di Infermiere) - Roma ASL Roma 3 - Ostia - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/30010", label: "Nursing - Roma Azienda Ospedaliera Sant’Andrea - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/nursing-san-camillo": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/30012/study-plan", label: "Infermieristica (abilitante alla professione sanitaria di Infermiere) - Roma S. Camillo - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/30012", label: "Nursing - Roma S. Camillo - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/midwifery": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29980/study-plan", label: "Ostetricia (abilitante alla professione sanitaria di Ostetrica/o) - Corso di laurea C - ASL Viterbo - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29979/study-plan", label: "Ostetricia (abilitante alla professione sanitaria di Ostetrica/o) - Corso di laurea A - Roma Azienda Policlinico Umberto I - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/29980", label: "Midwifery - Course C - ASL Viterbo - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/midwifery-sant-andrea": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/30016/study-plan", label: "Ostetricia (abilitante alla professione sanitaria di Ostetrica/o) - Roma Azienda Ospedaliera Sant’Andrea - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/30016", label: "Midwifery - Roma Azienda Ospedaliera Sant’Andrea - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/pediatric-nursing": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29978", label: "Infermieristica Pediatrica (abilitante alla professione sanitaria di Infermiere Pediatrico) - Roma Azienda Policlinico Umberto I - Sapienza catalogo corsi" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/29978", label: "Pediatric nursing - Roma Azienda Policlinico Umberto I - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/nursing-english-sant-andrea": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/28614/study-plan", label: "Nursing - Infermieristica (abilitante alla professione sanitaria di Infermiere) - Roma Azienda Ospedaliera Sant’Andrea - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/28614", label: "Nursing - Roma Azienda Ospedaliera Sant’Andrea - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/dental-hygiene": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/31837/study-plan", label: "Igiene dentale (abilitante alla professione sanitaria di Igienista dentale) - Corso di laurea D - ASL Rieti - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29991/study-plan", label: "Igiene dentale (abilitante alla professione sanitaria di Igienista dentale) - Corso di laurea A - Roma Azienda Policlinico Umberto I - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29876/study-plan", label: "Igiene dentale (abilitante alla professione sanitaria di Igienista dentale) - Corso di laurea C - ASL Latina - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29992/study-plan", label: "Igiene dentale (abilitante alla professione sanitaria di Igienista dentale) - Corso di laurea B - Cassino (FR) - ASL Frosinone - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/31837", label: "Dental Hygiene - Course D - ASL Rieti - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/audiometric-techniques": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29993/study-plan", label: "Tecniche audiometriche (abilitante alla professione sanitaria di Audiometrista) - Roma Azienda Policlinico Umberto I - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/29993", label: "Audiometric techniques - Roma Azienda Policlinico Umberto I - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/audioprothesic-techniques": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29994/study-plan", label: "Tecniche audioprotesiche (abilitante alla professione sanitaria di Audioprotesista) - Roma Azienda Policlinico Umberto I - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/29994", label: "Audioprothesic Techniques - Roma Azienda Policlinico Umberto I - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/neurophysiopathology-techniques": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29999/study-plan", label: "Tecniche di neurofisiopatologia (abilitante alla professione sanitaria di Tecnico di neurofisiopatologia) - Roma Azienda Policlinico Umberto I - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/29999", label: "Neurophysiopathology techniques - Roma Azienda Policlinico Umberto I - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/cardiocirculatory-and-cardiovascular-perfusion-techniques": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29996/study-plan", label: "Tecniche di fisiopatologia cardiocircolatoria e perfusione cardiovascolare (abilitante alla professione sanitaria di Tecnico di fisiopatologia cardiocircolatoria e perfusione cardiovascolare) - Roma Azienda Policlinico Umberto I - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/29996", label: "Cardiocirculatory and Cardiovascular Perfusion techniques - Roma Azienda Policlinico Umberto I - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/biomedical-laboratory-techniques": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29879/study-plan", label: "Tecniche di laboratorio biomedico (abilitante alla professione sanitaria di Tecnico di laboratorio biomedico) - Corso di laurea E - Regione Molise – IRCCS Neuromed Pozzilli - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29997/study-plan", label: "Tecniche di laboratorio biomedico (abilitante alla professione sanitaria di Tecnico di laboratorio biomedico) - Corso di laurea A - Roma Azienda Policlinico Umberto I - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29877/study-plan", label: "Tecniche di laboratorio biomedico (abilitante alla professione sanitaria di Tecnico di laboratorio biomedico) - Corso di laurea B - Roma Azienda S.Camillo Forlanini - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29878/study-plan", label: "Tecniche di laboratorio biomedico (abilitante alla professione sanitaria di Tecnico di laboratorio biomedico) - Corso di laurea C - ASL Latina (distretto nord) - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29998/study-plan", label: "Tecniche di laboratorio biomedico (abilitante alla professione sanitaria di Tecnico di laboratorio biomedico) - Corso di laurea F - ASL Rieti - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/29879", label: "Biomedical Laboratory techniques - Course E - Regione Molise – IRCCS Neuromed Pozzilli - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/biomedical-laboratory-techniques-sant-andrea": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/30020/study-plan", label: "Tecniche di laboratorio biomedico (abilitante alla professione sanitaria di Tecnico di laboratorio biomedico) - Roma Azienda Ospedaliera Sant’Andrea - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/30020", label: "Biomedical Laboratory techniques - Roma Azienda Ospedaliera Sant’Andrea - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/orthopaedics-techniques-latina": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29884/study-plan", label: "Tecniche ortopediche (abilitante alla professione sanitaria di Tecnico ortopedico) - ASL Latina (distretto nord) - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/29884", label: "Orthopaedics techniques - ASL Latina (distretto nord) - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/orthopaedics-techniques-sant-andrea": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/30023/study-plan", label: "Tecniche ortopediche (abilitante alla professione sanitaria di Tecnico ortopedico) - Roma Azienda Ospedaliera Sant’Andrea - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/30023", label: "Orthopaedics techniques - Roma Azienda Ospedaliera Sant’Andrea - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/imaging-and-radiotherapy-techniques": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29881/study-plan", label: "Tecniche di radiologia medica, per immagini e radioterapia (abilitante alla professione sanitaria di Tecnico di radiologia medica) - Corso di laurea D - ASL Latina (distretto nord) - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29880/study-plan", label: "Tecniche di radiologia medica, per immagini e radioterapia (abilitante alla professione sanitaria di Tecnico di radiologia medica) - Corso di laurea B - Roma Azienda S. Camillo Forlanini - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/30871/study-plan", label: "Tecniche di radiologia medica, per immagini e radioterapia (abilitante alla professione sanitaria di Tecnico di radiologia medica) - Corso di laurea E - Regione Molise – IRCCS Neuromed Pozzilli - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/29883/study-plan", label: "Tecniche di radiologia medica, per immagini e radioterapia (abilitante alla professione sanitaria di Tecnico di radiologia medica) - Corso di laurea G - Roma Ospedale S. Spirito - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/30000/study-plan", label: "Tecniche di radiologia medica, per immagini e radioterapia (abilitante alla professione sanitaria di Tecnico di radiologia medica) - Corso di laurea A - Roma Azienda Policlinico Umberto I - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/30001/study-plan", label: "Tecniche di radiologia medica, per immagini e radioterapia (abilitante alla professione sanitaria di Tecnico di radiologia medica) - Corso di laurea C - ASL Rieti - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/29881", label: "Imaging and Radiotherapy techniques - Course D - ASL Latina (distretto nord) - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/imaging-and-radiotherapy-techniques-sora": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/30022/study-plan", label: "Tecniche di radiologia medica, per immagini e radioterapia (abilitante alla professione sanitaria di Tecnico di radiologia medica) - Sora (Frosinone) - ASL Frosinone - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/30022", label: "Imaging and Radiotherapy techniques - Sora (Frosinone) - ASL Frosinone - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/imaging-and-radiotherapy-techniques-viterbo": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/30021/study-plan", label: "Tecniche di radiologia medica, per immagini e radioterapia (abilitante alla professione sanitaria di Tecnico di radiologia medica) - Viterbo ASL Viterbo - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/30021", label: "Imaging and Radiotherapy techniques - Viterbo ASL Viterbo - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/dietistic": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/31333/study-plan", label: "Dietistica (abilitante alla professione sanitaria di Dietista) - Roma Azienda Policlinico Umberto I - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/it/course/32348/study-plan", label: "Dietistica (abilitante alla professione sanitaria di Dietista) - ASL Rieti - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/31333", label: "Dietistic - Roma Azienda Policlinico Umberto I - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/psychology-and-health": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33570/study-plan", label: "Psicologia e Salute - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33570", label: "Psychology and Health - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/psychology-and-social-processes": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33569/study-plan", label: "Psicologia e processi sociali - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33569", label: "Psychology and social processes - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/psychological-sciences-and-techniques-distance-learning": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33571/study-plan", label: "Scienze e tecniche psicologiche – erogato in modalità prevalentemente a distanza - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33571", label: "Psychological Sciences and Techniques - delivered predominantly via distance learning - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/psychological-science-rieti": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/34185/study-plan", label: "Scienze Psicologiche (sede di Rieti) - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/34185", label: "Psychological Science - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/law-and-economics-of-real-estate": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33467/study-plan", label: "Diritto ed economia della proprietà immobiliare - erogato in modalità mista - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33467", label: "Law and Economics of Real Estate - delivered in blended mode - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/law-and-public-administration": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33466/study-plan", label: "Diritto e amministrazione pubblica - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33466", label: "Law and public administration - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/mathematics": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33592/study-plan", label: "Matematica - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33592", label: "Mathematics - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/mathematical-sciences-for-artificial-intelligence": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33593/study-plan", label: "Scienze matematiche per l’intelligenza artificiale - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33593", label: "Mathematical Sciences for Artificial Intelligence - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/physics": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33588/study-plan", label: "Fisica - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33588", label: "Physics - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/international-cooperation-and-development": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33619/study-plan", label: "Cooperazione internazionale e sviluppo - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33619", label: "International cooperation and development - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/sociology": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33621/study-plan", label: "Sociologia - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33621", label: "Sociology - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/administrative-political-and-economic-sciences": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33614/study-plan", label: "Scienze amministrative, politiche ed economiche - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33614", label: "Administrative, Political and Economic Sciences - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/political-science-and-international-relations": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33618/study-plan", label: "Scienze politiche e relazioni internazionali - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33618", label: "Political science and international relations - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/statistics-and-data-analytics": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/34182/study-plan", label: "Statistica e Data Analytics - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/34182", label: "Statistics and Data Analytics - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/statistics-finance-and-actuarial-sciences": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33506/study-plan", label: "Statistica, Finanza e Scienze attuariali - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33506", label: "Statistics, Finance and Actuarial sciences - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/statistics-economics-and-social-sciences": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33505/study-plan", label: "Statistica, Economia e Scienze Sociali - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33505", label: "Statistics, Economics, and Social Sciences - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/architecture": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33425/study-plan", label: "Architettura - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33425", label: "Architecture - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/building-engineering-and-architecture": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33470/study-plan", label: "Ingegneria edile-architettura - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33470", label: "Building engineering and architecture - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/industrial-pharmacy": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33449/study-plan", label: "Chimica e tecnologia farmaceutiche - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33449", label: "Industrial pharmacy - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/industrial-pharmacy-latina": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33450/study-plan", label: "Chimica e tecnologia farmaceutiche (sede di Latina) - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33450", label: "Industrial pharmacy (Latina Campus) - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/pharmacy": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33451/study-plan", label: "Farmacia - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33451", label: "Pharmacy - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/primary-teacher-education": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/30040/study-plan", label: "Scienze della formazione primaria - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/30040", label: "Primary teacher education - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/medicine-and-surgery-g-rieti": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/32925/study-plan", label: "Medicina e chirurgia \"G\" - Polo di Rieti – Rieti ASL Rieti - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/32925", label: "Medicine and Surgery \"G\" - Rieti Campus - ASL Rieti - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/medicine-and-surgery-ht": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33562/study-plan", label: "Medicina e chirurgia HT - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33562", label: "Medicine and Surgery HT - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/medicine-and-surgery-b": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33559/study-plan", label: "Medicina e chirurgia \"B\" - Roma Azienda Policlinico Umberto I - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33559", label: "Medicine and Surgery \"B\" - Roma Azienda Policlinico Umberto I - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/medicine-and-surgery-sant-andrea": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33567/study-plan", label: "Medicina e chirurgia - Roma Azienda Ospedaliera Sant'Andrea - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33567", label: "Medicine and Surgery - Roma Azienda Ospedaliera Sant'Andrea - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/medicine-and-surgery-c": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33560/study-plan", label: "Medicina e chirurgia \"C\" - Roma Azienda Policlinico Umberto I - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33560", label: "Medicine and Surgery \"C\" - Roma Azienda Policlinico Umberto I - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/medicine-and-surgery-d": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33561/study-plan", label: "Medicina e chirurgia \"D\" - Roma Azienda Policlinico Umberto I - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33561", label: "Medicine and Surgery \"D\" - Roma Azienda Policlinico Umberto I - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/medicine-and-surgery-a": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33452/study-plan", label: "Medicina e chirurgia \"A\" - Roma Azienda Policlinico Umberto I - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33452", label: "Medicine and Surgery \"A\" - Roma Azienda Policlinico Umberto I - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/medicine-and-surgery-f": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33454/study-plan", label: "Medicine and surgery - Medicina e chirurgia \"F\" - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33454", label: "Medicine and Surgery \"F\" - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/medicine-and-surgery-e-latina": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33453/study-plan", label: "Medicina e chirurgia \"E\" - Polo Pontino - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33453", label: "Medicine and Surgery \"E\" - Pontine Campus - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/dental-school": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33564/study-plan", label: "Odontoiatria e protesi dentaria - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33564", label: "Dental School - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/dentistry-and-dental-prosthodontics": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33563/study-plan", label: "Dentistry and Dental Prosthodontics - Odontoiatria e protesi dentaria - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33563", label: "Dentistry and Dental Prosthodontics - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "sapienza/law": {
+    sources: [
+      { url: "https://corsidilaurea.uniroma1.it/it/course/33465/study-plan", label: "Giurisprudenza - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
+      { url: "https://corsidilaurea.uniroma1.it/en/course/33465", label: "Law - Sapienza course catalogue" },
+    ],
+    checkedOn: "10 December 2026",
+  },
 };
