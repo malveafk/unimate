@@ -41,6 +41,132 @@ export const bachelorSources: Record<string, BachelorSource> = {
     ],
     checkedOn: "26 November 2026",
   },
+  "amsterdam/actuarial-science": {
+    sources: [
+      { url: "https://www.uva.nl/en/bachelors/bachelorsprogrammes/actuarial-science/study-programme", label: "Study programme - Bachelor's Actuarial Science - University of Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/ancient-studies": {
+    sources: [
+      { url: "https://www.uva.nl/en/bachelors/bachelorsprogrammes/ancient-studies/study-programme", label: "Study programme - Bachelor's Ancient Studies (joint degree) - University of Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/archaeology": {
+    sources: [
+      { url: "https://www.uva.nl/en/bachelors/bachelorsprogrammes/archaeology/study-programme", label: "Study programme - Bachelor's Archaeology (joint degree) - University of Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/business-administration": {
+    sources: [
+      { url: "https://www.uva.nl/en/bachelors/bachelorsprogrammes/business-administration/study-programme", label: "Study programme - Bachelor's Business Administration - University of Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/business-analytics": {
+    sources: [
+      { url: "https://www.uva.nl/en/bachelors/bachelorsprogrammes/business-analytics/study-programme", label: "Study programme - Bachelor's Business Analytics - University of Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/communication-science": {
+    sources: [
+      { url: "https://www.uva.nl/en/bachelors/bachelorsprogrammes/communication-science/study-programme", label: "Study programme - Bachelor's Global Communication Science (Communication Science) - University of Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/computational-social-science": {
+    sources: [
+      { url: "https://www.uva.nl/en/bachelors/bachelorsprogrammes/computational-social-science/study-programme", label: "Study programme - Bachelor's Computational Social Science - University of Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/cultural-anthropology-and-development-sociology": {
+    sources: [
+      { url: "https://www.uva.nl/en/bachelors/bachelorsprogrammes/cultural-anthropology-and-development-sociology/study-programme", label: "Study programme - Bachelor's Cultural Anthropology and Development Sociology - University of Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/econometrics-and-data-science": {
+    sources: [
+      { url: "https://www.uva.nl/en/bachelors/bachelorsprogrammes/econometrics-and-data-science/study-programme", label: "Study programme - Bachelor's Econometrics and Data Science - University of Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/english-language-and-culture": {
+    sources: [
+      { url: "https://www.uva.nl/en/bachelors/bachelorsprogrammes/english-language-and-culture/study-programme", label: "Study programme - Bachelor's English Language and Culture - University of Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/european-studies": {
+    sources: [
+      { url: "https://www.uva.nl/en/bachelors/bachelorsprogrammes/european-studies/study-programme", label: "Study programme - Bachelor's European Studies - University of Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/global-arts-culture-and-politics": {
+    sources: [
+      { url: "https://www.uva.nl/en/bachelors/bachelorsprogrammes/global-arts-culture-and-politics/study-programme", label: "Study programme - Bachelor's Global Arts, Culture and Politics (Cultural Studies) - University of Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/human-geography-and-planning": {
+    sources: [
+      { url: "https://www.uva.nl/en/bachelors/bachelorsprogrammes/human-geography-and-planning/study-programme", label: "Study programme - Bachelor's Human Geography and Planning - University of Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/linguistics": {
+    sources: [
+      { url: "https://www.uva.nl/en/bachelors/bachelorsprogrammes/linguistics/study-programme", label: "Study programme - Bachelor's Linguistics - University of Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/literary-and-cultural-analysis": {
+    sources: [
+      { url: "https://www.uva.nl/en/bachelors/bachelorsprogrammes/literary-and-cultural-analysis/study-programme", label: "Study programme - Bachelor's Literary and Cultural Analysis (Literary Studies) - University of Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/media-and-culture": {
+    sources: [
+      { url: "https://www.uva.nl/en/bachelors/bachelorsprogrammes/media-and-culture/study-programme", label: "Study programme - Bachelor's Media and Culture - University of Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/media-and-information": {
+    sources: [
+      { url: "https://www.uva.nl/en/bachelors/bachelorsprogrammes/media-and-information/study-programme", label: "Study programme - Bachelor's Media and Information - University of Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/politics-psychology-law-and-economics": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/politics-psychology-law-and-economics/studieprogramma", label: "Studieprogramma - Bachelor Politics, Psychology, Law and Economics - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/psychology": {
+    sources: [
+      { url: "https://www.uva.nl/en/bachelors/bachelorsprogrammes/psychology/study-programme", label: "Study programme - Bachelor's Psychology - University of Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/sign-language-linguistics": {
+    sources: [
+      { url: "https://www.uva.nl/en/bachelors/bachelorsprogrammes/sign-language-linguistics/study-programme", label: "Study programme - Bachelor's Sign Language Linguistics (Linguistics) - University of Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/sociology": {
+    sources: [
+      { url: "https://www.uva.nl/en/bachelors/bachelorsprogrammes/sociology/study-programme", label: "Study programme - Bachelor's Sociology - University of Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
   "amsterdam/computer-science": {
     sources: [
       { url: "https://www.uva.nl/bachelor/bacheloropleidingen/informatica/studieprogramma", label: "Studieprogramma - Bachelor Informatica - Universiteit van Amsterdam" },
