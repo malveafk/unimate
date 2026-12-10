@@ -3270,7 +3270,7 @@ export const universities: University[] = [
       },
       {
         id: "building-engineering-architecture",
-        name: "Building Engineering/Architecture (5-year single-cycle master's)",
+        name: "Building Engineering/Architecture (single-cycle Laurea Magistrale)",
         duration: "5 years",
         language: "Italian",
         description: "Politecnico di Milano's Ingegneria Edile-Architettura, a five-year single-cycle master's degree (class LM-4 c.u.) taught in Italian at the Lecco campus, open directly after secondary school. It combines engineering, history, design and management: architectural composition studios every year, mathematics and physics, structural mechanics and construction, urban planning, restoration and soil mechanics, ending with a final synthesis studio and an internship.",
