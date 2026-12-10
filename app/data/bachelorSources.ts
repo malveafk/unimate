@@ -633,6 +633,126 @@ export const bachelorSources: Record<string, BachelorSource> = {
     ],
     checkedOn: "26 November 2026",
   },
+  "maastricht/arts-and-culture": {
+    sources: [
+      { url: "https://courserepository.maastrichtuniversity.nl/p/program/EN/50021087", label: "Maastricht University course catalogue 2026-2027, Bachelor Arts and Culture" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "maastricht/biomedical-sciences": {
+    sources: [
+      { url: "https://courserepository.maastrichtuniversity.nl/p/program/EN/50017304", label: "Maastricht University course catalogue 2026-2027, Bachelor Biomedical Sciences" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "maastricht/brain-science": {
+    sources: [
+      { url: "https://courserepository.maastrichtuniversity.nl/p/program/EN/52637834", label: "Maastricht University course catalogue 2026-2027, Bachelor Brain Science" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "maastricht/business-analytics": {
+    sources: [
+      { url: "https://sbeosp.maastrichtuniversity.nl/ay2026-2027/sc2507.htm", label: "Bachelor Business Analytics 2026-2027 | SBE Outline Study Programme" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "maastricht/business-engineering": {
+    sources: [
+      { url: "https://sbeosp.maastrichtuniversity.nl/ay2026-2027/sc9551.htm", label: "Bachelor Business Engineering 2026-2027 | SBE Outline Study Programme" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "maastricht/circular-engineering": {
+    sources: [
+      { url: "https://courserepository.maastrichtuniversity.nl/p/program/EN/9502", label: "Maastricht University course catalogue 2026-2027, Bachelor Circular Engineering" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "maastricht/computer-science": {
+    sources: [
+      { url: "https://courserepository.maastrichtuniversity.nl/p/program/EN/52451738", label: "Maastricht University course catalogue 2026-2027, Bachelor Computer Science" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "maastricht/data-science-and-artificial-intelligence": {
+    sources: [
+      { url: "https://courserepository.maastrichtuniversity.nl/p/program/EN/50017317", label: "Maastricht University course catalogue 2026-2027, Bachelor Data Science and Artificial Intelligence" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "maastricht/digital-society": {
+    sources: [
+      { url: "https://courserepository.maastrichtuniversity.nl/p/program/EN/51794388", label: "Maastricht University course catalogue 2026-2027, Bachelor Digital Society" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "maastricht/european-public-health": {
+    sources: [
+      { url: "https://courserepository.maastrichtuniversity.nl/p/program/EN/50017305", label: "Maastricht University course catalogue 2026-2027, Bachelor European Public Health" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "maastricht/european-studies": {
+    sources: [
+      { url: "https://courserepository.maastrichtuniversity.nl/p/program/EN/50017259", label: "Maastricht University course catalogue 2026-2027, Bachelor European Studies" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "maastricht/global-studies": {
+    sources: [
+      { url: "https://courserepository.maastrichtuniversity.nl/p/program/EN/51874877", label: "Maastricht University course catalogue 2026-2027, Bachelor Global Studies" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "maastricht/health-sciences": {
+    sources: [
+      { url: "https://courserepository.maastrichtuniversity.nl/p/program/EN/50017303", label: "Maastricht University course catalogue 2026-2027, Bachelor Health Sciences" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "maastricht/maastricht-science-programme": {
+    sources: [
+      { url: "https://courserepository.maastrichtuniversity.nl/p/program/EN/50543116", label: "Maastricht University course catalogue 2026-2027, Bachelor Maastricht Science Programme" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "maastricht/medicine": {
+    sources: [
+      { url: "https://courserepository.maastrichtuniversity.nl/p/program/EN/50017346", label: "Maastricht University course catalogue 2026-2027, Bachelor Medicine" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "maastricht/rechtsgeleerdheid": {
+    sources: [
+      { url: "https://courserepository.maastrichtuniversity.nl/p/program/EN/50017321", label: "Maastricht University course catalogue 2026-2027, Bachelor Rechtsgeleerdheid" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "maastricht/regenerative-medicine-and-technology": {
+    sources: [
+      { url: "https://courserepository.maastrichtuniversity.nl/p/program/EN/52571334", label: "Maastricht University course catalogue 2026-2027, Bachelor Regenerative Medicine and Technology" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "maastricht/sustainable-bioscience": {
+    sources: [
+      { url: "https://courserepository.maastrichtuniversity.nl/p/program/EN/53064593", label: "Maastricht University course catalogue 2026-2027, Bachelor Sustainable Bioscience" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "maastricht/university-college-maastricht": {
+    sources: [
+      { url: "https://courserepository.maastrichtuniversity.nl/p/program/EN/50017334", label: "Maastricht University course catalogue 2026-2027, Bachelor University College Maastricht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "maastricht/urban-sustainability-studies": {
+    sources: [
+      { url: "https://courserepository.maastrichtuniversity.nl/p/program/EN/8571", label: "Maastricht University course catalogue 2026-2027, Bachelor Urban Sustainability Studies (year one)" },
+    ],
+    checkedOn: "10 December 2026",
+  },
   "maastricht/econometrics-operations-research": {
     sources: [
       { url: "https://www.maastrichtuniversity.nl/education/bachelor/programmes/econometrics-operations-research/courses-and-curriculum", label: "Econometrics & Operations Research: courses and curriculum | Maastricht University" },

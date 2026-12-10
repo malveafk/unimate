@@ -1,5 +1,22 @@
 # University data log
 
+## 2026-12-10 — Maastricht: 21 bachelor aggiunti (richiesta di Nicolò: completare i corsi di laurea)
+
+Fonte dell'elenco: maastrichtuniversity.nl/education/bachelor/programmes (26 bachelor; ne avevamo 5). Per ogni programma: lingua, sede, titolo e durata dalla scheda ufficiale; piano dal catalogo corsi 2026-2027 (courserepository.maastrichtuniversity.nl, letto nel browser) o, per Business Analytics e Business Engineering, dall'Outline Study Programme SBE 2026-2027 (sbeosp.maastrichtuniversity.nl).
+
+Aggiunti: arts-and-culture, biomedical-sciences, brain-science, business-analytics, business-engineering, circular-engineering, computer-science, data-science-and-artificial-intelligence, digital-society, european-public-health, european-studies, global-studies, health-sciences (in olandese), maastricht-science-programme, medicine (in olandese), rechtsgeleerdheid (in olandese), regenerative-medicine-and-technology, sustainable-bioscience (Venlo), university-college-maastricht, university-college-venlo (Venlo, senza piano), urban-sustainability-studies (Heerlen).
+
+Regole applicate:
+- Corsi: tutti quelli che il catalogo elenca sotto First/Second/Third year courses e sotto le elettive con anno dichiarato; esclusi i minor (offerti da altre facoltà). Anno solo se il catalogo lo indica (Biomedical Sciences, Health Sciences, MSP e UCM sono organizzati per competenze o a curriculum aperto: anno vuoto).
+- Crediti: come nel catalogo; dove il catalogo scrive 0 ECTS (componenti valutate altrove, es. Mentor Programme, quasi tutta Medicine) il credito è lasciato vuoto. Business Analytics e Business Engineering: crediti dalle regole scritte nella stessa pagina (corsi 6,5 e skills 4 ECTS; corsi, skills e progetti 5 ECTS; Thesis Research Project 20 ECTS).
+- Nomi in olandese (Medicine, Rechtsgeleerdheid, alcuni di Health Sciences) con traduzione in nameEn; per Medicine le traduzioni seguono i nomi della traccia inglese dello stesso catalogo dove esistono.
+- Refusi dell'università corretti: "policital" -> "political" (European Studies), "Implemention" -> "Implementation" (Health Sciences).
+- Arts and Culture: il catalogo elenca anche le versioni in olandese di tre corsi (Onderzoeks- en Schrijfvaardigheden I/II, Onderzoeksvoorstel Schrijven, Bachelor Scriptie); lasciate come sono.
+- Durata: "three-year" dalla scheda per la maggior parte; Circular Engineering, Computer Science, Urban Sustainability Studies, Sustainable Bioscience ("six semesters") e UCM ("three years") dalla pagina del curriculum; Data Science and AI dalla struttura del catalogo (corsi del 1°, 2° e 3° anno); MSP e UCV dai 180 ECTS dell'EER 2025-2026 di UCM/MSP/UCV (a 60 ECTS l'anno). Questi ultimi tre sono ricavati, non scritti.
+- University College Venlo: il catalogo corsi pubblicato è del 2025-2026, quindi niente piano.
+
+Aperto: check-universities.ts segnala 12 anni sopra 60 ECTS, perché il catalogo elenca tutte le opzioni a scelta (elettive, concentrazioni, moduli alternativi) e la pagina del bachelor non distingue obbligatori e a scelta.
+
 ## 2026-12-10 — Controllo giornaliero (curricula 15, costi 10 atenei)
 
 ### Piani di studio (15 controllati)
