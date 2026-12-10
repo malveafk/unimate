@@ -1,5 +1,27 @@
 # University data log
 
+## 2026-12-10 — Amsterdam (UvA): 39 bachelor in olandese aggiunti
+
+Completa l'elenco di uva.nl/bachelor/bacheloropleidingen (64 bachelor): con questi la UvA ha 64 bachelor sul sito, tutti quelli ufficiali. Non aggiunte come voci separate le tracce olandesi dei bachelor bilingui già presenti con la traccia inglese (Psychologie, Communicatiewetenschap, Sociologie, ecc.).
+
+Fonti: per ogni bachelor la scheda olandese (Diploma, Studielast "180 EC, 36 maanden" o "240 EC, 48 maanden" per la Pabo, Voertaal, Locatie) e la pagina "studieprogramma" con le tabelle per anno. Insegnamenti a scelta: stessa regola delle pagine inglesi (marcati "elective" o "specialisation" dalla UvA).
+
+Nomi: ufficiali come li scrive la UvA (olandese, ma anche tedesco, francese, spagnolo, italiano nei bachelor di lingua); la traduzione inglese in nameEn è nostra, perché la studiegids UvA non ha pagine in inglese per questi corsi (verificato: le pagine /en/courses dei corsi in olandese danno 404). "Lieux de mémoire" lasciato senza traduzione. Refusi dell'università corretti: "Poject" -> "Project" (Bèta-gamma), "Immuniologie" -> "Immunologie" (Biomedische wetenschappen), "Minoriäten" -> "Minoritäten" (Duitslandstudies), "Evironments" -> "Environments" (Future Planet Studies), "Algortimen" -> "Algoritmen" (Kunstmatige intelligentie), "Gebondenkeuze" -> "Gebonden keuze" (Theaterwetenschap). Una riga senza nome (Interdisciplinaire sociale wetenschap) è stata tolta.
+
+Arabische taal en cultuur e Hebreeuwse taal en cultuur hanno due major (Arabische studies / Joodse studies en Hebreeuws, e Middle Eastern Studies): elencato solo il primo, l'altro è citato nella descrizione. Tandheelkunde (ACTA): senza piano, la pagina UvA non ha la tabella.
+
+Lingua: "Dutch" o, per i bachelor di lingua (Voertaal "Nederlands, Taal van opleiding"), "Dutch and the language studied". Descrizioni in inglese scritte dalla scheda ufficiale.
+
+## 2026-12-10 — Amsterdam (UvA): 22 bachelor in inglese aggiunti
+
+Elenco ufficiale: uva.nl/bachelor/bacheloropleidingen (64 bachelor; ne avevamo 3) e uva.nl/en/bachelors/bachelorsprogrammes (36 pagine in inglese). Questa PR aggiunge i 22 bachelor insegnati in inglese; i circa 39 insegnati in olandese seguiranno in una PR a parte (la studiegids UvA non ha i nomi inglesi dei loro corsi, vanno tradotti in nameEn).
+
+Fonti: per ogni bachelor la scheda inglese (lingua, sede, titolo, "180 EC, 36 months") e la pagina "study programme" con le tabelle per anno. PPLE: pagina "studieprogramma" del sito olandese (il sito inglese non ha la tabella; i nomi dei corsi sono gli stessi, in inglese). La UvA marca ogni corso come "Compulsory course", "Elective" o "Specialisation": segnati come a scelta "Elective" e "Specialisation", tranne "Specialisation + Thesis" (Business Administration), che fanno tutti. Human Geography and Planning: i corsi sotto le righe "Specialisation - ...:" sono segnati a scelta e le righe-etichetta sono tolte.
+
+Aggiunti: actuarial-science, liberal-arts-and-sciences (Amsterdam University College, senza piano: il programma è su auc.nl), ancient-studies, archaeology, business-administration, business-analytics, communication-science (Global Communication Science), computational-social-science, cultural-anthropology-and-development-sociology, econometrics-and-data-science, english-language-and-culture, european-studies e media-and-information (solo il primo anno comune: la pagina dice che i corsi delle specializzazioni del 2° e 3° anno sono nella studiegids), global-arts-culture-and-politics, human-geography-and-planning, linguistics, literary-and-cultural-analysis, media-and-culture, politics-psychology-law-and-economics, psychology (traccia inglese), sign-language-linguistics, sociology.
+
+Ancora segnalato: PPLE anno 3 (132 ECTS). La pagina dice "Jaar 2 en 3: majors" ma marca tutti i corsi come obbligatori e non dice a quale major appartiene ciascuno; non segnati.
+
 ## 2026-12-10 — Maastricht: 21 bachelor aggiunti (richiesta di Nicolò: completare i corsi di laurea)
 
 Fonte dell'elenco: maastrichtuniversity.nl/education/bachelor/programmes (26 bachelor; ne avevamo 5). Per ogni programma: lingua, sede, titolo e durata dalla scheda ufficiale; piano dal catalogo corsi 2026-2027 (courserepository.maastrichtuniversity.nl, letto nel browser) o, per Business Analytics e Business Engineering, dall'Outline Study Programme SBE 2026-2027 (sbeosp.maastrichtuniversity.nl).
