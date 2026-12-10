@@ -8,6 +8,8 @@ import { bannerForCity } from "../../data/cityBanners";
 import { getUniversityCosts, formatMoney } from "../../../utils/universityCosts";
 import DeadlineCountdown from "../../components/DeadlineCountdown";
 import ReadMore from "../../components/ReadMore";
+import CountryGuideBox from "../../components/CountryGuideBox";
+import { countryGuides } from "../../data/countryGuides";
 
 // Server Component: the catalogue is a static module (utils/universities.ts),
 // so the page is built ahead of time with the university already in the HTML.
@@ -86,6 +88,7 @@ export default async function UniversityDetail({ params }: { params: Promise<{ i
 
   const banner = bannerForCity(uni.city);
   const meta = universityMeta[uni.id];
+  const guide = countryGuides[uni.country];
   const costs = getUniversityCosts(uni);
   const englishCount = uni.bachelors.filter((b) => /english/i.test(b.language)).length;
 
@@ -228,6 +231,8 @@ export default async function UniversityDetail({ params }: { params: Promise<{ i
         <div className="mt-10">
           <ReadMore text={uni.description} />
         </div>
+
+        {guide && <CountryGuideBox guide={guide} country={uni.country} />}
       </header>
 
       <h3 className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 mb-4">Costs in detail, with sources</h3>
