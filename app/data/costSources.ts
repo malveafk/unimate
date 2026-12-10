@@ -220,6 +220,9 @@ export const costSources: Record<string, UniversityCostSources> = {
   "tu-berlin": {
     tuition: [{ url: "https://www.tu.berlin/en/studierendensekretariat/topics-a-z/semester-fees", label: "Semester Fees - TU Berlin", checkedOn: "26 November 2026" }],
   },
+  tilburg: {
+    livingCost: [{ url: "https://www.tilburguniversity.edu/education/bachelors-programs/tuition-fees-and-monthly-cost-living", label: "Tuition fees and monthly cost of living Bachelor's programs | Tilburg University", checkedOn: "10 December 2026" }],
+  },
   "tu-delft": {
     tuition: [{ url: "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances", label: "Tuition Fee & Finances - TU Delft (statutory rate 2027/2028)", checkedOn: "10 December 2026" }],
   },
@@ -243,6 +246,9 @@ export const costSources: Record<string, UniversityCostSources> = {
   },
   uc3m: {
     tuition: [{ url: "https://www.uc3m.es/grado/admision/solicitud/matricula/precios-matricula", label: "Precios de matrícula en titulaciones de Grado del curso 2026/27 - UC3M", checkedOn: "8 December 2026", figures: ["1.015,20", "1.240,80"], note: "Total for a 60-credit year in first enrolment, rounded; administrative fees are added on top." }],
+  },
+  utrecht: {
+    tuition: [{ url: "https://students.uu.nl/sites/default/files/Regulations%20for%20Enrolment%20and%20Tuition%20Fees%202027-2028%20(EN).pdf", label: "Regulations for Enrolment and Tuition Fees 2027-2028, Utrecht University (Articles 22-23)", checkedOn: "10 December 2026", figures: ["2.771", "15.100", "29.400"] }],
   },
   vub: {
     tuition: [{ url: "https://www.vub.be/sites/default/files/2026-05/2025_Studiegeld_tarieven_EER_2627_ENG.pdf", label: "vub.be (PDF)", checkedOn: "26 November 2026" }],
