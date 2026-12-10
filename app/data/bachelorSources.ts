@@ -1457,4 +1457,208 @@ export const bachelorSources: Record<string, BachelorSource> = {
     ],
     checkedOn: "26 November 2026",
   },
+  "polito/aerospace-engineering": {
+    sources: [
+      { url: "https://didattica.polito.it/pls/portal30/sviluppo.offerta_formativa_2019.vis?p_coorte=2027&p_sdu=32&p_cds=477", label: "Piano degli studi e programmi dei corsi, coorte 2026/27 (Portale della Didattica, Politecnico di Torino)" },
+      { url: "https://www.polito.it/en/education/bachelor-s-degree-programmes/aerospace-engineering", label: "Aerospace Engineering - Politecnico di Torino" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "polito/architecture": {
+    sources: [
+      { url: "https://didattica.polito.it/pls/portal30/sviluppo.offerta_formativa_2019.vis?p_coorte=2027&p_sdu=80&p_cds=458", label: "Piano degli studi e programmi dei corsi, coorte 2026/27 (Portale della Didattica, Politecnico di Torino)" },
+      { url: "https://www.polito.it/en/education/bachelor-s-degree-programmes/architecture", label: "Architecture - Politecnico di Torino" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "polito/automotive-engineering": {
+    sources: [
+      { url: "https://didattica.polito.it/pls/portal30/sviluppo.offerta_formativa_2019.vis?p_coorte=2027&p_sdu=32&p_cds=545", label: "Piano degli studi e programmi dei corsi, coorte 2026/27 (Portale della Didattica, Politecnico di Torino)" },
+      { url: "https://www.polito.it/en/education/bachelor-s-degree-programmes/automotive-engineering", label: "Automotive Engineering - Politecnico di Torino" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "polito/biomedical-engineering": {
+    sources: [
+      { url: "https://didattica.polito.it/pls/portal30/sviluppo.offerta_formativa_2019.vis?p_coorte=2027&p_sdu=32&p_cds=479", label: "Piano degli studi e programmi dei corsi, coorte 2026/27 (Portale della Didattica, Politecnico di Torino)" },
+      { url: "https://www.polito.it/en/education/bachelor-s-degree-programmes/biomedical-engineering", label: "Biomedical Engineering - Politecnico di Torino" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "polito/building-engineering": {
+    sources: [
+      { url: "https://didattica.polito.it/pls/portal30/sviluppo.offerta_formativa_2019.vis?p_coorte=2027&p_sdu=32&p_cds=547", label: "Piano degli studi e programmi dei corsi, coorte 2026/27 (Portale della Didattica, Politecnico di Torino)" },
+      { url: "https://www.polito.it/en/education/bachelor-s-degree-programmes/building-engineering", label: "Building Engineering - Politecnico di Torino" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "polito/chemical-and-food-engineering": {
+    sources: [
+      { url: "https://didattica.polito.it/pls/portal30/sviluppo.offerta_formativa_2019.vis?p_coorte=2027&p_sdu=32&p_cds=481", label: "Piano degli studi e programmi dei corsi, coorte 2026/27 (Portale della Didattica, Politecnico di Torino)" },
+      { url: "https://www.polito.it/en/education/bachelor-s-degree-programmes/chemical-and-food-engineering", label: "Chemical and Food Engineering - Politecnico di Torino" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "polito/cinema-and-digital-media-engineering": {
+    sources: [
+      { url: "https://didattica.polito.it/pls/portal30/sviluppo.offerta_formativa_2019.vis?p_coorte=2027&p_sdu=37&p_cds=487", label: "Piano degli studi e programmi dei corsi, coorte 2026/27 (Portale della Didattica, Politecnico di Torino)" },
+      { url: "https://www.polito.it/en/education/bachelor-s-degree-programmes/cinema-and-digital-media-engineering", label: "Cinema and Digital Media Engineering - Politecnico di Torino" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "polito/civil-and-environmental-engineering": {
+    sources: [
+      { url: "https://didattica.polito.it/pls/portal30/sviluppo.offerta_formativa_2019.vis?p_coorte=2027&p_sdu=32&p_cds=465", label: "Piano degli studi e programmi dei corsi, coorte 2026/27 (Portale della Didattica, Politecnico di Torino)" },
+      { url: "https://www.polito.it/en/education/bachelor-s-degree-programmes/civil-and-environmental-engineering", label: "Civil and Environmental Engineering - Politecnico di Torino" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "polito/civil-engineering": {
+    sources: [
+      { url: "https://didattica.polito.it/pls/portal30/sviluppo.offerta_formativa_2019.vis?p_coorte=2027&p_sdu=32&p_cds=483", label: "Piano degli studi e programmi dei corsi, coorte 2026/27 (Portale della Didattica, Politecnico di Torino)" },
+      { url: "https://www.polito.it/en/education/bachelor-s-degree-programmes/civil-engineering", label: "Civil Engineering - Politecnico di Torino" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "polito/design-and-communication": {
+    sources: [
+      { url: "https://didattica.polito.it/pls/portal30/sviluppo.offerta_formativa_2019.vis?p_coorte=2027&p_sdu=81&p_cds=471", label: "Piano degli studi e programmi dei corsi, coorte 2026/27 (Portale della Didattica, Politecnico di Torino)" },
+      { url: "https://www.polito.it/en/education/bachelor-s-degree-programmes/design-and-communication", label: "Design and Communication - Politecnico di Torino" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "polito/electrical-engineering": {
+    sources: [
+      { url: "https://didattica.polito.it/pls/portal30/sviluppo.offerta_formativa_2019.vis?p_coorte=2027&p_sdu=32&p_cds=549", label: "Piano degli studi e programmi dei corsi, coorte 2026/27 (Portale della Didattica, Politecnico di Torino)" },
+      { url: "https://www.polito.it/en/education/bachelor-s-degree-programmes/electrical-engineering", label: "Electrical Engineering - Politecnico di Torino" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "polito/electronic-and-communications-engineering": {
+    sources: [
+      { url: "https://didattica.polito.it/pls/portal30/sviluppo.offerta_formativa_2019.vis?p_coorte=2027&p_sdu=37&p_cds=474", label: "Piano degli studi e programmi dei corsi, coorte 2026/27 (Portale della Didattica, Politecnico di Torino)" },
+      { url: "https://www.polito.it/en/education/bachelor-s-degree-programmes/electronic-and-communications-engineering", label: "Electronic and Communications Engineering - Politecnico di Torino" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "polito/electronic-engineering": {
+    sources: [
+      { url: "https://didattica.polito.it/pls/portal30/sviluppo.offerta_formativa_2019.vis?p_coorte=2027&p_sdu=37&p_cds=551", label: "Piano degli studi e programmi dei corsi, coorte 2026/27 (Portale della Didattica, Politecnico di Torino)" },
+      { url: "https://www.polito.it/en/education/bachelor-s-degree-programmes/electronic-engineering", label: "Electronic Engineering - Politecnico di Torino" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "polito/energy-engineering": {
+    sources: [
+      { url: "https://didattica.polito.it/pls/portal30/sviluppo.offerta_formativa_2019.vis?p_coorte=2027&p_sdu=32&p_cds=553", label: "Piano degli studi e programmi dei corsi, coorte 2026/27 (Portale della Didattica, Politecnico di Torino)" },
+      { url: "https://www.polito.it/en/education/bachelor-s-degree-programmes/energy-engineering", label: "Energy Engineering - Politecnico di Torino" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "polito/engineering-and-management": {
+    sources: [
+      { url: "https://didattica.polito.it/pls/portal30/sviluppo.offerta_formativa_2019.vis?p_coorte=2027&p_sdu=38&p_cds=556", label: "Piano degli studi e programmi dei corsi, coorte 2026/27 (Portale della Didattica, Politecnico di Torino)" },
+      { url: "https://www.polito.it/en/education/bachelor-s-degree-programmes/engineering-and-management", label: "Engineering and Management - Politecnico di Torino" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "polito/environmental-and-land-engineering": {
+    sources: [
+      { url: "https://didattica.polito.it/pls/portal30/sviluppo.offerta_formativa_2019.vis?p_coorte=2027&p_sdu=32&p_cds=568", label: "Piano degli studi e programmi dei corsi, coorte 2026/27 (Portale della Didattica, Politecnico di Torino)" },
+      { url: "https://www.polito.it/en/education/bachelor-s-degree-programmes/environmental-and-land-engineering", label: "Environmental and Land Engineering - Politecnico di Torino" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "polito/industrial-manufacturing-technologies": {
+    sources: [
+      { url: "https://didattica.polito.it/pls/portal30/sviluppo.offerta_formativa_2019.vis?p_coorte=2027&p_sdu=38&p_cds=577", label: "Piano degli studi e programmi dei corsi, coorte 2026/27 (Portale della Didattica, Politecnico di Torino)" },
+      { url: "https://www.polito.it/en/education/bachelor-s-degree-programmes/industrial-manufacturing-technologies", label: "Industrial Manufacturing Technologies - Politecnico di Torino" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "polito/industrial-production-engineering": {
+    sources: [
+      { url: "https://didattica.polito.it/pls/portal30/sviluppo.offerta_formativa_2019.vis?p_coorte=2027&p_sdu=32&p_cds=489", label: "Piano degli studi e programmi dei corsi, coorte 2026/27 (Portale della Didattica, Politecnico di Torino)" },
+      { url: "https://www.polito.it/en/education/bachelor-s-degree-programmes/industrial-production-engineering", label: "Industrial Production Engineering - Politecnico di Torino" },
+      { url: "https://www.polito.it/didattica/corsi-di-laurea/ingegneria-della-produzione-industriale/organizzazione-e-percorso", label: "Ingegneria della Produzione Industriale - Organizzazione e percorso" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "polito/materials-engineering": {
+    sources: [
+      { url: "https://didattica.polito.it/pls/portal30/sviluppo.offerta_formativa_2019.vis?p_coorte=2027&p_sdu=32&p_cds=485", label: "Piano degli studi e programmi dei corsi, coorte 2026/27 (Portale della Didattica, Politecnico di Torino)" },
+      { url: "https://www.polito.it/en/education/bachelor-s-degree-programmes/materials-engineering", label: "Materials Engineering - Politecnico di Torino" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "polito/mathematics-for-engineering": {
+    sources: [
+      { url: "https://didattica.polito.it/pls/portal30/sviluppo.offerta_formativa_2019.vis?p_coorte=2027&p_sdu=32&p_cds=570", label: "Piano degli studi e programmi dei corsi, coorte 2026/27 (Portale della Didattica, Politecnico di Torino)" },
+      { url: "https://www.polito.it/en/education/bachelor-s-degree-programmes/mathematics-for-engineering", label: "Mathematics for Engineering - Politecnico di Torino" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "polito/physical-engineering": {
+    sources: [
+      { url: "https://didattica.polito.it/pls/portal30/sviluppo.offerta_formativa_2019.vis?p_coorte=2027&p_sdu=37&p_cds=555", label: "Piano degli studi e programmi dei corsi, coorte 2026/27 (Portale della Didattica, Politecnico di Torino)" },
+      { url: "https://www.polito.it/en/education/bachelor-s-degree-programmes/physical-engineering", label: "Physical Engineering - Politecnico di Torino" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "polito/territorial-urban-environmental-and-landscape-planning": {
+    sources: [
+      { url: "https://didattica.polito.it/pls/portal30/sviluppo.offerta_formativa_2019.vis?p_coorte=2027&p_sdu=82&p_cds=574", label: "Piano degli studi e programmi dei corsi, coorte 2026/27 (Portale della Didattica, Politecnico di Torino)" },
+      { url: "https://www.polito.it/en/education/bachelor-s-degree-programmes/territorial-urban-environmental-and-landscape-planning", label: "Territorial, Urban, Environmental and Landscape Planning - Politecnico di Torino" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bocconi/economia-aziendale": {
+    sources: [
+      { url: "https://www.unibocconi.it/it/corsi-di-studio/lauree-triennali/economia-aziendale/piano-studi", label: "Economia aziendale - Piano studi" },
+      { url: "https://www.unibocconi.it/it/corsi-di-studio/lauree-triennali/economia-aziendale", label: "Economia aziendale - Università Bocconi" },
+      { url: "https://didattica.unibocconi.eu/tsg/testo.php?idr=28209&comando=ApriTutto&edizione=2027&volume=N3&idAnt=28209&strperc=2.", label: "Guide to the University 2026-2027 - 3-y degree program structures (English course names)" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bocconi/management-arts-cultures": {
+    sources: [
+      { url: "https://www.unibocconi.it/en/programs/bachelor-science/management-arts-and-cultures/study-plan", label: "Management for the Arts and Cultures - Study Plan" },
+      { url: "https://www.unibocconi.it/en/programs/bachelor-science/management-arts-and-cultures", label: "Management for the Arts and Cultures - Bocconi University" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bocconi/mathematical-computing-sciences-ai": {
+    sources: [
+      { url: "https://www.unibocconi.it/en/programs/bachelor-science/mathematical-and-computing-sciences-artificial-intelligence/study-plan", label: "Mathematical and Computing Sciences for Artificial Intelligence - Study Plan" },
+      { url: "https://www.unibocconi.it/sites/default/files/media/attachments/All%20DR%2076%20del%2031.08.2026%20Regolamento_trienni_26-27.pdf?VersionId=vKk.P8hCj8crMxxkj3nyYgQThblgb8P3", label: "Bachelor Programs Rules and Regulations 2026-27, annex: study plans cohort 2026-27 (PDF)" },
+      { url: "https://didattica.unibocconi.eu/tsg/testo.php?idr=28244&comando=Apri&edizione=2027&volume=N3&idAnt=28244&strperc=2.1.11.", label: "Guide to the University 2026-2027 - BAI program structure (from 2025-2026 enrolment)" },
+      { url: "https://www.unibocconi.it/en/programs/bachelor-science/mathematical-and-computing-sciences-artificial-intelligence", label: "Mathematical and Computing Sciences for Artificial Intelligence - Bocconi University" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bocconi/global-law": {
+    sources: [
+      { url: "https://www.unibocconi.it/en/programs/law/bachelor-global-law/study-plan", label: "Bachelor in Global Law - Study Plan" },
+      { url: "https://www.unibocconi.it/sites/default/files/media/attachments/All%20DR%2076%20del%2031.08.2026%20Regolamento_trienni_26-27.pdf?VersionId=vKk.P8hCj8crMxxkj3nyYgQThblgb8P3", label: "Bachelor Programs Rules and Regulations 2026-27, annex: study plans cohort 2026-27 (PDF)" },
+      { url: "https://www.unibocconi.it/en/programs/law/bachelor-global-law", label: "Bachelor in Global Law - Bocconi University" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bocconi/world-bachelor-business": {
+    sources: [
+      { url: "https://www.unibocconi.it/en/programs/bachelor-science/world-bachelor-business", label: "World Bachelor in Business - Bocconi University" },
+      { url: "https://www.unibocconi.it/en/programs/bachelor-science/world-bachelor-business/study-plan", label: "World Bachelor in Business - Study Plan" },
+      { url: "https://www.unibocconi.it/sites/default/files/media/attachments/All%20DR%2076%20del%2031.08.2026%20Regolamento_trienni_26-27.pdf?VersionId=vKk.P8hCj8crMxxkj3nyYgQThblgb8P3", label: "Bachelor Programs Rules and Regulations 2026-27 (PDF)" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bocconi/law": {
+    sources: [
+      { url: "https://www.unibocconi.it/it/corsi-di-studio/giurisprudenza/laurea-magistrale-giurisprudenza/piano-studi", label: "Laurea magistrale in Giurisprudenza - Piano studi" },
+      { url: "https://www.unibocconi.it/sites/default/files/media/attachments/All%20DR%2078%20del%2031.08.%202026%20Regolamento_CLMG_26-27.pdf?VersionId=DhniRlwI7u3Nqe7Hb3kgS32bR8DNI0Bz", label: "Regolamento del Corso di laurea magistrale in Giurisprudenza 2026-27, allegato: piano di studi coorte 2026-27 (PDF)" },
+      { url: "https://didattica.unibocconi.it/tsg/guide.php?volume=N3&edizione=2027&Invia=ENTRA&cambial=I&pdf=reset", label: "Guida all'università, Giurisprudenza (Università Bocconi)" },
+      { url: "https://www.unibocconi.it/it/corsi-di-studio/giurisprudenza/laurea-magistrale-giurisprudenza", label: "Laurea magistrale in Giurisprudenza - Università Bocconi" },
+    ],
+    checkedOn: "10 December 2026",
+  },
 };
