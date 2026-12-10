@@ -1,5 +1,23 @@
 # University data log
 
+## 2026-12-10 — Atenei italiani: tutti i corsi di laurea (branch uni/italia-corsi, PR)
+
+Regole usate per tutti: solo corsi che accettano iscritti al primo anno; nome ufficiale (inglese se l'ateneo ne ha uno, altrimenti italiano con traduzione in nameEn); solo insegnamenti obbligatori, gruppi a scelta esclusi e dichiarati nella descrizione; anni che dipendono dal percorso omessi e dichiarati; fonte e data 10/12/2026 su ogni corso.
+
+### Aggiunte
+- **polimi** (26): manifesto degli studi 2026/27 (onlineservices.polimi.it, letto nel browser per il WAF) + pagine corso polimi.it. Esclusa MEDTEC School (laurea di Humanitas, senza manifesto Polimi). Interaction Design, Engineering Science, Industrial Engineering e Process Engineering sono nuovi: solo anno 1. Biomedica, Produzione industriale, Energetica, Fisica e Meccanica: anni 1-2 (l'anno 3 dipende dal piano di studi). Rinominato il corso esistente "Computer Engineering" in "Engineering of Computing Systems (BSc)", nome inglese ufficiale di Ingegneria Informatica.
+- **polito** (22): piano coorte 2026/27 dal Portale della Didattica (p_coorte=2027); le pagine polito.it mostrano gia il 2027/28 "provvisorio", non usato. Esclusi due interateneo con iscrizione presso il partner (Design sostenibile per il sistema alimentare con Parma, Food Tech con UNISG). Dove si sceglie lo stesso insegnamento in italiano o in inglese (15 casi) e elencata la versione italiana. Gestionale esiste in L-8 e L-9: elencato L-8. 30 nomi inglesi tradotti da me, 5 refusi inglesi corretti.
+- **bocconi** (6): Economia aziendale, Management for the Arts and Cultures (piani 2027/28 mostrati ai candidati), BAI, Global Law (BA), Law a ciclo unico (piano 2027/28 = coorte 2026/27 salvo il seminario rinominato "Critical thinking and AI"), World Bachelor in Business senza elenco corsi (nessun piano pubblicato per chi entra ora). Scelto il 2027/28 perche i 5 corsi Bocconi gia online usano quell'anno.
+- **padua** (104): catalogo di Ateneo unipd.coursecatalogue.cineca.it, coorte 2026 (didattica.unipd.it irraggiungibile). Corsi con piano uguale su piu sedi uniti in una voce; omonimi distinti dalla sede nel nome (Treviso, Bolzano, Rovigo, Venice).
+
+### Verifiche
+- Campioni ricontrollati da me sulla fonte viva: Polito 4 corsi (85 insegnamenti, 0 differenze), Bocconi 5 (124, i 4 nomi completi dei moduli di Giurisprudenza trovati nella Guida, aggiunta come fonte), Padova 4 (90, 0 differenze sui nomi italiani).
+- **padua/psychological-science** corretto: 100 posti (non 55) e piano coorte 2026 con CFU; tolto "Introduction to Statistical Methods in Psychology", non piu nel piano.
+
+### Da controllare a mano
+- **padua**: in 9 corsi un anno supera i 60 CFU (es. Scienze e cultura della gastronomia, anno 1 = 84, con il tirocinio da 15 CFU messo al primo anno) e in Osteopatia (189) e Neuropsicomotricita (183) gli obbligatori superano i 180 CFU: sono i numeri del catalogo ufficiale, lasciati come sono.
+- **bocconi/economia-aziendale**: potrebbe essere la versione italiana di "management" (Bocconi le raggruppa come "Management - Economia aziendale"); tenuta separata perche ha direttore, pagina e corsi diversi dal 2° anno.
+
 ## 2026-12-10 — Controllo giornaliero (curricula 15, costi 10 atenei)
 
 ### Piani di studio (15 controllati)
