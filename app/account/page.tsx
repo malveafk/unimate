@@ -22,6 +22,8 @@ type MyListing = {
   available_to?: string | null;
   image?: string[] | null;
   address?: string | null;
+  // From supabase/migrations/20261210130000_housing_listing_ical.sql.
+  ical_url?: string | null;
   description: string | null;
   link: string | null;
   photo_path: string | null;
@@ -33,6 +35,7 @@ type MyListing = {
 
 const LISTING_COLS = "id, title, city, price, available_from, description, link, photo_path, is_active, created_at";
 const PARTNER_COLS = "available_to, image, address";
+const ICAL_COL = "ical_url";
 
 // A sponsored agency (supabase/migrations/20261210120000_housing_agencies.sql).
 type Agency = { source: string; name: string };
@@ -111,6 +114,8 @@ export default function AccountPage() {
   const [listings, setListings] = useState<MyListing[]>([]);
   const [loadError, setLoadError] = useState("");
   const [agency, setAgency] = useState<Agency | null>(null);
+  // Whether the database has the calendar column yet: the field is shown only then.
+  const [icalSupported, setIcalSupported] = useState(false);
 
   // ── Data ──
   const load = useCallback(async (uid: string) => {
@@ -129,7 +134,9 @@ export default function AccountPage() {
         if (res.data.length < 1000) return { error: null, rows };
       }
     };
-    let res = await fetchAll(`${LISTING_COLS}, ${PARTNER_COLS}, status`);
+    let res = await fetchAll(`${LISTING_COLS}, ${PARTNER_COLS}, ${ICAL_COL}, status`);
+    setIcalSupported(!res.error);
+    if (res.error) res = await fetchAll(`${LISTING_COLS}, ${PARTNER_COLS}, status`);
     if (res.error) res = await fetchAll(`${LISTING_COLS}, status`);
     if (res.error) res = await fetchAll(LISTING_COLS);
     setLoadError(res.error ? "Couldn't load your listings. Please refresh the page." : "");
@@ -194,7 +201,7 @@ export default function AccountPage() {
       {loadError && <p style={{ margin: 0, fontSize: 13, color: "#f87171" }}>{loadError}</p>}
 
       <AccountSection user={user} provider={provider} onSignOut={async () => { await supabase.auth.signOut(); router.push("/"); }} />
-      <ListingsSection userId={user.id} agency={agency} listings={listings} onChanged={() => load(user.id)} />
+      <ListingsSection userId={user.id} agency={agency} icalSupported={icalSupported} listings={listings} onChanged={() => load(user.id)} />
       <DeleteSection onDeleted={async () => { await supabase.auth.signOut(); router.push("/"); }} />
     </div>
   );
@@ -271,8 +278,8 @@ const MAX_PHOTOS = 20;
 const MAX_PHOTO_BYTES = 8 * 1024 * 1024;
 const PHOTO_BUCKET = "housing-photos";
 
-function ListingsSection({ userId, agency, listings, onChanged }: {
-  userId: string; agency: Agency | null; listings: MyListing[]; onChanged: () => void;
+function ListingsSection({ userId, agency, icalSupported, listings, onChanged }: {
+  userId: string; agency: Agency | null; icalSupported: boolean; listings: MyListing[]; onChanged: () => void;
 }) {
   const [query, setQuery] = useState("");
   const [shown, setShown] = useState(PAGE_SIZE);
@@ -308,6 +315,7 @@ function ListingsSection({ userId, agency, listings, onChanged }: {
         <ListingForm
           userId={userId}
           agency={agency}
+          icalSupported={icalSupported}
           onCancel={() => setAdding(false)}
           onSaved={() => { setAdding(false); onChanged(); }}
         />
@@ -322,7 +330,7 @@ function ListingsSection({ userId, agency, listings, onChanged }: {
         />
       )}
 
-      {filtered.slice(0, shown).map(l => <ListingRow key={l.id} userId={userId} agency={agency} listing={l} onChanged={onChanged} />)}
+      {filtered.slice(0, shown).map(l => <ListingRow key={l.id} userId={userId} agency={agency} icalSupported={icalSupported} listing={l} onChanged={onChanged} />)}
 
       {q && filtered.length === 0 && <p style={{ margin: 0, fontSize: 13, color: "var(--text-3)" }}>No listing matches that search.</p>}
       {filtered.length > shown && (
@@ -456,7 +464,7 @@ function PhotoButton({ children, label, onClick, disabled }: { children: React.R
 
 type FormState = {
   title: string; city: string; price: string; availableFrom: string; availableTo: string;
-  description: string; link: string; photos: string[];
+  description: string; link: string; photos: string[]; ical: string;
 };
 
 function formFrom(listing: MyListing | null, photos: string[], city: string): FormState {
@@ -469,13 +477,32 @@ function formFrom(listing: MyListing | null, photos: string[], city: string): Fo
     description: listing?.description ?? "",
     link: listing?.link ?? "",
     photos,
+    ical: listing?.ical_url ?? "",
   };
 }
 
 /** Checks the form; returns the error to show, or the columns to write. */
-function validate(form: FormState, currentCity?: string): { error: string } | { values: Record<string, unknown> } {
+/**
+ * A calendar link as stored: "" for none, null when it isn't a web address.
+ * Booking systems often hand out webcal:// links, which are the same address
+ * over https.
+ */
+function normalizeIcal(raw: string): string | null {
+  const v = raw.trim();
+  if (!v) return "";
+  const withScheme = v.replace(/^webcals?:\/\//i, "https://");
+  if (!/^https?:\/\//i.test(withScheme) || withScheme.length > 2000) return null;
+  try {
+    return new URL(withScheme).hostname.includes(".") ? withScheme : null;
+  } catch {
+    return null;
+  }
+}
+
+function validate(form: FormState, currentCity?: string, icalSupported = false): { error: string } | { values: Record<string, unknown> } {
   const price = Number(form.price);
   const link = normalizeLink(form.link);
+  const ical = normalizeIcal(form.ical);
   if (!form.title.trim()) return { error: "Please add a title." };
   // A listing may sit in a city the list doesn't have (an older entry): keeping it is fine.
   if (!housingCityCoords[form.city] && form.city !== currentCity) return { error: "Please choose a city." };
@@ -485,6 +512,7 @@ function validate(form: FormState, currentCity?: string): { error: string } | { 
   }
   if (form.description.trim().length < 20) return { error: "The description needs at least 20 characters." };
   if (link === null) return { error: "That website doesn't look like a web address." };
+  if (ical === null) return { error: "The calendar link doesn't look right. Copy the iCal export link of this room from your booking system." };
   return {
     values: {
       title: form.title.trim(),
@@ -495,12 +523,14 @@ function validate(form: FormState, currentCity?: string): { error: string } | { 
       description: form.description.trim(),
       link: link || null,
       image: form.photos,
+      // Only once the database has the column: older databases would refuse the write.
+      ...(icalSupported ? { ical_url: ical || null } : {}),
     },
   };
 }
 
-function ListingFields({ form, setForm, userId, busy, cityLocked }: {
-  form: FormState; setForm: React.Dispatch<React.SetStateAction<FormState>>; userId: string; busy: boolean; cityLocked: boolean;
+function ListingFields({ form, setForm, userId, busy, cityLocked, icalSupported }: {
+  form: FormState; setForm: React.Dispatch<React.SetStateAction<FormState>>; userId: string; busy: boolean; cityLocked: boolean; icalSupported: boolean;
 }) {
   const label: React.CSSProperties = { display: "flex", flexDirection: "column", gap: 4, fontSize: 12, color: "var(--text-3)" };
   return (
@@ -527,6 +557,14 @@ function ListingFields({ form, setForm, userId, busy, cityLocked }: {
       </div>
       <textarea style={{ ...inputStyle, resize: "vertical", lineHeight: 1.6 }} rows={5} maxLength={2000} value={form.description} onChange={e => setForm(f => ({ ...f, description: e.target.value }))} placeholder="Description" />
       <input style={inputStyle} value={form.link} onChange={e => setForm(f => ({ ...f, link: e.target.value }))} placeholder="Your website or contact page (optional)" />
+      {icalSupported && (
+        <label style={label}>Calendar link (iCal, optional)
+          <input style={inputStyle} value={form.ical} onChange={e => setForm(f => ({ ...f, ical: e.target.value }))} placeholder="https://… .ics, from Airbnb, Booking or your booking system" />
+          <span style={{ lineHeight: 1.5 }}>
+            The export link of this room&apos;s booking calendar. Soon the dates of this listing will follow it automatically; until then, keep them up to date above.
+          </span>
+        </label>
+      )}
       <PhotoEditor userId={userId} photos={form.photos} onChange={photos => setForm(f => ({ ...f, photos }))} disabled={busy} />
     </div>
   );
@@ -540,8 +578,8 @@ async function removeDroppedPhotos(supabase: ReturnType<typeof createClient>, us
 }
 
 /** The "Add a listing" form of a sponsored agency. */
-function ListingForm({ userId, agency, onCancel, onSaved }: {
-  userId: string; agency: Agency; onCancel: () => void; onSaved: () => void;
+function ListingForm({ userId, agency, icalSupported, onCancel, onSaved }: {
+  userId: string; agency: Agency; icalSupported: boolean; onCancel: () => void; onSaved: () => void;
 }) {
   const supabase = createClient();
   const [form, setForm] = useState<FormState>(() => formFrom(null, [], ""));
@@ -550,7 +588,7 @@ function ListingForm({ userId, agency, onCancel, onSaved }: {
 
   async function save() {
     setError("");
-    const checked = validate(form);
+    const checked = validate(form, undefined, icalSupported);
     if ("error" in checked) return setError(checked.error);
     setBusy(true);
     // status and source are set by the database (the review trigger): an
@@ -575,7 +613,7 @@ function ListingForm({ userId, agency, onCancel, onSaved }: {
   return (
     <div style={{ border: "1px solid var(--border-strong)", borderRadius: 14, padding: 16, display: "flex", flexDirection: "column", gap: 12, background: "var(--panel)" }}>
       <div style={{ fontSize: 15, fontWeight: 700, color: "var(--text-1)" }}>New listing</div>
-      <ListingFields form={form} setForm={setForm} userId={userId} busy={busy} cityLocked={false} />
+      <ListingFields form={form} setForm={setForm} userId={userId} busy={busy} cityLocked={false} icalSupported={icalSupported} />
       <div style={{ display: "flex", gap: 10 }}>
         <Button tone="primary" onClick={save} disabled={busy}>{busy ? "Publishing…" : "Publish"}</Button>
         <Button onClick={cancel} disabled={busy}>Cancel</Button>
@@ -585,8 +623,8 @@ function ListingForm({ userId, agency, onCancel, onSaved }: {
   );
 }
 
-function ListingRow({ userId, agency, listing, onChanged }: {
-  userId: string; agency: Agency | null; listing: MyListing; onChanged: () => void;
+function ListingRow({ userId, agency, icalSupported, listing, onChanged }: {
+  userId: string; agency: Agency | null; icalSupported: boolean; listing: MyListing; onChanged: () => void;
 }) {
   const supabase = createClient();
   const photos = listingPhotos(listing, supabase);
@@ -612,7 +650,7 @@ function ListingRow({ userId, agency, listing, onChanged }: {
 
   async function save() {
     setError("");
-    const checked = validate(form, listing.city);
+    const checked = validate(form, listing.city, icalSupported);
     if ("error" in checked) return setError(checked.error);
     // Untouched gallery: leave the column alone. A listing that only had the
     // older single photo would otherwise gain a copy of it in `image`, which
@@ -666,13 +704,18 @@ function ListingRow({ userId, agency, listing, onChanged }: {
           <div style={{ fontSize: 13, color: "var(--text-2)", marginTop: 3 }}>
             {listing.city} · €{listing.price}/month{dates ? ` · ${dates}` : ""}
           </div>
+          {icalSupported && (
+            <div style={{ fontSize: 12, marginTop: 4, color: listing.ical_url ? "var(--green)" : "var(--text-3)" }}>
+              {listing.ical_url ? "Calendar linked" : "No calendar linked"}
+            </div>
+          )}
           <div style={{ fontSize: 12, color: "var(--text-3)", marginTop: 6, lineHeight: 1.5 }}>{status.note}</div>
         </div>
       </div>
 
       {editing ? (
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-          <ListingFields form={form} setForm={setForm} userId={userId} busy={busy} cityLocked={!agency} />
+          <ListingFields form={form} setForm={setForm} userId={userId} busy={busy} cityLocked={!agency} icalSupported={icalSupported} />
           {!agency && listing.status === "approved" && (
             <p style={{ margin: 0, fontSize: 12, color: "var(--text-3)" }}>Saving changes sends a live listing back for a quick review before it shows again.</p>
           )}
