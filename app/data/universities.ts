@@ -2873,7 +2873,7 @@ export const universities: University[] = [
         name: "Aerospace Engineering (BSc)",
         duration: "3 years",
         language: "Italian",
-        description: "Politecnico di Milano's Ingegneria Aerospaziale bachelor (class L-9), taught in Italian at the Milano Bovisa campus. The first years build the industrial-engineering base (mathematics, physics, chemistry, computing, mechanics, electrical engineering, automatic control); aerospace subjects grow from year 1, and year 3 covers structural mechanics, flight mechanics, propulsion, fluid dynamics and aerospace materials. It leads on to the master's programmes in Aeronautical and Space Engineering.",
+        description: "Politecnico di Milano's Ingegneria Aerospaziale bachelor (class L-9), taught in Italian at the Milano Bovisa campus. The first years build the industrial-engineering base (mathematics, physics, chemistry, computing, mechanics, electrical engineering, automatic control); aerospace subjects grow from year 1, and year 3 covers structural mechanics, flight mechanics, propulsion, fluid dynamics and aerospace materials. It leads on to the master's programmes in Aeronautical and Space Engineering. Year 3 also includes courses chosen from groups of options, which are not listed here.",
         courses: [
           { name: "Analisi e geometria 1", nameEn: "Calculus 1", credits: "10 ECTS", year: 1 },
           { name: "Fondamenti di chimica", nameEn: "Chemistry", credits: "7 ECTS", year: 1 },
@@ -2923,7 +2923,7 @@ export const universities: University[] = [
         name: "Chemical Engineering (BSc)",
         duration: "3 years",
         language: "Italian",
-        description: "Politecnico di Milano's Ingegneria Chimica bachelor (class L-9), taught in Italian at the Milano Leonardo campus. Mathematics, physics and chemistry are combined with applied thermodynamics, transport phenomena, materials science, chemical plants, industrial chemistry and process control, ending with a project lab and final exam in year 3.",
+        description: "Politecnico di Milano's Ingegneria Chimica bachelor (class L-9), taught in Italian at the Milano Leonardo campus. Mathematics, physics and chemistry are combined with applied thermodynamics, transport phenomena, materials science, chemical plants, industrial chemistry and process control, ending with a project lab and final exam in year 3. Year 3 also includes courses chosen from groups of options, which are not listed here.",
         courses: [
           { name: "Analisi matematica I e geometria", nameEn: "Mathematical analysis I and geometry", credits: "10 ECTS", year: 1 },
           { name: "Chimica generale", nameEn: "General chemistry", credits: "10 ECTS", year: 1 },
@@ -2978,7 +2978,7 @@ export const universities: University[] = [
         name: "Materials and Nanotechnology Engineering (BSc)",
         duration: "3 years",
         language: "Italian",
-        description: "Politecnico di Milano's Ingegneria dei Materiali e delle Nanotecnologie bachelor (class L-9), taught in Italian at the Milano Leonardo campus. It studies how a material's structure, properties and manufacturing processes relate, from the macro to the nano scale: chemistry, physics and mathematics first, then solid mechanics, physical chemistry, nanotechnologies, metallurgy and polymers, and in year 3 materials technology, ceramics and corrosion and a design and technology lab.",
+        description: "Politecnico di Milano's Ingegneria dei Materiali e delle Nanotecnologie bachelor (class L-9), taught in Italian at the Milano Leonardo campus. It studies how a material's structure, properties and manufacturing processes relate, from the macro to the nano scale: chemistry, physics and mathematics first, then solid mechanics, physical chemistry, nanotechnologies, metallurgy and polymers, and in year 3 materials technology, ceramics and corrosion and a design and technology lab. Year 3 also includes courses chosen from groups of options, which are not listed here.",
         courses: [
           { name: "Analisi matematica I e geometria", nameEn: "Mathematical analysis I and geometry", credits: "10 ECTS", year: 1 },
           { name: "Chimica generale", nameEn: "General chemistry", credits: "10 ECTS", year: 1 },
@@ -3029,7 +3029,7 @@ export const universities: University[] = [
         name: "Automation Engineering (BSc)",
         duration: "3 years",
         language: "Italian",
-        description: "Politecnico di Milano's Ingegneria dell'Automazione bachelor (classes L-8/L-9), taught in Italian at the Milano Leonardo campus. It covers control systems, robotics and industrial automation: mathematics, physics, computing and electrical engineering first, then dynamic-system modelling, automatic control, electronics and networks, and in year 3 electrical drives, process control, industrial plants and robotics.",
+        description: "Politecnico di Milano's Ingegneria dell'Automazione bachelor (classes L-8/L-9), taught in Italian at the Milano Leonardo campus. It covers control systems, robotics and industrial automation: mathematics, physics, computing and electrical engineering first, then dynamic-system modelling, automatic control, electronics and networks, and in year 3 electrical drives, process control, industrial plants and robotics. Year 3 also includes courses chosen from groups of options, which are not listed here.",
         courses: [
           { name: "Analisi matematica 1", nameEn: "Mathematical analysis 1", credits: "10 ECTS", year: 1 },
           { name: "Fondamenti di informatica", nameEn: "Fundamentals of computer science", credits: "10 ECTS", year: 1 },
@@ -3125,7 +3125,7 @@ export const universities: University[] = [
         name: "Physics Engineering (BSc)",
         duration: "3 years",
         language: "Italian",
-        description: "Politecnico di Milano's Ingegneria Fisica bachelor (classes L-8/L-9), taught in Italian at the Milano Leonardo campus. It pairs physics, mathematics, chemistry and computing with engineering in electronics, automatic control and quantum physics; year 3 depends on the chosen plan (preparatory or applied), so it is not listed here.",
+        description: "Politecnico di Milano's Ingegneria Fisica bachelor (classes L-8/L-9), taught in Italian at the Milano Leonardo campus. It pairs physics, mathematics, chemistry and computing with engineering in electronics, automatic control and quantum physics; year 3 depends on the chosen plan (preparatory or applied), so it is not listed here. Year 2 also includes courses chosen from groups of options, which are not listed here.",
         courses: [
           { name: "Analisi matematica I", nameEn: "Mathematical analysis I", credits: "10 ECTS", year: 1 },
           { name: "Informatica A", nameEn: "Computer science A", credits: "10 ECTS", year: 1 },
@@ -3146,7 +3146,7 @@ export const universities: University[] = [
         name: "Management and Production Engineering (BSc)",
         duration: "3 years",
         language: "Italian",
-        description: "Politecnico di Milano's Ingegneria Gestionale bachelor (classes L-8/L-9), taught in Italian at the Milano Bovisa and Cremona campuses. It trains engineers who manage systems where technology meets economics and organisation: mathematics, physics, computing and microeconomics, then operations research, automatic control, strategy, digital technologies, manufacturing and logistics, ending with a project work in year 3.",
+        description: "Politecnico di Milano's Ingegneria Gestionale bachelor (classes L-8/L-9), taught in Italian at the Milano Bovisa and Cremona campuses. It trains engineers who manage systems where technology meets economics and organisation: mathematics, physics, computing and microeconomics, then operations research, automatic control, strategy, digital technologies, manufacturing and logistics, ending with a project work in year 3. Year 3 also includes courses chosen from groups of options, which are not listed here.",
         courses: [
           { name: "Analisi matematica I e geometria", nameEn: "Mathematical analysis I and geometry", credits: "10 ECTS", year: 1 },
           { name: "Fisica sperimentale", nameEn: "General physics", credits: "10 ECTS", year: 1 },
@@ -3244,7 +3244,7 @@ export const universities: University[] = [
         name: "Building and Construction Engineering (BSc)",
         duration: "3 years",
         language: "Italian",
-        description: "Politecnico di Milano's Ingegneria Edile e delle Costruzioni bachelor (class L-23), taught in Italian at the Milano Leonardo campus. It covers the life cycle of a building: engineering basics and construction materials first, then structural mechanics, building physics, building services and BIM, and in year 3 studios on technical architecture, building services, structural design and site management, plus an internship.",
+        description: "Politecnico di Milano's Ingegneria Edile e delle Costruzioni bachelor (class L-23), taught in Italian at the Milano Leonardo campus. It covers the life cycle of a building: engineering basics and construction materials first, then structural mechanics, building physics, building services and BIM, and in year 3 studios on technical architecture, building services, structural design and site management, plus an internship. Year 3 also includes courses chosen from groups of options, which are not listed here.",
         courses: [
           { name: "Materiali per le costruzioni", nameEn: "Construction materials", credits: "15 ECTS", year: 1 },
           { name: "Analisi matematica 1", nameEn: "Mathematical analysis 1", credits: "9 ECTS", year: 1 },
@@ -3273,7 +3273,7 @@ export const universities: University[] = [
         name: "Building Engineering/Architecture (single-cycle Laurea Magistrale)",
         duration: "5 years",
         language: "Italian",
-        description: "Politecnico di Milano's Ingegneria Edile-Architettura, a five-year single-cycle master's degree (class LM-4 c.u.) taught in Italian at the Lecco campus, open directly after secondary school. It combines engineering, history, design and management: architectural composition studios every year, mathematics and physics, structural mechanics and construction, urban planning, restoration and soil mechanics, ending with a final synthesis studio and an internship.",
+        description: "Politecnico di Milano's Ingegneria Edile-Architettura, a five-year single-cycle master's degree (class LM-4 c.u.) taught in Italian at the Lecco campus, open directly after secondary school. It combines engineering, history, design and management: architectural composition studios every year, mathematics and physics, structural mechanics and construction, urban planning, restoration and soil mechanics, ending with a final synthesis studio and an internship. Year 5 also includes courses chosen from groups of options, which are not listed here.",
         courses: [
           { name: "Diritto urbanistico + sociologia urbana", nameEn: "Urban law + urban sociology", credits: "9 ECTS", year: 1 },
           { name: "Analisi matematica 1 + complementi di algebra lineare", nameEn: "Calculus 1 + linear algebra", credits: "12 ECTS", year: 1 },
@@ -3336,7 +3336,7 @@ export const universities: University[] = [
         name: "Urban Planning: Cities, Environment & Landscapes (BSc)",
         duration: "3 years",
         language: "Italian",
-        description: "Politecnico di Milano's Urbanistica: Città Ambiente Paesaggio bachelor (class L-21), taught in Italian at the Milano Leonardo campus. It gives the cultural and technical tools for the challenges of cities and territories: representation, history and theory of planning, public law and a planning studio in year 1, urban policy, GIS, environmental assessment and design in year 2, and social and urban analysis, planning design, an internship and the final work in year 3.",
+        description: "Politecnico di Milano's Urbanistica: Città Ambiente Paesaggio bachelor (class L-21), taught in Italian at the Milano Leonardo campus. It gives the cultural and technical tools for the challenges of cities and territories: representation, history and theory of planning, public law and a planning studio in year 1, urban policy, GIS, environmental assessment and design in year 2, and social and urban analysis, planning design, an internship and the final work in year 3. Years 2 and 3 also include courses chosen from groups of options, which are not listed here.",
         courses: [
           { name: "Rappresentazione della città e del territorio", nameEn: "Urban and territorial representation", credits: "8 ECTS", year: 1 },
           { name: "Storia della città e del territorio", nameEn: "Urban planning history", credits: "8 ECTS", year: 1 },
