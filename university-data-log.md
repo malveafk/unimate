@@ -1,5 +1,17 @@
 # University data log
 
+## 2026-12-10 — Amsterdam (UvA): 39 bachelor in olandese aggiunti
+
+Completa l'elenco di uva.nl/bachelor/bacheloropleidingen (64 bachelor): con questi la UvA ha 64 bachelor sul sito, tutti quelli ufficiali. Non aggiunte come voci separate le tracce olandesi dei bachelor bilingui già presenti con la traccia inglese (Psychologie, Communicatiewetenschap, Sociologie, ecc.).
+
+Fonti: per ogni bachelor la scheda olandese (Diploma, Studielast "180 EC, 36 maanden" o "240 EC, 48 maanden" per la Pabo, Voertaal, Locatie) e la pagina "studieprogramma" con le tabelle per anno. Insegnamenti a scelta: stessa regola delle pagine inglesi (marcati "elective" o "specialisation" dalla UvA).
+
+Nomi: ufficiali come li scrive la UvA (olandese, ma anche tedesco, francese, spagnolo, italiano nei bachelor di lingua); la traduzione inglese in nameEn è nostra, perché la studiegids UvA non ha pagine in inglese per questi corsi (verificato: le pagine /en/courses dei corsi in olandese danno 404). "Lieux de mémoire" lasciato senza traduzione. Refusi dell'università corretti: "Poject" -> "Project" (Bèta-gamma), "Immuniologie" -> "Immunologie" (Biomedische wetenschappen), "Minoriäten" -> "Minoritäten" (Duitslandstudies), "Evironments" -> "Environments" (Future Planet Studies), "Algortimen" -> "Algoritmen" (Kunstmatige intelligentie), "Gebondenkeuze" -> "Gebonden keuze" (Theaterwetenschap). Una riga senza nome (Interdisciplinaire sociale wetenschap) è stata tolta.
+
+Arabische taal en cultuur e Hebreeuwse taal en cultuur hanno due major (Arabische studies / Joodse studies en Hebreeuws, e Middle Eastern Studies): elencato solo il primo, l'altro è citato nella descrizione. Tandheelkunde (ACTA): senza piano, la pagina UvA non ha la tabella.
+
+Lingua: "Dutch" o, per i bachelor di lingua (Voertaal "Nederlands, Taal van opleiding"), "Dutch and the language studied". Descrizioni in inglese scritte dalla scheda ufficiale.
+
 ## 2026-12-10 — Amsterdam (UvA): 22 bachelor in inglese aggiunti
 
 Elenco ufficiale: uva.nl/bachelor/bacheloropleidingen (64 bachelor; ne avevamo 3) e uva.nl/en/bachelors/bachelorsprogrammes (36 pagine in inglese). Questa PR aggiunge i 22 bachelor insegnati in inglese; i circa 39 insegnati in olandese seguiranno in una PR a parte (la studiegids UvA non ha i nomi inglesi dei loro corsi, vanno tradotti in nameEn).
