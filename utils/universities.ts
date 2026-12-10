@@ -23,6 +23,7 @@ export type Course = {
   nameEn?: string;
   credits?: string;
   year?: number;
+  elective?: true;
 };
 
 export type Bachelor = {

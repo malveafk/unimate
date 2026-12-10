@@ -116,7 +116,7 @@ for (const u of universities) {
     const maxYear = Math.max(0, ...b.courses.map((c) => c.year ?? 0));
     if (dur && maxYear > dur) { progIssues++; flag(`${id}: courses up to year ${maxYear}, duration "${b.duration}"`); }
     const byYear = new Map<number, number[]>();
-    for (const c of b.courses) if (c.year) byYear.set(c.year, [...(byYear.get(c.year) ?? []), ects(c.credits)]);
+    for (const c of b.courses) if (c.year && !c.elective) byYear.set(c.year, [...(byYear.get(c.year) ?? []), ects(c.credits)]);
     for (const [y, list] of byYear) {
       if (list.some(isNaN)) continue; // partial data: a sum would mean nothing
       const sum = list.reduce((s, x) => s + x, 0);
