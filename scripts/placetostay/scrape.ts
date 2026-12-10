@@ -476,6 +476,28 @@ function parseRoomPage(html: string, sid: string): RoomDetail | null {
   return null;
 }
 
+/**
+ * Some rooms are printed with the stand-in image only, and the page swaps in the
+ * real gallery in the browser, from /api/room-photos.php (seen 10 Dec 2026 on
+ * NoEH9jyf: placeholder in the HTML, 21 photos from the API). Only pictures
+ * served by placetostay.pt itself are kept.
+ */
+function parseRoomPhotos(body: string, sid: string): string[] {
+  let data: { sid?: unknown; photos?: unknown };
+  try {
+    data = JSON.parse(body);
+  } catch {
+    return [];
+  }
+  if (data?.sid !== sid || !Array.isArray(data.photos)) return [];
+  const photos: string[] = [];
+  for (const item of data.photos) {
+    const url = typeof item === "string" ? absoluteUrl(item) : null;
+    if (url && url.startsWith(`${BASE_URL}/assets/photos/`) && !photos.includes(url)) photos.push(url);
+  }
+  return photos;
+}
+
 // ── Normalisation ──────────────────────────────────────────────────────────
 
 /**
@@ -663,7 +685,7 @@ async function main() {
   let detailsReused = 0;
   const warnings: string[] = [];
   const selected = limit ? rooms.slice(0, limit) : rooms;
-  const stats = { kept: 0, skipped: 0, notOnOffer: 0, detailFailed: 0, noLiveDate: 0 };
+  const stats = { kept: 0, skipped: 0, notOnOffer: 0, detailFailed: 0, noLiveDate: 0, galleryFromApi: 0 };
   const current = new Map<string, PlacetostayListing>();
 
   for (const [index, card] of selected.entries()) {
@@ -700,6 +722,23 @@ async function main() {
         warnings.push(`Room ${card.sid}: detail page failed (${err instanceof Error ? err.message : err}); kept ${before ? "the previous photos" : "the cover photo only"}.`);
       }
       if ((index + 1) % 40 === 0) console.log(`  ${index + 1}/${selected.length} rooms`);
+    }
+
+    // Page printed with the stand-in image only: ask the gallery endpoint the
+    // page itself uses. One extra request, only for these few rooms.
+    if (detail && !fromRaw && !noDetails && realPhotos(detail.photos).length === 0) {
+      try {
+        const body = await politeGet(`${BASE_URL}/api/room-photos.php?sid=${encodeURIComponent(card.sid)}`, DETAIL_INTERVAL_MS);
+        const photos = parseRoomPhotos(body, card.sid);
+        if (photos.length) {
+          detail = { ...detail, photos };
+          raw.details[card.sid] = detail;
+          cache[card.sid] = { cover: card.cover, fetched_at: now, detail };
+          stats.galleryFromApi++;
+        }
+      } catch (err) {
+        warnings.push(`Room ${card.sid}: gallery endpoint failed (${err instanceof Error ? err.message : err}); no photos.`);
+      }
     }
 
     const listing = normalise(card, card.lid ? flats.get(card.lid) : undefined, card.lid ? coords.get(card.lid) : undefined, live, detail, prices?.[card.sid], today, now);
@@ -775,7 +814,7 @@ async function main() {
 
   console.log(`\nActive listings written: ${active.length} (+ ${merged.length - active.length} kept as disappeared)`);
   console.log(`Available now: ${active.filter((l) => l.available_now).length} | without description: ${active.filter((l) => !l.description).length} | without photos: ${active.filter((l) => !l.photos.length).length} | without coordinates: ${active.filter((l) => l.latitude === null).length}`);
-  console.log(`Requests made: ${requestCount} (${(bytesReceived / 1e6).toFixed(1)} MB received) | room pages read ${detailsFetched}, remembered ${detailsReused}`);
+  console.log(`Requests made: ${requestCount} (${(bytesReceived / 1e6).toFixed(1)} MB received) | room pages read ${detailsFetched}, remembered ${detailsReused}, galleries from the photo endpoint ${stats.galleryFromApi}`);
   console.log(`Contacts stripped from descriptions: ${redactedContacts}`);
   const stalePrices = active.filter((l) => l.price_source === "site-build");
   console.log(`Prices: ${active.length - stalePrices.length} live (price sheet, month ${today.slice(0, 7)}), ${stalePrices.length} as printed in the pages`);
