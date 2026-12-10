@@ -1645,11 +1645,131 @@ export const bachelorSources: Record<string, BachelorSource> = {
     ],
     checkedOn: "26 November 2026",
   },
+  "utrecht/aardwetenschappen": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/aardwetenschappen/studieprogramma", label: "Studieprogramma - Aardwetenschappen AW - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/academische-lerarenopleiding-primair-onderwijs": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/academische-lerarenopleiding-primair-onderwijs/studieprogramma", label: "Studieprogramma - Academische lerarenopleiding primair onderwijs - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/bestuurs-en-organisatiewetenschap": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/bestuurs-en-organisatiewetenschap/studieprogramma", label: "Studieprogramma - Bestuurs- en organisatiewetenschap - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/biologie": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/biologie/studieprogramma", label: "Studieprogramma - Biologie - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/biomedische-wetenschappen": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/biomedische-wetenschappen/studieprogramma", label: "Studieprogramma - Biomedische wetenschappen - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/communicatie-en-informatiewetenschappen": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/communicatie-en-informatiewetenschappen/studieprogramma", label: "Studieprogramma - Communicatie- en informatiewetenschappen - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/culturele-antropologie": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/culturele-antropologie/studieprogramma", label: "Studieprogramma - Culturele antropologie - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/diergeneeskunde": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/diergeneeskunde/studieprogramma", label: "Studieprogramma - Diergeneeskunde - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/economics-and-business-economics": {
+    sources: [
+      { url: "https://www.uu.nl/en/bachelors/economics-and-business-economics/study-programme", label: "Study programme - Economics and Business Economics - Utrecht University" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/english-language-and-culture": {
+    sources: [
+      { url: "https://www.uu.nl/en/bachelors/english-language-and-culture/study-programme", label: "Study programme - English Language and Culture - Utrecht University" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/farmacie": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/farmacie/studieprogramma", label: "Studieprogramma - Farmacie - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/filosofie": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/filosofie/studieprogramma", label: "Studieprogramma - Filosofie - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/geneeskunde": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/geneeskunde/studieprogramma", label: "Studieprogramma - Geneeskunde - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
   "utrecht/global-sustainability-science": {
     sources: [
       { url: "https://www.uu.nl/en/bachelors/global-sustainability-science/study-programme", label: "Study programme - Global Sustainability Science - Utrecht University Skip to main content" },
     ],
     checkedOn: "9 December 2026",
+  },
+  "utrecht/history": {
+    sources: [
+      { url: "https://www.uu.nl/en/bachelors/history/study-programme", label: "Study programme - History - Utrecht University" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/informatica": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/informatica/studieprogramma", label: "Studieprogramma - Informatica - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/informatiekunde": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/informatiekunde/studieprogramma", label: "Studieprogramma - Informatiekunde - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/interdisciplinaire-sociale-wetenschap": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/interdisciplinaire-sociale-wetenschap/studieprogramma", label: "Studieprogramma - Interdisciplinaire sociale wetenschap - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/kunstgeschiedenis": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/kunstgeschiedenis/studieprogramma", label: "Studieprogramma - Kunstgeschiedenis - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/kunstmatige-intelligentie": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/kunstmatige-intelligentie/studieprogramma", label: "Studieprogramma - Kunstmatige intelligentie - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/liberal-arts-and-sciences": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/liberal-arts-and-sciences/studieprogramma", label: "Studieprogramma - Liberal Arts and Sciences - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
   },
   "utrecht/liberal-arts-sciences": {
     sources: [
@@ -1657,6 +1777,138 @@ export const bachelorSources: Record<string, BachelorSource> = {
       { url: "https://www.uu.nl/en/bachelors/university-college-utrecht/study-programme", label: "Study programme | University College Utrecht" },
     ],
     checkedOn: "9 December 2026",
+  },
+  "utrecht/linguistics": {
+    sources: [
+      { url: "https://www.uu.nl/en/bachelors/linguistics/study-programme", label: "Study programme - Linguistics - Utrecht University" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/literary-studies": {
+    sources: [
+      { url: "https://www.uu.nl/en/bachelors/literary-studies/study-programme", label: "Study programme - Literary Studies - Utrecht University" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/media-and-culture": {
+    sources: [
+      { url: "https://www.uu.nl/en/bachelors/media-and-culture/study-programme", label: "Study programme - Media and Culture - Utrecht University" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/molecular-and-biophysical-life-sciences": {
+    sources: [
+      { url: "https://www.uu.nl/en/bachelors/molecular-and-biophysical-life-sciences/study-programme", label: "Study programme - Molecular and Biophysical Life Sciences - Utrecht University" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/muziekwetenschap": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/muziekwetenschap/studieprogramma", label: "Studieprogramma - Muziekwetenschap - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/natuur-en-sterrenkunde": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/natuur-en-sterrenkunde/studieprogramma", label: "Studieprogramma - Natuur- en Sterrenkunde - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/natuurwetenschap-en-innovatiemanagement": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/natuurwetenschap-en-innovatiemanagement/studieprogramma", label: "Studieprogramma - Natuurwetenschap en innovatiemanagement - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/nederlandse-taal-en-cultuur": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/nederlandse-taal-en-cultuur/studieprogramma", label: "Studieprogramma - Nederlandse taal en cultuur - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/onderwijswetenschappen": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/onderwijswetenschappen/studieprogramma", label: "Studieprogramma - Onderwijswetenschappen - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/pedagogische-wetenschappen": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/pedagogische-wetenschappen/studieprogramma", label: "Studieprogramma - Pedagogische wetenschappen - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/pharmacy-college-of-pharmaceutical-sciences": {
+    sources: [
+      { url: "https://www.uu.nl/en/bachelors/pharmacy-college-of-pharmaceutical-sciences/study-programme", label: "Study programme - Pharmacy: College of Pharmaceutical Sciences - Utrecht University" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/philosophy-politics-and-economics": {
+    sources: [
+      { url: "https://www.uu.nl/en/bachelors/philosophy-politics-and-economics/study-programme", label: "Study programme - Philosophy, Politics and Economics - Utrecht University" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/politiek-cultuur-en-religie": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/politiek-cultuur-en-religie/studieprogramma", label: "Studieprogramma - Politiek, cultuur en religie - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/psychologie": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/psychologie/studieprogramma", label: "Studieprogramma - Psychologie - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/rechtsgeleerdheid": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/rechtsgeleerdheid/studieprogramma", label: "Studieprogramma - Rechtsgeleerdheid - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/scheikunde": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/scheikunde/studieprogramma", label: "Studieprogramma - Scheikunde - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/sociale-geografie-en-planologie": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/sociale-geografie-en-planologie/studieprogramma", label: "Studieprogramma - Sociale geografie en planologie - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/sociologie": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/sociologie/studieprogramma", label: "Studieprogramma - Sociologie - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/spaanse-taal-en-cultuur": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/spaanse-taal-en-cultuur/studieprogramma", label: "Studieprogramma - Spaanse taal en cultuur - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/taal-en-cultuurstudies": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/taal-en-cultuurstudies/studieprogramma", label: "Studieprogramma - Taal- en cultuurstudies - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/wiskunde": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/wiskunde/studieprogramma", label: "Studieprogramma - Wiskunde - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/zorg-gezondheid-en-samenleving": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/zorg-gezondheid-en-samenleving/studieprogramma", label: "Studieprogramma - Zorg, gezondheid en samenleving - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
   },
   "uzh/business-administration": {
     sources: [

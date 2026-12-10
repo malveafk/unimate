@@ -1,5 +1,39 @@
 # University data log
 
+## 2026-12-10 — Utrecht: 42 bachelor aggiunti (da 2 a 44)
+
+Elenco ufficiale: il PDF "uu.tuition-fees-per-programme.2026-2027" (48 righe con exam type BA), perché la pagina uu.nl/bachelors/bacheloropleidingen chiede una verifica "Verify you are human" anche nel browser (non aggirata). Indirizzi delle pagine dalla sitemap uu.nl/sitemap.xml (pagine 1-10); schede e pagine studieprogramma/study-programme lette da riga di comando, senza verifiche.
+
+Dei 48 bachelor del PDF, 5 non accettano più iscrizioni, come dicono le loro pagine: Franse, Duitse e Italiaanse taal en cultuur ("kun je ... studeren als onderdeel van Liberal Arts and Sciences en Taal- en cultuurstudies"), Celtic Languages and Culture ("From 1 May 2025, it will unfortunately no longer be possible to apply", ora parte di English Language and Culture) e Islam en Arabisch (confluito con Religiewetenschappen in Politiek, cultuur en religie). Non aggiunti. Crossing Borders è una traccia dentro i bachelor di lingua, non un programma; i "dubbele bachelor" (informatica-wiskunde ecc.) non sono programmi separati. University College Roosevelt (Middelburg) ha pagine su uu.nl ma non è nel PDF: non aggiunto. Zorg, gezondheid en samenleving non compare col suo nome nel PDF ma ha la scheda con iscrizioni aperte (BSc, 3 anni, Studielink): aggiunto; con ogni probabilità è la riga "Clinical Sciences" del PDF (non verificato: la tassa istituzionale del PDF non coincide con quella della scheda).
+
+Una voce sola per i bachelor con traccia olandese e inglese dello stesso piano: History (Geschiedenis), Linguistics (Taalwetenschap), Literary Studies (Literatuurwetenschap), Media and Culture (Media en cultuur), Economics and Business Economics (Economie en bedrijfseconomie, "inhoudelijk hetzelfde"), Molecular and Biophysical Life Sciences. Rechtsgeleerdheid comprende l'Utrecht Law College (percorso honours, citato nella descrizione). Eccezione: Farmacie e Pharmacy: College of Pharmaceutical Sciences sono una sola riga nel PDF (CPS è "a three-year international track ... within the Pharmacy Bachelor's") ma hanno piani diversi, quindi due voci.
+
+Aggiunti (corsi / di cui a scelta): aardwetenschappen 7/0, academische-lerarenopleiding-primair-onderwijs 50/6 (4 anni), bestuurs-en-organisatiewetenschap 17/1, biologie 65/53, biomedische-wetenschappen 51/41, communicatie-en-informatiewetenschappen 28/18, culturele-antropologie 28/18, diergeneeskunde 26/2, economics-and-business-economics 38/27, english-language-and-culture 37/27, farmacie 19/1, filosofie 26/16, geneeskunde 16/1, history 39/30, informatica 18/7, informatiekunde 24/13, interdisciplinaire-sociale-wetenschap 29/16, kunstgeschiedenis 19/10, kunstmatige-intelligentie 29/17, liberal-arts-and-sciences (LAS in olandese, non UCU) 8/3, linguistics 24/14, literary-studies 20/10, media-and-culture 28/18, molecular-and-biophysical-life-sciences 46/35, muziekwetenschap 20/10, natuur-en-sterrenkunde 31/20, natuurwetenschap-en-innovatiemanagement 27/10, nederlandse-taal-en-cultuur 29/19, onderwijswetenschappen 19/5, pedagogische-wetenschappen 28/9, pharmacy-college-of-pharmaceutical-sciences 22/13, philosophy-politics-and-economics 27/14, politiek-cultuur-en-religie 27/17, psychologie 38/29, rechtsgeleerdheid 31/13, scheikunde 35/24, sociale-geografie-en-planologie 41/28, sociologie 26/14, spaanse-taal-en-cultuur 24/6, taal-en-cultuurstudies 16/12, wiskunde 38/27, zorg-gezondheid-en-samenleving 21/1. Totale 1.192 corsi, 655 a scelta. Restano invariati liberal-arts-sciences (UCU) e global-sustainability-science.
+
+Regole applicate:
+- Nomi come sulla pagina, tolte le annotazioni che non fanno parte del nome ("(keuzevak)", "(elective)", "(inclusief practicum)", il prefisso "Blok N:"/"Study period N:"). Le pagine UU non danno un nome inglese ai corsi in olandese: le traduzioni in nameEn sono nostre.
+- Crediti solo dove la pagina li scrive per quel corso (Diergeneeskunde: Keuzecursussen 15 ECTS e Keuzecursus 7.5 ECTS; ISW: Bachelorstage 7.5 ECTS; Sociale geografie: tre corsi del 3° anno da 5 EC). Anno solo sotto le intestazioni "Jaar N"/"Year N"; vuoto per i corsi che compaiono in più anni o in liste senza anno.
+- A scelta solo se la pagina lo dice: marcatore "(keuzevak)"/"(elective)", sezioni "Keuzevakken", "Verplichte keuze", "Keuze uit 5 thema's"/"Choice of 5 themes", pacchetti o tracce tra cui scegliere, keuzeruimte/profileringsruimte. Casi da frase generale: Scheikunde ("In het tweede en derde jaar mag je zelf je vakken kiezen": a scelta i corsi del 2° e 3° anno tranne i due del blok 1 del 2° anno, gli unici due del blocco, e la Bachelorthesis); Kunstgeschiedenis (pacchetti del 2° anno: "voorkeursperiode ... van voor óf na 1850"); Academische lerarenopleiding (quattro corsi del 3° anno abbinati a coppie da "óf" nello schema).
+- Nei bachelor di Geesteswetenschappen il "Keuze uit 5 thema's" del 2° anno è una voce unica (la pagina nomina i temi ma non i corsi); il corso obbligatorio del blok 1 del pacchetto di collegamento non è nominato da nessuna pagina, quindi manca.
+- Tolti perché non sono corsi: iVTG (test di avanzamento) e Stepbackweken (Geneeskunde), Step-Back-Week (ZGS), le liste "Bijvoorbeeld" di Bestuurs- en organisatiewetenschap, i corsi che compaiono solo negli schemi "voorbeeld studiepaden" (Wiskunde).
+- Refusi dell'università corretti: "Modeleren" -> "Modelleren" (Scheikunde), "niet lineaire" -> "niet-lineaire" e "financiele" -> "financiële" (Wiskunde), "Toepasssing" -> "Toepassing" (ISW), "Gezondheidzorg" -> "Gezondheidszorg", "zorg professionals" -> "zorgprofessionals" e "Social challenge" -> "Societal challenge" (ZGS), "migratie" -> "migration" nel nome inglese "Language, power and migration" (Linguistics), "geschiedeis" -> "geschiedenis" (Taal- en cultuurstudies). Lasciati come scritti "Datascience en biologie" ed "Electrodynamica" (grafie olandesi in uso).
+- Descrizioni in inglese, solo fatti delle schede; tolti i "nr. 1 topopleiding" e simili.
+
+Piani parziali per scelta dell'università (da sapere):
+- Aardwetenschappen: la pagina elenca solo i corsi del 1° anno; 2° e 3° anno solo come temi.
+- Liberal Arts and Sciences: "laten we alleen de verplichte vakken zien".
+- Psychologie: "een opsomming van enkele vakken".
+- Taal- en cultuurstudies: ogni anno è "slechts een voorbeeld".
+- Geneeskunde: nuovo curriculum, 2° e 3° anno in costruzione; Biomedische wetenschappen: nuovo curriculum atteso a settembre 2027 (scritto nella descrizione).
+
+Ancora da controllare (non segnati come a scelta perché la pagina non lo dice):
+- Biologie: "Bachelor onderzoekscriptie" e "Bachelor onderzoekstage" (non è detto se sono alternative), "Modeling Life", "Tackling Interdisciplinary Challenges".
+- Wiskunde: "Grafentheorie en combinatoriek" senza marcatore tra corsi a scelta.
+- Pedagogische wetenschappen: "Stage in de pedagogische praktijk".
+- Politiek, cultuur en religie: due corsi nel blok 3 del pacchetto Politiek en religie.
+- Spaanse taal en cultuur: i pacchetti transatlantici A/B del 2° anno si alternano per anno; nel 3° anno si scelgono due corsi dell'altro pacchetto.
+- Molecular and Biophysical Life Sciences: "Future medicines" (periodo 1) e "Future Medicines" (periodo 3) trattati come un solo corso.
+
 ## 2026-12-10 — Amsterdam (UvA): 39 bachelor in olandese aggiunti
 
 Completa l'elenco di uva.nl/bachelor/bacheloropleidingen (64 bachelor): con questi la UvA ha 64 bachelor sul sito, tutti quelli ufficiali. Non aggiunte come voci separate le tracce olandesi dei bachelor bilingui già presenti con la traccia inglese (Psychologie, Communicatiewetenschap, Sociologie, ecc.).
