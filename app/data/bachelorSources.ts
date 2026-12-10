@@ -2391,4 +2391,815 @@ export const bachelorSources: Record<string, BachelorSource> = {
     ],
     checkedOn: "10 December 2026",
   },
+  "bologna/aquaculture-and-fish-production-hygiene": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/acquacoltura/insegnamenti/piano/2026/6656/000/000/2026", label: "Piano didattico 2026/2027 - Acquacoltura e igiene delle produzioni ittiche - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6656", label: "Acquacoltura e igiene delle produzioni ittiche - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/anthropology-religions-oriental-civilizations": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/ScienzeAntropologiche/insegnamenti/piano/2026/6663/000/000/2026", label: "Piano didattico 2026/2027 - Antropologia, religioni, civiltà orientali - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6663", label: "Antropologia, religioni, civiltà orientali - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/architecture": {
+    sources: [
+      { url: "https://corsi.unibo.it/magistralecu/architettura/insegnamenti/piano/2026/6729/000/000/2026", label: "Piano didattico 2026/2027 - Architettura - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6729", label: "Architettura - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/architecture-engineering": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/ArchitetturaIngegneria/insegnamenti/piano/2026/6608/000/000/2026", label: "Piano didattico 2026/2027 - Architettura-ingegneria - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6608", label: "Architettura-ingegneria - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/astronomy": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/Astronomia/insegnamenti/piano/2026/6638/000/000/2026", label: "Piano didattico 2026/2027 - Astronomia - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6638", label: "Astronomia - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/cultural-heritage": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/BeniCulturali/insegnamenti/piano/2026/6255/000/000/2026", label: "Piano didattico 2026/2027 - Beni culturali - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6255", label: "Beni culturali - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/biology-of-human-and-environmental-health": {
+    sources: [
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/5909", label: "Biology of Human and Environmental Health - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/biotechnology": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/Biotecnologie/insegnamenti/piano/2026/6337/000/000/2026", label: "Piano didattico 2026/2027 - Biotecnologie - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6337", label: "Biotecnologie - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/building-construction-engineering": {
+    sources: [
+      { url: "https://corsi.unibo.it/1cycle/Building/course-structure-diagram/piano/2026/6623/000/000/2026", label: "Course Structure Diagram 2026/2027 - Building Construction Engineering - University of Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6623", label: "Building Construction Engineering - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/business-and-economics": {
+    sources: [
+      { url: "https://corsi.unibo.it/1cycle/CLaBE/course-structure-diagram/piano/2026/6609/000/000/2026", label: "Course Structure Diagram 2026/2027 - Business and Economics - University of Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6609", label: "Business and Economics - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/chemistry-and-materials-chemistry": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/chimica/insegnamenti/piano/2026/6257/000/000/2026", label: "Piano didattico 2026/2027 - Chimica e chimica dei materiali - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6257", label: "Chimica e chimica dei materiali - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/pharmaceutical-chemistry-and-technology": {
+    sources: [
+      { url: "https://corsi.unibo.it/magistralecu/CTF/insegnamenti/piano/2026/6339/000/000/2026", label: "Piano didattico 2026/2027 - Chimica e tecnologia farmaceutiche - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6339", label: "Chimica e tecnologia farmaceutiche - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/industrial-chemistry": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/ChimicaIndustriale/insegnamenti/piano/2026/6632/000/000/2026", label: "Piano didattico 2026/2027 - Chimica industriale - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6632", label: "Chimica industriale - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/industrial-chemistry-and-technologies-of-materials": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/ChimicaMateriali/insegnamenti/piano/2026/6267/000/000/2026", label: "Piano didattico 2026/2027 - Chimica industriale e tecnologie per i materiali - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6267", label: "Chimica industriale e tecnologie per i materiali - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/industrial-chemistry-for-environment-and-resources": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/ChimicaAmbiente/insegnamenti/piano/2026/6259/000/000/2026", label: "Piano didattico 2026/2027 - Chimica industriale per l'ambiente e le risorse - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6259", label: "Chimica industriale per l'ambiente e le risorse - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/polymeric-composite": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/MaterialiCompositiPolimerici/insegnamenti/piano/2026/5941/000/000/2026", label: "Piano didattico 2026/2027 - Compositi polimerici - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/5941", label: "Compositi polimerici - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/conservation-and-restoration-of-cultural-heritage": {
+    sources: [
+      { url: "https://corsi.unibo.it/magistralecu/ConservazioneRestauroBeniculturali/insegnamenti/piano/2026/8616/000/000/2026", label: "Piano didattico 2026/2027 - Conservazione e restauro dei beni culturali - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/8616", label: "Conservazione e restauro dei beni culturali - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/employment-and-business-relations-consultant": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/ConsulenteLavoroRelazioniAziendali/insegnamenti/piano/2026/6606/C14/000/2026", label: "Piano didattico 2026/2027 - Consulente del lavoro e delle relazioni aziendali - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6606", label: "Consulente del lavoro e delle relazioni aziendali - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/fashion-cultures-and-practices": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/CulturePraticheModa/insegnamenti/piano/2026/6636/000/000/2026", label: "Piano didattico 2026/2027 - Culture e pratiche della moda - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6636", label: "Culture e pratiche della moda - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/drama-art-and-music-studies": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/DAMS/insegnamenti/piano/2026/6637/000/000/2026", label: "Piano didattico 2026/2027 - Dams - discipline delle arti, della musica e dello spettacolo - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6637", label: "Dams - discipline delle arti, della musica e dello spettacolo - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/industrial-design": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/DesignProdottoIndustriale/insegnamenti/piano/2026/6658/000/000/2026", label: "Piano didattico 2026/2027 - Design del prodotto industriale - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6658", label: "Design del prodotto industriale - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/dietistic": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/Dietistica/insegnamenti/piano/2026/8470/000/000/2026", label: "Piano didattico 2026/2027 - Dietistica - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/8470", label: "Dietistica - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/business-administration": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/EconomiaAziendale/insegnamenti/piano/2026/6610/000/000/2026", label: "Piano didattico 2026/2027 - Economia aziendale - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6610", label: "Economia aziendale - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/business-economics": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/clei/insegnamenti/piano/2026/6611/B69/000/2026", label: "Piano didattico 2026/2027 - Economia dell'impresa - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6611", label: "Economia dell'impresa - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/economics-and-business": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/EconomiaCommercio/insegnamenti/piano/2026/6612/A59/000/2026", label: "Piano didattico 2026/2027 - Economia e commercio - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6612", label: "Economia e commercio - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/agri-food-economics-and-markets": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/EconomiaMarketingAgroIndustriale/insegnamenti/piano/2026/6625/000/000/2026", label: "Piano didattico 2026/2027 - Economia e mercati agro-alimentari - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6625", label: "Economia e mercati agro-alimentari - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/economics-markets-and-institutions": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/EconomiaMercatiIstituzioni/insegnamenti/piano/2026/6644/000/000/2026", label: "Piano didattico 2026/2027 - Economia, mercati e istituzioni - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6644", label: "Economia, mercati e istituzioni - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/economics-and-finance": {
+    sources: [
+      { url: "https://corsi.unibo.it/1cycle/EconomicsFinance/course-structure-diagram/piano/2026/6646/000/000/2026", label: "Course Structure Diagram 2026/2027 - Economics and Finance - University of Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6646", label: "Economics and Finance - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/economics-of-tourism-and-cities": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/clet/insegnamenti/piano/2026/6645/000/000/2026", label: "Piano didattico 2026/2027 - Economics of Tourism and Cities - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6645", label: "Economics of Tourism and Cities - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/economics-politics-and-social-sciences": {
+    sources: [
+      { url: "https://corsi.unibo.it/1cycle/EconomicsPoliticsSocialSciences/course-structure-diagram/piano/2026/6647/000/000/2026", label: "Course Structure Diagram 2026/2027 - Economics, Politics and Social Sciences - University of Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6647", label: "Economics, Politics and Social Sciences - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/professional-education": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/EducazioneProfessionale/insegnamenti/piano/2026/8477/000/000/2026", label: "Piano didattico 2026/2027 - Educazione professionale - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/8477", label: "Educazione professionale - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/european-studies": {
+    sources: [
+      { url: "https://corsi.unibo.it/1cycle/EuropeanStudies/course-structure-diagram/piano/2026/6653/000/000/2026", label: "Course Structure Diagram 2026/2027 - European Studies - University of Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6653", label: "European Studies - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/pharmacy-bologna": {
+    sources: [
+      { url: "https://corsi.unibo.it/magistralecu/Farmacia-Bologna/insegnamenti/piano/2026/6340/000/000/2026", label: "Piano didattico 2026/2027 - Farmacia - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6340", label: "Farmacia - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/philosophy": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/Filosofia/insegnamenti/piano/2026/6665/A85/000/2026", label: "Piano didattico 2026/2027 - Filosofia - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6665", label: "Filosofia - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/physics": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/fisica/insegnamenti/piano/2026/6639/000/000/2026", label: "Piano didattico 2026/2027 - Fisica - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6639", label: "Fisica - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/physiotherapy": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/fisioterapia/insegnamenti/piano/2026/8476/000/000/2026", label: "Piano didattico 2026/2027 - Fisioterapia - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/8476", label: "Fisioterapia - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/genomics": {
+    sources: [
+      { url: "https://corsi.unibo.it/1cycle/Genomics/course-structure-diagram/piano/2026/6343/000/000/2026", label: "Course Structure Diagram 2026/2027 - Genomics - University of Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6343", label: "Genomics - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/law-ravenna": {
+    sources: [
+      { url: "https://corsi.unibo.it/magistralecu/Giurisprudenza-Ravenna/insegnamenti/piano/2026/6828/000/000/2026", label: "Piano didattico 2026/2027 - Giurisprudenza - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6828", label: "Giurisprudenza - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/legal-consultant-in-business-and-public-administration": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/GiuristaImpresa/insegnamenti/piano/2026/6607/B09/000/2026", label: "Piano didattico 2026/2027 - Giurista per le imprese e per la pubblica amministrazione - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6607", label: "Giurista per le imprese e per la pubblica amministrazione - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/dental-hygiene": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/IgieneDentale/insegnamenti/piano/2026/8481/000/000/2026", label: "Piano didattico 2026/2027 - Igiene dentale - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/8481", label: "Igiene dentale - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/nursing-bologna": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/Infermieristica/insegnamenti/piano/2026/5907/000/000/2026", label: "Piano didattico 2026/2027 - Infermieristica - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/5907", label: "Infermieristica - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/nursing-faenza": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/Infermieristica-Ravenna/insegnamenti/piano/2026/5908/000/000/2026", label: "Piano didattico 2026/2027 - Infermieristica - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/5908", label: "Infermieristica - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/nursing-rimini": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/Infermieristica-Rimini/insegnamenti/piano/2026/8475/000/000/2026", label: "Piano didattico 2026/2027 - Infermieristica - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/8475", label: "Infermieristica - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/computer-science": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/informatica/insegnamenti/piano/2026/6640/000/000/2026", label: "Piano didattico 2026/2027 - Informatica - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6640", label: "Informatica - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/information-science-for-management": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/InformaticaManagement/insegnamenti/piano/2026/6641/000/000/2026", label: "Piano didattico 2026/2027 - Informatica per il management - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6641", label: "Informatica per il management - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/aerospace-engineering": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/IngegneriaAerospaziale/insegnamenti/piano/2026/6676/000/000/2026", label: "Piano didattico 2026/2027 - Ingegneria aerospaziale - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6676", label: "Ingegneria aerospaziale - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/biomedical-engineering": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/IngegneriaBiomedica/insegnamenti/piano/2026/6669/000/000/2026", label: "Piano didattico 2026/2027 - Ingegneria biomedica - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6669", label: "Ingegneria biomedica - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/chemical-and-biochemical-engineering": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/IngegneriaChimicaBiochimica/insegnamenti/piano/2026/6674/000/000/2026", label: "Piano didattico 2026/2027 - Ingegneria chimica e biochimica - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6674", label: "Ingegneria chimica e biochimica - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/civil-engineering": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/IngegneriaCivile/insegnamenti/piano/2026/6667/000/000/2026", label: "Piano didattico 2026/2027 - Ingegneria civile - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6667", label: "Ingegneria civile - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/automation-engineering": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/IngegneriaAutomazione/insegnamenti/piano/2026/6671/739/000/2026", label: "Piano didattico 2026/2027 - Ingegneria dell'automazione - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6671", label: "Ingegneria dell'automazione - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/electrical-energy-engineering": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/elettrica/insegnamenti/piano/2026/6675/000/000/2026", label: "Piano didattico 2026/2027 - Ingegneria dell'energia elettrica - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6675", label: "Ingegneria dell'energia elettrica - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/computer-science-and-engineering": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/IngegneriaScienzeInformatiche/insegnamenti/piano/2026/6673/000/000/2026", label: "Piano didattico 2026/2027 - Ingegneria e scienze informatiche - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6673", label: "Ingegneria e scienze informatiche - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/electronics-engineering": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/IngegneriaElettronica/insegnamenti/piano/2026/6670/000/000/2026", label: "Piano didattico 2026/2027 - Ingegneria elettronica - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6670", label: "Ingegneria elettronica - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/electronics-and-telecommunications-engineering": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/ElettronicaTelecomunicazioni/insegnamenti/piano/2026/6672/995/000/2026", label: "Piano didattico 2026/2027 - Ingegneria elettronica e telecomunicazioni - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6672", label: "Ingegneria elettronica e telecomunicazioni - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/engineering-management": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/IngegneriaGestionale/insegnamenti/piano/2026/6679/000/000/2026", label: "Piano didattico 2026/2027 - Ingegneria gestionale - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6679", label: "Ingegneria gestionale - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/computer-engineering": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/IngegneriaInformatica/insegnamenti/piano/2026/6668/000/000/2026", label: "Piano didattico 2026/2027 - Ingegneria informatica - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6668", label: "Ingegneria informatica - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/mechanical-engineering-forli": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/IngegneriaMeccanicaForli/insegnamenti/piano/2026/6677/000/000/2026", label: "Piano didattico 2026/2027 - Ingegneria meccanica - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6677", label: "Ingegneria meccanica - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/mechanical-engineering-bologna": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/IngegneriaMeccanica-Bologna/insegnamenti/piano/2026/6680/000/000/2026", label: "Piano didattico 2026/2027 - Ingegneria meccanica - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6680", label: "Ingegneria meccanica - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/environmental-engineering": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/IngegneriAmbienTerritorio/insegnamenti/piano/2026/6666/000/000/2026", label: "Piano didattico 2026/2027 - Ingegneria per l'ambiente e il territorio - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6666", label: "Ingegneria per l'ambiente e il territorio - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/international-studies": {
+    sources: [
+      { url: "https://corsi.unibo.it/1cycle/InternationalStudies/course-structure-diagram/piano/2026/6650/000/000/2026", label: "Course Structure Diagram 2026/2027 - International Studies - University of Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6650", label: "International Studies - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/humanities": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/lettere/insegnamenti/piano/2026/6601/906/000/2026", label: "Piano didattico 2026/2027 - Lettere - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6601", label: "Lettere - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/foreign-languages-and-literature": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/LingueLetteratureStraniere/insegnamenti/piano/2026/6602/000/000/2026", label: "Piano didattico 2026/2027 - Lingue e letterature straniere - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6602", label: "Lingue e letterature straniere - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/languages-markets-cultures-asia-mediterranean-africa": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/LingueMercatiCultureAsia/insegnamenti/piano/2026/6603/C91/000/2026", label: "Piano didattico 2026/2027 - Lingue, mercati e culture dell'Asia e dell'Africa mediterranea - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6603", label: "Lingue, mercati e culture dell'Asia e dell'Africa mediterranea - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/languages-technologies-and-intercultural-communication": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/LingueTecnologieComunicazioneInterculturale/insegnamenti/piano/2026/6344/C59/000/2026", label: "Piano didattico 2026/2027 - Lingue, tecnologie e comunicazione interculturale - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6344", label: "Lingue, tecnologie e comunicazione interculturale - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/speech-and-language-therapy": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/Logopedia/insegnamenti/piano/2026/9080/000/000/2026", label: "Piano didattico 2026/2027 - Logopedia - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/9080", label: "Logopedia - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/management-and-economics": {
+    sources: [
+      { url: "https://corsi.unibo.it/1cycle/Management/course-structure-diagram/piano/2026/6614/000/000/2026", label: "Course Structure Diagram 2026/2027 - Management and Economics - University of Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6614", label: "Management and Economics - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/management-and-marketing": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/ManagementMarketing/insegnamenti/piano/2026/6613/000/000/2026", label: "Piano didattico 2026/2027 - Management e marketing - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6613", label: "Management e marketing - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/mathematics": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/matematica/insegnamenti/piano/2026/6649/000/000/2026", label: "Piano didattico 2026/2027 - Matematica - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6649", label: "Matematica - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/mechatronics": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/meccatronica/insegnamenti/piano/2026/6009/C27/000/2026", label: "Piano didattico 2026/2027 - Meccatronica - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6009", label: "Meccatronica - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/medicine-and-surgery-ravenna": {
+    sources: [
+      { url: "https://corsi.unibo.it/magistralecu/MedicinaChirurgia-Ravenna/insegnamenti/piano/2026/6731/000/000/2026", label: "Piano didattico 2026/2027 - Medicina e chirurgia - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6731", label: "Medicina e chirurgia - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/medicine-and-surgery-forli": {
+    sources: [
+      { url: "https://corsi.unibo.it/magistralecu/MedicinaChirurgia-Forli/insegnamenti/piano/2026/6732/000/000/2026", label: "Piano didattico 2026/2027 - Medicina e chirurgia - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6732", label: "Medicina e chirurgia - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/medicine-and-surgery-bologna": {
+    sources: [
+      { url: "https://corsi.unibo.it/magistralecu/MedicinaChirurgia/insegnamenti/piano/2026/6733/000/000/2026", label: "Piano didattico 2026/2027 - Medicina e chirurgia - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6733", label: "Medicina e chirurgia - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/veterinary-medicine": {
+    sources: [
+      { url: "https://corsi.unibo.it/magistralecu/MedicinaVeterinaria/insegnamenti/piano/2026/6735/000/000/2026", label: "Piano didattico 2026/2027 - Medicina veterinaria - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6735", label: "Medicina veterinaria - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/medicine-and-surgery-english": {
+    sources: [
+      { url: "https://corsi.unibo.it/singlecycle/MedicineAndSurgery/course-structure-diagram/piano/2026/6264/000/000/2026", label: "Course Structure Diagram 2026/2027 - Medicine and Surgery - University of Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6264", label: "Medicine and Surgery - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/chemical-methodologies-for-products-and-processes": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/MetodologieChimicheProdottiProcessi/insegnamenti/piano/2026/6006/000/000/2026", label: "Piano didattico 2026/2027 - Metodologie chimiche per prodotti e processi - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6006", label: "Metodologie chimiche per prodotti e processi - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/school-of-dentistry": {
+    sources: [
+      { url: "https://corsi.unibo.it/magistralecu/Odontoiatria/insegnamenti/piano/2026/6738/000/000/2026", label: "Piano didattico 2026/2027 - Odontoiatria e protesi dentaria - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6738", label: "Odontoiatria e protesi dentaria - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/midwifery": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/ostetricia/insegnamenti/piano/2026/6064/000/000/2026", label: "Piano didattico 2026/2027 - Ostetricia - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6064", label: "Ostetricia - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/pharmacy-rimini": {
+    sources: [
+      { url: "https://corsi.unibo.it/magistralecu/Pharmacy-Rimini/insegnamenti/piano/2026/6342/000/000/2026", label: "Piano didattico 2026/2027 - Pharmacy - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6342", label: "Pharmacy - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/podiatry": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/Podologia/insegnamenti/piano/2026/8479/000/000/2026", label: "Piano didattico 2026/2027 - Podologia - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/8479", label: "Podologia - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/animal-production": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/ProduzioniAnimali/insegnamenti/piano/2026/6655/000/000/2026", label: "Piano didattico 2026/2027 - Produzioni animali - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6655", label: "Produzioni animali - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/materials-science": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/ScienzaMateriali/insegnamenti/piano/2026/6830/000/000/2026", label: "Piano didattico 2026/2027 - Scienza dei materiali - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6830", label: "Scienza dei materiali - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/environmental-sciences": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/ScienzeAmbientali/insegnamenti/piano/2026/6642/000/000/2026", label: "Piano didattico 2026/2027 - Scienze ambientali - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6642", label: "Scienze ambientali - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/biological-sciences": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/ScienzeBiologiche/insegnamenti/piano/2026/6605/000/000/2026", label: "Piano didattico 2026/2027 - Scienze biologiche - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6605", label: "Scienze biologiche - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/education-sciences-social-cultural-community-rimini": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/ScienzeEducazioneSocialiCulturaliRimini/insegnamenti/piano/2026/6271/000/000/2026", label: "Piano didattico 2026/2027 - Scienze dell'educazione nei contesti sociali, culturali e di comunità - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6271", label: "Scienze dell'educazione nei contesti sociali, culturali e di comunità - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/education-sciences-social-cultural-community-bologna": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/ScienzeEducazioneSocialiCulturaliBologna/insegnamenti/piano/2026/6272/000/000/2026", label: "Piano didattico 2026/2027 - Scienze dell'educazione nei contesti sociali, culturali e di comunità - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6272", label: "Scienze dell'educazione nei contesti sociali, culturali e di comunità - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/educational-sciences-for-early-childhood-services": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/ScienzeEducazioneInfanzia/insegnamenti/piano/2026/6270/000/000/2026", label: "Piano didattico 2026/2027 - Scienze dell'educazione per i servizi dell'infanzia - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6270", label: "Scienze dell'educazione per i servizi dell'infanzia - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/communication-sciences": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/ScienzeComunicazione/insegnamenti/piano/2026/6620/000/000/2026", label: "Piano didattico 2026/2027 - Scienze della comunicazione - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6620", label: "Scienze della comunicazione - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/primary-teacher-education": {
+    sources: [
+      { url: "https://corsi.unibo.it/magistralecu/ScienzeFormazionePrimaria/insegnamenti/piano/2026/5711/000/000/2026", label: "Piano didattico 2026/2027 - Scienze della formazione primaria - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/5711", label: "Scienze della formazione primaria - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/exercise-and-sport-sciences-bologna": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/ScienzeMotorieSportive/insegnamenti/piano/2026/6621/D25/000/2026", label: "Piano didattico 2026/2027 - Scienze delle attività motorie e sportive - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6621", label: "Scienze delle attività motorie e sportive - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/exercise-and-sport-sciences-rimini": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/ScienzeMotorieSportive-Rimini/insegnamenti/piano/2026/6622/D26/000/2026", label: "Piano didattico 2026/2027 - Scienze delle attività motorie e sportive - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6622", label: "Scienze delle attività motorie e sportive - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/sciences-and-culture-of-gastronomy": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/ScienzeCulturaGastronomia/insegnamenti/piano/2026/6681/000/000/2026", label: "Piano didattico 2026/2027 - Scienze e cultura della gastronomia - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6681", label: "Scienze e cultura della gastronomia - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/psychological-sciences-and-techniques": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/ScienzeTecnichePsicologiche/insegnamenti/piano/2026/6624/000/000/2026", label: "Piano didattico 2026/2027 - Scienze e tecniche psicologiche - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6624", label: "Scienze e tecniche psicologiche - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/sciences-and-technologies-for-green-and-landscape": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/verdepaesaggio/insegnamenti/piano/2026/6628/C12/000/2026", label: "Piano didattico 2026/2027 - Scienze e tecnologie per il verde e il paesaggio - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6628", label: "Scienze e tecnologie per il verde e il paesaggio - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/herbal-and-toxicological-sciences": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/ScienzeErboristicheTossicologiche/insegnamenti/piano/2026/6260/D56/000/2026", label: "Piano didattico 2026/2027 - Scienze erboristiche e tossicologiche - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6260", label: "Scienze erboristiche e tossicologiche - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/geological-sciences": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/ScienzeGeologiche/insegnamenti/piano/2026/6345/000/000/2026", label: "Piano didattico 2026/2027 - Scienze geologiche - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6345", label: "Scienze geologiche - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/international-relations-and-diplomatic-affairs": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/ScienzeInternazionaliDiplomatiche/insegnamenti/piano/2026/6651/000/000/2026", label: "Piano didattico 2026/2027 - Scienze internazionali e diplomatiche - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6651", label: "Scienze internazionali e diplomatiche - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/natural-sciences": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/ScienzeNaturali/insegnamenti/piano/2026/6643/000/000/2026", label: "Piano didattico 2026/2027 - Scienze naturali - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6643", label: "Scienze naturali - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/political-social-and-international-sciences": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/ScienzePoliticheSocialiInternazionali/insegnamenti/piano/2026/6652/538/000/2026", label: "Piano didattico 2026/2027 - Scienze politiche, sociali e internazionali - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6652", label: "Scienze politiche, sociali e internazionali - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/statistical-sciences": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/ScienzeStatistiche/insegnamenti/piano/2026/6661/721/000/2026", label: "Piano didattico 2026/2027 - Scienze statistiche - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6661", label: "Scienze statistiche - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/social-work": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/ServizioSociale/insegnamenti/piano/2026/6657/000/000/2026", label: "Piano didattico 2026/2027 - Servizio sociale - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6657", label: "Servizio sociale - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/sociology": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/SociologiaForli/insegnamenti/piano/2026/6659/000/000/2026", label: "Piano didattico 2026/2027 - Sociologia - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6659", label: "Sociologia - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/statistics-finance-and-insurance": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/StatisticaFinanzaAssicurazioni/insegnamenti/piano/2026/6660/000/000/2026", label: "Piano didattico 2026/2027 - Statistica, finanza e assicurazioni - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6660", label: "Statistica, finanza e assicurazioni - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/history": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/storia/insegnamenti/piano/2026/6664/000/000/2026", label: "Piano didattico 2026/2027 - Storia - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6664", label: "Storia - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/international-development-and-cooperation": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/SviluppoCooperazioneInternazionale/insegnamenti/piano/2026/6654/000/000/2026", label: "Piano didattico 2026/2027 - Sviluppo e cooperazione internazionale - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6654", label: "Sviluppo e cooperazione internazionale - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/environment-and-workplace-prevention-techniques": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/PrevenzioneAmbienteLavoro/insegnamenti/piano/2026/8487/000/000/2026", label: "Piano didattico 2026/2027 - Tecniche della prevenzione nell'ambiente e nei luoghi di lavoro - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/8487", label: "Tecniche della prevenzione nell'ambiente e nei luoghi di lavoro - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/biomedical-laboratory-techniques": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/tlb-bologna/insegnamenti/piano/2026/8484/000/000/2026", label: "Piano didattico 2026/2027 - Tecniche di laboratorio biomedico - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/8484", label: "Tecniche di laboratorio biomedico - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/neurophysiopathology-techniques": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/Neurofisiopatologia/insegnamenti/piano/2026/8482/000/000/2026", label: "Piano didattico 2026/2027 - Tecniche di neurofisiopatologia - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/8482", label: "Tecniche di neurofisiopatologia - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/imaging-and-radiotherapy-techniques": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/TecnicheRadiologiaMedica/insegnamenti/piano/2026/6063/000/000/2026", label: "Piano didattico 2026/2027 - Tecniche di radiologia medica, per immagini e radioterapia - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6063", label: "Tecniche di radiologia medica, per immagini e radioterapia - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/orthopaedics-techniques": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/TecnicheOrtopediche/insegnamenti/piano/2026/5915/000/000/2026", label: "Piano didattico 2026/2027 - Tecniche ortopediche - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/5915", label: "Tecniche ortopediche - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/techniques-for-construction-and-land": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/TecnicheEdiliziaTerritorio/insegnamenti/piano/2026/6115/000/000/2026", label: "Piano didattico 2026/2027 - Tecniche per l'edilizia e il territorio - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6115", label: "Tecniche per l'edilizia e il territorio - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/agricultural-technology": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/TecnologieAgrarie/insegnamenti/piano/2026/6627/000/000/2026", label: "Piano didattico 2026/2027 - Tecnologie agrarie - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6627", label: "Tecnologie agrarie - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/food-technology": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/TecnologieAlimentari/insegnamenti/piano/2026/6629/000/000/2026", label: "Piano didattico 2026/2027 - Tecnologie alimentari - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6629", label: "Tecnologie alimentari - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/computer-systems-technologies": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/TecnologieSistemiInformatici/insegnamenti/piano/2026/6007/C28/000/2026", label: "Piano didattico 2026/2027 - Tecnologie dei sistemi informatici - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6007", label: "Tecnologie dei sistemi informatici - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/land-and-agro-forestry-technologies": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/ScienzeTerritorioAmbiente/insegnamenti/piano/2026/6626/000/000/2026", label: "Piano didattico 2026/2027 - Tecnologie per il territorio e l'ambiente agro-forestale - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6626", label: "Tecnologie per il territorio e l'ambiente agro-forestale - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/veterinary-medicine-english": {
+    sources: [
+      { url: "https://corsi.unibo.it/singlecycle/VeterinaryMedicine/course-structure-diagram/piano/2026/6197/000/000/2026", label: "Course Structure Diagram 2026/2027 - Veterinary Medicine - University of Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6197", label: "Veterinary Medicine - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "bologna/viticulture-and-enology": {
+    sources: [
+      { url: "https://corsi.unibo.it/laurea/ViticolturaEnologia/insegnamenti/piano/2026/6630/000/000/2026", label: "Piano didattico 2026/2027 - Viticoltura ed enologia - Università di Bologna" },
+      { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6630", label: "Viticoltura ed enologia - A.A. 2026/2027 - Università di Bologna" },
+    ],
+    checkedOn: "10 December 2026",
+  },
 };
