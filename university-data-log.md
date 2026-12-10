@@ -1,5 +1,44 @@
 # University data log
 
+## 2026-12-10 — Controllo giornaliero (curricula 15, costi 10 atenei)
+
+### Piani di studio (15 controllati)
+- **Confermati in automatico (3)**: twente/international-business-administration, vu-amsterdam/econometrics-data-science, vu-amsterdam/international-business-administration.
+- **Confermati a mano (9)**, data portata al 10/12:
+  - tue/computer-science-and-engineering: la pagina "Major Courses" scrive "Software Engineering Course + CBL Project" (2IRR30, anno 3): corretto il nostro "... and CBL Project" (solo forma).
+  - wageningen/environmental-sciences e wageningen/data-science-for-global-challenges: i PDF "vakkenschema" abbreviano i nomi, quindi i tre nomi mancanti sono stati verificati sul catalogo corsi WUR 2026-2027 (wur.osiris-student.nl). Corretti nella forma: "Introduction Environmental Technology" (ETE10806) e "Introduction Geo-information Science" (GRS10306, in entrambi i bachelor), prima "Introduction to ...". Confermati come sono: "Mathematics Applied: Introduction" (MAT14803) / "Statistics 1" (MAT15303), "Data Structures for Life Sciences" (INF23306), "Introduction to Epidemiology and Public Health" (HNH24806).
+  - radboud/artificial-intelligence: Radboud scrive "Calculus l" e "Calculus ll" (L minuscola al posto di I, refuso dell'università); noi "Calculus I/II". Le voci del 3° anno (24 EC restricted electives, 24 EC free choice electives, Bachelor thesis 12 EC) sono confermate dalla pagina "year 3", aggiunta come terza fonte.
+  - radboud/psychology: le tre voci "mancanti" sono etichette di struttura confermate dalle pagine anno 2 ("Domain choice", 6 EC, con i tre corsi) e anno 3 ("Domain course (2 out of 3)", 12 EC; "Applied Research Methods: <dominio>", 4 EC).
+  - tilburg/international-business-administration e tilburg/econometrics-and-operations-research: pagine lette nel browser (403 da riga di comando), curriculum "start September 2026-2027": 30 voci su 30 e 26 su 26 con gli stessi ECTS. Corretto nella forma "Compulsory Elective" -> "Compulsory elective" (EOR).
+  - nova-lisbon/economics e nova-lisbon/management: oggi il sito si apre nel browser (ieri blocco Incapsula). Tutte le nostre voci (11 e 12) sono nei piani. Corretti nella forma, come li scrive la pagina Management: "Human Behavior and Decision Making" (prima "Human Behaviour & Decision Making"; la pagina Economics scrive "Human Bheavior", refuso) e "Law for Economics and Business" (prima "&"). Nota: il nostro piano Nova elenca solo una parte dei corsi (primo anno e alcuni del secondo).
+- **Correzione proposta in pull request (modifica grande)**:
+  - twente/technical-computer-science: la pagina "Education Programme 2026-2027" ha tre "Minor/Elective module" da 15 EC (anno 2, quartile 2B; anno 3, quartili 1A e 1B) e "Research Project Module" (15 EC). Noi abbiamo un solo modulo minor/elective al 3° anno, quindi il 3° anno somma 45 EC invece di 60, e il nome "Research Project (bachelor's assignment)" non è sulla fonte.
+- **Già in pull request**: polito/mechanical-engineering (PR #13, non ancora approvata).
+- **Bloccato**: leipzig/psychology, ancora senza fonte: il sito di Leipzig è in modalità ridotta dopo il "Datenschutzvorfall" e le pagine dei corsi danno 404.
+
+### Tasse e costo della vita
+Lo script ha preso humboldt-berlin, leipzig, barcelona, ie-university, lisbon, nova-lisbon, tu-delft, leiden, utrecht, tilburg (20 voci senza fonte). Lisbona e IE sono già nella PR #13.
+
+**Tasse documentate (coincidono, fonte aggiunta):**
+- tu-delft: "Tuition Fee & Finances": statutory rate 2027/2028 € 2.771.
+- leiden: "Tuition fee" bachelor: "The statutory tuition fee of the academic year 2027-2028 for first-year bachelor students is: €2,771".
+- nova-lisbon: pagina "Fees" del bachelor in Economics: 697 € per studenti portoghesi e UE, 7500 € per gli internazionali. Attenzione: la pagina scrive ancora "tuition fees for 2025/2026"; il nostro "2026-27" per i 697 € si regge sul tetto nazionale confermato per il 2026/2027 dalla pagina U.Porto (vedi 9/12). Lasciato com'è, segnalato nell'etichetta della fonte.
+
+**Da correggere, in pull request (modifiche grandi):**
+- utrecht tuition: la cifra UE (€2,771, 2027-28) coincide con la pagina "Tuition fees" e con il "Regulations for Enrolment and Tuition Fees 2027-2028", ma la nostra fascia non-UE "€12,068–€28,416" non compare. L'articolo 23 del regolamento dà per i bachelor €15.100 (arts/humanities/social sciences), €18.700 (science/biomedical), €21.600 (UCU), €17.900 (PPE), €29.400 (Veterinary Medicine, Medicine, Pharmacy). Proposta: "€2,771/year, 2027-28 (EU) / €15,100–€29,400/year (non-EU)".
+- tilburg livingCost: la pagina "Tuition fees and monthly cost of living" dà "between € 1,000 and € 1,200 per month"; noi €900–€1,200. Proposta: €1,000–€1,200/month.
+
+**Non fatti / bloccati:**
+- tilburg tuition: la pagina tasse di Tilburg pubblica solo il 2026-2027 (€2,694); il nostro €2,771 per il 2027-28 è la tariffa nazionale (confermata da TU Delft, Leiden, Utrecht) ma Tilburg non la scrive ancora. Lasciata senza fonte.
+- tu-delft livingCost: TU Delft indica €14.200 di "Living costs" per il permesso di soggiorno dei non-UE (2026/2027), non un budget per studente; non usato. Livingcost di leiden, utrecht, nova-lisbon, lisbon: non fatti oggi.
+- barcelona tuition, humboldt-berlin (Anubis) e leipzig: come nei giorni scorsi.
+
+### Scadenze
+Nessuna scadenza confermata in universityMeta.ts è passata; le voci "Expected" non riverificate oggi.
+
+### Controlli
+`check-universities.ts`: 5 segnalazioni, le stesse dei giorni precedenti (tasse documentate: 61 su 124). `tsc --noEmit`: nessun errore.
+
 ## 2026-12-09 — Controllo giornaliero (curricula 15, costi 10 atenei)
 
 ### Piani di studio (15 controllati)

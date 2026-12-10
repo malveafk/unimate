@@ -710,13 +710,13 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.novasbe.unl.pt/en/programs/bachelors/economics/program", label: "Bachelor's in Economics - Program | Nova SBE" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "10 December 2026",
   },
   "nova-lisbon/management": {
     sources: [
       { url: "https://www.novasbe.unl.pt/en/programs/bachelors/management/program", label: "Program - Bachelor in Management | Nova SBE" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "10 December 2026",
   },
   "oslo/economics": {
     sources: [
@@ -845,8 +845,9 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.ru.nl/en/education/bachelors/artificial-intelligence/curriculum-and-courses/year-1", label: "Study programme bachelor Artificial Intelligence year 1 | Radboud University" },
       { url: "https://www.ru.nl/en/education/bachelors/artificial-intelligence/curriculum-and-courses/year-2", label: "Study programme bachelor Artificial Intelligence year 2 | Radboud University" },
+      { url: "https://www.ru.nl/en/education/bachelors/artificial-intelligence/curriculum-and-courses/year-3", label: "Study programme bachelor Artificial Intelligence year 3 | Radboud University" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "10 December 2026",
   },
   "radboud/psychology": {
     sources: [
@@ -854,7 +855,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
       { url: "https://www.ru.nl/en/education/bachelors/psychology/curriculum-and-courses/year-2", label: "Study programme Bachelor Psychology year 2 | Radboud University" },
       { url: "https://www.ru.nl/en/education/bachelors/psychology/curriculum-and-courses/year-3", label: "Study programme Bachelor Psychology year 3 | Radboud University" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "10 December 2026",
   },
   "reading/computer-science": {
     sources: [
@@ -987,7 +988,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.tilburguniversity.edu/education/bachelors-programs/econometrics-and-operations-research/program-and-courses", label: "Program and courses Econometrics and Operations Research BSc | Tilburg University" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "10 December 2026",
   },
   "tilburg/economics": {
     sources: [
@@ -999,7 +1000,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.tilburguniversity.edu/education/bachelors-programs/international-business-administration/program-and-courses", label: "Program and courses International Business Administration BSc | Tilburg University" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "10 December 2026",
   },
   "trinity-dublin/computer-science": {
     sources: [
@@ -1071,7 +1072,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://educationguide.tue.nl/programs/bachelor-college/majors/computer-science-and-engineering/curriculum-start-year-20232024/major-courses", label: "Major Courses: 4 learning lines" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "10 December 2026",
   },
   "tuebingen/medical-informatics": {
     sources: [
@@ -1083,7 +1084,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.utwente.nl/en/education/bachelor/programmes/international-business-administration/study-programme/", label: "Study programme - Courses | BSc International Business Administration Skip to main content" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "10 December 2026",
   },
   "twente/technical-computer-science": {
     sources: [
@@ -1211,13 +1212,13 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://vu.nl/en/education/bachelor/econometrics-and-data-science/curriculum", label: "Bachelor's Econometrics and Data Science - VU Amsterdam" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "10 December 2026",
   },
   "vu-amsterdam/international-business-administration": {
     sources: [
       { url: "https://vu.nl/en/education/bachelor/international-business-administration/curriculum", label: "Bachelor's International Business Administration - VU Amsterdam" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "10 December 2026",
   },
   "vub/business-economics": {
     sources: [
@@ -1235,13 +1236,13 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://backend.wur.nl/sites/default/files/2026-10/BDS-vakkenschema-2026-EN.pdf", label: "backend.wur.nl (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "10 December 2026",
   },
   "wageningen/environmental-sciences": {
     sources: [
       { url: "https://backend.wur.nl/sites/default/files/2026-10/BES-vakkenschema-2026-EN.pdf", label: "backend.wur.nl (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "10 December 2026",
   },
   "warwick/economics": {
     sources: [

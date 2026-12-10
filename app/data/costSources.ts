@@ -133,6 +133,9 @@ export const costSources: Record<string, UniversityCostSources> = {
     tuition: [{ url: "https://www.lmu.de/de/workspace-fuer-studierende/1x1-des-studiums/rueckmeldung/index.html", label: "Rückmeldung zum Wintersemester 2026/27 - LMU München", checkedOn: "26 November 2026" }],
     livingCost: [{ url: "https://www.lmu.de/en/workspace-for-students/international-student-guide/living-costs/", label: "Living costs - LMU Munich", checkedOn: "26 November 2026" }],
   },
+  leiden: {
+    tuition: [{ url: "https://www.universiteitleiden.nl/en/education/admission-and-application/bachelors/tuition-fee", label: "Tuition fee - Leiden University (statutory fee, academic year 2027-2028)", checkedOn: "10 December 2026" }],
+  },
   lyon: {
     tuition: [{ url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F2865", label: "Frais d'inscription à l'université publique, année 2026-2027 | Service Public", checkedOn: "8 December 2026", note: "National licence fee and student life contribution (CVEC), the same at every French public university." }],
   },
@@ -153,6 +156,9 @@ export const costSources: Record<string, UniversityCostSources> = {
   },
   nottingham: {
     tuition: [{ url: "https://www.nottingham.ac.uk/fees/tuitionfees/202728/undergraduate.aspx", label: "Undergraduate courses 2027/28 - The University of Nottingham", checkedOn: "26 November 2026" }],
+  },
+  "nova-lisbon": {
+    tuition: [{ url: "https://www.novasbe.unl.pt/en/programs/bachelors/economics/fees", label: "Fees - Bachelor's in Economics, Nova SBE (EU fee written for 2025/2026; international students €7,500 per year)", checkedOn: "10 December 2026" }],
   },
   padua: {
     tuition: [{ url: "https://www.unipd.it/contribuzione-studentesca", label: "unipd.it", checkedOn: "26 November 2026" }],
@@ -213,6 +219,9 @@ export const costSources: Record<string, UniversityCostSources> = {
   },
   "tu-berlin": {
     tuition: [{ url: "https://www.tu.berlin/en/studierendensekretariat/topics-a-z/semester-fees", label: "Semester Fees - TU Berlin", checkedOn: "26 November 2026" }],
+  },
+  "tu-delft": {
+    tuition: [{ url: "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances", label: "Tuition Fee & Finances - TU Delft (statutory rate 2027/2028)", checkedOn: "10 December 2026" }],
   },
   "tu-dresden": {
     tuition: [{ url: "https://www.stura.tu-dresden.de/semesterbeitrag", label: "Semesterbeitrag und Rückmeldung | StuRa", checkedOn: "26 November 2026" }],
