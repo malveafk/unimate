@@ -36,12 +36,17 @@ export async function POST() {
     // A failure here stops the deletion before the account is gone, so the
     // user can retry: better than an account deleted with its files left behind.
     for (const bucket of USER_FOLDER_BUCKETS) {
-      const { data: files, error } = await admin.storage.from(bucket).list(uid, { limit: 1000 });
-      if (error) throw error;
-      const paths = (files ?? []).map((f) => `${uid}/${f.name}`);
-      if (paths.length > 0) {
+      // In rounds: list() returns at most 1,000 names, and an agency can hold
+      // more photos than that. Each round deletes what it listed, so the next
+      // list starts again from the top until the folder is empty.
+      for (;;) {
+        const { data: files, error } = await admin.storage.from(bucket).list(uid, { limit: 1000 });
+        if (error) throw error;
+        const paths = (files ?? []).map((f) => `${uid}/${f.name}`);
+        if (paths.length === 0) break;
         const { error: removeError } = await admin.storage.from(bucket).remove(paths);
         if (removeError) throw removeError;
+        if (paths.length < 1000) break;
       }
     }
 

@@ -290,11 +290,27 @@ async function main() {
   if (others.error) throw new Error(`Could not count the other live listings: ${brief(others.error.message)}`);
 
   // 3. Reconcile.
+  //
+  // An agency that manages its own listings on the site has the last word on
+  // them (supabase/migrations/20261210120000_housing_agencies.sql): importing
+  // its website again would overwrite what it changed there. Stop for the whole
+  // source, and below skip any single row that already belongs to an account.
+  const agency = await supabase.from("housing_agencies").select("name").eq("source", SOURCE).maybeSingle();
+  if (agency.error && !["42P01", "PGRST205"].includes(agency.error.code)) {
+    throw new Error(`Could not check whether an agency manages ${SOURCE}: ${brief(agency.error.message)}`);
+  }
+  if (agency.data) {
+    console.error(`\n${agency.data.name} manages its own listings on the site (account in /admin, Agencies). Nothing imported.`);
+    process.exit(1);
+  }
+  const owned = (r: Record<string, unknown> | undefined) => Boolean(r?.created_by);
+  let skippedOwned = 0;
   const toInsert: Row[] = [];
   const toUpdate: { row: Row; columns: string[] }[] = [];
   let unchanged = 0;
   for (const row of rows) {
     const before = existing.get(row.source_id);
+    if (owned(before)) { skippedOwned++; continue; }
     if (!before) toInsert.push(row);
     else {
       const columns = changedColumns(before, row);
@@ -305,7 +321,7 @@ async function main() {
   // Gone from the site: everything we hold that is not in the active catalogue.
   // Marked unavailable, never deleted.
   const activeIds = new Set(rows.map((r) => r.source_id));
-  const toDeactivate = [...existing.values()].filter((r) => r.is_active === true && !activeIds.has(String(r.source_id)));
+  const toDeactivate = [...existing.values()].filter((r) => r.is_active === true && !owned(r) && !activeIds.has(String(r.source_id)));
   const activeBefore = [...existing.values()].filter((r) => r.is_active === true).length;
   if (activeBefore > 0 && toDeactivate.length / activeBefore > MAX_DEACTIVATION_SHARE) {
     problems.push(`${toDeactivate.length} of ${activeBefore} live listings would be switched off (more than ${MAX_DEACTIVATION_SHARE * 100}%)`);
@@ -316,6 +332,7 @@ async function main() {
   console.log(`  insert       ${toInsert.length}`);
   console.log(`  update       ${toUpdate.length}`);
   console.log(`  unchanged    ${unchanged}`);
+  if (skippedOwned) console.log(`  skipped      ${skippedOwned}  (managed by an account on the site; not touched)`);
   console.log(`  deactivate   ${toDeactivate.length}  (gone from helpHousing; kept with is_active = false)`);
   if (toUpdate.length) {
     const byColumn: Record<string, number> = {};
