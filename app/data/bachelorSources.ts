@@ -167,6 +167,234 @@ export const bachelorSources: Record<string, BachelorSource> = {
     ],
     checkedOn: "10 December 2026",
   },
+  "amsterdam/arabische-taal-en-cultuur": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/arabische-taal-en-cultuur/studieprogramma", label: "Studieprogramma - Bachelor Arabische taal en cultuur - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/beta-gamma": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/beta-gamma/studieprogramma", label: "Studieprogramma - Bachelor Bèta-gamma (Natural and Social Sciences) - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/biologie": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/biologie/studieprogramma", label: "Studieprogramma - Bachelor Biologie - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/biomedische-wetenschappen": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/biomedische-wetenschappen/studieprogramma", label: "Studieprogramma - Bachelor Biomedische wetenschappen - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/cognition-language-and-communication": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/cognition-language-and-communication/studieprogramma", label: "Studieprogramma - Bachelor Cognition, Language and Communication - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/duitslandstudies": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/duitslandstudies/studieprogramma", label: "Studieprogramma - Bachelor Duitslandstudies (Duitse taal en cultuur) - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/filosofie": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/filosofie/studieprogramma", label: "Studieprogramma - Bachelor Filosofie - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/fiscaal-recht": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/fiscaal-recht/studieprogramma", label: "Studieprogramma - Bachelor Fiscaal Recht - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/fiscale-economie": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/fiscale-economie/studieprogramma", label: "Studieprogramma - Bachelor Fiscale Economie - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/franse-taal-en-cultuur": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/franse-taal-en-cultuur/studieprogramma", label: "Studieprogramma - Bachelor Franse taal en cultuur - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/future-planet-studies": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/future-planet-studies/studieprogramma", label: "Studieprogramma - Bachelor Future Planet Studies - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/geneeskunde": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/geneeskunde/studieprogramma", label: "Studieprogramma - Bachelor Geneeskunde - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/geschiedenis": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/geschiedenis/studieprogramma", label: "Studieprogramma - Bachelor Geschiedenis - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/griekse-en-latijnse-taal-en-cultuur": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/griekse-en-latijnse-taal-en-cultuur/studieprogramma", label: "Studieprogramma - Bachelor Griekse en Latijnse taal en cultuur (joint degree) - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/hebreeuwse-taal-en-cultuur": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/hebreeuwse-taal-en-cultuur/studieprogramma", label: "Studieprogramma - Bachelor Hebreeuwse taal en cultuur - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/informatiekunde": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/informatiekunde/studieprogramma", label: "Studieprogramma - Bachelor Information Science (Informatiekunde) - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/interdisciplinaire-sociale-wetenschap": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/interdisciplinaire-sociale-wetenschap/studieprogramma", label: "Studieprogramma - Bachelor Interdisciplinaire sociale wetenschap - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/italie-studies": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/italie-studies/studieprogramma", label: "Studieprogramma - Bachelor Italië studies (Italiaanse taal en cultuur) - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/kunstgeschiedenis": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/kunstgeschiedenis/studieprogramma", label: "Studieprogramma - Bachelor Kunstgeschiedenis - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/kunstmatige-intelligentie": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/kunstmatige-intelligentie/studieprogramma", label: "Studieprogramma - Bachelor Artificial Intelligence (Kunstmatige intelligentie) - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/medische-informatiekunde": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/medische-informatiekunde/studieprogramma", label: "Studieprogramma - Bachelor Medische informatiekunde - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/muziekwetenschap": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/muziekwetenschap/studieprogramma", label: "Studieprogramma - Bachelor Muziekwetenschap - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/natuur--en-sterrenkunde": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/natuur--en-sterrenkunde/studieprogramma", label: "Studieprogramma - Bachelor Natuur- en Sterrenkunde (joint degree) - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/nederlandse-taal-en-cultuur": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/nederlandse-taal-en-cultuur/studieprogramma", label: "Studieprogramma - Bachelor Nederlandse taal en cultuur - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/nieuwgriekse-taal-en-cultuur": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/nieuwgriekse-taal-en-cultuur/studieprogramma", label: "Studieprogramma - Bachelor Nieuwgriekse taal en cultuur - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/onderwijswetenschappen": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/onderwijswetenschappen/studieprogramma", label: "Studieprogramma - Bachelor Onderwijswetenschappen - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/pedagogische-wetenschappen": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/pedagogische-wetenschappen/studieprogramma", label: "Studieprogramma - Bachelor Pedagogische wetenschappen - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/psychobiologie": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/psychobiologie/studieprogramma", label: "Studieprogramma - Bachelor Psychobiologie - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/rechtsgeleerdheid": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/rechtsgeleerdheid/studieprogramma", label: "Studieprogramma - Bachelor Rechtsgeleerdheid - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/religiewetenschappen": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/religiewetenschappen/studieprogramma", label: "Studieprogramma - Bachelor Religiewetenschappen - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/scandinavie-studies": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/scandinavie-studies/studieprogramma", label: "Studieprogramma - Bachelor Scandinavië studies (Scandinavische talen en culturen) - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/scheikunde": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/scheikunde/studieprogramma", label: "Studieprogramma - Bachelor Scheikunde (joint degree) - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/science-technology-and-innovation": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/science-technology-and-innovation/studieprogramma", label: "Studieprogramma - Bachelor Science, Technology and Innovation - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/slavische-talen-en-culturen": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/slavische-talen-en-culturen/studieprogramma", label: "Studieprogramma - Bachelor Slavische talen en culturen - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/spaanse-en-latijns-amerikaanse-studies": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/spaanse-en-latijns-amerikaanse-studies/studieprogramma", label: "Studieprogramma - Bachelor Spaanse en Latijns-Amerikaanse studies (Spaanse taal en cultuur) - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/theaterwetenschap": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/theaterwetenschap/studieprogramma", label: "Studieprogramma - Bachelor Theaterwetenschap - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/universitaire-pabo-van-amsterdam": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/universitaire-pabo-van-amsterdam/studieprogramma", label: "Studieprogramma - Bachelor Universitaire Pabo van Amsterdam (Pedagogische wetenschappen) - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/wiskunde": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/wiskunde/studieprogramma", label: "Studieprogramma - Bachelor Wiskunde - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
   "amsterdam/computer-science": {
     sources: [
       { url: "https://www.uva.nl/bachelor/bacheloropleidingen/informatica/studieprogramma", label: "Studieprogramma - Bachelor Informatica - Universiteit van Amsterdam" },
