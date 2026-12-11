@@ -17,6 +17,7 @@ import dynamic from "next/dynamic";
 import DeadlineCountdown from "../components/DeadlineCountdown";
 
 const UniversityMap = dynamic(() => import("../components/UniversityMap"), { ssr: false });
+import EuropeMapPicker from "../components/EuropeMapPicker";
 
 // Each nav item gets its own color from a small coordinated palette (all
 // already used elsewhere in the app — blue for info, green for compare,
@@ -105,6 +106,8 @@ export default function Universities() {
   const [filtersVisible, setFiltersVisible] = useState(true);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [viewMode, setViewMode] = useState<"list" | "map">("list");
+  // How countries are shown before one is picked: the cards, or a map of Europe
+  const [countryView, setCountryView] = useState<"cards" | "map">("cards");
   const pathname = usePathname();
 
   // When a card is expanded, the floating toolbar's Apply Guide / AI Chat
@@ -375,15 +378,49 @@ export default function Universities() {
       {/* ── Country grid (shown when no country selected) ── */}
       {!browsingCountry && (
         <div style={{ paddingTop: 40, paddingBottom: 24 }}>
-          <div style={{ marginBottom: 28 }}>
-            <h2 style={{ fontSize: 22, fontWeight: 800, color: "var(--text-1)", letterSpacing: "-0.4px", margin: "0 0 6px" }}>
-              Select a country
-            </h2>
-            <p style={{ fontSize: 13, color: "var(--text-3)", margin: 0 }}>
-              Click a country to browse its universities
-            </p>
+          <div style={{ marginBottom: 28, display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 16, flexWrap: "wrap" }}>
+            <div>
+              <h2 style={{ fontSize: 22, fontWeight: 800, color: "var(--text-1)", letterSpacing: "-0.4px", margin: "0 0 6px" }}>
+                Select a country
+              </h2>
+              <p style={{ fontSize: 13, color: "var(--text-3)", margin: 0 }}>
+                {countryView === "map" ? "Click a country on the map, or in the list" : "Click a country to browse its universities"}
+              </p>
+            </div>
+            {/* Cards / Europe map switch */}
+            <div role="group" aria-label="Show countries as" style={{ display: "flex", border: "1px solid var(--border)", borderRadius: 8, overflow: "hidden" }}>
+              {([
+                { key: "cards", label: "Cards", icon: <><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></> },
+                { key: "map", label: "Map", icon: <><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></> },
+              ] as const).map((o, i) => (
+                <button
+                  key={o.key}
+                  type="button"
+                  aria-pressed={countryView === o.key}
+                  onClick={() => setCountryView(o.key)}
+                  style={{
+                    display: "flex", alignItems: "center", gap: 6,
+                    background: countryView === o.key ? "var(--border)" : "transparent",
+                    border: "none", borderLeft: i === 0 ? "none" : "1px solid var(--border)",
+                    padding: "7px 14px", cursor: "pointer", fontFamily: "inherit",
+                    color: countryView === o.key ? "var(--text-1)" : "var(--text-3)",
+                    fontSize: 12, fontWeight: 600,
+                    transition: "background 0.15s, color 0.15s",
+                  }}
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>{o.icon}</svg>
+                  {o.label}
+                </button>
+              ))}
+            </div>
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, max(220px, (100% - 24px) / 3)), 1fr))", gap: 12 }}>
+          {countryView === "map" && (
+            <EuropeMapPicker
+              countries={countryList.map(({ country, flag, unis }) => ({ country, flag, count: unis.length, avgTuition: getAvgTuition(unis) }))}
+              onSelect={(c) => { setBrowsingCountry(c); setViewMode("list"); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+            />
+          )}
+          {countryView === "cards" && <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, max(220px, (100% - 24px) / 3)), 1fr))", gap: 12 }}>
             {countryList.length === 0 && (
               <p style={{ fontSize: 14, color: "var(--text-3)", margin: 0, gridColumn: "1 / -1" }}>
                 No universities match these filters.
@@ -447,7 +484,7 @@ export default function Universities() {
                 </div>
               );
             })}
-          </div>
+          </div>}
         </div>
       )}
 
