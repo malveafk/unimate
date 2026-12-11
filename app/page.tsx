@@ -147,16 +147,19 @@ function DeadlineBoard() {
 
   const rows = useMemo<Row[] | null>(() => {
     if (now === null) return null;
-    const list: Row[] = [];
+    // The five best-known universities that still have a confirmed deadline ahead,
+    // by overall QS rank ("QS (#8, 2027)"; subject rankings don't count), then by date.
+    const list: (Row & { qs: number })[] = [];
     for (const u of universities) {
       const m = universityMeta[u.id];
       if (!m) continue;
       const days = daysUntilDeadline(m.applicationDeadline, now);
       if (days === null || days < 0) continue;
-      list.push({ id: u.id, name: u.name, city: u.city.split(" / ")[0], date: m.applicationDeadline, days });
+      const qs = Number(u.ranking?.match(/QS \(#(\d+), \d{4}/)?.[1] ?? Infinity);
+      list.push({ id: u.id, name: u.name, city: u.city.split(" / ")[0], date: m.applicationDeadline, days, qs });
     }
-    list.sort((a, b) => a.days - b.days || a.name.localeCompare(b.name));
-    return list.slice(0, 5);
+    list.sort((a, b) => a.qs - b.qs || a.days - b.days);
+    return list.slice(0, 5).sort((a, b) => a.days - b.days || a.qs - b.qs);
   }, [now]);
 
   return (
@@ -165,7 +168,7 @@ function DeadlineBoard() {
       boxShadow: "0 24px 60px rgba(0,0,0,0.45)", overflow: "hidden",
     }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", padding: "16px 20px 12px", borderBottom: `1px solid ${C.line}` }}>
-        <span style={{ fontSize: 14, fontWeight: 500, color: C.text1 }}>Next application deadlines</span>
+        <span style={{ fontSize: 14, fontWeight: 500, color: C.text1 }}>Top universities, next deadlines</span>
         <span style={{ fontSize: 12, fontFamily: "var(--font-mono)", color: C.text3 }}>2027 intake</span>
       </div>
       <div>

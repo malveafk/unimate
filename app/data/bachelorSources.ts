@@ -41,6 +41,360 @@ export const bachelorSources: Record<string, BachelorSource> = {
     ],
     checkedOn: "26 November 2026",
   },
+  "amsterdam/actuarial-science": {
+    sources: [
+      { url: "https://www.uva.nl/en/bachelors/bachelorsprogrammes/actuarial-science/study-programme", label: "Study programme - Bachelor's Actuarial Science - University of Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/ancient-studies": {
+    sources: [
+      { url: "https://www.uva.nl/en/bachelors/bachelorsprogrammes/ancient-studies/study-programme", label: "Study programme - Bachelor's Ancient Studies (joint degree) - University of Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/archaeology": {
+    sources: [
+      { url: "https://www.uva.nl/en/bachelors/bachelorsprogrammes/archaeology/study-programme", label: "Study programme - Bachelor's Archaeology (joint degree) - University of Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/business-administration": {
+    sources: [
+      { url: "https://www.uva.nl/en/bachelors/bachelorsprogrammes/business-administration/study-programme", label: "Study programme - Bachelor's Business Administration - University of Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/business-analytics": {
+    sources: [
+      { url: "https://www.uva.nl/en/bachelors/bachelorsprogrammes/business-analytics/study-programme", label: "Study programme - Bachelor's Business Analytics - University of Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/communication-science": {
+    sources: [
+      { url: "https://www.uva.nl/en/bachelors/bachelorsprogrammes/communication-science/study-programme", label: "Study programme - Bachelor's Global Communication Science (Communication Science) - University of Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/computational-social-science": {
+    sources: [
+      { url: "https://www.uva.nl/en/bachelors/bachelorsprogrammes/computational-social-science/study-programme", label: "Study programme - Bachelor's Computational Social Science - University of Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/cultural-anthropology-and-development-sociology": {
+    sources: [
+      { url: "https://www.uva.nl/en/bachelors/bachelorsprogrammes/cultural-anthropology-and-development-sociology/study-programme", label: "Study programme - Bachelor's Cultural Anthropology and Development Sociology - University of Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/econometrics-and-data-science": {
+    sources: [
+      { url: "https://www.uva.nl/en/bachelors/bachelorsprogrammes/econometrics-and-data-science/study-programme", label: "Study programme - Bachelor's Econometrics and Data Science - University of Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/english-language-and-culture": {
+    sources: [
+      { url: "https://www.uva.nl/en/bachelors/bachelorsprogrammes/english-language-and-culture/study-programme", label: "Study programme - Bachelor's English Language and Culture - University of Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/european-studies": {
+    sources: [
+      { url: "https://www.uva.nl/en/bachelors/bachelorsprogrammes/european-studies/study-programme", label: "Study programme - Bachelor's European Studies - University of Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/global-arts-culture-and-politics": {
+    sources: [
+      { url: "https://www.uva.nl/en/bachelors/bachelorsprogrammes/global-arts-culture-and-politics/study-programme", label: "Study programme - Bachelor's Global Arts, Culture and Politics (Cultural Studies) - University of Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/human-geography-and-planning": {
+    sources: [
+      { url: "https://www.uva.nl/en/bachelors/bachelorsprogrammes/human-geography-and-planning/study-programme", label: "Study programme - Bachelor's Human Geography and Planning - University of Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/linguistics": {
+    sources: [
+      { url: "https://www.uva.nl/en/bachelors/bachelorsprogrammes/linguistics/study-programme", label: "Study programme - Bachelor's Linguistics - University of Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/literary-and-cultural-analysis": {
+    sources: [
+      { url: "https://www.uva.nl/en/bachelors/bachelorsprogrammes/literary-and-cultural-analysis/study-programme", label: "Study programme - Bachelor's Literary and Cultural Analysis (Literary Studies) - University of Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/media-and-culture": {
+    sources: [
+      { url: "https://www.uva.nl/en/bachelors/bachelorsprogrammes/media-and-culture/study-programme", label: "Study programme - Bachelor's Media and Culture - University of Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/media-and-information": {
+    sources: [
+      { url: "https://www.uva.nl/en/bachelors/bachelorsprogrammes/media-and-information/study-programme", label: "Study programme - Bachelor's Media and Information - University of Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/politics-psychology-law-and-economics": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/politics-psychology-law-and-economics/studieprogramma", label: "Studieprogramma - Bachelor Politics, Psychology, Law and Economics - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/psychology": {
+    sources: [
+      { url: "https://www.uva.nl/en/bachelors/bachelorsprogrammes/psychology/study-programme", label: "Study programme - Bachelor's Psychology - University of Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/sign-language-linguistics": {
+    sources: [
+      { url: "https://www.uva.nl/en/bachelors/bachelorsprogrammes/sign-language-linguistics/study-programme", label: "Study programme - Bachelor's Sign Language Linguistics (Linguistics) - University of Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/sociology": {
+    sources: [
+      { url: "https://www.uva.nl/en/bachelors/bachelorsprogrammes/sociology/study-programme", label: "Study programme - Bachelor's Sociology - University of Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/arabische-taal-en-cultuur": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/arabische-taal-en-cultuur/studieprogramma", label: "Studieprogramma - Bachelor Arabische taal en cultuur - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/beta-gamma": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/beta-gamma/studieprogramma", label: "Studieprogramma - Bachelor Bèta-gamma (Natural and Social Sciences) - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/biologie": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/biologie/studieprogramma", label: "Studieprogramma - Bachelor Biologie - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/biomedische-wetenschappen": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/biomedische-wetenschappen/studieprogramma", label: "Studieprogramma - Bachelor Biomedische wetenschappen - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/cognition-language-and-communication": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/cognition-language-and-communication/studieprogramma", label: "Studieprogramma - Bachelor Cognition, Language and Communication - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/duitslandstudies": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/duitslandstudies/studieprogramma", label: "Studieprogramma - Bachelor Duitslandstudies (Duitse taal en cultuur) - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/filosofie": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/filosofie/studieprogramma", label: "Studieprogramma - Bachelor Filosofie - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/fiscaal-recht": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/fiscaal-recht/studieprogramma", label: "Studieprogramma - Bachelor Fiscaal Recht - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/fiscale-economie": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/fiscale-economie/studieprogramma", label: "Studieprogramma - Bachelor Fiscale Economie - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/franse-taal-en-cultuur": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/franse-taal-en-cultuur/studieprogramma", label: "Studieprogramma - Bachelor Franse taal en cultuur - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/future-planet-studies": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/future-planet-studies/studieprogramma", label: "Studieprogramma - Bachelor Future Planet Studies - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/geneeskunde": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/geneeskunde/studieprogramma", label: "Studieprogramma - Bachelor Geneeskunde - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/geschiedenis": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/geschiedenis/studieprogramma", label: "Studieprogramma - Bachelor Geschiedenis - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/griekse-en-latijnse-taal-en-cultuur": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/griekse-en-latijnse-taal-en-cultuur/studieprogramma", label: "Studieprogramma - Bachelor Griekse en Latijnse taal en cultuur (joint degree) - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/hebreeuwse-taal-en-cultuur": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/hebreeuwse-taal-en-cultuur/studieprogramma", label: "Studieprogramma - Bachelor Hebreeuwse taal en cultuur - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/informatiekunde": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/informatiekunde/studieprogramma", label: "Studieprogramma - Bachelor Information Science (Informatiekunde) - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/interdisciplinaire-sociale-wetenschap": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/interdisciplinaire-sociale-wetenschap/studieprogramma", label: "Studieprogramma - Bachelor Interdisciplinaire sociale wetenschap - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/italie-studies": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/italie-studies/studieprogramma", label: "Studieprogramma - Bachelor Italië studies (Italiaanse taal en cultuur) - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/kunstgeschiedenis": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/kunstgeschiedenis/studieprogramma", label: "Studieprogramma - Bachelor Kunstgeschiedenis - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/kunstmatige-intelligentie": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/kunstmatige-intelligentie/studieprogramma", label: "Studieprogramma - Bachelor Artificial Intelligence (Kunstmatige intelligentie) - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/medische-informatiekunde": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/medische-informatiekunde/studieprogramma", label: "Studieprogramma - Bachelor Medische informatiekunde - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/muziekwetenschap": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/muziekwetenschap/studieprogramma", label: "Studieprogramma - Bachelor Muziekwetenschap - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/natuur--en-sterrenkunde": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/natuur--en-sterrenkunde/studieprogramma", label: "Studieprogramma - Bachelor Natuur- en Sterrenkunde (joint degree) - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/nederlandse-taal-en-cultuur": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/nederlandse-taal-en-cultuur/studieprogramma", label: "Studieprogramma - Bachelor Nederlandse taal en cultuur - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/nieuwgriekse-taal-en-cultuur": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/nieuwgriekse-taal-en-cultuur/studieprogramma", label: "Studieprogramma - Bachelor Nieuwgriekse taal en cultuur - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/onderwijswetenschappen": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/onderwijswetenschappen/studieprogramma", label: "Studieprogramma - Bachelor Onderwijswetenschappen - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/pedagogische-wetenschappen": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/pedagogische-wetenschappen/studieprogramma", label: "Studieprogramma - Bachelor Pedagogische wetenschappen - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/psychobiologie": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/psychobiologie/studieprogramma", label: "Studieprogramma - Bachelor Psychobiologie - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/rechtsgeleerdheid": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/rechtsgeleerdheid/studieprogramma", label: "Studieprogramma - Bachelor Rechtsgeleerdheid - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/religiewetenschappen": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/religiewetenschappen/studieprogramma", label: "Studieprogramma - Bachelor Religiewetenschappen - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/scandinavie-studies": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/scandinavie-studies/studieprogramma", label: "Studieprogramma - Bachelor Scandinavië studies (Scandinavische talen en culturen) - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/scheikunde": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/scheikunde/studieprogramma", label: "Studieprogramma - Bachelor Scheikunde (joint degree) - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/science-technology-and-innovation": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/science-technology-and-innovation/studieprogramma", label: "Studieprogramma - Bachelor Science, Technology and Innovation - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/slavische-talen-en-culturen": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/slavische-talen-en-culturen/studieprogramma", label: "Studieprogramma - Bachelor Slavische talen en culturen - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/spaanse-en-latijns-amerikaanse-studies": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/spaanse-en-latijns-amerikaanse-studies/studieprogramma", label: "Studieprogramma - Bachelor Spaanse en Latijns-Amerikaanse studies (Spaanse taal en cultuur) - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/theaterwetenschap": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/theaterwetenschap/studieprogramma", label: "Studieprogramma - Bachelor Theaterwetenschap - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/universitaire-pabo-van-amsterdam": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/universitaire-pabo-van-amsterdam/studieprogramma", label: "Studieprogramma - Bachelor Universitaire Pabo van Amsterdam (Pedagogische wetenschappen) - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "amsterdam/wiskunde": {
+    sources: [
+      { url: "https://www.uva.nl/bachelor/bacheloropleidingen/wiskunde/studieprogramma", label: "Studieprogramma - Bachelor Wiskunde - Universiteit van Amsterdam" },
+    ],
+    checkedOn: "10 December 2026",
+  },
   "amsterdam/computer-science": {
     sources: [
       { url: "https://www.uva.nl/bachelor/bacheloropleidingen/informatica/studieprogramma", label: "Studieprogramma - Bachelor Informatica - Universiteit van Amsterdam" },
@@ -75,7 +429,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://wwz.unibas.ch/fileadmin/user_upload/wwz/01_Studiendekanat/01_Publikationen/01_01_Wegleitungen/2025_Wegleitung_WWZ_Bachelorstudium.pdf", label: "wwz.unibas.ch (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "11 December 2026",
   },
   "bath/computer-science": {
     sources: [
@@ -93,7 +447,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.vwi.unibe.ch/e195368/e757672/e757678/e1529659/UNI_VWL_Broschuere_RZ_04_ger.pdf", label: "vwi.unibe.ch (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "11 December 2026",
   },
   "birmingham/computer-science": {
     sources: [
@@ -318,7 +672,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
       { url: "https://edu.epfl.ch/studyplan/fr/bachelor/genie-mecanique/", label: "Cycle Bachelor - Génie mécanique - EPFL" },
       { url: "https://edu.epfl.ch/studyplan/fr/propedeutique/genie-mecanique/", label: "Propédeutique & MAN - Génie mécanique - EPFL" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "11 December 2026",
   },
   "erasmus/ibeb": {
     sources: [
@@ -343,7 +697,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://ethz.ch/content/dam/ethz/main/education/bachelor/mathematik-angewandte-mathematik/files/math_bsc_guide_2024_de.pdf", label: "ethz.ch (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "11 December 2026",
   },
   "exeter/computer-science": {
     sources: [
@@ -379,13 +733,13 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.unige.ch/gsi/application/files/3917/5679/6808/Guide_partie_1_annee_25_26_def.pdf", label: "unige.ch (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "11 December 2026",
   },
   "ghent/business-economics": {
     sources: [
       { url: "https://www.ugent.be/eb/nl/student/curriculuminfo/curriculum/curriculumsamenstellen/hw/structuur-hw.htm", label: "Structuur van de opleiding Handelswetenschappen — Faculteit Economie en Bedrijfskunde — Universiteit Gent" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "11 December 2026",
   },
   "glasgow/economics": {
     sources: [
@@ -517,13 +871,13 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://onderwijsaanbod.kuleuven.be/opleidingen/n/SC_51016746.htm", label: "Bachelor in de economische wetenschappen (Leuven) - Studieprogramma" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "11 December 2026",
   },
   "ku-leuven/engineering": {
     sources: [
       { url: "https://onderwijsaanbod.kuleuven.be/opleidingen/e/SC_57861104.htm", label: "Bachelor in de ingenieurswetenschappen (programma voor studenten gestart in 2024-2025 of later) (Leuven) - ..." },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "11 December 2026",
   },
   "lancaster/computer-science": {
     sources: [
@@ -633,6 +987,126 @@ export const bachelorSources: Record<string, BachelorSource> = {
     ],
     checkedOn: "26 November 2026",
   },
+  "maastricht/arts-and-culture": {
+    sources: [
+      { url: "https://courserepository.maastrichtuniversity.nl/p/program/EN/50021087", label: "Maastricht University course catalogue 2026-2027, Bachelor Arts and Culture" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "maastricht/biomedical-sciences": {
+    sources: [
+      { url: "https://courserepository.maastrichtuniversity.nl/p/program/EN/50017304", label: "Maastricht University course catalogue 2026-2027, Bachelor Biomedical Sciences" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "maastricht/brain-science": {
+    sources: [
+      { url: "https://courserepository.maastrichtuniversity.nl/p/program/EN/52637834", label: "Maastricht University course catalogue 2026-2027, Bachelor Brain Science" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "maastricht/business-analytics": {
+    sources: [
+      { url: "https://sbeosp.maastrichtuniversity.nl/ay2026-2027/sc2507.htm", label: "Bachelor Business Analytics 2026-2027 | SBE Outline Study Programme" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "maastricht/business-engineering": {
+    sources: [
+      { url: "https://sbeosp.maastrichtuniversity.nl/ay2026-2027/sc9551.htm", label: "Bachelor Business Engineering 2026-2027 | SBE Outline Study Programme" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "maastricht/circular-engineering": {
+    sources: [
+      { url: "https://courserepository.maastrichtuniversity.nl/p/program/EN/9502", label: "Maastricht University course catalogue 2026-2027, Bachelor Circular Engineering" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "maastricht/computer-science": {
+    sources: [
+      { url: "https://courserepository.maastrichtuniversity.nl/p/program/EN/52451738", label: "Maastricht University course catalogue 2026-2027, Bachelor Computer Science" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "maastricht/data-science-and-artificial-intelligence": {
+    sources: [
+      { url: "https://courserepository.maastrichtuniversity.nl/p/program/EN/50017317", label: "Maastricht University course catalogue 2026-2027, Bachelor Data Science and Artificial Intelligence" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "maastricht/digital-society": {
+    sources: [
+      { url: "https://courserepository.maastrichtuniversity.nl/p/program/EN/51794388", label: "Maastricht University course catalogue 2026-2027, Bachelor Digital Society" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "maastricht/european-public-health": {
+    sources: [
+      { url: "https://courserepository.maastrichtuniversity.nl/p/program/EN/50017305", label: "Maastricht University course catalogue 2026-2027, Bachelor European Public Health" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "maastricht/european-studies": {
+    sources: [
+      { url: "https://courserepository.maastrichtuniversity.nl/p/program/EN/50017259", label: "Maastricht University course catalogue 2026-2027, Bachelor European Studies" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "maastricht/global-studies": {
+    sources: [
+      { url: "https://courserepository.maastrichtuniversity.nl/p/program/EN/51874877", label: "Maastricht University course catalogue 2026-2027, Bachelor Global Studies" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "maastricht/health-sciences": {
+    sources: [
+      { url: "https://courserepository.maastrichtuniversity.nl/p/program/EN/50017303", label: "Maastricht University course catalogue 2026-2027, Bachelor Health Sciences" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "maastricht/maastricht-science-programme": {
+    sources: [
+      { url: "https://courserepository.maastrichtuniversity.nl/p/program/EN/50543116", label: "Maastricht University course catalogue 2026-2027, Bachelor Maastricht Science Programme" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "maastricht/medicine": {
+    sources: [
+      { url: "https://courserepository.maastrichtuniversity.nl/p/program/EN/50017346", label: "Maastricht University course catalogue 2026-2027, Bachelor Medicine" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "maastricht/rechtsgeleerdheid": {
+    sources: [
+      { url: "https://courserepository.maastrichtuniversity.nl/p/program/EN/50017321", label: "Maastricht University course catalogue 2026-2027, Bachelor Rechtsgeleerdheid" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "maastricht/regenerative-medicine-and-technology": {
+    sources: [
+      { url: "https://courserepository.maastrichtuniversity.nl/p/program/EN/52571334", label: "Maastricht University course catalogue 2026-2027, Bachelor Regenerative Medicine and Technology" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "maastricht/sustainable-bioscience": {
+    sources: [
+      { url: "https://courserepository.maastrichtuniversity.nl/p/program/EN/53064593", label: "Maastricht University course catalogue 2026-2027, Bachelor Sustainable Bioscience" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "maastricht/university-college-maastricht": {
+    sources: [
+      { url: "https://courserepository.maastrichtuniversity.nl/p/program/EN/50017334", label: "Maastricht University course catalogue 2026-2027, Bachelor University College Maastricht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "maastricht/urban-sustainability-studies": {
+    sources: [
+      { url: "https://courserepository.maastrichtuniversity.nl/p/program/EN/8571", label: "Maastricht University course catalogue 2026-2027, Bachelor Urban Sustainability Studies (year one)" },
+    ],
+    checkedOn: "10 December 2026",
+  },
   "maastricht/econometrics-operations-research": {
     sources: [
       { url: "https://www.maastrichtuniversity.nl/education/bachelor/programmes/econometrics-operations-research/courses-and-curriculum", label: "Econometrics & Operations Research: courses and curriculum | Maastricht University" },
@@ -710,13 +1184,13 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.novasbe.unl.pt/en/programs/bachelors/economics/program", label: "Bachelor's in Economics - Program | Nova SBE" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "10 December 2026",
   },
   "nova-lisbon/management": {
     sources: [
       { url: "https://www.novasbe.unl.pt/en/programs/bachelors/management/program", label: "Program - Bachelor in Management | Nova SBE" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "10 December 2026",
   },
   "oslo/economics": {
     sources: [
@@ -845,8 +1319,9 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.ru.nl/en/education/bachelors/artificial-intelligence/curriculum-and-courses/year-1", label: "Study programme bachelor Artificial Intelligence year 1 | Radboud University" },
       { url: "https://www.ru.nl/en/education/bachelors/artificial-intelligence/curriculum-and-courses/year-2", label: "Study programme bachelor Artificial Intelligence year 2 | Radboud University" },
+      { url: "https://www.ru.nl/en/education/bachelors/artificial-intelligence/curriculum-and-courses/year-3", label: "Study programme bachelor Artificial Intelligence year 3 | Radboud University" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "10 December 2026",
   },
   "radboud/psychology": {
     sources: [
@@ -854,7 +1329,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
       { url: "https://www.ru.nl/en/education/bachelors/psychology/curriculum-and-courses/year-2", label: "Study programme Bachelor Psychology year 2 | Radboud University" },
       { url: "https://www.ru.nl/en/education/bachelors/psychology/curriculum-and-courses/year-3", label: "Study programme Bachelor Psychology year 3 | Radboud University" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "10 December 2026",
   },
   "reading/computer-science": {
     sources: [
@@ -987,7 +1462,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.tilburguniversity.edu/education/bachelors-programs/econometrics-and-operations-research/program-and-courses", label: "Program and courses Econometrics and Operations Research BSc | Tilburg University" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "10 December 2026",
   },
   "tilburg/economics": {
     sources: [
@@ -999,7 +1474,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.tilburguniversity.edu/education/bachelors-programs/international-business-administration/program-and-courses", label: "Program and courses International Business Administration BSc | Tilburg University" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "10 December 2026",
   },
   "trinity-dublin/computer-science": {
     sources: [
@@ -1071,7 +1546,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://educationguide.tue.nl/programs/bachelor-college/majors/computer-science-and-engineering/curriculum-start-year-20232024/major-courses", label: "Major Courses: 4 learning lines" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "10 December 2026",
   },
   "tuebingen/medical-informatics": {
     sources: [
@@ -1083,7 +1558,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.utwente.nl/en/education/bachelor/programmes/international-business-administration/study-programme/", label: "Study programme - Courses | BSc International Business Administration Skip to main content" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "10 December 2026",
   },
   "twente/technical-computer-science": {
     sources: [
@@ -1170,11 +1645,131 @@ export const bachelorSources: Record<string, BachelorSource> = {
     ],
     checkedOn: "26 November 2026",
   },
+  "utrecht/aardwetenschappen": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/aardwetenschappen/studieprogramma", label: "Studieprogramma - Aardwetenschappen AW - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/academische-lerarenopleiding-primair-onderwijs": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/academische-lerarenopleiding-primair-onderwijs/studieprogramma", label: "Studieprogramma - Academische lerarenopleiding primair onderwijs - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/bestuurs-en-organisatiewetenschap": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/bestuurs-en-organisatiewetenschap/studieprogramma", label: "Studieprogramma - Bestuurs- en organisatiewetenschap - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/biologie": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/biologie/studieprogramma", label: "Studieprogramma - Biologie - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/biomedische-wetenschappen": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/biomedische-wetenschappen/studieprogramma", label: "Studieprogramma - Biomedische wetenschappen - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/communicatie-en-informatiewetenschappen": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/communicatie-en-informatiewetenschappen/studieprogramma", label: "Studieprogramma - Communicatie- en informatiewetenschappen - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/culturele-antropologie": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/culturele-antropologie/studieprogramma", label: "Studieprogramma - Culturele antropologie - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/diergeneeskunde": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/diergeneeskunde/studieprogramma", label: "Studieprogramma - Diergeneeskunde - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/economics-and-business-economics": {
+    sources: [
+      { url: "https://www.uu.nl/en/bachelors/economics-and-business-economics/study-programme", label: "Study programme - Economics and Business Economics - Utrecht University" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/english-language-and-culture": {
+    sources: [
+      { url: "https://www.uu.nl/en/bachelors/english-language-and-culture/study-programme", label: "Study programme - English Language and Culture - Utrecht University" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/farmacie": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/farmacie/studieprogramma", label: "Studieprogramma - Farmacie - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/filosofie": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/filosofie/studieprogramma", label: "Studieprogramma - Filosofie - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/geneeskunde": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/geneeskunde/studieprogramma", label: "Studieprogramma - Geneeskunde - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
   "utrecht/global-sustainability-science": {
     sources: [
       { url: "https://www.uu.nl/en/bachelors/global-sustainability-science/study-programme", label: "Study programme - Global Sustainability Science - Utrecht University Skip to main content" },
     ],
     checkedOn: "9 December 2026",
+  },
+  "utrecht/history": {
+    sources: [
+      { url: "https://www.uu.nl/en/bachelors/history/study-programme", label: "Study programme - History - Utrecht University" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/informatica": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/informatica/studieprogramma", label: "Studieprogramma - Informatica - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/informatiekunde": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/informatiekunde/studieprogramma", label: "Studieprogramma - Informatiekunde - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/interdisciplinaire-sociale-wetenschap": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/interdisciplinaire-sociale-wetenschap/studieprogramma", label: "Studieprogramma - Interdisciplinaire sociale wetenschap - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/kunstgeschiedenis": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/kunstgeschiedenis/studieprogramma", label: "Studieprogramma - Kunstgeschiedenis - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/kunstmatige-intelligentie": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/kunstmatige-intelligentie/studieprogramma", label: "Studieprogramma - Kunstmatige intelligentie - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/liberal-arts-and-sciences": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/liberal-arts-and-sciences/studieprogramma", label: "Studieprogramma - Liberal Arts and Sciences - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
   },
   "utrecht/liberal-arts-sciences": {
     sources: [
@@ -1183,17 +1778,149 @@ export const bachelorSources: Record<string, BachelorSource> = {
     ],
     checkedOn: "9 December 2026",
   },
+  "utrecht/linguistics": {
+    sources: [
+      { url: "https://www.uu.nl/en/bachelors/linguistics/study-programme", label: "Study programme - Linguistics - Utrecht University" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/literary-studies": {
+    sources: [
+      { url: "https://www.uu.nl/en/bachelors/literary-studies/study-programme", label: "Study programme - Literary Studies - Utrecht University" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/media-and-culture": {
+    sources: [
+      { url: "https://www.uu.nl/en/bachelors/media-and-culture/study-programme", label: "Study programme - Media and Culture - Utrecht University" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/molecular-and-biophysical-life-sciences": {
+    sources: [
+      { url: "https://www.uu.nl/en/bachelors/molecular-and-biophysical-life-sciences/study-programme", label: "Study programme - Molecular and Biophysical Life Sciences - Utrecht University" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/muziekwetenschap": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/muziekwetenschap/studieprogramma", label: "Studieprogramma - Muziekwetenschap - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/natuur-en-sterrenkunde": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/natuur-en-sterrenkunde/studieprogramma", label: "Studieprogramma - Natuur- en Sterrenkunde - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/natuurwetenschap-en-innovatiemanagement": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/natuurwetenschap-en-innovatiemanagement/studieprogramma", label: "Studieprogramma - Natuurwetenschap en innovatiemanagement - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/nederlandse-taal-en-cultuur": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/nederlandse-taal-en-cultuur/studieprogramma", label: "Studieprogramma - Nederlandse taal en cultuur - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/onderwijswetenschappen": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/onderwijswetenschappen/studieprogramma", label: "Studieprogramma - Onderwijswetenschappen - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/pedagogische-wetenschappen": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/pedagogische-wetenschappen/studieprogramma", label: "Studieprogramma - Pedagogische wetenschappen - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/pharmacy-college-of-pharmaceutical-sciences": {
+    sources: [
+      { url: "https://www.uu.nl/en/bachelors/pharmacy-college-of-pharmaceutical-sciences/study-programme", label: "Study programme - Pharmacy: College of Pharmaceutical Sciences - Utrecht University" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/philosophy-politics-and-economics": {
+    sources: [
+      { url: "https://www.uu.nl/en/bachelors/philosophy-politics-and-economics/study-programme", label: "Study programme - Philosophy, Politics and Economics - Utrecht University" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/politiek-cultuur-en-religie": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/politiek-cultuur-en-religie/studieprogramma", label: "Studieprogramma - Politiek, cultuur en religie - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/psychologie": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/psychologie/studieprogramma", label: "Studieprogramma - Psychologie - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/rechtsgeleerdheid": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/rechtsgeleerdheid/studieprogramma", label: "Studieprogramma - Rechtsgeleerdheid - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/scheikunde": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/scheikunde/studieprogramma", label: "Studieprogramma - Scheikunde - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/sociale-geografie-en-planologie": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/sociale-geografie-en-planologie/studieprogramma", label: "Studieprogramma - Sociale geografie en planologie - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/sociologie": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/sociologie/studieprogramma", label: "Studieprogramma - Sociologie - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/spaanse-taal-en-cultuur": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/spaanse-taal-en-cultuur/studieprogramma", label: "Studieprogramma - Spaanse taal en cultuur - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/taal-en-cultuurstudies": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/taal-en-cultuurstudies/studieprogramma", label: "Studieprogramma - Taal- en cultuurstudies - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/wiskunde": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/wiskunde/studieprogramma", label: "Studieprogramma - Wiskunde - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/zorg-gezondheid-en-samenleving": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/zorg-gezondheid-en-samenleving/studieprogramma", label: "Studieprogramma - Zorg, gezondheid en samenleving - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
   "uzh/business-administration": {
     sources: [
       { url: "https://www.oec.uzh.ch/dam/jcr:fac7470e-f31d-478e-a938-ccf8d0defda2/%c3%84nderungen%20Studienordnung%20SO22%20zu%20V2.0%20per%2001.08.2026.pdf", label: "oec.uzh.ch (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "11 December 2026",
   },
   "uzh/law": {
     sources: [
       { url: "https://www.ius.uzh.ch/en/studies/study-courses/bachelor.html", label: "Bachelor of Law: Mono - 180 ECTS | Faculty of Law | UZH" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "11 December 2026",
   },
   "vienna/economics": {
     sources: [
@@ -1211,13 +1938,13 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://vu.nl/en/education/bachelor/econometrics-and-data-science/curriculum", label: "Bachelor's Econometrics and Data Science - VU Amsterdam" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "10 December 2026",
   },
   "vu-amsterdam/international-business-administration": {
     sources: [
       { url: "https://vu.nl/en/education/bachelor/international-business-administration/curriculum", label: "Bachelor's International Business Administration - VU Amsterdam" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "10 December 2026",
   },
   "vub/business-economics": {
     sources: [
@@ -1235,13 +1962,13 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://backend.wur.nl/sites/default/files/2026-10/BDS-vakkenschema-2026-EN.pdf", label: "backend.wur.nl (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "10 December 2026",
   },
   "wageningen/environmental-sciences": {
     sources: [
       { url: "https://backend.wur.nl/sites/default/files/2026-10/BES-vakkenschema-2026-EN.pdf", label: "backend.wur.nl (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "10 December 2026",
   },
   "warwick/economics": {
     sources: [

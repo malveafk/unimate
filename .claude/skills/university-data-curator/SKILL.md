@@ -43,7 +43,7 @@ Schema completo: `references/schema.md`.
 
 Gira ogni mattina sul Mac di Nicolò. Obiettivo: un giro completo di tutti i bachelor circa ogni due settimane, e intanto documentare le fonti mancanti.
 
-1. **Preparazione**: `git pull --ff-only` su `main`. Se ci sono modifiche non committate di altre sessioni nei file dati, fermati e scrivilo nel riepilogo.
+1. **Preparazione in un worktree**: la cartella `/Users/malve/unimate` è condivisa con altre sessioni, quindi lì niente cambi di branch, stash o commit. Da quella cartella: `git fetch origin`, poi `git worktree add .claude/worktrees/uni-check-AAAA-MM-GG -b uni-check/AAAA-MM-GG origin/main` (data di oggi); nel worktree crea il link `node_modules` → `/Users/malve/unimate/node_modules` e copia `.env.local`. Si lavora solo lì. Se conflitti o modifiche di altri impediscono di lavorare in sicurezza, fermati e scrivilo nel riepilogo.
 2. **Piani di studio**: `python3 scripts/uni-check/check.py curricula --limit 15 --update-dates`
    - `PASS`: tutto coincide, la data è già aggiornata. Niente altro da fare.
    - `NEEDS-BROWSER`: apri le fonti nel browser integrato e confronta (le pagine JavaScript o bloccate da riga di comando). Se coincide, aggiorna a mano `checkedOn` in `bachelorSources.ts`.
@@ -53,13 +53,13 @@ Gira ogni mattina sul Mac di Nicolò. Obiettivo: un giro completo di tutti i bac
 4. **Scadenze**: se una scadenza in `universityMeta.ts` è passata o scritta come "Expected" e ora è pubblicata, aggiornala.
 5. **Controlli**: `npx tsx check-universities.ts` e `npx tsc --noEmit` (ignora gli errori in `.next/`). Nessuna nuova segnalazione ammessa.
 6. **Registro**: aggiungi in cima a `university-data-log.md` una sezione con la data: cosa è stato controllato, cosa è cambiato e perché, con la fonte, cosa resta da fare.
-7. **Pubblicazione** (vedi sotto: piccole dirette, grandi in revisione), poi il seed. Il sito resta in pausa su Vercel: **mai riattivarlo**; dopo ogni push controlla che `https://www.4uni.online` risponda 503.
+7. **Pubblicazione** (vedi sotto: piccole dirette, grandi in revisione). Dal 7 dicembre 2026 `main` è il sito pubblico: ogni push su `main` va in produzione su www.4uni.online. Dopo il push controlla il deploy con lo strumento Vercel (`list_deployments`, progetto `4uni`, team `4-uni`, `target: production`), **mai con curl in loop sul sito**: fa scattare il checkpoint di Vercel sul nostro IP. Il sito non va messo in pausa senza una richiesta esplicita. Poi il seed (per le modifiche grandi, dopo il merge). Se tutto è pubblicato, rimuovi il worktree con `git worktree remove`.
 8. **Riepilogo** a Nicolò in italiano, senza emoji, in poche righe: quanti controllati, cosa è cambiato, link alla pull request se c'è, cosa serve da lui.
 
 ### Piccole e grandi modifiche (fase di prova, finché Nicolò non dice altrimenti)
 
-- **Piccole → commit diretto su `main`**: solo date di controllo aggiornate, fonti aggiunte a dati che coincidono, nomi corretti nella forma (maiuscole, "&"/"and", punteggiatura), refusi.
-- **Grandi → pull request da approvare**: corsi aggiunti o tolti, piano ricostruito, crediti cambiati, tasse o costo della vita cambiati, scadenze spostate, nuove università. Lavora su un branch `uni-check/AAAA-MM-GG`, apri la PR con `gh pr create` e scrivi nella descrizione, per ogni modifica, prima/dopo e la fonte. Nicolò approva facendo Merge; dopo il merge si lancia il seed.
+- **Piccole → dirette su `main`**: solo date di controllo aggiornate, fonti aggiunte a dati che coincidono, nomi corretti nella forma (maiuscole, "&"/"and", punteggiatura), refusi. Commit nel worktree e `git push origin HEAD:main`.
+- **Grandi → pull request da approvare**: corsi aggiunti o tolti, piano ricostruito, crediti cambiati, tasse o costo della vita cambiati, scadenze spostate, nuove università. Mettile in un commit separato su un branch `uni-check/AAAA-MM-GG-revisione`, pushalo, apri la PR con `gh pr create` e scrivi nella descrizione, per ogni modifica, prima/dopo e la fonte. Non mergiarla: la approva Nicolò; dopo il merge si lancia il seed.
 - Nel dubbio una modifica è grande.
 
 ## Aggiungere università (solo se richiesto)

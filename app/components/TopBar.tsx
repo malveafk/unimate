@@ -18,7 +18,9 @@ export default function TopBar() {
   }, []);
 
   return (
-    <div style={{
+    // Side padding: .site-topbar in globals.css (narrower on a phone, in line
+    // with the navigation bar under it).
+    <div className="site-topbar" style={{
       position: "fixed",
       top: 0, left: 0, right: 0,
       height: 36,
@@ -27,7 +29,6 @@ export default function TopBar() {
       display: "flex",
       alignItems: "center",
       justifyContent: "space-between",
-      padding: "0 32px",
       zIndex: 1100,
     }}>
       <span style={{ fontSize: 11, color: "#555555", letterSpacing: "0.1em", textTransform: "uppercase", fontFamily: "monospace" }}>

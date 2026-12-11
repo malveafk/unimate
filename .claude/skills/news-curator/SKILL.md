@@ -1,127 +1,130 @@
 ---
 name: news-curator
-description: Ricerca, scrive e revisiona le notizie della sezione News del sito Unimate/4UNI, lavorando sul file app/data/news.ts (letto direttamente dalle pagine /news, /news/[id] e /hub, senza passare da Supabase). Copre notizie su università europee e politiche educative UE rilevanti per studenti italiani ed europei — ammissioni, scadenze, tasse, borse di studio, alloggi, nuovi programmi in inglese, cambi di regolamento. Usa SEMPRE questa skill quando Nicolò chiede di aggiungere notizie al sito, aggiornare la sezione news, controllare se le news presenti sono ancora attuali, o fare un giro periodico di ricerca — anche con frasi brevi e informali come "aggiungi news", "fai le news", "aggiorna le news", "revisiona le news", "giro news", "news uni", senza nominare esplicitamente il file. Quando Nicolò digita qualcosa di simile intende esattamente il flusso ADD + REFRESH descritto in questa skill, con i default della sezione "Se non ti viene detto altro" se non specifica quantità.
+description: Ricerca, verifica, scrive e pubblica le notizie della sezione News del sito 4UNI (app/data/news.ts, letto direttamente dalle pagine /news, /news/[id] e /hub, senza Supabase). Copre ciò che interessa a uno studente che studia o vuole studiare all'estero in Europa, da qualsiasi paese europeo — ammissioni e scadenze, tasse, borse e sussidi, alloggi, programmi in inglese, regole per studenti internazionali, Erasmus+. Le notizie vanno online direttamente su main, senza pull request né revisione di Nicolò, ma solo dopo tre controlli obbligatori (pertinenza, verifica sulla fonte, rilettura del testo). Usa SEMPRE questa skill quando Nicolò chiede di aggiungere, aggiornare, revisionare o ripulire le news, o di fare un giro di ricerca — anche con frasi brevi come "aggiungi news", "fai le news", "aggiorna le news", "revisiona le news", "giro news", "news uni". Senza istruzioni specifiche esegui ADD + REFRESH con i default della sezione "Se non ti viene detto altro".
 ---
 
-# News Curator (Unimate/4UNI)
+# News Curator (4UNI)
 
-Questa skill è la gemella di `university-data-curator`, ma per la sezione News. Serve a tenere `/news` viva e attuale invece di lasciarla invecchiare, il che è il modo più veloce per far sembrare morto un sito.
+Gemella di `university-data-curator`, ma per la sezione News: tiene `/news` viva e vera. Una news superata o sbagliata fa più danno di una news che manca.
 
-È pensata per essere invocata sia manualmente ("aggiungi 3 news sulle borse in Germania") sia come routine ricorrente senza istruzioni specifiche — in quel caso usa i default della sezione "Se non ti viene detto altro".
+Si usa sia su richiesta ("aggiungi 3 news sulle borse in Germania") sia come giro periodico senza istruzioni: in quel caso valgono i default di "Se non ti viene detto altro".
 
-## Come funzionano i dati (leggi prima di tutto)
+## Regola numero uno: pubblico direttamente, quindi niente al caso
 
-**Differenza critica rispetto a `university-data-curator`: le news NON passano da Supabase.** Non c'è nessun seed. Il file TypeScript è direttamente ciò che il sito mostra:
+Nicolò non rilegge le news prima della pubblicazione: vanno online su `main` (che è il sito pubblico) appena pronte. In cambio, **ogni notizia passa tre controlli in quest'ordine**, e chi non li passa non va online:
 
-```
-app/data/news.ts
-```
+1. **Pertinenza.** Interessa davvero a uno studente che studia o vuole studiare all'estero in Europa? La domanda è pratica: "cambia una decisione, un costo o una scadenza per uno studente?". Notizie generiche, di colore o di settore (classifiche, finanziamenti alla ricerca, politica senza effetti sugli studenti) non passano.
+2. **Verifica.** Ogni fatto del testo (cifre, date, chi ha diritto a cosa, lo stato di una legge) viene da una fonte trovata ora su internet, preferibilmente primaria. Niente cifre dalla memoria, niente "per sentito dire", niente assunzioni proprie. Un dato non verificabile si toglie; se la notizia senza quel dato non regge, si scarta.
+3. **Testo.** Rileggi titolo e summary frase per frase e confrontali con la fonte. Togli superlativi, confronti e tendenze che la fonte non dice ("among the lowest in Spain", "a growing number", "often fill before the deadline"). Poi migliora chiarezza e inglese.
 
-È letto da tre punti:
-- `app/news/page.tsx` — la lista con i filtri paese/tag
-- `app/news/[id]/page.tsx` — la pagina del singolo articolo, che cerca l'articolo con `news.find(n => n.id === id)`
-- `app/hub/page.tsx` — il tab "Latest news"
+Tutto ciò che scarti va nel log con il motivo, così Nicolò può controllare quando vuole.
 
-Quindi **non lanciare nessuno script di seed dopo aver modificato questo file.** Modifichi il file, il sito cambia.
+## Come funzionano i dati
 
-Prima di scrivere qualsiasi articolo, leggi `references/schema.md`: contiene il tipo esatto, i valori ammessi per `tag` e `country`, il formato di `date` e `image`, e le tre regole che se sbagliate rompono il sito in modo silenzioso (ordine dell'array, id, tag fuori lista).
+Le news **non passano da Supabase** e non hanno seed: `app/data/news.ts` è direttamente ciò che il sito mostra. Lo leggono:
+- `app/news/page.tsx`, la lista con i filtri paese/tag;
+- `app/news/[id]/page.tsx`, il singolo articolo (`news.find(n => n.id === id)`);
+- `app/hub/page.tsx`, il tab "Latest news".
+
+Prima di scrivere leggi `references/schema.md`: tipo esatto, valori ammessi, formati di `date` e `image`, esempio di record.
 
 ## Le tre regole che rompono il sito in silenzio
 
-Ripetute qui perché sono la causa più probabile di errore, ma i dettagli sono in `references/schema.md`:
+1. **L'ordine dell'array è l'ordine di pubblicazione.** Nessun `.sort()`: `filtered[0]` è la notizia in evidenza, `slice(1,4)` le tre secondarie. Una notizia nuova va **in cima**.
+2. **Gli `id` sono stringhe numeriche e non si riusano mai.** L'URL è `/news/<id>`: cambiare o riassegnare un id rompe i link già condivisi. Nuovo articolo = `max(id) + 1`.
+3. **`tag` e `country` sono union types** derivati da `newsTags` e `newsCountries` (in cima al file, `as const`). Un valore non dichiarato fa fallire `tsc`: per un paese o un tag nuovo si estende **prima** l'array.
 
-1. **L'ordine dell'array è l'ordine di pubblicazione.** Non esiste nessun `.sort()` da nessuna parte. `filtered[0]` diventa la notizia in evidenza, `slice(1,4)` le tre secondarie. Una notizia nuova va messa **in cima all'array**, non in fondo.
-2. **Gli `id` sono stringhe numeriche e non si riusano mai.** L'URL di un articolo è `/news/<id>`. Cambiare o riassegnare un id rompe link già condivisi. Un articolo nuovo prende `max(id esistenti) + 1`, indipendentemente da dove finisce nell'array.
-3. **`tag` e `country` sono union types derivati dagli array `newsTags` e `newsCountries` (ora in cima al file, marcati `as const`).** I filtri della pagina si costruiscono da quegli array. Usare un `tag`/`country` non presente nell'array è ora un **errore di compilazione** (`tsc --noEmit` fallisce), non più una sparizione silenziosa a runtime: per aggiungerne uno nuovo devi **prima estendere l'array**, e solo dopo puoi usarlo in un articolo.
+## Modalità ADD — notizie nuove
 
-## Due modalità
+1. **Prima la ricerca generale, poi il sito.** Fai una ricerca ampia sulle novità recenti per studenti in Europa, paese per paese e a livello UE. Poi scegli le notizie più importanti. Solo alla fine guarda `news.ts`, per non ripubblicare una notizia già presente con altre parole.
+2. **Pubblico**: studenti di tutta Europa, non solo italiani. Ci sono anche gli europei fuori dall'UE (Regno Unito, Svizzera, Ucraina, Balcani...): le regole per i "non-UE" li riguardano. Qualificano, per esempio:
+   - scadenze e finestre di ammissione (Studielink, Parcoursup, UCAS, optagelse, universityadmissions...);
+   - tasse universitarie e loro variazioni, esenzioni, tasse per non-UE;
+   - borse e sussidi (BAföG, SU, APL/CAF, DUO, borse d'ateneo) e cambi nei requisiti;
+   - bachelor in inglese nuovi, chiusi o a numero chiuso;
+   - politiche nazionali o UE sugli studenti internazionali (numero chiuso, quote, Erasmus+, riconoscimento titoli);
+   - alloggi nelle città universitarie (lotterie, residenze, regole sugli affitti).
+3. **Fonti**, in ordine di preferenza:
+   - siti ufficiali di università, ministeri e agenzie nazionali (DUO, DAAD, Campus France, service-public.gouv.fr, su.dk, universityadmissions.se...);
+   - fonti UE (Commissione europea, agenzie nazionali Erasmus+, Eurydice);
+   - testate affidabili del paese, solo per lo stato di una legge o per conferma, mai come unica fonte di una cifra;
+   - **mai** aggregatori di consulenza o siti "top 10": se una notizia esiste solo lì, non si pubblica.
+   - Se il sito ufficiale blocca la lettura automatica (403, Cloudflare, Anubis, CAPTCHA) **non si aggira**: si cerca un'altra fonte ufficiale (per la Francia service-public.gouv.fr riprende spesso le pagine dei ministeri), altrimenti il dato non si pubblica.
+4. **Ancora valida oggi**: una scadenza già passata non è una notizia, è un errore. Una legge "in discussione" si scrive come tale, con lo stato verificato.
+5. **Scrittura** secondo `references/schema.md`:
+   - tutto in **inglese**;
+   - `title` concreto, soggetto in testa (paese, ateneo o programma), niente clickbait, niente punto finale;
+   - `summary` di 2-4 frasi, **40-70 parole**, con cifre, date e chi ha diritto a cosa: è l'unico corpo dell'articolo;
+   - parole tue, mai frasi copiate dalla fonte;
+   - `link` sempre, con la fonte primaria usata.
+6. Inserisci in cima con id `max + 1`, `date` = giorno di pubblicazione, senza `updated`.
+7. Paese o tag nuovo → aggiungilo prima a `newsCountries` / `newsTags` (per le notizie UE esiste il country `"Europe"`).
+8. Registra tutto nel log, anche le notizie considerate e scartate.
 
-### Modalità ADD — trovare e scrivere notizie nuove
+## Modalità REFRESH — notizie già pubblicate
 
-1. Apri `app/data/news.ts` e leggi i titoli già presenti, per non ripubblicare la stessa notizia con parole diverse.
-2. Cerca notizie **rilevanti per il pubblico di Unimate**: studenti italiani/europei che stanno scegliendo o frequentando un bachelor in Europa. Il criterio di rilevanza è pratico, non giornalistico — la domanda da farsi è "questo cambia una decisione o una scadenza per uno studente?". Esempi di cosa qualifica:
-   - Scadenze e finestre di ammissione che si aprono o cambiano
-   - Variazioni di tasse universitarie, o nuove fasce/esenzioni
-   - Nuove borse di studio, o cambi ai requisiti di quelle esistenti (DSU, DAAD, Beca MEC, studiefinanciering...)
-   - Nuovi bachelor in inglese, o corsi che passano/tornano alla lingua locale
-   - Politiche nazionali o UE su studenti internazionali (numero chiuso, quote, tasse per non-UE, riconoscimento titoli, Erasmus+)
-   - Situazione alloggi in una città universitaria (liste d'attesa, nuove residenze, stretta sugli affitti)
-3. Fonti, in ordine di preferenza:
-   - Siti ufficiali di università e ministeri dell'istruzione
-   - Agenzie e portali nazionali ufficiali (Studyinholland, DAAD, Campus France, DUO, Universities UK)
-   - Fonti UE (Commissione Europea, Erasmus+, Eurydice)
-   - Testate giornalistiche affidabili del paese, per notizie di politica educativa
-   - **Evita** aggregatori di consulenza per studenti e siti "top 10 università" senza fonte primaria. Se una notizia esiste solo lì, non pubblicarla.
-4. Verifica che la notizia sia **ancora valida oggi**, non solo che sia stata vera quando è stata pubblicata. Una scadenza già passata non è una notizia, è un errore.
-5. Scrivi l'articolo seguendo `references/schema.md`. Sul contenuto:
-   - **Tutto in inglese** — il sito è interamente in inglese, non scrivere in italiano.
-   - `title`: concreto e specifico, con il soggetto in testa (università o paese). Niente clickbait, niente punto finale.
-   - `summary`: 2-4 frasi, ~40-70 parole. Deve contenere i numeri e le date che servono: importi, scadenze, chi ha diritto a cosa. È l'unico corpo dell'articolo che esiste, quindi deve reggere da solo.
-   - Non copiare frasi dalla fonte: riscrivi con parole tue.
-   - `link`: metti sempre l'URL della fonte primaria. Al momento le pagine non lo mostrano (vedi "Note aperte"), ma serve come tracciabilità.
-6. Inserisci il nuovo oggetto **in cima** all'array `news`, con id `max + 1`.
-7. Se la notizia riguarda un paese o un tag non ancora presenti negli array `newsTags` / `newsCountries` (in cima al file), **aggiungili prima lì** (vedi `references/schema.md` per il formato): essendo union types, usarne uno non dichiarato è un errore di compilazione.
-8. Registra l'aggiunta nel log.
+Le news invecchiano da sole: una notizia scritta bene può diventare falsa col tempo.
 
-### Modalità REFRESH — revisionare le notizie già pubblicate
+1. Valuta ogni articolo e **ricontrolla sulla fonte ogni frase**, non solo la cifra principale. I testi vecchi possono contenere affermazioni mai verificate: si tolgono.
+   - **Scaduto**: scadenza o anno accademico passati. Se si ripete ogni anno, aggiornalo al ciclo corrente con le date nuove dal sito ufficiale (al futuro se non sono ancora arrivate). Se la data del ciclo nuovo non è pubblicata, **non dedurla dall'anno prima**: lascia l'articolo e annotalo nel log. Un evento irripetibile e superato va riscritto (es. "nuovi corsi" → "corsi disponibili oggi") o segnalato nel log come candidato alla rimozione.
+   - **Superato dai fatti**: importo, requisito o regola cambiati. Correggi `summary` (e `title` se serve) con il dato nuovo e la fonte nel log.
+   - **Ancora valido**: non toccarlo e non riformularlo.
+2. **`date` non cambia mai**: è la pubblicazione originale. Imposta invece `updated` al giorno della revisione. Le pagine mostrano "Updated on X" sotto la data.
+3. Un articolo rivisto in modo sostanziale (notizia nuova, ciclo nuovo) può salire in cima. Una correzione minore lascia l'articolo dov'è: non ripresentare in vetrina una notizia per una virgola.
+4. **Non cancellare articoli di tua iniziativa**: l'id sparirebbe, e con lui un URL già condiviso.
+5. Fonte non più raggiungibile e nessuna conferma altrove: lascia l'articolo e segnalalo nel log.
 
-Le news invecchiano in un modo che i dati delle università non hanno: una notizia può essere stata scritta correttamente e diventare falsa da sola col passare del tempo.
+## Se non ti viene detto altro (giro periodico)
 
-1. Scorri gli articoli presenti partendo dai più vecchi e valuta ciascuno:
-   - **Scaduto**: parla di una scadenza o di un anno accademico ormai passati. Se il fatto si ripete ogni anno (es. finestra di ammissione), **aggiornalo** al ciclo corrente verificando le date nuove sul sito ufficiale, e sposta l'articolo in cima. Se è un evento irripetibile e superato, segnalalo nel log come candidato alla rimozione — **non cancellare articoli di tua iniziativa**, l'id sparirebbe e con esso un URL potenzialmente già condiviso.
-   - **Superato dai fatti**: l'importo, il requisito o la regola è cambiato. Correggi `summary` (e `title` se necessario) con il dato nuovo, citando la fonte nel log.
-   - **Ancora valido**: non toccarlo. Non riscrivere il testo solo per riformularlo.
+- **ADD**: fino a 4 notizie nuove, su almeno 2 paesi diversi, **solo quelle che superano i tre controlli**. Meglio 2 notizie solide che 4 di cui una debole: il numero non va raggiunto a ogni costo.
+- **REFRESH**: i 5 articoli rivisti meno di recente, cioè con `updated` più vecchio (per chi non ha `updated` conta `date`). Ordinare per `date` non funziona: è la data di pubblicazione e resta ferma.
+- Se l'ultimo giro è di pochi giorni prima, il REFRESH controlla soprattutto le scadenze e le leggi in corso: non rivedere articoli appena verificati.
 
-   > **In REFRESH aggiorni `updated`, NON `date`.** La `date` è la data di **pubblicazione originale** dell'articolo e non si tocca mai in revisione; imposta invece `updated` alla data in cui fai la modifica (stesso formato di `date`, es. `"18 August 2026"`). Serve a separare "quando è uscita" da "quando l'ho rivista", così la sezione non sembra ripubblicata tutta in un giorno solo. Un articolo creato in ADD nasce con la sola `date`, senza `updated`; la pagina mostra "Updated on X" sotto la data quando `updated` è presente.
-2. Se una fonte non è più raggiungibile e non trovi conferma altrove, lascia l'articolo com'è e segnalalo nel log per revisione manuale.
-3. Registra ogni modifica nel log con cosa è cambiato e la fonte.
+## Pubblicazione: direttamente su `main`
 
-## Se non ti viene detto altro (default per esecuzioni periodiche)
-
-Quando la skill viene invocata senza istruzioni specifiche, esegui in un solo passaggio:
-
-- **ADD**: 4 notizie nuove, distribuite su almeno 2 paesi diversi (evita di riempire la home di sole news olandesi)
-- **REFRESH**: i 5 articoli con la `date` più vecchia
-
-Questo tiene il diff piccolo abbastanza da essere revisionato a colpo d'occhio da Nicolò.
+1. **Worktree**: la cartella `/Users/malve/unimate` è condivisa con altre sessioni, quindi lì niente branch, stash o commit. Da quella cartella: `git fetch origin` e `git worktree add .claude/worktrees/news-AAAA-MM-GG -b news/AAAA-MM-GG origin/main`; nel worktree crea il link `node_modules` → `/Users/malve/unimate/node_modules` e copia `.env.local`.
+2. **Controlli**:
+   - `npx tsc --noEmit` deve dare 0 errori;
+   - nessun id preesistente cambiato, id nuovi = max + 1;
+   - summary tra 40 e 70 parole;
+   - **non lanciare `seed.ts`**: tocca solo le università.
+3. **Log**: voce del giorno in cima a `news-log.md`.
+4. **Pubblica**:
+   - `git commit` (solo `app/data/news.ts` e `news-log.md`), poi `git fetch origin` e `git merge origin/main`, senza riscrivere la storia;
+   - di nuovo `npx tsc --noEmit`, poi `git push origin HEAD:main`.
+   - Niente pull request, niente merge da approvare.
+5. **Deploy**: controllalo con lo strumento Vercel (`list_deployments`, progetto `4uni`, team `4-uni`, `target: production`), **mai con curl in loop** sul sito, che fa scattare il checkpoint di Vercel sul nostro IP. Il sito non va messo in pausa senza richiesta.
+6. **Pulizia**: `git worktree remove` sul worktree usato.
+7. **Riepilogo a Nicolò** in italiano, senza emoji, in poche righe: cosa è andato online, cosa è stato corretto, cosa è stato scartato e perché.
 
 ## Log delle modifiche
 
-Ad ogni esecuzione, aggiungi (non sovrascrivere) una sezione a `news-log.md` nella root del progetto, creandolo se non esiste. Stesso spirito del `university-data-log.md`:
+Ogni giro aggiunge (non sovrascrive) una sezione in cima a `news-log.md`. È il modo in cui Nicolò controlla il lavoro senza leggere il diff. Struttura:
 
 ```markdown
-## 2026-08-12
+## 2026-12-09
 
 ### Aggiunte
-- **id 14** — "Netherlands raises statutory tuition fee to €2,730 for 2026-2027" (Netherlands, Tuition). Fonte: duo.nl/particulier/...
-- **id 15** — "Spain extends Beca MEC deadline to 15 October" (Spain, Scholarships). Fonte: becaseducacion.gob.es/...
+- **id 16** — "France: Parcoursup opens on 17 December, with 2027 wishes due by 11 March" (France, Admissions). Fonte: service-public.gouv.fr/particuliers/actualites/A17923
 
-### Aggiornate
-- **id 1** (Maastricht admissions): scadenze aggiornate dal ciclo 2025 al 2026-2027, articolo risalito in cima. Fonte: maastrichtuniversity.nl/...
-- **id 5** (UvA housing): lista d'attesa DUWO da 8 a 11 mesi. Fonte: duwo.nl/...
+### Aggiornate (`updated` = 9 December 2026)
+- **id 13** (NL tasse): tolto il dimezzamento al primo anno, abolito dal 2024-2025. Fonte: rijksoverheid.nl/…/recht-op-halvering-collegegeld
 
-### Da controllare a mano
-- **id 3** (TU Munich nuovi bachelor): notizia del 2025 ormai storica, valutare se rimuoverla o riscriverla come "programmi disponibili".
+### Frasi tolte perché senza fonte
+- id 8: "among the lowest in Spain".
+
+### Considerate e non pubblicate
+- Tasse UK-UE: negoziato ancora aperto, nessun accordo.
 
 ### Nuovi tag o paesi introdotti
-- Aggiunto country "Belgium" 🇧🇪 a newsCountries
+- Aggiunto country "Europe" a newsCountries.
 ```
-
-Il log è il modo in cui Nicolò controlla il lavoro senza leggere il diff riga per riga. Non saltarlo.
-
-## Dopo aver editato il file
-
-1. Verifica che il file sia sintatticamente valido — virgole, oggetti chiusi, apici. Se puoi lanciare `npx tsc --noEmit` o il lint del progetto, fallo.
-2. Controlla che ogni `id` sia ancora univoco e che nessun id preesistente sia cambiato.
-3. Controlla che ogni `tag` e ogni `country` usati compaiano in `newsTags` / `newsCountries` — ora è anche garantito da `tsc` (sono union types: se usi un valore non dichiarato, `npx tsc --noEmit` fallisce).
-4. **Non lanciare `seed.ts`** — non c'entra nulla con le news, tocca solo università, bachelor e corsi.
-5. Mostra a Nicolò il diff di `news.ts` prima di committare, e non pushare automaticamente.
 
 ## Note aperte (segnalare, non risolvere da soli)
 
-- Il campo `link` è dichiarato nel tipo `NewsItem` ma **non è renderizzato in nessuna pagina**. Continua a popolarlo, ma se Nicolò chiede perché le fonti non si vedono sul sito, la risposta è che manca il rendering, non il dato.
-- Non esiste paginazione su `/news`. Man mano che l'archivio cresce, la pagina si allunga e basta — se il numero di articoli supera ~30, vale la pena segnalarlo.
+- Il campo `link` è nel tipo `NewsItem` ma **nessuna pagina lo mostra**. Va compilato lo stesso: se Nicolò chiede perché le fonti non si vedono sul sito, manca il rendering, non il dato.
+- Su `/news` non c'è paginazione: oltre ~30 articoli conviene segnalarlo.
 
 ## Riferimenti
 
-- `references/schema.md` — tipo TS completo, valori ammessi, formati di data e immagine, esempio di record completo, checklist finale. Leggilo sempre prima di scrivere o modificare articoli.
+- `references/schema.md`: tipo TS, valori ammessi, formati di data e immagine, esempio di record, checklist finale.

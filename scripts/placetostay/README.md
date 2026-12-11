@@ -67,6 +67,7 @@ L'import rifiuta un catalogo più vecchio di tre giorni: se è passato più temp
 | `/api/availability.php` | Da quando è libera ogni stanza (fonte viva) |
 | Foglio prezzi Google, scheda "Monthly" | Prezzo di ogni stanza per ciascun mese dell'anno (fonte viva) |
 | `/rooms/<id>/` | Foto e servizi della singola stanza |
+| `/api/room-photos.php?sid=<id>` | Galleria della stanza, letta solo se la pagina ha soltanto l'immagine segnaposto |
 
 ## Prezzi
 
@@ -87,7 +88,7 @@ Se il foglio non si legge, lo scraper si ferma: pubblicare i prezzi stampati sar
 - **Date**: dalla fonte viva. Una stanza senza prenotazioni risulta libera da oggi.
 - **Indirizzo**: nome della via e quartiere. Niente numero civico, piano o interno, anche quando il sito li mostra.
 - **WhatsApp**: vuoto. Non c'è un numero concordato, e nessun numero viene inventato. Per aggiungerne uno basta compilare `CONTACT_WHATSAPP` in `scrape.ts`.
-- **Foto**: si salvano gli URL, non si scarica nulla. Fino a dieci per stanza, solo dal dominio di Place to Stay. L'immagine segnaposto che il sito usa per le stanze senza foto viene scartata.
+- **Foto**: si salvano gli URL, non si scarica nulla. Di norma quelle scritte nella pagina della stanza (fino a dieci), solo dal dominio di Place to Stay. Se la pagina ha soltanto l'immagine segnaposto, lo script chiede la galleria allo stesso indirizzo che usa la pagina nel browser (`/api/room-photos.php`) e la prende intera; il segnaposto non viene mai salvato.
 - **Descrizioni**: il sito pubblica solo l'inizio di ogni testo, con i puntini. Il testo intero non è disponibile.
 - **"Disponibile fino"**: sempre vuoto, la fonte non ha una data di fine.
 
@@ -104,7 +105,7 @@ Gli annunci scomparsi dal sito non vengono cancellati: l'import li segna come no
 
 ## Limiti noti
 
-- **Foto**: il sito mostra gallerie più ampie (anche 30 foto), ma le altre stanno sui server di un'altra piattaforma, per la quale non abbiamo un'autorizzazione. Quattro stanze non hanno nessuna foto.
+- **Foto**: il sito mostra gallerie più ampie (anche 30 foto), ma le altre stanno sui server di un'altra piattaforma, per la quale non abbiamo un'autorizzazione. Dal 10 dicembre 2026 nessuna stanza è senza foto: le quattro che ne erano senza le prendono dalla galleria.
 - **Superficie**: manca per circa il 5% degli annunci.
 - **Bagni**: il numero non c'è nella fonte. Si sa solo se la stanza ha il bagno privato.
 - **Una stanza senza coordinate**: il suo appartamento manca dal file delle coordinate. Compare in lista ma non sulla mappa.
