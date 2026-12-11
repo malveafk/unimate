@@ -1,5 +1,21 @@
 # University data log
 
+## 2026-12-11 — Controllo giornaliero
+
+Piani di studio (15 controllati): 10 PASS con data aggiornata all'11 dicembre 2026 (eth-zurich/mathematics, epfl/mechanical-engineering, uzh/business-administration, uzh/law, geneva/international-relations, bern/economics, basel/business-and-economics, ku-leuven/economics, ku-leuven/engineering, ghent/business-economics). 4 MISMATCH, 1 NO-SOURCE.
+
+- polito/mechanical-engineering: la pagina ufficiale (programme-curriculum, 6 CFU, anno 2) chiama il corso "Methodologies for Inspection and quality control"; da noi "Inspection & Quality Control Methodologies". Nome corretto: proposto nella PR di revisione. Data non aggiornata sul main.
+- epfl/computer-science: la pagina inglese edu.epfl.ch/studyplan/en/bachelor/computer-science/ scrive "Probability and statistics (for IC)" (MATH-232, 6 ECTS non verificati qui); da noi "Probabilités et statistique (pour IC)" con nameEn. Proposto nella PR di revisione.
+- twente/technical-computer-science: la pagina 2026-2027 elenca per l'anno 3 due moduli "Minor/Elective module" da 15 EC (1A e 1B), "Design Project Module" (1A o 2A) e "Research Project Module" (1B o 2B); da noi un solo "Minor or Electives" nell'anno 3 e nomi diversi. Struttura da ricostruire: NON modificato, da decidere (modifica grande).
+- eth-zurich/computer-science: la pagina inf.ethz.ch scrive i nomi in inglese (Parallel programming, Algorithms and probability, Probability and statistics, Data modeling and databases), noi usiamo i nomi tedeschi del Vorlesungsverzeichnis, che da riga di comando non restituisce i corsi (pagina dinamica). Non verificato, nulla modificato; "Data Modelling and Databases" potrebbe essere "Data Modeling and Databases".
+- leipzig/psychology (NO-SOURCE): Studienordnung/modulhandbuch trovato in ricerca (lw.uni-leipzig.de, WS 2024/25) ma l'URL risponde 404 e non ho potuto confrontare i nomi. Resta senza fonte.
+
+Tasse e costo della vita (10 università, 20 voci): tutte NO-SOURCE (humboldt-berlin, leipzig, barcelona, ie-university, lisbon, utrecht, tilburg, twente, tue, vu-amsterdam). Nessuna fonte aggiunta in questo giro. Nessuna cifra cambiata.
+
+Scadenze: le voci "Expected" in universityMeta.ts sono tutte per il 2027, nessuna passata.
+
+check-universities.ts: 9 segnalazioni, invariate. tsc: nessun errore fuori da .next.
+
 ## 2026-12-10 — Utrecht: 42 bachelor aggiunti (da 2 a 44)
 
 Elenco ufficiale: il PDF "uu.tuition-fees-per-programme.2026-2027" (48 righe con exam type BA), perché la pagina uu.nl/bachelors/bacheloropleidingen chiede una verifica "Verify you are human" anche nel browser (non aggirata). Indirizzi delle pagine dalla sitemap uu.nl/sitemap.xml (pagine 1-10); schede e pagine studieprogramma/study-programme lette da riga di comando, senza verifiche.

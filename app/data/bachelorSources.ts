@@ -429,7 +429,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://wwz.unibas.ch/fileadmin/user_upload/wwz/01_Studiendekanat/01_Publikationen/01_01_Wegleitungen/2025_Wegleitung_WWZ_Bachelorstudium.pdf", label: "wwz.unibas.ch (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "11 December 2026",
   },
   "bath/computer-science": {
     sources: [
@@ -447,7 +447,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.vwi.unibe.ch/e195368/e757672/e757678/e1529659/UNI_VWL_Broschuere_RZ_04_ger.pdf", label: "vwi.unibe.ch (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "11 December 2026",
   },
   "birmingham/computer-science": {
     sources: [
@@ -672,7 +672,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
       { url: "https://edu.epfl.ch/studyplan/fr/bachelor/genie-mecanique/", label: "Cycle Bachelor - Génie mécanique - EPFL" },
       { url: "https://edu.epfl.ch/studyplan/fr/propedeutique/genie-mecanique/", label: "Propédeutique & MAN - Génie mécanique - EPFL" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "11 December 2026",
   },
   "erasmus/ibeb": {
     sources: [
@@ -697,7 +697,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://ethz.ch/content/dam/ethz/main/education/bachelor/mathematik-angewandte-mathematik/files/math_bsc_guide_2024_de.pdf", label: "ethz.ch (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "11 December 2026",
   },
   "exeter/computer-science": {
     sources: [
@@ -733,13 +733,13 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.unige.ch/gsi/application/files/3917/5679/6808/Guide_partie_1_annee_25_26_def.pdf", label: "unige.ch (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "11 December 2026",
   },
   "ghent/business-economics": {
     sources: [
       { url: "https://www.ugent.be/eb/nl/student/curriculuminfo/curriculum/curriculumsamenstellen/hw/structuur-hw.htm", label: "Structuur van de opleiding Handelswetenschappen — Faculteit Economie en Bedrijfskunde — Universiteit Gent" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "11 December 2026",
   },
   "glasgow/economics": {
     sources: [
@@ -871,13 +871,13 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://onderwijsaanbod.kuleuven.be/opleidingen/n/SC_51016746.htm", label: "Bachelor in de economische wetenschappen (Leuven) - Studieprogramma" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "11 December 2026",
   },
   "ku-leuven/engineering": {
     sources: [
       { url: "https://onderwijsaanbod.kuleuven.be/opleidingen/e/SC_57861104.htm", label: "Bachelor in de ingenieurswetenschappen (programma voor studenten gestart in 2024-2025 of later) (Leuven) - ..." },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "11 December 2026",
   },
   "lancaster/computer-science": {
     sources: [
@@ -1914,13 +1914,13 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.oec.uzh.ch/dam/jcr:fac7470e-f31d-478e-a938-ccf8d0defda2/%c3%84nderungen%20Studienordnung%20SO22%20zu%20V2.0%20per%2001.08.2026.pdf", label: "oec.uzh.ch (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "11 December 2026",
   },
   "uzh/law": {
     sources: [
       { url: "https://www.ius.uzh.ch/en/studies/study-courses/bachelor.html", label: "Bachelor of Law: Mono - 180 ECTS | Faculty of Law | UZH" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "11 December 2026",
   },
   "vienna/economics": {
     sources: [
