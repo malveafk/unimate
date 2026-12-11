@@ -1564,7 +1564,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.utwente.nl/en/tcs/education-programme/tcscurriculum-2/", label: "TCS BSc | Programme 2026-2027 Skip to main content" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "10 December 2026",
   },
   "uab/business-administration-and-management": {
     sources: [
