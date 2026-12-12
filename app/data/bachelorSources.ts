@@ -665,7 +665,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
       { url: "https://edu.epfl.ch/studyplan/fr/propedeutique/informatique/", label: "Propédeutique & MAN - Informatique - EPFL" },
       { url: "https://edu.epfl.ch/studyplan/en/bachelor/computer-science/", label: "Bachelor Cycle - Computer Science - EPFL" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "12 December 2026",
   },
   "epfl/mechanical-engineering": {
     sources: [
@@ -1265,7 +1265,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.polito.it/en/education/bachelor-s-degree-programmes/mechanical-engineering/programme-curriculum", label: "Programme curriculum | Politecnico di Torino" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "12 December 2026",
   },
   "pompeu-fabra/global-studies": {
     sources: [
@@ -1534,7 +1534,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.tuwien.at/fileadmin/Assets/dienstleister/studienabteilung/BSc-Studienplaene_2025/Bachelorstudium_Informatik_2025.pdf", label: "tuwien.at (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "12 December 2026",
   },
   "tu-wien/mechanical-engineering": {
     sources: [
@@ -1625,7 +1625,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://uclouvain.be/prog-2026-ecge1ba.pdf", label: "uclouvain.be (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "12 December 2026",
   },
   "uppsala/economics": {
     sources: [
@@ -1926,13 +1926,13 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://mtbl.univie.ac.at/storage/media/mtbl02/2025_2026/2025_2026_220.pdf", label: "mtbl.univie.ac.at (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "12 December 2026",
   },
   "vienna/law": {
     sources: [
       { url: "https://senat.univie.ac.at/fileadmin/user_upload/senat/Curricularkommission/Diplomstudien/DS_Rechtswissenschaften_Version2025.pdf", label: "senat.univie.ac.at (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "12 December 2026",
   },
   "vu-amsterdam/econometrics-data-science": {
     sources: [
@@ -1950,7 +1950,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.vub.be/en/studying-vub/all-study-programmes-vub/bachelors-and-masters-programmes-vub/bachelor-business-economics", label: "Bachelor Business Economics | Vrije Universiteit Brussel" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "12 December 2026",
   },
   "vub/social-sciences": {
     sources: [
@@ -1981,7 +1981,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
       { url: "https://www.wu.ac.at/fileadmin/wu/h/programs/bachelor/bbe/Curriculum/E_Business_and_Economics_29.01.25.pdf", label: "WU curriculum Business and Economics, effective 1 October 2025" },
       { url: "https://www.wu.ac.at/fileadmin/wu/h/programs/bachelor/bbe/BBE_Welcome_Days_2022/BBE-Welcome-Guide-2026.pdf", label: "BBE Welcome Guide 2026 (study plan by semester)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "12 December 2026",
   },
   "wuerzburg/games-engineering": {
     sources: [

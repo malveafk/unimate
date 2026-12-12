@@ -1,5 +1,26 @@
 # University data log
 
+## 2026-12-12 — Controllo giornaliero
+
+Piani di studio (15 controllati): 8 PASS con data aggiornata al 12 dicembre 2026 (polito/mechanical-engineering, epfl/computer-science, vub/business-economics, uclouvain/economics-management, vienna/economics, vienna/law, tu-wien/informatics, wu-vienna/business-and-economics: i due nomi corretti ieri nella PR 23 ora coincidono con la fonte). 4 MISMATCH, 2 NEEDS-BROWSER, 1 NO-SOURCE.
+
+- twente/technical-computer-science: pagina 2026-2027 letta nel browser integrato (tabella del curriculum). Anno 1 e anno 2 coincidono, ma l'anno 3 ha due moduli "Minor/Elective module" da 15 EC (1A e 1B), "Design Project Module" e "Research Project Module"; da noi un solo "Minor or Electives" da 15 EC, "Design Project" e "Research Project (bachelor's assignment)". Ricostruito nella PR di revisione (modifica grande).
+- tu-wien/mechanical-engineering: il PDF del piano 2025 scrive un solo modulo "Numerische Methoden der Ingenieurwissenschaften" (5,0 ECTS); da noi "... 1 und 2". Nome corretto proposto nella PR di revisione; data non aggiornata sul main.
+- vub/social-sciences: la pagina ufficiale non elenca corsi: dice solo "methods such as statistical analysis, interviewing and content analysis". I tre corsi dell'anno 2 (Statistical Analysis, Interviewing & Participant Observation, Content Analysis) non sono quindi nomi ufficiali verificabili, e "Interviewing & Participant Observation" non compare nemmeno come espressione. Nulla modificato, da decidere: trovare il programma ufficiale del corso (studiegids VUB) oppure togliere i tre nomi. Data non aggiornata.
+- eth-zurich/computer-science: come ieri, la pagina inf.ethz.ch usa nomi inglesi e noi quelli tedeschi del Vorlesungsverzeichnis, pagina dinamica non verificata. Nulla modificato.
+- ceu/philosophy-politics-economics e ceu/culture-politics-society (NEEDS-BROWSER): ceu.edu non risponde da riga di comando (HTTP 000). Non aperte nel browser in questo giro. Restano da controllare.
+- leipzig/psychology (NO-SOURCE): invariato, Studienordnung ancora da trovare.
+
+Tasse e costo della vita (10 università, 20 voci, stesse di ieri): documentate 2 voci di tasse.
+- twente.tuition: https://www.utwente.nl/en/education/bachelor/tuition-fees/ (letta nel browser): "All bachelor's, except for University College Twente: EUR 2,694 per year (2026-2027), EUR 2,771 per year (2027-2028)". Coincide con la nostra cifra; aggiunta la fonte.
+- vu-amsterdam.tuition: https://vu.nl/en/education/more-about/tuition-fee-rates-bachelor-s-programmes (letta nel browser): "Full-time, part-time or work-study degree EUR 2.771" per il 2027-2028. Coincide; aggiunta la fonte. Nella stessa pagina "B Philosophy, Politics and Economics EUR 5.310" è una tariffa diversa per quel corso (nei nostri dati VU non ha un bachelor con questo nome da confrontare: non verificato).
+- twente.livingCost: la stessa pagina scrive che per Nibud la vita nei Paesi Bassi costa in media circa EUR 1,311 al mese (affitto EUR 561) e che Enschede è in genere più economica; il nostro "EUR 800-1,100/month" non ha una fonte e non coincide con quella cifra. Non modificato: da decidere (modifica grande).
+- Restano NO-SOURCE: humboldt-berlin, leipzig, barcelona, ie-university, lisbon, utrecht, tilburg, tue (entrambe le voci) e le voci costo della vita di twente e vu-amsterdam. Le pagine tasse di Tilburg risponde 403 da riga di comando.
+
+Scadenze: nessuna scadenza del 2026 ancora da aggiornare in universityMeta.ts; le voci "Expected" sono per il 2027.
+
+check-universities.ts: 9 segnalazioni, invariate (2 voci sulle fonti: leipzig/psychology; tasse documentate 63 su 124, costo della vita 17 su 124 prima delle nuove voci). tsc: nessun errore fuori da .next.
+
 ## 2026-12-11 — Controllo giornaliero
 
 Piani di studio (15 controllati): 10 PASS con data aggiornata all'11 dicembre 2026 (eth-zurich/mathematics, epfl/mechanical-engineering, uzh/business-administration, uzh/law, geneva/international-relations, bern/economics, basel/business-and-economics, ku-leuven/economics, ku-leuven/engineering, ghent/business-economics). 4 MISMATCH, 1 NO-SOURCE.

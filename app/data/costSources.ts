@@ -235,6 +235,9 @@ export const costSources: Record<string, UniversityCostSources> = {
       { url: "https://uni-tuebingen.de/studium/studienorganisation/beitraege-und-gebuehren/studiengebuehren/studiengebuehren-fuer-internationale-studierende/", label: "Studiengebühren für Internationale Studierende - Universität Tübingen", checkedOn: "26 November 2026" },
     ],
   },
+  twente: {
+    tuition: [{ url: "https://www.utwente.nl/en/education/bachelor/tuition-fees/", label: "Tuition fees bachelor's - University of Twente (statutory fee 2027-2028)", checkedOn: "12 December 2026" }],
+  },
   uab: {
     tuition: [{ url: "https://www.uab.cat/web/estudiar/grau/matricula/preus-dels-estudis-1345662202708.html", label: "Preus dels estudis - Universitat Autònoma de Barcelona (graus, curs 2026-2027)", checkedOn: "8 December 2026", figures: ["17,69"], note: "€17.69 per credit; ours is 60 credits a year (€1,061.40), before other charges such as academic record management." }],
   },
@@ -243,6 +246,9 @@ export const costSources: Record<string, UniversityCostSources> = {
   },
   uc3m: {
     tuition: [{ url: "https://www.uc3m.es/grado/admision/solicitud/matricula/precios-matricula", label: "Precios de matrícula en titulaciones de Grado del curso 2026/27 - UC3M", checkedOn: "8 December 2026", figures: ["1.015,20", "1.240,80"], note: "Total for a 60-credit year in first enrolment, rounded; administrative fees are added on top." }],
+  },
+  "vu-amsterdam": {
+    tuition: [{ url: "https://vu.nl/en/education/more-about/tuition-fee-rates-bachelor-s-programmes", label: "Tuition fee rates Bachelor's programmes - VU Amsterdam (statutory fee 2027-2028)", checkedOn: "12 December 2026" }],
   },
   vub: {
     tuition: [{ url: "https://www.vub.be/sites/default/files/2026-05/2025_Studiegeld_tarieven_EER_2627_ENG.pdf", label: "vub.be (PDF)", checkedOn: "26 November 2026" }],
