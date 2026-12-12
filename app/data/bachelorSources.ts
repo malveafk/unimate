@@ -1540,7 +1540,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.tuwien.at/fileadmin/Assets/dienstleister/studienabteilung/BSc-Studienplaene_2025/Bachelorstudium_Maschinenbau_2025.pdf", label: "tuwien.at (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "12 December 2026",
   },
   "tue/computer-science-and-engineering": {
     sources: [
@@ -1564,7 +1564,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.utwente.nl/en/tcs/education-programme/tcscurriculum-2/", label: "TCS BSc | Programme 2026-2027 Skip to main content" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "12 December 2026",
   },
   "uab/business-administration-and-management": {
     sources: [
