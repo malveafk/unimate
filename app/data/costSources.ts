@@ -23,7 +23,7 @@ export type UniversityCostSources = {
 
 export const costSources: Record<string, UniversityCostSources> = {
   amsterdam: {
-    tuition: [{ url: "https://www.uva.nl/asset/enrolment-provisions-uva-2027---2028pdf", label: "UvA Enrolment Provisions 2027-2028, Article 15 (statutory tuition fees)", checkedOn: "26 November 2026" }],
+    tuition: [{ url: "https://www.uva.nl/asset/enrolment-provisions-2027-2028-en", label: "UvA Enrolment Provisions 2027-2028 (statutory tuition fees)", checkedOn: "13 December 2026" }],
     livingCost: [{ url: "https://www.uva.nl/en/programmes/bachelors/economics--business-economics/tuition-fee/tuition-fee.html", label: "Tuition fee - Bachelor's Economics and Business Economics - University of Amsterdam (living expenses)", checkedOn: "26 November 2026" }],
   },
   bath: {
@@ -77,6 +77,11 @@ export const costSources: Record<string, UniversityCostSources> = {
     tuition: [
       { url: "https://www.ens-lyon.fr/formation/inscription-scolarite/inscription-et-reinscription-au-cpes-sciences-et-societe", label: "Inscription et réinscription au CPES Sciences et Société (droits d'inscription 2026) - ENS de Lyon", checkedOn: "9 December 2026" },
       { url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F2865", label: "Frais d'inscription à l'université publique, année 2026-2027 | Service Public", checkedOn: "9 December 2026", note: "Student life contribution (CVEC) for 2026-2027: €105, due from every student before enrolment." },
+    ],
+  },
+  epfl: {
+    tuition: [
+      { url: "https://www.epfl.ch/education/studies/tuition-fee-other-fees/", label: "Tuition fee and other fees - EPFL", checkedOn: "13 December 2026", figures: ["730", "2190"], note: "Tuition per semester (CHF 730, or CHF 2190 for students it is tripled for) times two semesters; other compulsory fees not included." },
     ],
   },
   erasmus: {
@@ -187,6 +192,16 @@ export const costSources: Record<string, UniversityCostSources> = {
   psl: {
     tuition: [{ url: "https://psl.eu/en/education/international-bachelor-science-ai", label: "International Bachelor of Science in AI | PSL", checkedOn: "26 November 2026" }],
   },
+  radboud: {
+    tuition: [
+      { url: "https://www.ru.nl/en/students/studying/tuition-fees/tuition-fee-amounts", label: "Tuition fee amounts | Radboud University (statutory fee 2027-2028)", checkedOn: "13 December 2026" },
+      { url: "https://www.ru.nl/en/education/bachelors/psychology/tuition", label: "Tuition, Bachelor Psychology | Radboud University (2027-2028)", checkedOn: "13 December 2026" },
+      { url: "https://www.ru.nl/en/education/bachelors/artificial-intelligence/tuition", label: "Tuition, Bachelor Artificial Intelligence | Radboud University (2027-2028)", checkedOn: "13 December 2026", note: "Non-EU range: Psychology (lowest) to Artificial Intelligence (highest) of our two programmes. Radboud says these fees are still subject to change." },
+    ],
+    livingCost: [
+      { url: "https://www.ru.nl/en/education/studying-at-radboud-university/finances/costs-and-expenses", label: "Student budget and expenses | Radboud University", checkedOn: "13 December 2026", figures: ["1,681", "1,720", "231"], note: "Radboud monthly total for EU/EEA students (€1,681 to €1,720, Nibud 2024 data) minus the €231 tuition included in it." },
+    ],
+  },
   "rwth-aachen": {
     livingCost: [{ url: "https://www.rwth-aachen.de/cms/root/studium/vor-dem-studium/internationale-studieninteressierte/organisation-des-studienaufenthaltes/internationale-studierende/~bqmo/kosten/?lidx=1", label: "Costs - RWTH Aachen University", checkedOn: "1 December 2026", note: "Minimum stated by the university (\"at least 1,100 euros per month\")." }],
   },
@@ -228,6 +243,14 @@ export const costSources: Record<string, UniversityCostSources> = {
   },
   "tu-munich": {
     livingCost: [{ url: "https://www.tum.de/en/studies/fees", label: "Study fees and costs - TUM", checkedOn: "26 November 2026" }],
+  },
+  tue: {
+    tuition: [
+      { url: "https://www.tue.nl/en/education/become-a-tue-student/tuition-fees-and-other-study-costs/tuition-fee", label: "Tuition fee - TU/e (statutory fee)", checkedOn: "13 December 2026" },
+    ],
+    livingCost: [
+      { url: "https://www.tue.nl/en/education/become-a-tue-student/tuition-fees-and-other-study-costs/", label: "Tuition fees and other study costs - TU/e (living expenses)", checkedOn: "13 December 2026", figures: ["10,000", "12,000"], note: "TU/e minimum yearly budget (€10,000 to €12,000) divided by 12." },
+    ],
   },
   tuebingen: {
     tuition: [

@@ -33,13 +33,13 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://bachelor.au.dk/datalogi", label: "Bacheloruddannelsen i Datalogi | Aarhus Universitet (studiets opbygning)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "13 December 2026",
   },
   "aarhus/economics-business-administration": {
     sources: [
       { url: "https://bachelor.au.dk/en/economics-and-business-administration", label: "Bachelor's degree programme in Economics and Business Administration" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "13 December 2026",
   },
   "amsterdam/actuarial-science": {
     sources: [
@@ -550,19 +550,19 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://studieordninger.cbs.dk/2026/ba/1355", label: "Programme regulations BSc in International Business, 2026" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "13 December 2026",
   },
   "ceu/culture-politics-society": {
     sources: [
       { url: "https://www.ceu.edu/academics/degrees/ba-culture-politics-society", label: "The BA in Culture, Politics and Society Degree at CEU" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "13 December 2026",
   },
   "ceu/philosophy-politics-economics": {
     sources: [
       { url: "https://www.ceu.edu/academics/degrees/ba-philosophy-politics-economics", label: "Study BA in Philosophy, Politics and Economics at CEU" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "13 December 2026",
   },
   "chalmers/computer-science-engineering": {
     sources: [
@@ -604,31 +604,31 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.ku.dk/studier/bachelor/datalogi", label: "Bachelor i datalogi" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "13 December 2026",
   },
   "copenhagen/economics": {
     sources: [
       { url: "https://www.ku.dk/studier/bachelor/oekonomi", label: "Bachelor i økonomi - uddannelser på Københavns Universitet" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "13 December 2026",
   },
   "copenhagen/political-science": {
     sources: [
       { url: "https://www.ku.dk/studier/bachelor/statskundskab", label: "Bachelor i statskundskab - uddannelser på Københavns Universitet" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "13 December 2026",
   },
   "dtu/general-engineering": {
     sources: [
       { url: "https://student.dtu.dk/en/programme-specifications/bachelor-of-science-in-engineering/general-engineering/current-study-plan", label: "Study plan 2026 - General Engineering" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "13 December 2026",
   },
   "dtu/software-technology": {
     sources: [
       { url: "https://student.dtu.dk/studieordninger/bachelor/softwareteknologi/studieplan", label: "Studieplan for Softwareteknologi" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "13 December 2026",
   },
   "durham/economics": {
     sources: [

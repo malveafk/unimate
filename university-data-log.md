@@ -1,5 +1,24 @@
 # University data log
 
+## 2026-12-13 — Controllo giornaliero
+
+Piani di studio (15 controllati): 9 PASS con data aggiornata (ceu x2, copenhagen x3, dtu x2, aarhus/economics, cbs), più aarhus/computer-science confermato nel browser (bachelor.au.dk/datalogi: i 16 corsi e gli ECTS coincidono; il controllo da riga di comando non leggeva la tabella). In totale 10 confermati. Non confermati: twente/technical-computer-science e tu-wien/mechanical-engineering (correzioni ferme nella PR 24), eth-zurich/computer-science e vub/social-sciences (come il 12 dicembre), leipzig/psychology (senza fonte).
+
+Tasse e costo della vita: nelle 10 università del giro (13 considerando radboud ed epfl) tutte le 20 voci erano senza fonte. Documentate e coincidenti:
+- radboud.tuition: ru.nl tuition-fee-amounts (statutory 2.771, 2027-28) e schede Psychology (non-EEA 13.812) e Artificial Intelligence (17.701).
+- radboud.livingCost: ru.nl costs-and-expenses, totale mensile EU/EEA 1.681-1.720 meno 231 di tasse incluse (dati Nibud 2024).
+- epfl.tuition: epfl.ch tuition-fee-other-fees, CHF 730 o 2.190 a semestre.
+- tue.tuition e tue.livingCost: tue.nl, statutory 2.771 e 10.000-12.000 l'anno.
+- amsterdam.tuition: il link precedente (enrolment-provisions-uva-2027---2028pdf) rispondeva 404 sul sito; sostituito con uva.nl/asset/enrolment-provisions-2027-2028-en, stessa cifra 2.771.
+
+In revisione (branch uni-check/2026-12-13-revisione): epfl.livingCost in CHF dalla pagina EPFL; check.py non leggeva il campo `figures`.
+
+Da fare: humboldt-berlin (il PDF dei contributi è dietro Anubis, non aggirato; un risultato di ricerca indica un totale di 234,80 EUR per il WS 2026/27 contro i nostri ~355, non verificato); leipzig (tassa: pagina uni-leipzig in inglese 404, totale 332,30 non trovato); unil.livingCost usa la stessa cifra in euro di EPFL, senza fonte.
+
+Scadenze: nessuna applicationDeadline passata in universityMeta.ts.
+
+check-universities.ts: 9 segnalazioni, invariate. tsc: nessun errore fuori da .next. audit:catalogue: 0 errori.
+
 ## 2026-12-12 — Controllo giornaliero
 
 Piani di studio (15 controllati): 8 PASS con data aggiornata al 12 dicembre 2026 (polito/mechanical-engineering, epfl/computer-science, vub/business-economics, uclouvain/economics-management, vienna/economics, vienna/law, tu-wien/informatics, wu-vienna/business-and-economics: i due nomi corretti ieri nella PR 23 ora coincidono con la fonte). 4 MISMATCH, 2 NEEDS-BROWSER, 1 NO-SOURCE.
