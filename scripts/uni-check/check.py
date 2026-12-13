@@ -177,6 +177,10 @@ def check_costs(data, limit, only, write):
             if not entries:
                 results.append({"key": f"{uid}.{field}", "state": "NO-SOURCE", "missing": want})
                 continue
+            figures = [f for e in entries for f in e.get("figures", [])]
+            if figures:
+                # our number is derived: look for the source's own numbers instead
+                want = [re.sub(r"(?<=\d)[.,\s'’](?=\d{3}\b)", "", f) for f in figures]
             text, unread = "", []
             for e in entries:
                 st, t = fetch(e["url"])

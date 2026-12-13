@@ -83,6 +83,9 @@ export const costSources: Record<string, UniversityCostSources> = {
     tuition: [
       { url: "https://www.epfl.ch/education/studies/tuition-fee-other-fees/", label: "Tuition fee and other fees - EPFL", checkedOn: "13 December 2026", figures: ["730", "2190"], note: "Tuition per semester (CHF 730, or CHF 2190 for students it is tripled for) times two semesters; other compulsory fees not included." },
     ],
+    livingCost: [
+      { url: "https://www.epfl.ch/education/studies/en/financing-study/cost-of-living/", label: "Financing your studies, cost of living - EPFL", checkedOn: "13 December 2026", figures: ["2’107", "29’000"], note: "From EPFL's monthly budget total (CHF 2,107, without tuition) to its advice to plan CHF 29,000 a year (about CHF 2,420 a month)." },
+    ],
   },
   erasmus: {
     tuition: [{ url: "https://www.eur.nl/en/education/practical-matters/registration/tuition-fee/tuition-fee-2027-2028", label: "Tuition fee 2027-2028 - Erasmus University Rotterdam", checkedOn: "26 November 2026" }],
@@ -269,6 +272,11 @@ export const costSources: Record<string, UniversityCostSources> = {
   },
   uc3m: {
     tuition: [{ url: "https://www.uc3m.es/grado/admision/solicitud/matricula/precios-matricula", label: "Precios de matrícula en titulaciones de Grado del curso 2026/27 - UC3M", checkedOn: "8 December 2026", figures: ["1.015,20", "1.240,80"], note: "Total for a 60-credit year in first enrolment, rounded; administrative fees are added on top." }],
+  },
+  unil: {
+    livingCost: [
+      { url: "https://www.epfl.ch/education/studies/en/financing-study/cost-of-living/", label: "Cost of living in Lausanne - EPFL", checkedOn: "13 December 2026", figures: ["2’107", "29’000"], note: "EPFL's student budget for Lausanne, the same city: from its monthly total (CHF 2,107, without tuition) to CHF 29,000 a year (about CHF 2,420 a month)." },
+    ],
   },
   "vu-amsterdam": {
     tuition: [{ url: "https://vu.nl/en/education/more-about/tuition-fee-rates-bachelor-s-programmes", label: "Tuition fee rates Bachelor's programmes - VU Amsterdam (statutory fee 2027-2028)", checkedOn: "12 December 2026" }],
