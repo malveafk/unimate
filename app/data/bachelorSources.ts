@@ -688,10 +688,11 @@ export const bachelorSources: Record<string, BachelorSource> = {
   },
   "eth-zurich/computer-science": {
     sources: [
-      { url: "https://www.vvz.ethz.ch/Vorlesungsverzeichnis/sucheLehrangebot.view?lang=de&search=on&semkez=2026W&studiengangTyp=BSC&deptId=5&studiengangAbschnittId=&lerneinheitstitel=&lerneinheitscode=&famname=&rufname=&wahlinfo=&lehrsprache=&periodizitaet=&katalogdaten=&_strukturAus=on&search=Suchen", label: "Vorlesungsverzeichnis - ETH Zürich" },
+      { url: "https://www.vvz.ethz.ch/Vorlesungsverzeichnis/sucheLehrangebot.view?lerneinheitscode=&deptId=5&famname=&unterbereichAbschnittId=&seite=0&lerneinheitstitel=&rufname=&kpRange=0,999&lehrsprache=&bereichAbschnittId=&semkez=2026W&studiengangAbschnittId=&studiengangTyp=BSC&ansicht=1&lang=de&katalogdaten=&wahlinfo=", label: "Vorlesungsverzeichnis ETH Zürich, Herbstsemester 2026" },
+      { url: "https://www.vvz.ethz.ch/Vorlesungsverzeichnis/sucheLehrangebot.view?lerneinheitscode=&deptId=5&famname=&unterbereichAbschnittId=&seite=0&lerneinheitstitel=&rufname=&kpRange=0,999&lehrsprache=&bereichAbschnittId=&semkez=2026S&studiengangAbschnittId=&studiengangTyp=BSC&ansicht=1&lang=de&katalogdaten=&wahlinfo=", label: "Vorlesungsverzeichnis ETH Zürich, Frühjahrssemester 2026" },
       { url: "https://inf.ethz.ch/studies/bachelor.html", label: "Bachelor's Programme – Department of Computer Science | ETH Zurich" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "14 December 2026",
   },
   "eth-zurich/mathematics": {
     sources: [
@@ -849,7 +850,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
       { url: "https://www.kth.se/student/kurser/program/CDATE/20262/arskurs2", label: "KTH utbildningsplan CDATE, kull HT2026, årskurs 2" },
       { url: "https://www.kth.se/student/kurser/program/CDATE/20262/arskurs3", label: "KTH utbildningsplan CDATE, kull HT2026, årskurs 3" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "14 December 2026",
   },
   "kth/engineering-physics": {
     sources: [
@@ -857,7 +858,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
       { url: "https://www.kth.se/student/kurser/program/CTFYS/20262/arskurs2", label: "KTH utbildningsplan CTFYS, kull HT2026, årskurs 2" },
       { url: "https://www.kth.se/student/kurser/program/CTFYS/20262/arskurs3", label: "KTH utbildningsplan CTFYS, kull HT2026, årskurs 3" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "14 December 2026",
   },
   "kth/industrial-engineering": {
     sources: [
@@ -865,7 +866,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
       { url: "https://www.kth.se/student/kurser/program/CINEK/20262/arskurs2", label: "KTH utbildningsplan CINEK, kull HT2026, årskurs 2" },
       { url: "https://www.kth.se/student/kurser/program/CINEK/20262/arskurs3", label: "KTH utbildningsplan CINEK, kull HT2026, årskurs 3" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "14 December 2026",
   },
   "ku-leuven/economics": {
     sources: [
@@ -973,13 +974,13 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.lunduniversity.lu.se/study/economy-and-society-bachelors-programme-EGESO/programme-structure", label: "Programme structure | Economy and Society - Bachelor's Programme | Lund University" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "14 December 2026",
   },
   "lund/international-business": {
     sources: [
       { url: "https://www.lunduniversity.lu.se/study/international-business-bachelors-programme-EGIBU/programme-structure", label: "Programme structure | International Business - Bachelor's Programme | Lund University" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "14 December 2026",
   },
   "luxembourg/computer-science": {
     sources: [
@@ -1420,13 +1421,13 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.su.se/english/education/course-catalogue/si/sifpk", label: "Bachelor's Programme in International Business and Politics | Stockholm University" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "14 December 2026",
   },
   "stockholm/political-science": {
     sources: [
       { url: "https://www.su.se/english/education/course-catalogue/sp/spock", label: "International Bachelor's Programme in Political Science and Regional Studies | Stockholm University" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "14 December 2026",
   },
   "strathclyde/computer-science": {
     sources: [
@@ -1631,19 +1632,19 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.uu.se/utbildning/program/ekonomie-kandidatprogram", label: "Ekonomie kandidatprogram – Uppsala universitet" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "14 December 2026",
   },
   "uppsala/law": {
     sources: [
       { url: "https://www.uu.se/utbildning/program/juristprogrammet", label: "Juristprogrammet – Uppsala universitet" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "14 December 2026",
   },
   "uppsala/medicine": {
     sources: [
       { url: "https://www.uu.se/utbildning/program/lakarprogrammet", label: "Läkarprogrammet – Uppsala universitet" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "14 December 2026",
   },
   "utrecht/aardwetenschappen": {
     sources: [

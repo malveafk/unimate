@@ -26,6 +26,9 @@ export const costSources: Record<string, UniversityCostSources> = {
     tuition: [{ url: "https://www.uva.nl/asset/enrolment-provisions-2027-2028-en", label: "UvA Enrolment Provisions 2027-2028 (statutory tuition fees)", checkedOn: "13 December 2026" }],
     livingCost: [{ url: "https://www.uva.nl/en/programmes/bachelors/economics--business-economics/tuition-fee/tuition-fee.html", label: "Tuition fee - Bachelor's Economics and Business Economics - University of Amsterdam (living expenses)", checkedOn: "26 November 2026" }],
   },
+  barcelona: {
+    tuition: [{ url: "https://www.ub.edu/acad/matricula/decreto.pdf", label: "Decreto 96/2026, precios públicos universitarios de Catalunya 2026-2027 (PDF, Universitat de Barcelona)", checkedOn: "14 December 2026", figures: ["17,69", "3,54"], note: "€17.69 per credit; ours is 60 credits a year (€1,061.40), before other charges. The lowest income tier pays €3.54 per credit (80% less)." }],
+  },
   bath: {
     tuition: [{ url: "https://www.bath.ac.uk/corporate-information/tuition-fees-for-undergraduate-students-starting-in-2027/", label: "Tuition fees for undergraduate students starting in 2027", checkedOn: "26 November 2026" }],
   },
