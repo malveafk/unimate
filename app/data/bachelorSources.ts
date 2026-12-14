@@ -1955,9 +1955,12 @@ export const bachelorSources: Record<string, BachelorSource> = {
   },
   "vub/social-sciences": {
     sources: [
-      { url: "https://www.vub.be/en/studying-vub/all-study-programmes-vub/bachelors-and-masters-programmes-vub/bachelor-social-sciences", label: "Bachelor Social Sciences | Vrije Universiteit Brussel" },
+      { url: "https://caliweb.vub.be/?page=plan&id=00579&target=pr&year=2627&language=en&output=html&anchor=0000001699", label: "VUB study guide 2026-2027: Social Sciences, years 1 and 2" },
+      { url: "https://caliweb.vub.be/?page=plan&id=00579&target=pr&year=2627&language=en&output=html&anchor=0000001635", label: "VUB study guide 2026-2027: year 3, Communication Studies" },
+      { url: "https://caliweb.vub.be/?page=plan&id=00579&target=pr&year=2627&language=en&output=html&anchor=0000001636", label: "VUB study guide 2026-2027: year 3, Political Sciences" },
+      { url: "https://caliweb.vub.be/?page=plan&id=00579&target=pr&year=2627&language=en&output=html&anchor=0000001637", label: "VUB study guide 2026-2027: year 3, Sociology" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "14 December 2026",
   },
   "wageningen/data-science-for-global-challenges": {
     sources: [
