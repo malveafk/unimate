@@ -2,7 +2,7 @@
 
 ## 2026-12-14 — Controllo giornaliero
 
-Piani di studio (15 controllati): 12 confermati e datati 14 dicembre 2026.
+Piani di studio (15 controllati): 11 confermati e datati 14 dicembre 2026.
 - PASS automatico: lund/international-business, lund/economy-society, uppsala/economics.
 - kth/computer-science, engineering-physics, industrial-engineering: i nomi sono nelle pagine kth.se in forma codificata (URL-encoded) che check.py non legge; decodificati e confrontati, tutti presenti.
 - stockholm/international-business-politics, stockholm/political-science, uppsala/law, uppsala/medicine: coincidono; le voci segnalate sono nostre sintesi di blocchi che la pagina descrive (track regionale, Civilrätt termine 2 e 3, Stadium III dal termine 10 dopo il lavoro autonomo del termine 9).
