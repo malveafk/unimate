@@ -32,6 +32,10 @@ export const costSources: Record<string, UniversityCostSources> = {
   bath: {
     tuition: [{ url: "https://www.bath.ac.uk/corporate-information/tuition-fees-for-undergraduate-students-starting-in-2027/", label: "Tuition fees for undergraduate students starting in 2027", checkedOn: "26 November 2026" }],
   },
+  bern: {
+    tuition: [{ url: "https://www.unibe.ch/studies/organizational_matters/renewal_of_semester_registration/fees/index_eng.html", label: "Tuition and Semester Fees - University of Bern", checkedOn: "14 December 2026", figures: ["850", "1,700"], note: "Regular fee CHF 850; students whose school-leaving qualification was obtained while living outside Switzerland or Liechtenstein pay CHF 1,700 on top (CHF 2,550). A CHF 34 semester fee is charged separately." }],
+    livingCost: [{ url: "https://www.unibe.ch/studies/mobility/incoming/general_information/financial_matters/index_eng.html", label: "Financial matters - University of Bern (estimated monthly living expenses)", checkedOn: "14 December 2026" }],
+  },
   bocconi: {
     tuition: [{ url: "https://www.unibocconi.it/it/entrare-bocconi/corsi-di-laurea-triennale-e-giurisprudenza/tasse-e-contributi", label: "Tasse e Contributi - Università Bocconi", checkedOn: "26 November 2026" }],
   },
@@ -93,6 +97,10 @@ export const costSources: Record<string, UniversityCostSources> = {
   },
   "eth-zurich": {
     tuition: [{ url: "https://ethz.ch/students/en/studies/financial/tuition-fees.html", label: "Tuition fees – Student portal | ETH Zurich", checkedOn: "26 November 2026" }],
+    livingCost: [
+      { url: "https://ethz.ch/content/dam/ethz/main/education/finanzielles/files-en/cost-of-living.pdf", label: "Study and living costs for international students - ETH Zurich (PDF)", checkedOn: "14 December 2026", figures: ["22100"], note: "Lower figure of our range: ETH's CHF 22,100 a year in living costs, divided by 12." },
+      { url: "https://www.students.uzh.ch/en/studentlife/finances.html", label: "Finances and Insurances - UZH for Students", checkedOn: "14 December 2026", figures: ["2200"], note: "Upper figure of our range: UZH's minimum of CHF 2,200 a month, which includes CHF 250 for tuition and materials." },
+    ],
   },
   "fau-erlangen": {
     tuition: [
@@ -105,6 +113,10 @@ export const costSources: Record<string, UniversityCostSources> = {
   },
   "fu-berlin": {
     tuition: [{ url: "https://www.fu-berlin.de/studium/studieren/studienorganisation/gebuehren/index.html", label: "Gebühren und Beiträge - Freie Universität Berlin (WiSe 2026/27 and SoSe 2027)", checkedOn: "26 November 2026" }],
+  },
+  geneva: {
+    tuition: [{ url: "https://www.unige.ch/immatriculations/informations/taxes", label: "Taxes semestrielles - Université de Genève", checkedOn: "14 December 2026" }],
+    livingCost: [{ url: "https://vie-de-campus.unige.ch/campus-life/daily-life/living-geneva", label: "Living in Geneva - Vie de campus, UNIGE (monthly estimate)", checkedOn: "14 December 2026", note: "The university's estimate, including CHF 100 a month for tuition fees." }],
   },
   glasgow: {
     tuition: [{ url: "https://www.gla.ac.uk/undergraduate/fees/intlfees/", label: "University of Glasgow - Undergraduate study - Tuition fees and funding - International students", checkedOn: "26 November 2026" }],
@@ -281,6 +293,16 @@ export const costSources: Record<string, UniversityCostSources> = {
   },
   wageningen: {
     tuition: [{ url: "https://www.wur.nl/en/education/bachelor/study-expenses-bachelors/tuition-fees-and-study-finances", label: "Tuition fees and study finances bachelor | WUR", checkedOn: "26 November 2026" }],
+  },
+  utrecht: {
+    livingCost: [{ url: "https://www.uu.nl/en/education/welcome-to-utrecht/prepare-your-stay/cost-of-living", label: "Cost of living - Utrecht University", checkedOn: "14 December 2026", note: "Living expenses only, tuition not included." }],
+  },
+  uzh: {
+    tuition: [{ url: "https://www.uzh.ch/en/studies/application/fees.html", label: "Fees and Contributions - University of Zurich", checkedOn: "14 December 2026", figures: ["720", "500", "59"], note: "Tuition CHF 720 plus CHF 59 compulsory contributions (CHF 779); foreign bachelor students pay a CHF 500 surcharge (CHF 1,279)." }],
+    livingCost: [
+      { url: "https://ethz.ch/content/dam/ethz/main/education/finanzielles/files-en/cost-of-living.pdf", label: "Study and living costs for international students - ETH Zurich (PDF)", checkedOn: "14 December 2026", figures: ["22100"], note: "Lower figure of our range: ETH's CHF 22,100 a year in living costs, divided by 12." },
+      { url: "https://www.students.uzh.ch/en/studentlife/finances.html", label: "Finances and Insurances - UZH for Students", checkedOn: "14 December 2026", figures: ["2200"], note: "Upper figure of our range: UZH's minimum of CHF 2,200 a month, which includes CHF 250 for tuition and materials." },
+    ],
   },
   wuerzburg: {
     tuition: [{ url: "https://www.uni-wuerzburg.de/en/studying-at-jmu/studienangelegenheiten/beitraegeundgebuehren/", label: "Semester fees - University of Würzburg (from winter semester 2026/27)", checkedOn: "5 December 2026" }],
