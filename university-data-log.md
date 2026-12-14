@@ -1,5 +1,30 @@
 # University data log
 
+## 2026-12-14 — Controllo giornaliero
+
+Piani di studio (15 controllati): 12 confermati e datati 14 dicembre 2026.
+- PASS automatico: lund/international-business, lund/economy-society, uppsala/economics.
+- kth/computer-science, engineering-physics, industrial-engineering: i nomi sono nelle pagine kth.se in forma codificata (URL-encoded) che check.py non legge; decodificati e confrontati, tutti presenti.
+- stockholm/international-business-politics, stockholm/political-science, uppsala/law, uppsala/medicine: coincidono; le voci segnalate sono nostre sintesi di blocchi che la pagina descrive (track regionale, Civilrätt termine 2 e 3, Stadium III dal termine 10 dopo il lavoro autonomo del termine 9).
+- eth-zurich/computer-science: 18/18 con il Vorlesungsverzeichnis dei due semestri 2026 (fonti aggiornate).
+Non confermati: twente/technical-computer-science e tu-wien/mechanical-engineering (correzioni ferme nella PR 24), leipzig/psychology (senza fonte). vub/social-sciences: piano trovato su caliweb.vub.be 2026-2027 e ricostruito (45 corsi) nella PR 26.
+
+Tasse e costo della vita (10 università del giro): aggiunta su main la fonte di barcelona.tuition (Decreto 96/2026, 17,69 EUR a credito). Nella PR 26: tasse UZH, Ginevra, Berna (cifra per gli internazionali per prima, tolte le conversioni in euro) e costo della vita di UZH, ETH, Ginevra, Berna, Utrecht con fonte.
+
+Restano senza fonte:
+- humboldt-berlin (PDF dietro Anubis, non aggirato).
+- leipzig: il sito uni-leipzig.de oggi risponde 404 sulle pagine tasse (in home un avviso sul ripristino dei sistemi). Un risultato di ricerca riporta 332,30 EUR per il WS 2026/27, uguale alla nostra cifra, ma la pagina non si è potuta aprire: riprovare.
+- barcelona.livingCost, lisbon.livingCost: le pagine ufficiali lette danno solo voci singole, nessun totale.
+- ie-university.livingCost: i PDF IE danno voci singole; la sola stanza in appartamento a Madrid è 600-1.100 EUR e la spesa 200-400, quindi il nostro "1.000-1.300" sembra basso. Da decidere.
+- tilburg.tuition: la pagina dell'ateneo mostra 2.694 EUR (2026-27), la nostra cifra è 2.771 (2027-28): fonte non aggiunta.
+- lisbon.tuition, ie-university.tuition, utrecht.tuition, tilburg.livingCost: già nelle PR 13 e 15.
+
+Scadenze: nessuna applicationDeadline passata in universityMeta.ts.
+
+check-universities.ts: 9 segnalazioni, invariate (anche sul ramo di revisione). tsc: nessun errore fuori da .next. audit:catalogue: 0 errori.
+
+Pull request aperte in attesa: 11, 13, 15, 20, 24, 25, 26. Al 14 dicembre GitHub segnala conflitti sulla 13, la 15 e la 20; la 15 e la 24 ricostruiscono entrambe il piano di Twente (approvarne una sola per quella parte).
+
 ## 2026-12-13 — Controllo giornaliero
 
 Piani di studio (15 controllati): 9 PASS con data aggiornata (ceu x2, copenhagen x3, dtu x2, aarhus/economics, cbs), più aarhus/computer-science confermato nel browser (bachelor.au.dk/datalogi: i 16 corsi e gli ECTS coincidono; il controllo da riga di comando non leggeva la tabella). In totale 10 confermati. Non confermati: twente/technical-computer-science e tu-wien/mechanical-engineering (correzioni ferme nella PR 24), eth-zurich/computer-science e vub/social-sciences (come il 12 dicembre), leipzig/psychology (senza fonte).
