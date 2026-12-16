@@ -1,5 +1,25 @@
 # University data log
 
+## 2026-12-16 — Controllo giornaliero
+
+Piani di studio (15 controllati): 11 confermati e datati 16 dicembre 2026.
+- PASS automatico: chalmers/computer-science-engineering, gothenburg/business-economics, oslo/economics, cambridge/economics, imperial/computing, edinburgh/computer-science.
+- Confermati nel browser integrato: oxford/ppe e oxford/engineering-science (ox.ac.uk risponde 403 da riga di comando, nel browser si legge), lse/economics e lse/international-relations (Calendar 2026/27: le voci segnalate sono nostre sintesi di LSE100 e dei corsi a scelta, tutti presenti), kings-college-london/law (anni 2 e 3 sono dietro il menu "Year", 2027 entry).
+- In revisione (branch uni-check/2026-12-16-revisione): ucl/economics (nomi abbreviati al posto dei titoli ufficiali), ucl/computer-science (la pagina 2027 ora elenca i moduli obbligatori di anno 2 e 3), cambridge/computer-science (in anno 2 la pagina elenca anche "Language Design" e scrive "Human Interaction design").
+- Senza fonte: leipzig/psychology.
+
+Tasse e costo della vita (10 università del giro, 20 voci). Aggiunte su main le fonti di 5 tasse che coincidono:
+- ku-leuven: kuleuven.be, Tarieven 2026-2027, 1.181,40 EUR per 60 crediti.
+- ghent: ugent.be, studiegeld bacheloropleiding 2026-2027, 1.181,40 EUR per 60 crediti.
+- uclouvain: uclouvain.be, minerval 2026-2027, 1.194 EUR pieno e 0 EUR borsisti.
+- vienna: studieren.univie.ac.at, 26,20 EUR (UE nei tempi) e 752,92 EUR (non-UE) a semestre.
+- basel: unibas.ch, CHF 850 a semestre. La conversione "(~€905)" nella nostra stringa va contro la regola "mai convertire": rimozione proposta nella revisione.
+Restano senza fonte: il costo della vita delle 10 università del giro e le tasse di humboldt-berlin, leipzig, ie-university, lisbon, tilburg (motivi nelle sezioni del 12-14 dicembre; PR 13 e 15 ancora aperte).
+
+Scadenze: nessuna applicationDeadline passata; la prossima data confermata è il 6 gennaio 2027.
+
+check-universities.ts: 10 segnalazioni, le stesse di origin/main di oggi. tsc: nessun errore fuori da .next. audit:catalogue: 0 errori.
+
 ## 2026-12-14 — Controllo giornaliero
 
 Piani di studio (15 controllati): 11 confermati e datati 14 dicembre 2026.

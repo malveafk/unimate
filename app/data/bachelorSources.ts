@@ -532,7 +532,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.undergraduate.study.cam.ac.uk/courses/economics-ba-hons", label: "Economics, BA (Hons) | Undergraduate Study" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "16 December 2026",
   },
   "cardiff/computer-science": {
     sources: [
@@ -568,7 +568,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.chalmers.se/utbildning/dina-studier/hitta-kurs-och-programplaner/programplaner/TKDAT/", label: "Gå till innehållet" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "16 December 2026",
   },
   "charles-prague/economics-finance-management": {
     sources: [
@@ -646,7 +646,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.drps.ed.ac.uk/26-27/dpt/utcmpsi.htm", label: "DPT: Computer Science (BSc Hons) (UTCMPSI)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "16 December 2026",
   },
   "ens-lyon/cpes-science-society-economics": {
     sources: [
@@ -758,7 +758,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.gu.se/studera/hitta-utbildning/ekonomie-kandidatprogrammet-kurser-och-valmojligheter", label: "Ekonomie kandidatprogrammet: Kurser och valmöjligheter | Göteborgs universitet" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "16 December 2026",
   },
   "groningen/economics-business-economics": {
     sources: [
@@ -830,13 +830,13 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.imperial.ac.uk/study/courses/undergraduate/computing-beng/", label: "Computing BEng | Study | Imperial College London" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "16 December 2026",
   },
   "kings-college-london/law": {
     sources: [
       { url: "https://www.kcl.ac.uk/study/undergraduate/courses/law-llb/teaching-modules", label: "Teaching & Modules - Law LLB | King's College London (2027 entry)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "16 December 2026",
   },
   "kit-karlsruhe/computer-science": {
     sources: [
@@ -962,13 +962,13 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.lse.ac.uk/resources/calendar2026-2027/programmeRegulations/undergraduate/2026/BScEconomics.htm", label: "LSE Calendar 2026/27, programme regulations BSc Economics" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "16 December 2026",
   },
   "lse/international-relations": {
     sources: [
       { url: "https://www.lse.ac.uk/resources/calendar2026-2027/programmeRegulations/undergraduate/2026/BScInternationalRelations.htm", label: "LSE Calendar 2026/27, programme regulations BSc International Relations" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "16 December 2026",
   },
   "lund/economy-society": {
     sources: [
@@ -1197,19 +1197,19 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.uio.no/studier/program/samfunnsokonomi/oppbygging/", label: "Oppbygging og gjennomføring – Samfunnsøkonomi (bachelor) – Universitetet i Oslo" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "16 December 2026",
   },
   "oxford/engineering-science": {
     sources: [
       { url: "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/engineering-science", label: "Engineering Science | Oxford University" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "16 December 2026",
   },
   "oxford/ppe": {
     sources: [
       { url: "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/philosophy-politics-and-economics", label: "Philosophy, Politics and Economics | Oxford University" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "16 December 2026",
   },
   "padua/information-engineering": {
     sources: [

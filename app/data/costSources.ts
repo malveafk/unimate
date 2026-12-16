@@ -318,4 +318,19 @@ export const costSources: Record<string, UniversityCostSources> = {
     tuition: [{ url: "https://www.uni-wuerzburg.de/en/studying-at-jmu/studienangelegenheiten/beitraegeundgebuehren/", label: "Semester fees - University of Würzburg (from winter semester 2026/27)", checkedOn: "5 December 2026" }],
     livingCost: [{ url: "https://www.uni-wuerzburg.de/en/international/studying-in-wuerzburg/degree-programmes/before-arrival/costs-and-financing/", label: "Costs and Financing - University of Würzburg (degree-seeking international students)", checkedOn: "5 December 2026" }],
   },
+  "ku-leuven": {
+    tuition: [{ url: "https://www.kuleuven.be/onderwijs/student/studiegelden/tarieven/tarieven26-27", label: "Tarieven 2026-2027 - KU Leuven", checkedOn: "16 December 2026" }],
+  },
+  ghent: {
+    tuition: [{ url: "https://www.ugent.be/student/nl/administratie/studiegeld/studiegeldbacheloropleiding-schakel-envoorbereidingsprogramma.htm/ba-schak-voorb-2627.htm", label: "Studiegeld bacheloropleiding 2026-2027 - Universiteit Gent", checkedOn: "16 December 2026" }],
+  },
+  uclouvain: {
+    tuition: [{ url: "https://www.uclouvain.be/fr/inscriptions/montant-droits-inscription", label: "Montant des droits d'inscription 2026-2027 - UCLouvain", checkedOn: "16 December 2026" }],
+  },
+  vienna: {
+    tuition: [{ url: "https://studieren.univie.ac.at/studieren-und-lernen/finanzielles/studien-/oeh-beitrag/hoehe-des-studien-/oeh-beitrags", label: "Höhe des Studien-/ÖH-Beitrags - Universität Wien", checkedOn: "16 December 2026", figures: ["26,20", "752,92"], note: "Per semester: the students' union fee alone (EUR 26.20) for EU/EEA students within the free period, and the union fee plus tuition (EUR 752.92) for non-EU students, rounded." }],
+  },
+  basel: {
+    tuition: [{ url: "https://www.unibas.ch/en/Studies/Before-My-Studies/Application-Admission/Tuition-Fees-.html", label: "Tuition Fees - University of Basel", checkedOn: "16 December 2026", figures: ["850"], note: "CHF 850 per semester, as published by the university." }],
+  },
 };
