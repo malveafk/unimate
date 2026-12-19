@@ -9,12 +9,15 @@
  *  - buildContext(route): the full records for the countries, cities and
  *    universities the router detected, filtered by topic.
  *
- * University data is read from app/data/universities.ts and
- * app/data/universityMeta.ts — the same files seed.ts copies to Supabase —
- * so nothing is duplicated.
+ * University data is read from app/data/universities.ts,
+ * app/data/universityMeta.ts and, for the source and check date of tuition and
+ * living cost, app/data/costSources.ts through utils/costSources.ts: the same
+ * files and functions the university pages read, so nothing is duplicated and
+ * the chat cites the date the page shows.
  */
 import { universities, type University } from "@/app/data/universities";
 import { universityMeta as rawMeta, type UniversityMeta } from "@/app/data/universityMeta";
+import { costSourcesFor, costCheckedOn, type CostField } from "@/utils/costSources";
 import { bureaucracyBySlug, subsidiesBySlug, citiesBySlug } from "@/data/knowledge/index.generated";
 import type { BureaucracyItem, Eligibility, Subsidy, CityFact, CheckedEntry } from "./types";
 import { slugify } from "./slug";
@@ -24,7 +27,21 @@ import type { Route, Topic } from "./router";
 // fields: optional here so this file works on both versions of the data.
 type Meta = UniversityMeta & { checkedOn?: string; diplomaLink?: string };
 const universityMeta = rawMeta as Record<string, Meta>;
-const checked = (m: Meta) => (m.checkedOn ? ` · checked ${m.checkedOn}` : "");
+// universityMeta.checkedOn dates the admissions lines only (deadline,
+// requirements). Labelled as such so the model does not give it to tuition.
+const checked = (m: Meta) => (m.checkedOn ? ` · admissions checked ${m.checkedOn}` : "");
+
+/**
+ * Source and check date of a cost figure, as the university page shows them
+ * (utils/costSources.ts). `withLabel` adds the link text and the derivation
+ * note, for the university in focus.
+ */
+function costProvenance(universityId: string, field: CostField, withLabel: boolean): string {
+  const sources = costSourcesFor(universityId, field);
+  if (!sources) return " (source not documented yet)";
+  const links = sources.map((s) => (withLabel ? `${s.label} — ${s.url}${s.note ? ` (${clip(s.note, 200)})` : ""}` : s.url)).join("; ");
+  return ` (source: ${links} · checked ${costCheckedOn(sources)})`;
+}
 
 const has = (topics: Topic[], t: Topic) => topics.length === 0 || topics.includes(t);
 const clip = (s: string | null | undefined, n: number) => (!s ? "" : s.length > n ? s.slice(0, n - 1) + "…" : s);
@@ -93,7 +110,9 @@ function renderUniversityShort(u: University): string {
   const m = universityMeta[u.id];
   const bach = u.bachelors.map((b) => `${b.name} (${b.language}, ${b.duration})`).join("; ");
   return [
-    `- ${u.name} [${u.id}] (${u.city}) · tuition: ${u.tuition} · living: ${u.livingCost} · teaching: ${u.teaching} · languages: ${u.languages.join("/")}`,
+    `- ${u.name} [${u.id}] (${u.city}) · teaching: ${u.teaching} · languages: ${u.languages.join("/")}`,
+    `  tuition: ${u.tuition}${costProvenance(u.id, "tuition", false)}`,
+    `  living: ${u.livingCost}${costProvenance(u.id, "livingCost", false)}`,
     m ? `  deadline: ${m.applicationDeadline}${m.applicationPlatform ? ` via ${m.applicationPlatform}` : ""} · scholarship for EU applicants verified: ${m.scholarships ? "yes" : "no"}${checked(m)}` : "  deadline: not in catalogue",
     `  website: ${u.website}${m?.applicationLink ? ` · apply: ${m.applicationLink}` : ""}`,
     `  bachelors: ${bach || "none listed"}`,
@@ -104,7 +123,9 @@ function renderUniversityFull(u: University): string {
   const m = universityMeta[u.id];
   const lines = [
     `### ${u.name} [${u.id}] — ${u.city}, ${u.country}`,
-    `tuition: ${u.tuition} · living: ${u.livingCost} · teaching: ${u.teaching} · languages: ${u.languages.join("/")}${u.ranking ? ` · ranking: ${u.ranking}` : ""}`,
+    `tuition: ${u.tuition}${costProvenance(u.id, "tuition", true)}`,
+    `living: ${u.livingCost}${costProvenance(u.id, "livingCost", true)}`,
+    `teaching: ${u.teaching} · languages: ${u.languages.join("/")}${u.ranking ? ` · ranking: ${u.ranking}` : ""}`,
     `strengths: ${u.strengths.join(", ")}`,
     `about: ${u.description}`,
     `website: ${u.website}`,

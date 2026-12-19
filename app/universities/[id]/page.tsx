@@ -2,7 +2,8 @@ import type { Metadata, ResolvingMetadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { findUniversity, listUniversities } from "../../../utils/universities";
-import { costSources, type CostSource } from "../../data/costSources";
+import { type CostSource } from "../../data/costSources";
+import { costSourcesFor, costCheckedOn } from "../../../utils/costSources";
 import { universityMeta } from "../../data/universityMeta";
 import { bannerForCity } from "../../data/cityBanners";
 import { getUniversityCosts, formatMoney } from "../../../utils/universityCosts";
@@ -74,7 +75,7 @@ function SourceLine({ sources }: { sources?: CostSource[] }) {
           {s.note && <> ({s.note})</>}
         </span>
       ))}
-      {" "}· checked {sources[0].checkedOn}
+      {" "}· checked {costCheckedOn(sources)}
     </div>
   );
 }
@@ -233,8 +234,8 @@ export default async function UniversityDetail({ params }: { params: Promise<{ i
       <h3 className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 mb-4">Costs in detail, with sources</h3>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-16">
         {[
-          { label: "Tuition", value: uni.tuition, color: "text-emerald-400", sources: costSources[uni.id]?.tuition, sourced: true },
-          { label: "Living Cost", value: uni.livingCost, color: "text-white", sources: costSources[uni.id]?.livingCost, sourced: true },
+          { label: "Tuition", value: uni.tuition, color: "text-emerald-400", sources: costSourcesFor(uni.id, "tuition"), sourced: true },
+          { label: "Living Cost", value: uni.livingCost, color: "text-white", sources: costSourcesFor(uni.id, "livingCost"), sourced: true },
           { label: "Teaching", value: uni.teaching, color: "text-white", sources: undefined, sourced: false },
         ].map((stat, i) => (
           <div key={i} className="bg-zinc-900/50 border border-white/5 rounded-2xl p-6">
