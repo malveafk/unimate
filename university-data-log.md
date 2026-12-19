@@ -1,5 +1,21 @@
 # University data log
 
+## 2026-12-19 — Controllo giornaliero (partito per il 18 dicembre, eseguito il 19)
+
+Piani di studio (15 controllati): 8 confermati e datati.
+- PASS automatico: manchester/computer-science, durham/economics, glasgow/economics, leeds/computer-science, sheffield/economics, sheffield/computer-science.
+- Nomi corretti nella forma ufficiale e datati 19 dicembre 2026: birmingham/computer-science ("Data Structure & Algorithms", come scrive la pagina del corso), leeds/economics ("Academic, Professional and Research Skills for Studies in Economics", dal catalogo courses.leeds.ac.uk).
+- Gia' in revisione nella PR 27: ucl/economics, ucl/computer-science, cambridge/computer-science (la pagina di Cambridge descrive i temi, non i nomi dei paper: nessuna modifica qui).
+- NEEDS-BROWSER non confermati (403/429 da riga di comando, non riprovati nel browser in questo giro): warwick/economics, bristol/economics. birmingham/economics: la pagina non mostra i moduli senza JavaScript (8 voci su 10 non trovate), da aprire nel browser.
+- Senza fonte: leipzig/psychology. Il Studienfuehrer ufficiale (uni-leipzig.de, Stand 12.01.23) conferma solo Biologische Psychologie come area; "Einfuehrung in die Psychologie" non compare in nessun documento ufficiale letto, il Studienverlaufsplan di lw.uni-leipzig.de risponde 404. Da risolvere: trovare il Studienverlaufsplan o il Modulhandbuch, altrimenti togliere "Einfuehrung in die Psychologie".
+
+Tasse e costo della vita (10 universita', 20 voci, tutte senza fonte). Nessuna fonte aggiunta su main.
+- humboldt-berlin tuition: il PDF ufficiale "Semesterbeitraege und -gebuehren Wintersemester 2026/27" (hu-berlin.de) ora si legge e indica 381,80 EUR (50,00 + 12,00 + 85,00 + 234,80 Deutschlandsemesterticket e solidarieta'), non i nostri ~355 (era il totale 2025/26). Correzione proposta in revisione (branch uni-check/2026-12-19-revisione). Il "234,80" citato il 14 dicembre era solo il biglietto, non il totale.
+- tu-wien tuition: tuwien.at conferma 726,72 EUR a semestre per i non-UE e 363,36 EUR oltre la durata regolare piu' due semestri; l'importo dell'ÖH-Beitrag non e' sulla pagina letta, quindi il "~753" resta non documentato (la fonte univie del 16 dicembre da' 26,20 + 726,72 = 752,92, da riusare dopo conferma).
+- leipzig, tilburg, ie-university, lisbon, wu-vienna, copenhagen, dtu, aarhus e il costo della vita di tutte: invariati, nessuna fonte trovata. Tilburg risponde con pagina vuota da riga di comando.
+
+Scadenze: non controllate una per una in questo giro.
+
 ## 2026-12-16 — Controllo giornaliero
 
 Piani di studio (15 controllati): 11 confermati e datati 16 dicembre 2026.

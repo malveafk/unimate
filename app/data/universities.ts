@@ -10916,7 +10916,7 @@ export const universities: University[] = [
         courses: [
           { name: "Artificial Intelligence 1", credits: "10 ECTS", year: 1 },
           { name: "Computer Systems & Professional Practice", credits: "10 ECTS", year: 1 },
-          { name: "Data Structures & Algorithms", credits: "10 ECTS", year: 1 },
+          { name: "Data Structure & Algorithms", credits: "10 ECTS", year: 1 },
           { name: "Mathematical & Logical Foundations of Computer Science", credits: "10 ECTS", year: 1 },
           { name: "Object-Oriented Programming", credits: "10 ECTS", year: 1 },
           { name: "Theories of Computation", credits: "10 ECTS", year: 1 },
@@ -10956,7 +10956,7 @@ export const universities: University[] = [
         courses: [
           { name: "Economic Theory & Applications", credits: "15 ECTS", year: 1 },
           { name: "Economic Perspectives & Controversies", credits: "10 ECTS", year: 1 },
-          { name: "Academic, Professional & Research Skills for Economics", credits: "10 ECTS", year: 1 },
+          { name: "Academic, Professional and Research Skills for Studies in Economics", credits: "10 ECTS", year: 1 },
           { name: "Mathematics & Statistics for Economics & Business 1B", credits: "5 ECTS", year: 1 },
           { name: "Economics & Global History", credits: "5 ECTS", year: 1 },
           { name: "Intermediate Microeconomics", credits: "5 ECTS", year: 2 },

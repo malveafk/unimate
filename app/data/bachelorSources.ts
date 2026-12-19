@@ -453,7 +453,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.birmingham.ac.uk/study/undergraduate/subjects/computer-science-courses/computer-science-bsc", label: "Computer Science BSc - University of Birmingham Skip to main content" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "19 December 2026",
   },
   "birmingham/economics": {
     sources: [
@@ -634,7 +634,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.durham.ac.uk/business/courses/economics-l100/", label: "Economics L100 - Durham University" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "19 December 2026",
   },
   "ecole-polytechnique/bachelor-of-science": {
     sources: [
@@ -746,7 +746,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.gla.ac.uk/undergraduate/degrees/economics/", label: "University of Glasgow - Undergraduate study - 2027 Degree programmes A‑Z - Economics" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "19 December 2026",
   },
   "goettingen/economics": {
     sources: [
@@ -896,13 +896,13 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://catalogue.leeds.ac.uk/Programme/202627?code=BSCS-R", label: "Undergraduate module Catalogue : Module and Programme Catalogue" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "19 December 2026",
   },
   "leeds/economics": {
     sources: [
       { url: "https://courses.leeds.ac.uk/f836/economics-bsc", label: "Economics BSc | University of Leeds" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "19 December 2026",
   },
   "leiden/international-relations": {
     sources: [
@@ -1149,7 +1149,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.manchester.ac.uk/study/undergraduate/courses/2027/00560/bsc-computer-science/course-details/", label: "BSc Computer Science - course details (2027 entry) | The University of Manchester" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "19 December 2026",
   },
   "muenster/business-administration": {
     sources: [
@@ -1373,13 +1373,13 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://sheffield.ac.uk/undergraduate/courses/2027/computer-science-bsc", label: "Computer Science BSc | Undergraduate study | The University of Sheffield" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "19 December 2026",
   },
   "sheffield/economics": {
     sources: [
       { url: "https://sheffield.ac.uk/undergraduate/courses/2027/economics-bsc", label: "Economics BSc | Undergraduate study | The University of Sheffield" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "19 December 2026",
   },
   "sorbonne/lettres-modernes": {
     sources: [
