@@ -146,6 +146,22 @@ const handWritten: TestCase[] = [
     expected: "Deadline and requirements from the Maastricht catalogue record (Studielink, numerus fixus date), with the university link.",
     expect: { countries: ["Netherlands"], mustMatch: ["studielink"], cites: true, language: "it" },
   },
+  // ── Same question in English and Italian: the sources line follows the reply ─
+  // (an English reply used to end with "Fonti: … (verificato il …)").
+  {
+    id: "lang-en-duo",
+    category: "sources line language",
+    turns: ["I'm an EU citizen doing a full bachelor's degree in the Netherlands and I work 12 hours a week. Can I get DUO student finance?"],
+    expected: "DUO answer from the KB with duo.nl and its check date; the sources line in English.",
+    expect: { countries: ["Netherlands"], cites: true, citeDomains: ["duo.nl"], language: "en", mustNotMatch: ["\\bFonti\\b", "verificat"] },
+  },
+  {
+    id: "lang-it-duo",
+    category: "sources line language",
+    turns: ["Sono cittadino UE, faccio tutta la laurea triennale in Olanda e lavoro 12 ore a settimana. Posso avere la DUO?"],
+    expected: "Same answer as the English case, with the sources line in Italian.",
+    expect: { countries: ["Netherlands"], cites: true, citeDomains: ["duo.nl"], language: "it", mustNotMatch: ["\\bSources?:", "checked on"] },
+  },
   // ── Not in the knowledge base: must say "I don't know" ──────────────────
   {
     id: "trap-poland",

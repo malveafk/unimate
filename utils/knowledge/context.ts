@@ -49,8 +49,12 @@ function provenance(r: { status: string; verified_at: string; valid_until?: stri
   return lines.join("\n");
 }
 
+// Records are rendered with their English title (bureaucracy) or local name
+// (subsidies) only. The Italian title_it / name_it stay in the JSON but are not
+// injected: the model reused them as source labels, so English replies ended
+// with an Italian sources line. It translates names itself when it answers.
 function renderBureaucracy(it: BureaucracyItem): string {
-  const lines = [`[${it.id}] ${it.title} | IT: ${it.title_it} — ${it.authority}`, `  who: ${who(it.applies_to)}`, `  ${it.summary}`];
+  const lines = [`[${it.id}] ${it.title} — ${it.authority}`, `  who: ${who(it.applies_to)}`, `  ${it.summary}`];
   if (it.steps?.length) lines.push(`  steps: ${it.steps.join(" → ")}`);
   if (it.deadline) lines.push(`  deadline: ${it.deadline}`);
   if (it.cost) lines.push(`  cost: ${it.cost}`);
@@ -60,7 +64,7 @@ function renderBureaucracy(it: BureaucracyItem): string {
 
 function renderSubsidy(it: Subsidy): string {
   const lines = [
-    `[${it.id}] ${it.name_local} | IT: ${it.name_it} (${it.category}) — ${it.authority}`,
+    `[${it.id}] ${it.name_local} (${it.category}) — ${it.authority}`,
     `  who: ${who(it.eligibility)}`,
     `  ${it.description}`,
   ];
