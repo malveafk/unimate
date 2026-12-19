@@ -111,7 +111,7 @@ function checkedSummary<C extends string>(entries: CheckedEntry<C>[] | undefined
 function admission(b: { applicationDeadline?: string; limitedPlaces?: boolean }): string {
   const parts: string[] = [];
   if (b.applicationDeadline) parts.push(`deadline for EU/EEA applicants: ${b.applicationDeadline}`);
-  if (b.limitedPlaces !== undefined) parts.push(b.limitedPlaces ? "limited places (numerus fixus)" : "places not capped");
+  if (b.limitedPlaces !== undefined) parts.push(b.limitedPlaces ? "limited places (numerus fixus)" : "no numerus fixus");
   return parts.length ? `, ${parts.join(", ")}` : "";
 }
 

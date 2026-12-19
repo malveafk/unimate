@@ -143,7 +143,7 @@ export default async function BachelorDetail({ params }: { params: Promise<{ id:
           {bachelor.limitedPlaces !== undefined && (
             <div className="flex flex-col gap-1">
               <span className="text-[10px] font-mono uppercase text-zinc-500 tracking-widest">Places</span>
-              <span className="text-sm font-bold text-white">{bachelor.limitedPlaces ? "Limited (numerus fixus)" : "Not capped"}</span>
+              <span className="text-sm font-bold text-white">{bachelor.limitedPlaces ? "Limited (numerus fixus)" : "No numerus fixus"}</span>
             </div>
           )}
         </div>

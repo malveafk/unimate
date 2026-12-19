@@ -24,8 +24,8 @@ export const universityMeta: Record<string, UniversityMeta> = {
     scholarships: false,
     requirements: [
       "Apply via Studielink, then complete the university's own application portal",
-      "International Business, Psychology and European Law School have limited places (numerus fixus): apply by 15 January 2027, 23:59 CET; ranking numbers on 15 April 2027",
-      "Other programmes: apply by 1 May 2027 (EU applicants)",
+      "International Business, Psychology, Brain Science, European Law School (places by lottery) and Geneeskunde have limited places (numerus fixus): apply by 15 January 2027, 23:59 CET; ranking numbers on 15 April 2027",
+      "Other programmes, EU/EEA applicants: most by 1 May 2027; Economics and Business Economics by 15 March 2027, University College Maastricht by 1 April 2027, Sustainable Bioscience and University College Venlo by 1 July 2027. Each programme page on 4UNI shows its own date",
       "Your diploma must be equivalent to the Dutch VWO diploma: the accepted diplomas, grades and any mathematics requirement depend on the country where you obtained it",
       "International Business: selection documents including the International Classroom Essay by 15 January",
       "Proof of English (IELTS, TOEFL or Cambridge) at the level stated on the programme's admission page",
@@ -33,7 +33,7 @@ export const universityMeta: Record<string, UniversityMeta> = {
     applicationLink: "https://www.maastrichtuniversity.nl/education/bachelor/programmes/international-business/admission-requirements",
     applicationPlatform: "Studielink",
     diplomaLink: "https://www.maastrichtuniversity.nl/non-Dutch-diplomas-equivalent-VWO",
-    checkedOn: "13 November 2026",
+    checkedOn: "19 December 2026",
   },
 
   amsterdam: {
