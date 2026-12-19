@@ -828,9 +828,10 @@ export const bachelorSources: Record<string, BachelorSource> = {
   },
   "imperial/computing": {
     sources: [
-      { url: "https://www.imperial.ac.uk/study/courses/undergraduate/computing-beng/", label: "Computing BEng | Study | Imperial College London" },
+      { url: "https://www.imperial.ac.uk/study/courses/undergraduate/computing-beng/", label: "Computing BEng | Study | Imperial College London (2027 entry: module names)" },
+      { url: "https://www.imperial.ac.uk/media/imperial-college/study/programme-specifications/computing/2627/G400-BEng-Computing-2026-27.pdf", label: "Programme Specification G400 BEng Computing 2026-27 (module credits)" },
     ],
-    checkedOn: "16 December 2026",
+    checkedOn: "19 December 2026",
   },
   "kings-college-london/law": {
     sources: [
