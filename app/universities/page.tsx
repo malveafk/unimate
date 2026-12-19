@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { faculties } from "../data/universities";
 import { universityMeta } from "../data/universityMeta";
 import { listUniversities, type University } from "../../utils/universities";
+import { formatCurrency } from "@/utils/formatCurrency";
 import {
   getUniversityCosts,
   formatMoney,
@@ -469,7 +470,7 @@ export default function Universities() {
                     </div>
                     {avgTuition !== null && (
                       <div style={{ fontSize: 12, fontWeight: 600, color: "var(--green)", marginBottom: 8 }}>
-                        {avgTuition === 0 ? "Free tuition" : `Avg €${avgTuition.toLocaleString("en-US")}/yr`}
+                        {avgTuition === 0 ? "Free tuition" : `Avg ${formatCurrency(avgTuition)}/yr`}
                       </div>
                     )}
                     <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>

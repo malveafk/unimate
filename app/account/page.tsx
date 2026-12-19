@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { User } from "@supabase/supabase-js";
 import { createClient } from "@/utils/supabase/client";
+import { formatCurrency } from "@/utils/formatCurrency";
 import AuthModal from "../components/AuthModal";
 import AccountIcon from "../components/AccountIcon";
 import { housingCityCoords } from "@/app/data/housing-cities";
@@ -707,7 +708,7 @@ function ListingRow({ userId, agency, icalSupported, listing, onChanged }: {
             <Pill label={status.label} rgb={status.rgb} />
           </div>
           <div style={{ fontSize: 13, color: "var(--text-2)", marginTop: 3 }}>
-            {listing.city} · €{listing.price}/month{dates ? ` · ${dates}` : ""}
+            {listing.city} · {formatCurrency(listing.price)}/month{dates ? ` · ${dates}` : ""}
           </div>
           {icalSupported && <CalendarStatus listing={listing} />}
           <div style={{ fontSize: 12, color: "var(--text-3)", marginTop: 6, lineHeight: 1.5 }}>{status.note}</div>

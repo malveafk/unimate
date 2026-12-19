@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
 import { createAdminClient } from "@/utils/supabase/admin";
 import { isAdminEmail } from "@/utils/adminEmails";
+import { formatCurrency } from "@/utils/formatCurrency";
 import { approveListing, rejectListing, actionReport, dismissReport, addAgency, removeAgency, assignListing } from "./actions";
 import { REPORT_REASONS } from "@/utils/reportReasons";
 import { PARTNER_THEMES } from "@/app/data/housing-partners";
@@ -383,7 +384,7 @@ export default async function AdminPage({
                 </div>
                 <div style={{ fontSize: 13, color: "var(--text-2)", marginBottom: 8 }}>
                   {r.listing
-                    ? <>{r.listing.city} · €{r.listing.price}/month · currently <strong>{r.listing.status}</strong></>
+                    ? <>{r.listing.city} · {formatCurrency(r.listing.price)}/month · currently <strong>{r.listing.status}</strong></>
                     : <>{r.profile?.email ?? "email not available"}</>}
                 </div>
 
@@ -480,7 +481,7 @@ export default async function AdminPage({
                   {l.title}
                 </div>
                 <div style={{ fontSize: 13, color: "var(--text-2)", marginBottom: 8 }}>
-                  {l.city} · €{l.price}/month
+                  {l.city} · {formatCurrency(l.price)}/month
                   {l.rooms ? ` · ${l.rooms} rooms` : ""}
                   {l.furnished ? " · furnished" : ""}
                   {l.available_from ? ` · from ${new Date(l.available_from).toLocaleDateString()}` : ""}
@@ -553,7 +554,7 @@ export default async function AdminPage({
               {decided.map(d => (
                 <tr key={d.id} style={{ borderBottom: "1px solid var(--border)" }}>
                   <td style={{ padding: "8px 12px", color: "var(--text-1)" }}>
-                    {d.title} <span style={{ color: "var(--text-3)" }}>· {d.city} · €{d.price}</span>
+                    {d.title} <span style={{ color: "var(--text-3)" }}>· {d.city} · {formatCurrency(d.price)}</span>
                   </td>
                   <td style={{ padding: "8px 12px", color: "var(--text-2)" }}>
                     {(d.created_by && emailOf.get(d.created_by)) || "—"}

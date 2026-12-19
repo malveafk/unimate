@@ -9,6 +9,7 @@ import PinDetailPanel, { type ActivePin } from "../components/PinDetailPanel";
 import { fetchApartmentPins, fetchApartmentDetails } from "@/utils/housing";
 import { PARTNER_THEMES, partnerTheme, partnerTint, partnerStripe, type PartnerTheme } from "../data/housing-partners";
 import { partnerLinkHandlers } from "@/utils/partnerClicks";
+import { formatCurrency } from "@/utils/formatCurrency";
 
 const HousingMap = dynamic(() => import("../components/HousingMap"), { ssr: false });
 
@@ -21,10 +22,10 @@ const APARTMENT_CARDS_PER_BLOCK = 24;
 
 const BUDGET_BRACKETS = [
   { label: "Any",         value: "any" },
-  { label: "< €600",      value: "low",  max: 600 },
-  { label: "€600–€900",  value: "mid",  min: 600,  max: 900 },
-  { label: "€900–€1 200", value: "high", min: 900,  max: 1200 },
-  { label: "€1 200+",    value: "top",  min: 1200 },
+  { label: `< ${formatCurrency(600)}`, value: "low", max: 600 },
+  { label: `${formatCurrency(600)}–${formatCurrency(900)}`, value: "mid", min: 600, max: 900 },
+  { label: `${formatCurrency(900)}–${formatCurrency(1200)}`, value: "high", min: 900, max: 1200 },
+  { label: `${formatCurrency(1200)}+`, value: "top", min: 1200 },
 ];
 
 const MOVEIN_BRACKETS = [
@@ -741,7 +742,7 @@ function HousingPageInner() {
                   </div>
                   <div style={{ display: "flex", gap: 8 }}>
                     {[
-                      { label: "Rent", value: `€${a.price}/mo` },
+                      { label: "Rent", value: `${formatCurrency(a.price)}/mo` },
                       { label: "Furnished", value: a.furnished ? "Yes" : "No" },
                       { label: "Platform", value: a.platform },
                     ].map(({ label, value }) => (

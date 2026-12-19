@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import EUROPE from "../data/europeMap.json";
+import { formatCurrency } from "@/utils/formatCurrency";
 
 // A map of Europe to pick a country. Countries with universities on 4UNI are
 // shaded green (darker = more universities) and show their count; a click opens
@@ -36,7 +37,7 @@ function shade(count: number) {
 
 function tuitionLabel(avg: number | null) {
   if (avg === null) return null;
-  return avg === 0 ? "Free tuition" : `Avg €${avg.toLocaleString("en-US")}/yr`;
+  return avg === 0 ? "Free tuition" : `Avg ${formatCurrency(avg)}/yr`;
 }
 
 export default function EuropeMapPicker({
