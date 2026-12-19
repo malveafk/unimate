@@ -106,9 +106,18 @@ function checkedSummary<C extends string>(entries: CheckedEntry<C>[] | undefined
   return out.join(" · ");
 }
 
+// Programme-level admission data, when the catalogue has it: it overrides the
+// university deadline for that programme.
+function admission(b: { applicationDeadline?: string; limitedPlaces?: boolean }): string {
+  const parts: string[] = [];
+  if (b.applicationDeadline) parts.push(`deadline for EU/EEA applicants: ${b.applicationDeadline}`);
+  if (b.limitedPlaces !== undefined) parts.push(b.limitedPlaces ? "limited places (numerus fixus)" : "places not capped");
+  return parts.length ? `, ${parts.join(", ")}` : "";
+}
+
 function renderUniversityShort(u: University): string {
   const m = universityMeta[u.id];
-  const bach = u.bachelors.map((b) => `${b.name} (${b.language}, ${b.duration})`).join("; ");
+  const bach = u.bachelors.map((b) => `${b.name} (${b.language}, ${b.duration}${admission(b)})`).join("; ");
   return [
     `- ${u.name} [${u.id}] (${u.city}) · teaching: ${u.teaching} · languages: ${u.languages.join("/")}`,
     `  tuition: ${u.tuition}${costProvenance(u.id, "tuition", false)}`,
@@ -139,7 +148,7 @@ function renderUniversityFull(u: University): string {
     if (m.applicationLink) lines.push(`apply: ${m.applicationLink}`);
   }
   for (const b of u.bachelors) {
-    lines.push(`- Bachelor: ${b.name} (${b.language}, ${b.duration}): ${clip(b.description, 600)}`);
+    lines.push(`- Bachelor: ${b.name} (${b.language}, ${b.duration}${admission(b)}): ${clip(b.description, 600)}`);
     const byYear = new Map<number | undefined, string[]>();
     for (const c of b.courses as { name: string; nameEn?: string; year?: number }[]) byYear.set(c.year, [...(byYear.get(c.year) ?? []), c.nameEn ? `${c.name} (${c.nameEn})` : c.name]);
     for (const [y, names] of byYear) lines.push(`  courses${y ? ` year ${y}` : ""}: ${clip(names.join("; "), 700)}`);

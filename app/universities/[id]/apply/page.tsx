@@ -9,6 +9,7 @@ import { getUniversityCosts, formatMoney } from "../../../../utils/universityCos
 import ApplyPageLayout from "../../../components/ApplyPageLayout";
 import { daysUntilDeadline } from "../../../components/DeadlineCountdown";
 import { cityWithListings } from "../../../../utils/housing";
+import { programmeDeadline } from "../../../../utils/deadlines";
 
 // ── Helpers ───────────────────────────────────────────────────────
 
@@ -161,8 +162,10 @@ export default function ApplyPage({ params }: { params: Promise<{ id: string }> 
   const programme = uni.bachelors.find(b => b.id === selectedProgramme) ?? uni.bachelors[0];
   const ask = assistantQuestions(uni.name, uni.city, programme?.name ?? "");
 
-  const deadline = meta?.applicationDeadline ?? "Check university website";
-  const days = meta?.applicationDeadline ? daysUntil(meta.applicationDeadline) : null;
+  // The programme's own deadline first, then the university's main one.
+  const resolved = programmeDeadline(uni.id, programme);
+  const deadline = resolved?.date ?? "Check university website";
+  const days = resolved ? daysUntil(resolved.date) : null;
   const langLines = languageLines(meta?.requirements);
   const platform = meta?.applicationPlatform ?? null;
 
@@ -354,6 +357,14 @@ export default function ApplyPage({ params }: { params: Promise<{ id: string }> 
           <div>
             <div style={{ fontWeight: 700, fontSize: 11, fontFamily: "var(--font-mono)", color: "var(--text-3)", letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 4 }}>Application deadline</div>
             <div style={{ fontSize: 22, fontWeight: 800, color: "var(--text-1)", letterSpacing: "-0.5px" }}>{deadline}</div>
+            {resolved && (
+              <div style={{ fontSize: 12, color: "var(--text-3)", marginTop: 4, lineHeight: 1.4 }}>
+                {resolved.fromProgramme
+                  ? `For EU/EEA applicants to ${programme?.name ?? "this programme"}`
+                  : "University's main deadline: some programmes may differ, check the programme's admission page"}
+                {resolved.limitedPlaces && " · Limited places (numerus fixus)"}
+              </div>
+            )}
           </div>
           {days !== null && (
             <div style={{ textAlign: "right", flexShrink: 0 }}>

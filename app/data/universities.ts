@@ -13,6 +13,11 @@ export type Bachelor = {
   language: string;
   description: string;
   courses: Course[];
+  // Admission data that differs between programmes of the same university. Optional:
+  // when absent, pages fall back to the university deadline in universityMeta.ts.
+  applicationDeadline?: string;   // "D Month YYYY": last day for EU/EEA applicants to this programme
+  limitedPlaces?: boolean;        // true = numerus fixus / capped intake; false = verified as not capped
+  admissionSource?: { url: string; checkedOn: string }; // official page the two fields above come from
 };
 
 export type University = {

@@ -34,6 +34,9 @@ export type Bachelor = {
   language: string;
   description: string;
   courses: Course[];
+  applicationDeadline?: string;
+  limitedPlaces?: boolean;
+  admissionSource?: { url: string; checkedOn: string };
 };
 
 export type University = {
@@ -78,6 +81,9 @@ function mapStaticUniversity(uni: StaticUniversity): University {
       language: b.language,
       description: b.description,
       courses: b.courses,
+      applicationDeadline: b.applicationDeadline,
+      limitedPlaces: b.limitedPlaces,
+      admissionSource: b.admissionSource,
     })),
   };
 }

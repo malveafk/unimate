@@ -112,6 +112,9 @@ for (const u of universities) {
       const bare = b.description.replace(/\(\d+ UK (CATS )?credits( each)?\)/g, "");
       if (/\b\d+[- ]credits?\b|\bCATS\b/.test(bare)) { progIssues++; flag(`${id}: UK credits in the text without ECTS`); }
     }
+    // Programme-level admission data: an exact date the countdown can read, and a source with a check date.
+    if (b.applicationDeadline !== undefined && !/^\d{1,2} [A-Z][a-z]+ \d{4}$/.test(b.applicationDeadline)) { progIssues++; flag(`${id}: applicationDeadline "${b.applicationDeadline}" is not "D Month YYYY"`); }
+    if ((b.applicationDeadline !== undefined || b.limitedPlaces !== undefined) && !b.admissionSource) { progIssues++; flag(`${id}: deadline or places without admissionSource`); }
     const dur = Math.ceil(Number(b.duration.match(/\d+(\.\d+)?/)?.[0] ?? 0));
     const maxYear = Math.max(0, ...b.courses.map((c) => c.year ?? 0));
     if (dur && maxYear > dur) { progIssues++; flag(`${id}: courses up to year ${maxYear}, duration "${b.duration}"`); }
