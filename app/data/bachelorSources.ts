@@ -2006,4 +2006,63 @@ export const bachelorSources: Record<string, BachelorSource> = {
     ],
     checkedOn: "26 November 2026",
   },
+  "erasmus/ibacs": {
+    sources: [
+      { url: "https://www.eur.nl/en/bachelor/international-bachelor-arts-and-culture-studies/programme-overview", label: "EUR - IBACS programme overview (course list per year and term)" },
+      { url: "https://eur.osiris-student.nl/onderwijscatalogus/extern/cursus?taal=EN&cursuscode=CC1001&collegejaar=2026", label: "EUR Course Guide (OSIRIS) 2026-27 - course names and credits, one record per course code linked from the programme page" },
+    ],
+    checkedOn: "19 December 2026",
+  },
+  "erasmus/ibcom": {
+    sources: [
+      { url: "https://www.eur.nl/en/bachelor/international-bachelor-communication-and-media/programme-overview", label: "EUR - IBCoM programme overview (course list per year and term)" },
+      { url: "https://eur.osiris-student.nl/onderwijscatalogus/extern/cursus?taal=EN&cursuscode=CM1015&collegejaar=2026", label: "EUR Course Guide (OSIRIS) 2026-27 - course names and credits, one record per course code linked from the programme page" },
+    ],
+    checkedOn: "19 December 2026",
+  },
+  "erasmus/ibeor": {
+    sources: [
+      { url: "https://www.eur.nl/en/bachelor/international-bachelor-econometrics-and-operations-research/programme-overview", label: "EUR - IBEOR programme overview, study schedule (indicative 2027-2028 curriculum)" },
+    ],
+    checkedOn: "19 December 2026",
+  },
+  "erasmus/international-bachelor-history": {
+    sources: [
+      { url: "https://www.eur.nl/en/bachelor/international-bachelor-history/programme-overview", label: "EUR - International Bachelor History programme overview (course list per year and term)" },
+      { url: "https://eur.osiris-student.nl/onderwijscatalogus/extern/cursus?taal=EN&cursuscode=CH1101&collegejaar=2026", label: "EUR Course Guide (OSIRIS) 2026-27 - course names and credits, one record per course code linked from the programme page" },
+    ],
+    checkedOn: "19 December 2026",
+  },
+  "erasmus/international-bachelor-psychology": {
+    sources: [
+      { url: "https://www.eur.nl/en/bachelor/international-bachelor-psychology/programme-overview", label: "EUR - International Bachelor in Psychology programme overview (course list per period)" },
+    ],
+    checkedOn: "19 December 2026",
+  },
+  "erasmus/liberal-arts-and-sciences": {
+    sources: [
+      { url: "https://www.eur.nl/en/euc/media/2026-08-euc-course-catalogue-2026-2027-12-may-2026", label: "EUC Course Catalogue 2026-2027 (version 12 May 2026), PDF: programme of studies, curriculum overview, Academic Core and Capstone course entries" },
+      { url: "https://www.eur.nl/en/euc/education/curriculum", label: "EUC - Curriculum overview" },
+      { url: "https://www.eur.nl/en/bachelor/liberal-arts-and-sciences/programme-overview", label: "EUR - Liberal Arts and Sciences programme overview" },
+    ],
+    checkedOn: "19 December 2026",
+  },
+  "erasmus/management-of-international-social-challenges": {
+    sources: [
+      { url: "https://www.eur.nl/en/bachelor/management-international-social-challenges/programme-overview", label: "EUR - MISOC programme overview (courses per block with EC)" },
+    ],
+    checkedOn: "19 December 2026",
+  },
+  "erasmus/nanobiology": {
+    sources: [
+      { url: "https://www.eur.nl/en/bachelor/nanobiology/programme-overview", label: "EUR - Nanobiology programme overview (refers to TU Delft for the full curriculum; no course list on EUR pages)" },
+    ],
+    checkedOn: "19 December 2026",
+  },
+  "erasmus/double-bachelor-econometrics-and-economics": {
+    sources: [
+      { url: "https://www.eur.nl/en/bachelor/double-bachelor-bsc2-econometrics-and-economics/programme-overview", label: "EUR - Double bachelor BSc2 programme overview, study schedule (indicative 2027-2028 curriculum)" },
+    ],
+    checkedOn: "19 December 2026",
+  },
 };

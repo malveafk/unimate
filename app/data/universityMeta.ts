@@ -62,6 +62,7 @@ export const universityMeta: Record<string, UniversityMeta> = {
       "IBEB (500 places) and IBA are numerus fixus programmes: apply by 15 January 2027, 23:59 CET; late applications are not accepted",
       "IBEB requires mathematics at a set level in your diploma (set for each country); otherwise a mathematics deficiency exam is required",
       "IBA: depending on the diploma, a mathematics exam may be required (results by 15 March)",
+      "Other English-taught programmes, EU/EEA applicants: International Bachelor in Psychology is also numerus fixus (15 January 2027); Liberal Arts and Sciences (EUC) 15 January 2027, final deadline 1 May 2027; Communication and Media 15 March 2027; Management of International Social Challenges 1 April 2027; Arts and Culture Studies, History, Econometrics and Operations Research and the BSc² double bachelor 1 May 2027; Nanobiology (with TU Delft) requires matching: apply before 1 April",
       "Proof of English (IELTS, TOEFL or Cambridge) at the level stated on the programme's admission page",
     ],
     applicationLink: "https://www.eur.nl/en/bachelor/international-bachelor-economics-and-business-economics/admission",
