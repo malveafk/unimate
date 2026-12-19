@@ -1,5 +1,62 @@
 # University data log
 
+## 2026-12-19 — Scadenze per programma, Maastricht, Erasmus, Imperial, script di copertura
+
+### Schema
+- Nuovi campi opzionali sul bachelor (`universities.ts`): `applicationDeadline` ("D Month YYYY", studenti UE/SEE), `limitedPlaces` (numerus fixus: true; verificato senza fixus: false) e `admissionSource` (pagina ufficiale + data). Regola unica in `utils/deadlines.ts`: prima la scadenza del programma, poi quella dell'università. La usano la guida alla candidatura (banner, countdown, barra in alto), la pagina del corso e le card dei corsi nella pagina dell'università; il chatbot riceve gli stessi dati. Lista università, countdown in home e confronto restano a livello di università (non hanno un programma in vista).
+- `check-universities.ts`: segnala una `applicationDeadline` non in formato "D Month YYYY" e scadenza o numero chiuso senza `admissionSource`.
+- Supabase: nessuna colonna nuova. Nessuna pagina legge le tabelle e il seed non scrive questi campi, quindi la copia non ne ha bisogno.
+
+### Maastricht (26 bachelor, controllati il 19/12/2026)
+- Fonte del numero chiuso: pagina UM "Vrije instroom, selectieve opleidingen en fixus" (maastrichtuniversity.nl/nl/study/admission-enrolment/applying-maastricht-university/vrije-instroom-selectieve-opleidingen-en). Fixus: Brain Science, European Law School (sorteggio), Geneeskunde, International Business, Psychologie. La richiesta parlava di tre (IB, Psychology, ELS): mancavano Brain Science e Geneeskunde.
+- Scadenze UE/SEE dalle pagine admission-requirements di ogni corso (toelatingseisen per i tre in olandese):
+  - 15 gennaio 2027: International Business, Psychology, European Law School, Brain Science, Medicine (Geneeskunde).
+  - **15 marzo 2027: Economics and Business Economics** ("Ultimate deadline for all applicants"; il 15 gennaio è solo la scadenza anticipata dell'International Classroom Essay). La richiesta diceva 1° maggio: la pagina ufficiale dice 15 marzo.
+  - 1 aprile 2027: University College Maastricht. 1 luglio 2027: Sustainable Bioscience, University College Venlo.
+  - 1 maggio 2027: gli altri 15 (Arts and Culture, Biomedical Sciences, Business Analytics, Business Engineering, Circular Engineering, Computer Science, Data Science and AI, Digital Society, Econometrics and Operations Research, European Public Health, European Studies, Global Studies, Health Sciences, Maastricht Science Programme, Rechtsgeleerdheid, Regenerative Medicine and Technology, Urban Sustainability Studies).
+- `universityMeta.ts` corretto: la riga sui fixus nominava solo 3 corsi e "Other programmes: 1 May" non era vero per EBE, UCM, UCV e Sustainable Bioscience.
+
+### Imperial (VERIFY, imperial/computing)
+- Fonti: pagina del corso (ingresso 2027) e Programme Specification G400 BEng Computing 2026-27.
+- Aggiunto lo Year 2: 9 obbligatori (Algorithm Design and Analysis, Software Engineering Design, Models of Computation, Operating Systems, Networks and Communications, Probability and Statistics, Computing Practical 2, Computing Group Project, Machine Learning) e Symbolic Reasoning / Computational Techniques a scelta (uno dei due). Crediti dalla specifica 2026-27; Software Engineering Design e Computing Group Project non compaiono nella specifica 2026-27 (che ha Software Design and Evolution e Designing for Real People), quindi senza crediti.
+- Corretto lo Year 3: Software Engineering Group Projects è a scelta, non obbligatorio (pagina e specifica concordano). I-Explore vale 5-7,5 ECTS: tolto il "5 ECTS" fisso.
+- Forma: "Discrete Mathematics, Logic and Reasoning", "Graphs and Algorithms" (con "and", come sulla fonte). Tolto "One of Europe's strongest computer science degrees" dalla descrizione (non verificabile).
+
+### Erasmus Rotterdam (ADD, 2 -> 11 bachelor)
+- Lista di partenza: eur.nl/en/education/bachelor/overview (28 schede, 14 in inglese). Aggiunti 9: ibacs, ibcom, international-bachelor-history (nomi e crediti dalla guida OSIRIS 2026-27, eur.osiris-student.nl); ibeor e double-bachelor-econometrics-and-economics (BSc², 4 anni; piano indicativo 2027-28 della pagina eur.nl, senza crediti); international-bachelor-psychology (pagina eur.nl, senza crediti); management-of-international-social-challenges (pagina eur.nl, crediti sì, anno no); liberal-arts-and-sciences (EUC Course Catalogue 2026-27, versione 12 maggio 2026); nanobiology (joint degree con TU Delft, `courses: []`: le pagine EUR rimandano a TU Delft per il piano).
+- Esclusi: ibeb e IBA (già presenti); Double bachelor Economics & Philosophy of Economics ed Econometrics & Philosophy of Econometrics (si aggiungono dopo il primo anno); Philosophy of a Specific Discipline (seconda laurea, servono 60 EC di un altro bachelor); RASL (5 anni con Codarts/WdKA, EUR non pubblica un piano proprio).
+- Nomi: per History, IBACS e IBCoM la pagina eur.nl ha nomi vecchi (es. "Heuristic Skills and Sources" ora "Becoming a Historian"): usati quelli della guida 2026-27. Ricontrollo nome per nome sulle fonti vive: MISOC 23/23, IBEOR 26/26, Psychology 49/49 (controllo mio); IBCoM 23/23, History 21/21, BSc² 37/37 (controllo dell'agente).
+- Dubbi: la tabella del primo anno IBEOR elenca "Analysis" due volte e non "Statistics" (inserito una volta sola, niente copiato dal BSc²); majors, track e corsi "X or Y" segnati `elective: true`, mentre ibeb non lo fa: da uniformare.
+- Scadenze per programma NON compilate (richiesta: compilare solo Maastricht). Le date, verificate il 19/12 sulle pagine di candidatura, sono in una riga nuova dei requisiti Erasmus in `universityMeta.ts`: Psychology numerus fixus 15/1/2027; EUC 15/1 (finale 1/5); IBCoM 15/3; MISOC 1/4; IBACS, History, IBEOR, BSc² 1/5; Nanobiology matching entro 1/4. IBEB riconfermata (fixus, 500 posti, 15/1); la pagina IBA non è stata riletta, quindi `checkedOn` della voce resta al 13/11.
+
+### Script
+- `npm run audit:coverage` (scripts/audit/programme-coverage.mts): atenei con meno di N programmi (default 3), piani con un anno senza corsi, piani senza anno, programmi senza corsi. Solo report.
+
+### Report di `npm run audit:coverage` (dopo queste modifiche; niente corretto)
+- Catalogo: 124 atenei, 348 programmi.
+- Atenei con meno di 3 programmi: **111 su 124** (49 con 1, 62 con 2). La soglia 3 oggi segnala quasi tutto il catalogo: è il riflesso della scelta di partenza (1-2 corsi di punta per ateneo), non un errore puntuale.
+- Piani con un anno mancante: **58** (Imperial non c'è più). Tre gruppi: (a) Regno Unito, ultimo anno solo a scelta (Oxford PPE, UCL, LSE, Warwick, Bristol, Bath, Exeter, Liverpool, Cardiff, Queen Mary, Nottingham, St Andrews, Strathclyde, UCC, Edinburgh): probabilmente moduli opzionali non inseriti; (b) piani con solo il primo anno (Amsterdam European Studies e Media and Information, PSL, Paris-Saclay, Polytechnique, Pompeu Fabra Global Studies, Geneva IR, Utrecht Aardwetenschappen, Chalmers, Sorbonne e LMU Medicine); (c) buchi in mezzo (FU Berlin e Bern senza anni 1-2, DTU senza anno 1, Uppsala Medicine senza anni 2-4-6, Semmelweis senza anno 5). 9 di questi hanno già una descrizione che spiega il vuoto.
+- Piani senza anno su nessun corso: 8 (4 Maastricht: Biomedical Sciences, Health Sciences, MSP, UCM; LMU Law; Helsinki LAS; Tartu x2).
+- Programmi senza corsi: 12 (Maastricht UCV, Amsterdam LAS e Tandheelkunde, Erasmus Nanobiology, Humboldt Philosophy e Social Sciences, Lyon, Leiden Law, Geneva Computational Science & IR, Bern Medicine, UNIL Management ed Economics).
+
+### Altre università con scadenze diverse tra programmi (solo lista, non compilate)
+Ricavata dai testi dei requisiti già in `universityMeta.ts` (non ricontrollati oggi, tranne Erasmus):
+- amsterdam: EBE e Political Science (inglese) 15/1; Computer Science e corsi in olandese 1/5.
+- erasmus: IBEB, IBA e Psychology fixus 15/1; EUC 15/1 (finale 1/5); IBCoM 15/3; MISOC 1/4; gli altri 1/5.
+- groningen: IB, IRIO e Medicine 15/1 (IB: Fit & Benchmark entro 1/2); EBE 1/5.
+- tu-delft: CSE e Aerospace fixus 15/1 (da verificare gli altri programmi del catalogo).
+- leiden: IRO 15/1; Rechtsgeleerdheid 1/5.
+- utrecht: UCU 1/2 (early round 1/12); GSS 1/5.
+- twente: TCS 30/4 più matching; IBA 1/5.
+- radboud: Psychology fixus 15/1; AI 1/7 per UE (1/5 per la lotteria alloggi).
+- humboldt-berlin: corsi a numero chiuso 15/7; liberi 31/8.
+- lmu-munich: Medicine via hochschulstart 15/7 (31/5 per chi si è diplomato prima); Law 15/7.
+- bern: Medicine 15/2, solo residenti svizzeri; Economics 30/4 (tardiva 31/8).
+- vienna: Economics registrazione entro 4/5; Law nel periodo generale di ammissione (2026: fino al 5/9).
+- charles-prague: BEF 28/2; Liberal Arts a ciclo continuo fino al 31/3.
+- polimi: Computer Engineering TOL fino al 29/5; Product Design TOLD (date non pubblicate).
+- Stessa data per tutti ma in più round (non per programma): ie-university, sciences-po, bocconi, ecole-polytechnique, ceu.
+
 ## 2026-12-19 — Controllo giornaliero (partito per il 18 dicembre, eseguito il 19)
 
 Piani di studio (15 controllati): 8 confermati e datati.
