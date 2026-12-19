@@ -210,3 +210,22 @@ export async function fetchApartmentDetails(ids: string[]): Promise<ApartmentPin
   );
   return rows.map((row) => listingToPin(row, false));
 }
+
+// Where a university's city has listings on 4UNI, for the apply guide. A
+// university can name two places ("Madrid / Segovia"): the first of them with
+// at least one listing is returned, with its number of listings; null when
+// none has any. Counts only (no rows), and the same rows the /housing page
+// sees: the table's read policy decides which listings are public.
+export async function cityWithListings(uniCity: string): Promise<{ city: string; count: number } | null> {
+  const supabase = createClient();
+  const places = uniCity.split("/").map((c) => c.trim()).filter(Boolean);
+  for (const city of places) {
+    const { count, error } = await supabase
+      .from("housing_listings")
+      .select("id", { count: "exact", head: true })
+      .eq("city", city);
+    if (error) throw error;
+    if (count) return { city, count };
+  }
+  return null;
+}
