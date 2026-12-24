@@ -2398,7 +2398,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
       { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/9774", label: "Università di Padova course catalogue 2026/27: Animal Care" },
       { url: "https://www.unipd.it/corsi-di-laurea/animal-care", label: "Animal care | Università di Padova" },
     ],
-    checkedOn: "10 December 2026",
+    checkedOn: "24 December 2026",
   },
   "padua/archaeology": {
     sources: [
@@ -2573,7 +2573,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
       { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/795", label: "Università di Padova course catalogue 2026/27: Igiene dentale (abilitante alla professione sanitaria di igienista dentale)" },
       { url: "https://www.unipd.it/corsi-di-laurea/igiene-dentale-abilitante-alla-professione-sanitaria-di-igienista-dentale", label: "Igiene dentale (abilitante alla professione sanitaria di igienista dentale) | Università di Padova" },
     ],
-    checkedOn: "10 December 2026",
+    checkedOn: "24 December 2026",
   },
   "padua/nursing": {
     sources: [
@@ -2790,7 +2790,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
       { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/9779", label: "Università di Padova course catalogue 2026/27: Scienze e cultura della gastronomia" },
       { url: "https://www.unipd.it/corsi-di-laurea/scienze-e-cultura-della-gastronomia", label: "Scienze e cultura della gastronomia | Università di Padova" },
     ],
-    checkedOn: "10 December 2026",
+    checkedOn: "24 December 2026",
   },
   "padua/psychological-sciences-and-techniques": {
     sources: [
@@ -2804,7 +2804,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
       { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/12164", label: "Università di Padova course catalogue 2026/27: Scienze e tecnologie agrarie" },
       { url: "https://www.unipd.it/corsi-di-laurea/scienze-e-tecnologie-agrarie", label: "Scienze e tecnologie agrarie | Università di Padova" },
     ],
-    checkedOn: "10 December 2026",
+    checkedOn: "24 December 2026",
   },
   "padua/food-science-and-technology": {
     sources: [
@@ -2902,7 +2902,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
       { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/11969", label: "Università di Padova course catalogue 2026/27: Scienze psicologiche sociali e del lavoro" },
       { url: "https://www.unipd.it/corsi-di-laurea/scienze-psicologiche-sociali-e-del-lavoro", label: "Scienze psicologiche sociali e del lavoro | Università di Padova" },
     ],
-    checkedOn: "10 December 2026",
+    checkedOn: "24 December 2026",
   },
   "padua/sociological-sciences": {
     sources: [
@@ -2930,7 +2930,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
       { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/9769", label: "Università di Padova course catalogue 2026/27: Sicurezza alimentare" },
       { url: "https://www.unipd.it/corsi-di-laurea/sicurezza-alimentare", label: "Sicurezza alimentare | Università di Padova" },
     ],
-    checkedOn: "10 December 2026",
+    checkedOn: "24 December 2026",
   },
   "padua/statistics-for-economics-and-business": {
     sources: [
@@ -3056,7 +3056,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
       { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/9790", label: "Università di Padova course catalogue 2026/27: Farmacia" },
       { url: "https://www.unipd.it/corsi-di-laurea/farmacia", label: "Farmacia | Università di Padova" },
     ],
-    checkedOn: "10 December 2026",
+    checkedOn: "24 December 2026",
   },
   "padua/law-treviso": {
     sources: [
@@ -3106,14 +3106,14 @@ export const bachelorSources: Record<string, BachelorSource> = {
       { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/15181", label: "Università di Padova course catalogue 2026/27: Medicine and Surgery – Medtech" },
       { url: "https://www.unipd.it/corsi-di-laurea/medicine-and-surgery-medtech", label: "Medicine and surgery – medtech | Università di Padova" },
     ],
-    checkedOn: "10 December 2026",
+    checkedOn: "24 December 2026",
   },
   "padua/dentistry-and-dental-prosthodontics": {
     sources: [
       { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/12393", label: "Università di Padova course catalogue 2026/27: Odontoiatria e protesi dentaria" },
       { url: "https://www.unipd.it/corsi-di-laurea/odontoiatria-e-protesi-dentaria", label: "Odontoiatria e protesi dentaria | Università di Padova" },
     ],
-    checkedOn: "10 December 2026",
+    checkedOn: "24 December 2026",
   },
   "padua/primary-teacher-education": {
     sources: [
@@ -3742,7 +3742,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
       { url: "https://corsi.unibo.it/laurea/ScienzeMotorieSportive/insegnamenti/piano/2026/6621/D25/000/2026", label: "Piano didattico 2026/2027 - Scienze delle attività motorie e sportive - Università di Bologna" },
       { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6621", label: "Scienze delle attività motorie e sportive - A.A. 2026/2027 - Università di Bologna" },
     ],
-    checkedOn: "10 December 2026",
+    checkedOn: "24 December 2026",
   },
   "bologna/exercise-and-sport-sciences-rimini": {
     sources: [
@@ -3770,7 +3770,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
       { url: "https://corsi.unibo.it/laurea/verdepaesaggio/insegnamenti/piano/2026/6628/C12/000/2026", label: "Piano didattico 2026/2027 - Scienze e tecnologie per il verde e il paesaggio - Università di Bologna" },
       { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6628", label: "Scienze e tecnologie per il verde e il paesaggio - A.A. 2026/2027 - Università di Bologna" },
     ],
-    checkedOn: "10 December 2026",
+    checkedOn: "24 December 2026",
   },
   "bologna/herbal-and-toxicological-sciences": {
     sources: [
@@ -3896,7 +3896,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
       { url: "https://corsi.unibo.it/laurea/TecnologieAgrarie/insegnamenti/piano/2026/6627/000/000/2026", label: "Piano didattico 2026/2027 - Tecnologie agrarie - Università di Bologna" },
       { url: "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6627", label: "Tecnologie agrarie - A.A. 2026/2027 - Università di Bologna" },
     ],
-    checkedOn: "10 December 2026",
+    checkedOn: "24 December 2026",
   },
   "bologna/food-technology": {
     sources: [
@@ -4330,7 +4330,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
       { url: "https://corsidilaurea.uniroma1.it/it/course/33456/study-plan", label: "Biotecnologie - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
       { url: "https://corsidilaurea.uniroma1.it/en/course/33456", label: "Biotechnologies - Sapienza course catalogue" },
     ],
-    checkedOn: "10 December 2026",
+    checkedOn: "24 December 2026",
   },
   "sapienza/applied-pharmaceutical-sciences": {
     sources: [
@@ -4388,7 +4388,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
       { url: "https://corsidilaurea.uniroma1.it/it/course/29886/study-plan", label: "Tecniche della prevenzione nell’ambiente e nei luoghi di lavoro (abilitante alla professione sanitaria di Tecnico della prevenzione nell'ambiente e nei luoghi di lavoro) - Corso di laurea C - ASL Frosinone - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
       { url: "https://corsidilaurea.uniroma1.it/en/course/30003", label: "Environment and Workplace Prevention Techniques - Course B - ASL Rieti - Sapienza course catalogue" },
     ],
-    checkedOn: "10 December 2026",
+    checkedOn: "24 December 2026",
   },
   "sapienza/environment-and-workplace-prevention-techniques-sant-andrea": {
     sources: [
@@ -4402,7 +4402,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
       { url: "https://corsidilaurea.uniroma1.it/it/course/34178/study-plan", label: "Assistenza sanitaria (abilitante alla professione sanitaria di Assistente sanitario) - Roma Azienda Policlinico Umberto I - ASL Roma 1 - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
       { url: "https://corsidilaurea.uniroma1.it/en/course/34178", label: "Health Assistance - Roma Azienda Policlinico Umberto I - ASL Roma 1 - Sapienza course catalogue" },
     ],
-    checkedOn: "10 December 2026",
+    checkedOn: "24 December 2026",
   },
   "sapienza/physiotherapy": {
     sources: [
@@ -4424,7 +4424,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
       { url: "https://corsidilaurea.uniroma1.it/it/course/30017/study-plan", label: "Fisioterapia (abilitante alla professione sanitaria di Fisioterapista) - Roma Azienda Ospedaliera Sant’Andrea - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
       { url: "https://corsidilaurea.uniroma1.it/en/course/30017", label: "Physiotherapy - Roma Azienda Ospedaliera Sant’Andrea - Sapienza course catalogue" },
     ],
-    checkedOn: "10 December 2026",
+    checkedOn: "24 December 2026",
   },
   "sapienza/psychiatric-rehabilitation-technique-umberto-i": {
     sources: [
@@ -4510,7 +4510,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
       { url: "https://corsidilaurea.uniroma1.it/it/course/34351/study-plan", label: "Infermieristica (abilitante alla professione sanitaria di Infermiere) - Corso di Laurea J - ASL Roma 1/Ospedale Santo Spirito - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
       { url: "https://corsidilaurea.uniroma1.it/en/course/29971", label: "Nursing - Course D - Roma Azienda Policlinico Umberto I/Aeronautica Militare - Sapienza course catalogue" },
     ],
-    checkedOn: "10 December 2026",
+    checkedOn: "24 December 2026",
   },
   "sapienza/nursing-sant-andrea": {
     sources: [
@@ -4521,7 +4521,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
       { url: "https://corsidilaurea.uniroma1.it/it/course/30013/study-plan", label: "Infermieristica (abilitante alla professione sanitaria di Infermiere) - Roma ASL Roma 3 - Ostia - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
       { url: "https://corsidilaurea.uniroma1.it/en/course/30010", label: "Nursing - Roma Azienda Ospedaliera Sant’Andrea - Sapienza course catalogue" },
     ],
-    checkedOn: "10 December 2026",
+    checkedOn: "24 December 2026",
   },
   "sapienza/nursing-san-camillo": {
     sources: [
@@ -4536,7 +4536,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
       { url: "https://corsidilaurea.uniroma1.it/it/course/29979/study-plan", label: "Ostetricia (abilitante alla professione sanitaria di Ostetrica/o) - Corso di laurea A - Roma Azienda Policlinico Umberto I - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
       { url: "https://corsidilaurea.uniroma1.it/en/course/29980", label: "Midwifery - Course C - ASL Viterbo - Sapienza course catalogue" },
     ],
-    checkedOn: "10 December 2026",
+    checkedOn: "24 December 2026",
   },
   "sapienza/midwifery-sant-andrea": {
     sources: [
@@ -4567,21 +4567,21 @@ export const bachelorSources: Record<string, BachelorSource> = {
       { url: "https://corsidilaurea.uniroma1.it/it/course/29992/study-plan", label: "Igiene dentale (abilitante alla professione sanitaria di Igienista dentale) - Corso di laurea B - Cassino (FR) - ASL Frosinone - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
       { url: "https://corsidilaurea.uniroma1.it/en/course/31837", label: "Dental Hygiene - Course D - ASL Rieti - Sapienza course catalogue" },
     ],
-    checkedOn: "10 December 2026",
+    checkedOn: "24 December 2026",
   },
   "sapienza/audiometric-techniques": {
     sources: [
       { url: "https://corsidilaurea.uniroma1.it/it/course/29993/study-plan", label: "Tecniche audiometriche (abilitante alla professione sanitaria di Audiometrista) - Roma Azienda Policlinico Umberto I - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
       { url: "https://corsidilaurea.uniroma1.it/en/course/29993", label: "Audiometric techniques - Roma Azienda Policlinico Umberto I - Sapienza course catalogue" },
     ],
-    checkedOn: "10 December 2026",
+    checkedOn: "24 December 2026",
   },
   "sapienza/audioprothesic-techniques": {
     sources: [
       { url: "https://corsidilaurea.uniroma1.it/it/course/29994/study-plan", label: "Tecniche audioprotesiche (abilitante alla professione sanitaria di Audioprotesista) - Roma Azienda Policlinico Umberto I - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
       { url: "https://corsidilaurea.uniroma1.it/en/course/29994", label: "Audioprothesic Techniques - Roma Azienda Policlinico Umberto I - Sapienza course catalogue" },
     ],
-    checkedOn: "10 December 2026",
+    checkedOn: "24 December 2026",
   },
   "sapienza/neurophysiopathology-techniques": {
     sources: [
@@ -4595,7 +4595,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
       { url: "https://corsidilaurea.uniroma1.it/it/course/29996/study-plan", label: "Tecniche di fisiopatologia cardiocircolatoria e perfusione cardiovascolare (abilitante alla professione sanitaria di Tecnico di fisiopatologia cardiocircolatoria e perfusione cardiovascolare) - Roma Azienda Policlinico Umberto I - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
       { url: "https://corsidilaurea.uniroma1.it/en/course/29996", label: "Cardiocirculatory and Cardiovascular Perfusion techniques - Roma Azienda Policlinico Umberto I - Sapienza course catalogue" },
     ],
-    checkedOn: "10 December 2026",
+    checkedOn: "24 December 2026",
   },
   "sapienza/biomedical-laboratory-techniques": {
     sources: [
@@ -4606,28 +4606,28 @@ export const bachelorSources: Record<string, BachelorSource> = {
       { url: "https://corsidilaurea.uniroma1.it/it/course/29998/study-plan", label: "Tecniche di laboratorio biomedico (abilitante alla professione sanitaria di Tecnico di laboratorio biomedico) - Corso di laurea F - ASL Rieti - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
       { url: "https://corsidilaurea.uniroma1.it/en/course/29879", label: "Biomedical Laboratory techniques - Course E - Regione Molise – IRCCS Neuromed Pozzilli - Sapienza course catalogue" },
     ],
-    checkedOn: "10 December 2026",
+    checkedOn: "24 December 2026",
   },
   "sapienza/biomedical-laboratory-techniques-sant-andrea": {
     sources: [
       { url: "https://corsidilaurea.uniroma1.it/it/course/30020/study-plan", label: "Tecniche di laboratorio biomedico (abilitante alla professione sanitaria di Tecnico di laboratorio biomedico) - Roma Azienda Ospedaliera Sant’Andrea - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
       { url: "https://corsidilaurea.uniroma1.it/en/course/30020", label: "Biomedical Laboratory techniques - Roma Azienda Ospedaliera Sant’Andrea - Sapienza course catalogue" },
     ],
-    checkedOn: "10 December 2026",
+    checkedOn: "24 December 2026",
   },
   "sapienza/orthopaedics-techniques-latina": {
     sources: [
       { url: "https://corsidilaurea.uniroma1.it/it/course/29884/study-plan", label: "Tecniche ortopediche (abilitante alla professione sanitaria di Tecnico ortopedico) - ASL Latina (distretto nord) - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
       { url: "https://corsidilaurea.uniroma1.it/en/course/29884", label: "Orthopaedics techniques - ASL Latina (distretto nord) - Sapienza course catalogue" },
     ],
-    checkedOn: "10 December 2026",
+    checkedOn: "24 December 2026",
   },
   "sapienza/orthopaedics-techniques-sant-andrea": {
     sources: [
       { url: "https://corsidilaurea.uniroma1.it/it/course/30023/study-plan", label: "Tecniche ortopediche (abilitante alla professione sanitaria di Tecnico ortopedico) - Roma Azienda Ospedaliera Sant’Andrea - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
       { url: "https://corsidilaurea.uniroma1.it/en/course/30023", label: "Orthopaedics techniques - Roma Azienda Ospedaliera Sant’Andrea - Sapienza course catalogue" },
     ],
-    checkedOn: "10 December 2026",
+    checkedOn: "24 December 2026",
   },
   "sapienza/imaging-and-radiotherapy-techniques": {
     sources: [
@@ -4653,7 +4653,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
       { url: "https://corsidilaurea.uniroma1.it/it/course/30021/study-plan", label: "Tecniche di radiologia medica, per immagini e radioterapia (abilitante alla professione sanitaria di Tecnico di radiologia medica) - Viterbo ASL Viterbo - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
       { url: "https://corsidilaurea.uniroma1.it/en/course/30021", label: "Imaging and Radiotherapy techniques - Viterbo ASL Viterbo - Sapienza course catalogue" },
     ],
-    checkedOn: "10 December 2026",
+    checkedOn: "24 December 2026",
   },
   "sapienza/dietistic": {
     sources: [
@@ -4661,28 +4661,28 @@ export const bachelorSources: Record<string, BachelorSource> = {
       { url: "https://corsidilaurea.uniroma1.it/it/course/32348/study-plan", label: "Dietistica (abilitante alla professione sanitaria di Dietista) - ASL Rieti - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
       { url: "https://corsidilaurea.uniroma1.it/en/course/31333", label: "Dietistic - Roma Azienda Policlinico Umberto I - Sapienza course catalogue" },
     ],
-    checkedOn: "10 December 2026",
+    checkedOn: "24 December 2026",
   },
   "sapienza/psychology-and-health": {
     sources: [
       { url: "https://corsidilaurea.uniroma1.it/it/course/33570/study-plan", label: "Psicologia e Salute - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
       { url: "https://corsidilaurea.uniroma1.it/en/course/33570", label: "Psychology and Health - Sapienza course catalogue" },
     ],
-    checkedOn: "10 December 2026",
+    checkedOn: "24 December 2026",
   },
   "sapienza/psychology-and-social-processes": {
     sources: [
       { url: "https://corsidilaurea.uniroma1.it/it/course/33569/study-plan", label: "Psicologia e processi sociali - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
       { url: "https://corsidilaurea.uniroma1.it/en/course/33569", label: "Psychology and social processes - Sapienza course catalogue" },
     ],
-    checkedOn: "10 December 2026",
+    checkedOn: "24 December 2026",
   },
   "sapienza/psychological-sciences-and-techniques-distance-learning": {
     sources: [
       { url: "https://corsidilaurea.uniroma1.it/it/course/33571/study-plan", label: "Scienze e tecniche psicologiche – erogato in modalità prevalentemente a distanza - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
       { url: "https://corsidilaurea.uniroma1.it/en/course/33571", label: "Psychological Sciences and Techniques - delivered predominantly via distance learning - Sapienza course catalogue" },
     ],
-    checkedOn: "10 December 2026",
+    checkedOn: "24 December 2026",
   },
   "sapienza/psychological-science-rieti": {
     sources: [
@@ -4808,7 +4808,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
       { url: "https://corsidilaurea.uniroma1.it/it/course/33451/study-plan", label: "Farmacia - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
       { url: "https://corsidilaurea.uniroma1.it/en/course/33451", label: "Pharmacy - Sapienza course catalogue" },
     ],
-    checkedOn: "10 December 2026",
+    checkedOn: "24 December 2026",
   },
   "sapienza/primary-teacher-education": {
     sources: [
@@ -4822,77 +4822,77 @@ export const bachelorSources: Record<string, BachelorSource> = {
       { url: "https://corsidilaurea.uniroma1.it/it/course/32925/study-plan", label: "Medicina e chirurgia \"G\" - Polo di Rieti – Rieti ASL Rieti - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
       { url: "https://corsidilaurea.uniroma1.it/en/course/32925", label: "Medicine and Surgery \"G\" - Rieti Campus - ASL Rieti - Sapienza course catalogue" },
     ],
-    checkedOn: "10 December 2026",
+    checkedOn: "24 December 2026",
   },
   "sapienza/medicine-and-surgery-ht": {
     sources: [
       { url: "https://corsidilaurea.uniroma1.it/it/course/33562/study-plan", label: "Medicina e chirurgia HT - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
       { url: "https://corsidilaurea.uniroma1.it/en/course/33562", label: "Medicine and Surgery HT - Sapienza course catalogue" },
     ],
-    checkedOn: "10 December 2026",
+    checkedOn: "24 December 2026",
   },
   "sapienza/medicine-and-surgery-b": {
     sources: [
       { url: "https://corsidilaurea.uniroma1.it/it/course/33559/study-plan", label: "Medicina e chirurgia \"B\" - Roma Azienda Policlinico Umberto I - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
       { url: "https://corsidilaurea.uniroma1.it/en/course/33559", label: "Medicine and Surgery \"B\" - Roma Azienda Policlinico Umberto I - Sapienza course catalogue" },
     ],
-    checkedOn: "10 December 2026",
+    checkedOn: "24 December 2026",
   },
   "sapienza/medicine-and-surgery-sant-andrea": {
     sources: [
       { url: "https://corsidilaurea.uniroma1.it/it/course/33567/study-plan", label: "Medicina e chirurgia - Roma Azienda Ospedaliera Sant'Andrea - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
       { url: "https://corsidilaurea.uniroma1.it/en/course/33567", label: "Medicine and Surgery - Roma Azienda Ospedaliera Sant'Andrea - Sapienza course catalogue" },
     ],
-    checkedOn: "10 December 2026",
+    checkedOn: "24 December 2026",
   },
   "sapienza/medicine-and-surgery-c": {
     sources: [
       { url: "https://corsidilaurea.uniroma1.it/it/course/33560/study-plan", label: "Medicina e chirurgia \"C\" - Roma Azienda Policlinico Umberto I - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
       { url: "https://corsidilaurea.uniroma1.it/en/course/33560", label: "Medicine and Surgery \"C\" - Roma Azienda Policlinico Umberto I - Sapienza course catalogue" },
     ],
-    checkedOn: "10 December 2026",
+    checkedOn: "24 December 2026",
   },
   "sapienza/medicine-and-surgery-d": {
     sources: [
       { url: "https://corsidilaurea.uniroma1.it/it/course/33561/study-plan", label: "Medicina e chirurgia \"D\" - Roma Azienda Policlinico Umberto I - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
       { url: "https://corsidilaurea.uniroma1.it/en/course/33561", label: "Medicine and Surgery \"D\" - Roma Azienda Policlinico Umberto I - Sapienza course catalogue" },
     ],
-    checkedOn: "10 December 2026",
+    checkedOn: "24 December 2026",
   },
   "sapienza/medicine-and-surgery-a": {
     sources: [
       { url: "https://corsidilaurea.uniroma1.it/it/course/33452/study-plan", label: "Medicina e chirurgia \"A\" - Roma Azienda Policlinico Umberto I - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
       { url: "https://corsidilaurea.uniroma1.it/en/course/33452", label: "Medicine and Surgery \"A\" - Roma Azienda Policlinico Umberto I - Sapienza course catalogue" },
     ],
-    checkedOn: "10 December 2026",
+    checkedOn: "24 December 2026",
   },
   "sapienza/medicine-and-surgery-f": {
     sources: [
       { url: "https://corsidilaurea.uniroma1.it/it/course/33454/study-plan", label: "Medicine and surgery - Medicina e chirurgia \"F\" - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
       { url: "https://corsidilaurea.uniroma1.it/en/course/33454", label: "Medicine and Surgery \"F\" - Sapienza course catalogue" },
     ],
-    checkedOn: "10 December 2026",
+    checkedOn: "24 December 2026",
   },
   "sapienza/medicine-and-surgery-e-latina": {
     sources: [
       { url: "https://corsidilaurea.uniroma1.it/it/course/33453/study-plan", label: "Medicina e chirurgia \"E\" - Polo Pontino - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
       { url: "https://corsidilaurea.uniroma1.it/en/course/33453", label: "Medicine and Surgery \"E\" - Pontine Campus - Sapienza course catalogue" },
     ],
-    checkedOn: "10 December 2026",
+    checkedOn: "24 December 2026",
   },
   "sapienza/dental-school": {
     sources: [
       { url: "https://corsidilaurea.uniroma1.it/it/course/33564/study-plan", label: "Odontoiatria e protesi dentaria - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
       { url: "https://corsidilaurea.uniroma1.it/en/course/33564", label: "Dental School - Sapienza course catalogue" },
     ],
-    checkedOn: "10 December 2026",
+    checkedOn: "24 December 2026",
   },
   "sapienza/dentistry-and-dental-prosthodontics": {
     sources: [
       { url: "https://corsidilaurea.uniroma1.it/it/course/33563/study-plan", label: "Dentistry and Dental Prosthodontics - Odontoiatria e protesi dentaria - Percorso formativo 2026/2027 (Sapienza catalogo corsi)" },
       { url: "https://corsidilaurea.uniroma1.it/en/course/33563", label: "Dentistry and Dental Prosthodontics - Sapienza course catalogue" },
     ],
-    checkedOn: "10 December 2026",
+    checkedOn: "24 December 2026",
   },
   "sapienza/law": {
     sources: [

@@ -1,5 +1,17 @@
 # University data log
 
+## 2026-12-24 — PR #20: segnalazioni "anno sopra 66 ECTS" verificate sulle fonti
+
+Le 44 segnalazioni introdotte dalla PR (Bologna 3, Sapienza 32, Padova 9) controllate corso per corso sui piani ufficiali 2026/27 (Bologna: piano didattico immatricolati 2026-27; Sapienza: study-plan del catalogo corsi e Regolamento; Padova: catalogo Cineca e Allegato 2 del regolamento). Nessun credito contato due volte: tutti i totali rientrano in 180/300/360.
+- **Corretti (6):**
+  - sapienza/biotechnologies: "Microbiologia generale, biotecnologie microbiche ed elementi di microbiologia medica" (12 CFU tutto al I anno) diviso nei due moduli ufficiali I (6, anno 1) e II (6, anno 2).
+  - sapienza/medicine-and-surgery-ht: aggiunto "Metodologia di base e analisi matematica" (8 CFU, anno 1), obbligatorio secondo il piano e mancante. Lasciati corretti i refusi della fonte ("Malatttie", "bionformatica").
+  - padua/agricultural-science-and-technology, animal-care, science-and-culture-of-gastronomy: il tirocinio era al I anno perché il catalogo Cineca mette lì tutte le attività non didattiche come segnaposto; l'Allegato 2 non gli dà anno: ora senza anno.
+  - padua/social-and-work-psychology: 7 corsi senza anno ora con l'anno dell'Allegato 2 (6 al II, Tirocinio pratico-valutativo al III).
+- **Corretti come sono (38):** la distribuzione è quella ufficiale. Professioni sanitarie Sapienza: III anno con Tirocinio III da 24-25 CFU; Medicina e Odontoiatria Sapienza: corsi integrati su due anni elencati nel primo anno in cui partono (Odontoiatria IV anno 84-86); Psicologia Sapienza: UAFP 10 CFU sugli anni 2-3, al II; Bologna: II anno da 67-68 CFU; Padova: lingua e abilità informatiche al I anno, TPV e tirocini al V. Registrati in `CROSS_YEAR` di `check-universities.ts` con motivo e fonte.
+- Esito: `check-universities` sul branch passa da 55 a 10 segnalazioni, le stesse di main. `checkedOn` dei 44 piani al 24/12/2026.
+- Non fatto (fuori dal compito, da decidere): "ADE" (attività didattiche elettive, 6 CFU, III anno) manca in tutte le 15 professioni sanitarie Sapienza controllate; Farmacia Padova, "Farmacia dei servizi 1-4" (1 CFU l'una): catalogo al IV anno, Allegato 2 al II-III, lasciato com'è; Animal Care: i tre piani a scelta del III anno (32 CFU) non sono elencati.
+
 ## 2026-12-24 — Controllo giornaliero
 
 Piani di studio (15 controllati): 8 confermati e datati 24 dicembre 2026.
