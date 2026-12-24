@@ -459,7 +459,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.birmingham.ac.uk/study/undergraduate/subjects/economics-courses/economics-bsc", label: "Economics BSc - University of Birmingham (module information, 2027/28 entry)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "24 December 2026",
   },
   "bocconi/economics": {
     sources: [
