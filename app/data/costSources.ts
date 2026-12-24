@@ -142,6 +142,9 @@ export const costSources: Record<string, UniversityCostSources> = {
     ],
     livingCost: [{ url: "https://www.uni-heidelberg.de/en/study/international-studies/study-in-heidelberg/financing-your-studies", label: "Financing your studies - Heidelberg University", checkedOn: "26 November 2026", note: "Minimum stated by the university (\"min. EUR 992 per month\")." }],
   },
+  "humboldt-berlin": {
+    tuition: [{ url: "https://www.hu-berlin.de/fileadmin/Dokumentenpool/Studium/Sonstiges/Semesterbeitraege_und_gebuehren_2026_WiSe.pdf", label: "Semesterbeiträge und -gebühren Wintersemester 2026/27 (PDF, Humboldt-Universität zu Berlin)", checkedOn: "19 December 2026", figures: ["50,00", "12,00", "85,00", "234,80", "381,80"], note: "No tuition fees; the semester fee is €381.80 in total: €50.00 administration, €12.00 student body, €85.00 Studierendenwerk and €234.80 Deutschlandsemesterticket." }],
+  },
   imperial: {
     tuition: [{ url: "https://www.imperial.ac.uk/study/courses/undergraduate/computing-beng/", label: "Computing BEng | Study | Imperial College London", checkedOn: "26 November 2026" }],
   },

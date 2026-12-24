@@ -4278,7 +4278,7 @@ export const universities: University[] = [
     city: "Berlin",
     country: "Germany",
     flag: "🇩🇪",
-    tuition: "~€355/semester, 2026-27 (semester fee)",
+    tuition: "€381.80/semester, 2026-27 (semester fee)",
     livingCost: "€950–€1,250/month",
     teaching: "Lectures + seminars",
     languages: ["German", "English"],
