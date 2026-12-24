@@ -1174,13 +1174,13 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/Computer-Science-BSc-Hons.html", label: "Computer Science BSc (Hons) | University of Nottingham" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "24 December 2026",
   },
   "nottingham/economics": {
     sources: [
       { url: "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/Economics-BSc-Hons.html", label: "Economics BSc (Hons) | University of Nottingham" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "24 December 2026",
   },
   "nova-lisbon/economics": {
     sources: [
@@ -1297,13 +1297,13 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.qmul.ac.uk/undergraduate/coursefinder/courses/2027/computer-science/", label: "honeypot link" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "24 December 2026",
   },
   "queen-mary/economics": {
     sources: [
       { url: "https://www.qmul.ac.uk/undergraduate/coursefinder/courses/2027/economics/", label: "honeypot link" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "24 December 2026",
   },
   "queens-belfast/computer-science": {
     sources: [
@@ -1398,25 +1398,25 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.southampton.ac.uk/courses/computer-science-degree-bsc", label: "Computer Science (Hons) | BSc | University of Southampton" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "24 December 2026",
   },
   "southampton/economics": {
     sources: [
       { url: "https://www.southampton.ac.uk/courses/economics-degree-bsc", label: "Economics Degree (Hons) | BSc | University of Southampton" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "24 December 2026",
   },
   "st-andrews/economics": {
     sources: [
       { url: "https://www.st-andrews.ac.uk/subjects/economics/economics-ma/", label: "Economics MA - Subjects - University of St Andrews" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "24 December 2026",
   },
   "st-andrews/international-relations": {
     sources: [
       { url: "https://www.st-andrews.ac.uk/subjects/international-relations/international-relations-ma/", label: "International Relations MA - Subjects - University of St Andrews" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "24 December 2026",
   },
   "stockholm/international-business-politics": {
     sources: [
