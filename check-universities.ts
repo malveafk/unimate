@@ -102,6 +102,7 @@ const ects = (c?: string) => Number(c?.match(/([\d.]+)\s*ECTS/)?.[1] ?? NaN);
 // start in, so that year can legitimately exceed 60. Each entry says why.
 const CROSS_YEAR: Record<string, string> = {
   "heidelberg/molecular-biotechnology": "Organic Chemistry, Special Biology I and Transferable Skills I run semesters 2-3 (SPO 2025, Anlage 1)",
+  "erasmus/nanobiology": "year 1 lists four 4 EC lab courses; each student takes an assigned pair of two (TU Delft study guide 2026-27)",
 };
 let progIssues = 0;
 for (const u of universities) {
