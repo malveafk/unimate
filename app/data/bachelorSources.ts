@@ -4950,9 +4950,12 @@ export const bachelorSources: Record<string, BachelorSource> = {
   },
   "erasmus/nanobiology": {
     sources: [
-      { url: "https://www.eur.nl/en/bachelor/nanobiology/programme-overview", label: "EUR - Nanobiology programme overview (refers to TU Delft for the full curriculum; no course list on EUR pages)" },
+      { url: "https://studyguide.tudelft.nl/opleidingen/study-guide/educations/30401", label: "TU Delft Study Guide 2026-2027 – BSc Nanobiology (programme overview)" },
+      { url: "https://filelist.tudelft.nl/TUDelft/Onderwijs/Opleidingen/Bachelor/Nanobiology/02._Opleiding/2026_NB_DEF_web_pag2.pdf", label: "TU Delft – Bachelor Nanobiology curriculum overview (PDF, Sept 2026)" },
+      { url: "https://www.tudelft.nl/en/education/programmes/bachelors/nb/bsc-nanobiology/about-the-programme", label: "TU Delft – BSc Nanobiology, About the programme" },
+      { url: "https://www.eur.nl/en/bachelor/nanobiology/programme-overview", label: "EUR - Nanobiology programme overview (joint degree with TU Delft)" },
     ],
-    checkedOn: "19 December 2026",
+    checkedOn: "24 December 2026",
   },
   "erasmus/double-bachelor-econometrics-and-economics": {
     sources: [
