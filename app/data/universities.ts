@@ -3562,6 +3562,9 @@ export const universities: University[] = [
         name: "International Bachelor Economics and Business Economics (BSc)",
         duration: "3 years",
         language: "English",
+        applicationDeadline: "15 January 2027",
+        limitedPlaces: true,
+        admissionSource: { url: "https://www.eur.nl/en/bachelor/international-bachelor-economics-and-business-economics/application", checkedOn: "24 December 2026" },
         description: "Erasmus School of Economics' English-taught IBEB. Year 1 is organised in four blocks covering introductory economics and business economics, micro- and macroeconomics, mathematics, statistics, accounting and finance and data analytics; year 2 adds accounting, finance, marketing, econometric methods, international economics, organisational and public economics and the history and philosophy of economics. In year 3 students take a minor, exchange or internship, choose a major (course and seminar) and write the bachelor's thesis. Indicative 2027-2028 curriculum.",
         courses: [
           { name: "Accounting & Finance", year: 1 },
@@ -3597,6 +3600,9 @@ export const universities: University[] = [
         name: "International Business Administration (BSc)",
         duration: "3 years",
         language: "English",
+        applicationDeadline: "15 January 2027",
+        limitedPlaces: true,
+        admissionSource: { url: "https://www.rsm.nl/education/bachelor/bsc-international-business-administration-iba/admission-application/", checkedOn: "24 December 2026" },
         description: "Rotterdam School of Management's English-taught IBA (curriculum from 2026-2027 onwards). Year 1 covers the business functions (marketing, organisational behaviour, accounting, finance, operations, information management) with mathematics, statistics, microeconomics and a year-long strategic business plan; year 2 adds a 10-credit quantitative research methods course and modules in leadership, HRM, corporate finance, strategy, innovation, law, supply chains and international business. Year 3 combines a minor, exchange or internship with research skills, a track of choice (two 5-credit modules), International Business the Dutch Way and a 7-credit bachelor project.",
         courses: [
           { name: "Introduction to Business", credits: "5 ECTS", year: 1 },
@@ -3641,6 +3647,8 @@ export const universities: University[] = [
         name: "International Bachelor Arts and Culture Studies (BA)",
         duration: "3 years",
         language: "English",
+        applicationDeadline: "1 May 2027",
+        admissionSource: { url: "https://www.eur.nl/en/bachelor/international-bachelor-arts-and-culture-studies/application", checkedOn: "24 December 2026" },
         description: "Three-year English-taught bachelor of Erasmus School of History, Culture and Communication at Campus Woudestein that studies arts and culture from sociological, economic, cultural-policy, management, media and heritage perspectives. Year 1 is the same for all students; in year 2 students choose a focus area (Culture and Economics, Culture and Society, or Culture and Media) and complete a mandatory internship. Year 3 offers a minor or a study-abroad period and ends with the Bachelor Graduation Project (thesis).",
         courses: [
           { name: "History of Western Arts and Culture", credits: "10 ECTS", year: 1 },
@@ -3686,6 +3694,8 @@ export const universities: University[] = [
         name: "International Bachelor Communication and Media (BSc)",
         duration: "3 years",
         language: "English",
+        applicationDeadline: "15 March 2027",
+        admissionSource: { url: "https://www.eur.nl/en/bachelor/international-bachelor-communication-and-media/application", checkedOn: "24 December 2026" },
         description: "Three-year English-taught bachelor of Erasmus School of History, Culture and Communication that takes a comparative, international approach to communication and media studies. Year 1 is a fixed programme of theoretical, methodological and practical courses; in year 2 students choose two of six focus areas, take research-methods courses and complete a required internship. Year 3 consists of an exchange semester or a minor, followed by a bachelor thesis.",
         courses: [
           { name: "Introduction to Media & Communication Studies", credits: "5 ECTS", year: 1 },
@@ -3727,6 +3737,9 @@ export const universities: University[] = [
         name: "International Bachelor Econometrics and Operations Research (BSc)",
         duration: "3 years",
         language: "English",
+        applicationDeadline: "1 May 2027",
+        limitedPlaces: false,
+        admissionSource: { url: "https://www.eur.nl/en/bachelor/international-bachelor-econometrics-and-operations-research/application", checkedOn: "24 December 2026" },
         description: "Three-year English-taught bachelor of Erasmus School of Economics at Campus Woudestein that teaches the use of mathematics, statistics, data and programming to answer real-world problems; the year is divided into four blocks with two or three courses each. Years 1 and 2 build a foundation in mathematics, statistics, economics, programming, econometrics and optimisation, each ending with a milestone project. In year 3 students take a minor, electives, an exchange or an internship and choose one of four majors (Analytics and Operations Research in Logistics, Data Science for Econometrics, Econometrics, Quantitative Finance), finishing with a bachelor thesis.",
         courses: [
           { name: "Analysis", year: 1 },
@@ -3762,6 +3775,8 @@ export const universities: University[] = [
         name: "International Bachelor History (BA)",
         duration: "3 years",
         language: "English",
+        applicationDeadline: "1 May 2027",
+        admissionSource: { url: "https://www.eur.nl/en/bachelor/international-bachelor-history/application", checkedOn: "24 December 2026" },
         description: "Three-year bachelor of Erasmus School of History, Culture and Communication, taught entirely in English including exams and papers, in which social issues are studied from a historical perspective. Year 1 is the same for all students, with two courses per term and a final paper. In year 2 students choose a focus area (Economic History, International Relations, Social History or Cultural History); year 3 combines a minor, internship, educational minor or exchange with a bachelor thesis.",
         courses: [
           { name: "Global History", credits: "7.5 ECTS", year: 1 },
@@ -3798,6 +3813,9 @@ export const universities: University[] = [
         name: "International Bachelor in Psychology (BSc)",
         duration: "3 years",
         language: "English",
+        applicationDeadline: "15 January 2027",
+        limitedPlaces: true,
+        admissionSource: { url: "https://www.eur.nl/en/bachelor/international-bachelor-psychology/application", checkedOn: "24 December 2026" },
         description: "Three-year English-taught psychology bachelor of Erasmus School of Social and Behavioural Sciences at Campus Woudestein, built around problem-based learning in small groups with practical training alongside the theory courses. Year 1 covers the basic disciplines of psychology together with statistics, research methods and academic and professional skills; year 2 adds advanced and applied courses, and in its last quarter students choose a specialisation track. Year 3 includes a minor or exchange, psychology electives, further specialisation courses and a bachelor thesis.",
         courses: [
           { name: "Social Psychology: People in Groups", year: 1 },
@@ -3856,6 +3874,8 @@ export const universities: University[] = [
         name: "Liberal Arts and Sciences (BSc)",
         duration: "3 years",
         language: "English",
+        applicationDeadline: "1 May 2027",
+        admissionSource: { url: "https://www.eur.nl/en/euc/application-admissions/deadlines", checkedOn: "24 December 2026" },
         description: "Three-year English-taught BSc at Erasmus University College (EUC), EUR's liberal arts and sciences college. Year 1 consists of mandatory Academic Core courses, a Personal Development Track, a Basestone research project and elective courses; at the end of the year students declare a major. Years 2 and 3 combine a major from the departments Economics & Business, Humanities, Life Sciences or Social & Behavioural Sciences (or an interdepartmental major) with electives, an optional minor or study abroad, and a Capstone thesis.",
         courses: [
           { name: "Human & Society", credits: "5 ECTS", year: 1 },
@@ -3878,6 +3898,8 @@ export const universities: University[] = [
         name: "Management of International Social Challenges (BSc)",
         duration: "3 years",
         language: "English",
+        applicationDeadline: "1 April 2027",
+        admissionSource: { url: "https://www.eur.nl/en/bachelor/management-international-social-challenges/application", checkedOn: "24 December 2026" },
         description: "Three-year English-taught bachelor of Erasmus School of Social and Behavioural Sciences on the management of social problems that cross national borders. Year 1 introduces policy, management and organisation, governance, research methods and core disciplines such as political science, economics and law; year 2 continues with advanced courses in public policy, management and research methods. In year 3 students take a minor, an exchange or an internship and complete a bachelor project.",
         courses: [
           { name: "Sociology", credits: "6.5 ECTS", year: 1 },
@@ -3910,6 +3932,8 @@ export const universities: University[] = [
         name: "Nanobiology (BSc)",
         duration: "3 years",
         language: "English",
+        limitedPlaces: false,
+        admissionSource: { url: "https://www.eur.nl/en/bachelor/nanobiology/application", checkedOn: "24 December 2026" },
         description: "Three-year English-taught joint-degree bachelor of Erasmus University Rotterdam (Erasmus MC) and Delft University of Technology, with classes in small groups in both Rotterdam and Delft. The programme studies living systems quantitatively, using mathematics and physics, with a focus on nanoscience and nanophysics applied to biological systems and on biology as it relates to human health and disease. The first two years emphasise acquiring knowledge; in year 3 students apply it, with the option of a minor abroad.",
         courses: [],
       },
@@ -3918,6 +3942,9 @@ export const universities: University[] = [
         name: "Double bachelor BSc² in Econometrics and Economics (BSc)",
         duration: "4 years",
         language: "English",
+        applicationDeadline: "1 May 2027",
+        limitedPlaces: false,
+        admissionSource: { url: "https://www.eur.nl/en/bachelor/double-bachelor-bsc2-econometrics-and-economics/application", checkedOn: "24 December 2026" },
         description: "Four-year English-taught double-degree programme of Erasmus School of Economics at Campus Woudestein that combines the International Bachelor Econometrics and Operations Research with the International Bachelor Economics and Business Economics, leading to two BSc degrees. Year 1 is the complete first year of Econometrics and Operations Research; years 2 to 4 combine economics and econometrics courses, with an economics major chosen in year 3 and an econometrics major in year 4. The final year also includes a minor, exchange or internship and a thesis.",
         courses: [
           { name: "Analysis", year: 1 },
