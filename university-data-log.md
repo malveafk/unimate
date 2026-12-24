@@ -1,5 +1,20 @@
 # University data log
 
+## 2026-12-24 — Controllo giornaliero
+
+Piani di studio (15 controllati): 8 confermati e datati 24 dicembre 2026.
+- PASS automatico: nottingham/economics, nottingham/computer-science, queen-mary/economics, queen-mary/computer-science, southampton/economics, southampton/computer-science, st-andrews/economics, st-andrews/international-relations.
+- birmingham/economics: letta nel browser la pagina del corso (entry 2027/28). Il piano è stato riorganizzato: i moduli nostri (Principles of Economics, The Global Economy, ecc.) non ci sono più. Ricostruito in 37 voci, senza crediti (la pagina non li mostra). In revisione: PR 29 (branch uni-check/2026-12-24-revisione).
+- Già in revisione nella PR 27: ucl/economics, ucl/computer-science (403 da riga di comando), cambridge/computer-science (la pagina descrive i temi, non i nomi dei paper). Nessuna modifica qui.
+- Non confermati: warwick/economics (la pagina si legge ma i moduli arrivano da courses.warwick.ac.uk, che risponde 503 anche nel browser) e bristol/economics (il catalogo risponde "content blocked" 403; non aggirato).
+- Senza fonte: leipzig/psychology (invariato, vedi 19 dicembre).
+
+Tasse e costo della vita (10 università, 20 voci): tutte NO-SOURCE, le stesse del 19 dicembre. Nessuna fonte aggiunta, nessuna cifra cambiata. Il giro riparte sulle stesse 10 perché senza fonte non c'è data da aggiornare: serve prima documentarle (PR 13, 15, 28 ancora aperte).
+
+Scadenze: nessuna applicationDeadline passata (la prossima è il 15 gennaio 2027). Le voci "Expected" in universityMeta.ts non sono state ricontrollate una per una.
+
+check-universities.ts: 10 segnalazioni, invariate rispetto a main. tsc: nessun errore fuori da .next.
+
 ## 2026-12-19 — Scadenze per programma, Maastricht, Erasmus, Imperial, script di copertura
 
 ### Schema
