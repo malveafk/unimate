@@ -331,6 +331,6 @@ export const costSources: Record<string, UniversityCostSources> = {
     tuition: [{ url: "https://studieren.univie.ac.at/studieren-und-lernen/finanzielles/studien-/oeh-beitrag/hoehe-des-studien-/oeh-beitrags", label: "Höhe des Studien-/ÖH-Beitrags - Universität Wien", checkedOn: "16 December 2026", figures: ["26,20", "752,92"], note: "Per semester: the students' union fee alone (EUR 26.20) for EU/EEA students within the free period, and the union fee plus tuition (EUR 752.92) for non-EU students, rounded." }],
   },
   basel: {
-    tuition: [{ url: "https://www.unibas.ch/en/Studies/Before-My-Studies/Application-Admission/Tuition-Fees-.html", label: "Tuition Fees - University of Basel", checkedOn: "16 December 2026", figures: ["850"], note: "CHF 850 per semester, as published by the university." }],
+    tuition: [{ url: "https://www.unibas.ch/en/Studies/Before-My-Studies/Application-Admission/Tuition-Fees-.html", label: "Tuition Fees - University of Basel", checkedOn: "16 December 2026" }],
   },
 };

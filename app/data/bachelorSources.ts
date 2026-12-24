@@ -526,7 +526,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.undergraduate.study.cam.ac.uk/courses/computer-science-ba-hons-meng", label: "Computer Science, BA (Hons) and MEng | Undergraduate Study" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "16 December 2026",
   },
   "cambridge/economics": {
     sources: [
@@ -1615,13 +1615,13 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.ucl.ac.uk/study/prospective-students/undergraduate/courses/computer-science-bsc", label: "Computer Science BSc | Study at UCL" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "16 December 2026",
   },
   "ucl/economics": {
     sources: [
       { url: "https://www.ucl.ac.uk/study/prospective-students/undergraduate/courses/economics-bsc-econ", label: "Economics BSc (Econ) | Study at UCL" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "16 December 2026",
   },
   "uclouvain/economics-management": {
     sources: [
