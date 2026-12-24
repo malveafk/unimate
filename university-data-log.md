@@ -1,5 +1,25 @@
 # University data log
 
+## 2026-12-24 — ADE in 42 corsi Sapienza, percorsi del III anno di Animal Care (PR #20)
+
+- **ADE (attività didattiche elettive)**: confrontati tutti i 132 corsi Sapienza del sito con la pagina study-plan ufficiale 2026/27 (130 con URL). ADE compare nel piano di 42 e mancava in tutti e 42: aggiunta come `ADE` (nameEn "Elective learning activities"), `elective: true`.
+  - 33 professioni sanitarie: 6 CFU (codice AAF1433); anno 3 dove il piano la mette solo lì; senza anno dove la ripete su più anni (Tecnica della riabilitazione psichiatrica ASL Roma 1, Terapia occupazionale Sant'Andrea, Podologia Sant'Andrea).
+  - 9 tra Medicina (A, B, C, D, E-Latina, F, G-Rieti, Sant'Andrea) e Odontoiatria (2): 8 CFU (AAF1368), senza anno: il piano la elenca in più anni con lo stesso codice (eccetto Sant'Andrea, solo anno 6, ora con anno 6).
+  - Le date di controllo non sono cambiate, tranne per i piani già ricontrollati per intero oggi: per gli altri è stata verificata solo la voce ADE.
+- **Animal Care (Padova)**: aggiunti gli 11 corsi dei tre percorsi del III anno da 32 CFU ciascuno, uno a scelta (Wild and Zoo Animals; Animals in Scientific Research; Aquatic Animal), tutti `elective: true`, anno 3; "Experimental Design and Statistical Analysis in Animal Research" è in due percorsi ed è elencato una volta. Nomi confrontati con i dati del catalogo Cineca (12 su 12). Fonti: catalogo 2026/27, Allegato 2 e Percorso formativo 2026-27. La descrizione elenca i corsi di ogni percorso.
+
+## 2026-12-24 — PR #20: segnalazioni "anno sopra 66 ECTS" verificate sulle fonti
+
+Le 44 segnalazioni introdotte dalla PR (Bologna 3, Sapienza 32, Padova 9) controllate corso per corso sui piani ufficiali 2026/27 (Bologna: piano didattico immatricolati 2026-27; Sapienza: study-plan del catalogo corsi e Regolamento; Padova: catalogo Cineca e Allegato 2 del regolamento). Nessun credito contato due volte: tutti i totali rientrano in 180/300/360.
+- **Corretti (6):**
+  - sapienza/biotechnologies: "Microbiologia generale, biotecnologie microbiche ed elementi di microbiologia medica" (12 CFU tutto al I anno) diviso nei due moduli ufficiali I (6, anno 1) e II (6, anno 2).
+  - sapienza/medicine-and-surgery-ht: aggiunto "Metodologia di base e analisi matematica" (8 CFU, anno 1), obbligatorio secondo il piano e mancante. Lasciati corretti i refusi della fonte ("Malatttie", "bionformatica").
+  - padua/agricultural-science-and-technology, animal-care, science-and-culture-of-gastronomy: il tirocinio era al I anno perché il catalogo Cineca mette lì tutte le attività non didattiche come segnaposto; l'Allegato 2 non gli dà anno: ora senza anno.
+  - padua/social-and-work-psychology: 7 corsi senza anno ora con l'anno dell'Allegato 2 (6 al II, Tirocinio pratico-valutativo al III).
+- **Corretti come sono (38):** la distribuzione è quella ufficiale. Professioni sanitarie Sapienza: III anno con Tirocinio III da 24-25 CFU; Medicina e Odontoiatria Sapienza: corsi integrati su due anni elencati nel primo anno in cui partono (Odontoiatria IV anno 84-86); Psicologia Sapienza: UAFP 10 CFU sugli anni 2-3, al II; Bologna: II anno da 67-68 CFU; Padova: lingua e abilità informatiche al I anno, TPV e tirocini al V. Registrati in `CROSS_YEAR` di `check-universities.ts` con motivo e fonte.
+- Esito: `check-universities` sul branch passa da 55 a 10 segnalazioni, le stesse di main. `checkedOn` dei 44 piani al 24/12/2026.
+- Non fatto (fuori dal compito, da decidere): "ADE" (attività didattiche elettive, 6 CFU, III anno) manca in tutte le 15 professioni sanitarie Sapienza controllate; Farmacia Padova, "Farmacia dei servizi 1-4" (1 CFU l'una): catalogo al IV anno, Allegato 2 al II-III, lasciato com'è; Animal Care: i tre piani a scelta del III anno (32 CFU) non sono elencati.
+
 ## 2026-12-24 — Seguito del 19/12: Erasmus completato, PR #20 aggiornata
 
 - **Erasmus, scadenze per programma** (ora compilate, via libera di Nicolò): ricontrollate il 24/12 su ogni pagina di candidatura. Fixus al 15/1/2027: IBEB (500 posti), IBA (650; Studielink entro il 15/1, modulo RSM entro il 31/1, fonte rsm.nl), International Bachelor in Psychology. IBCoM 15/3; MISOC 1/4; IBACS, History, IBEOR, BSc² 1/5; EUC 1/5 ("final deadline", ultimo giorno utile; il 15/1 è la scadenza regolare con decisione anticipata e priorità sugli alloggi, scritto nei requisiti). Nanobiology: niente numero chiuso, scadenza vuota perché le pagine EUR non concordano (matching entro 1/4, scheda 1/5). Requisiti Erasmus: "mathematics deficiency exam" corretto in "mathematics proficiency certificate" (pagina ammissione IBEB); voce ricontrollata per intero, `checkedOn` 24/12.
@@ -231,6 +251,27 @@ Ancora da controllare (non segnati come a scelta perché la pagina non lo dice):
 - Politiek, cultuur en religie: due corsi nel blok 3 del pacchetto Politiek en religie.
 - Spaanse taal en cultuur: i pacchetti transatlantici A/B del 2° anno si alternano per anno; nel 3° anno si scelgono due corsi dell'altro pacchetto.
 - Molecular and Biophysical Life Sciences: "Future medicines" (periodo 1) e "Future Medicines" (periodo 3) trattati come un solo corso.
+
+## 2026-12-10 — Atenei italiani: tutti i corsi di laurea (branch uni/italia-corsi, PR)
+
+Regole usate per tutti: solo corsi che accettano iscritti al primo anno; nome ufficiale (inglese se l'ateneo ne ha uno, altrimenti italiano con traduzione in nameEn); solo insegnamenti obbligatori, gruppi a scelta esclusi e dichiarati nella descrizione; anni che dipendono dal percorso omessi e dichiarati; fonte e data 10/12/2026 su ogni corso.
+
+### Aggiunte
+- **polimi** (26): manifesto degli studi 2026/27 (onlineservices.polimi.it, letto nel browser per il WAF) + pagine corso polimi.it. Esclusa MEDTEC School (laurea di Humanitas, senza manifesto Polimi). Interaction Design, Engineering Science, Industrial Engineering e Process Engineering sono nuovi: solo anno 1. Biomedica, Produzione industriale, Energetica, Fisica e Meccanica: anni 1-2 (l'anno 3 dipende dal piano di studi). Rinominato il corso esistente "Computer Engineering" in "Engineering of Computing Systems (BSc)", nome inglese ufficiale di Ingegneria Informatica.
+- **polito** (22): piano coorte 2026/27 dal Portale della Didattica (p_coorte=2027); le pagine polito.it mostrano già il 2027/28 "provvisorio", non usato. Esclusi due interateneo con iscrizione presso il partner (Design sostenibile per il sistema alimentare con Parma, Food Tech con UNISG). Dove si sceglie lo stesso insegnamento in italiano o in inglese (15 casi) è elencata la versione italiana. Gestionale esiste in L-8 e L-9: elencato L-8. 30 nomi inglesi tradotti da me, 5 refusi inglesi corretti.
+- **bocconi** (6): Economia aziendale, Management for the Arts and Cultures (piani 2027/28 mostrati ai candidati), BAI, Global Law (BA), Law a ciclo unico (piano 2027/28 = coorte 2026/27 salvo il seminario rinominato "Critical thinking and AI"), World Bachelor in Business senza elenco corsi (nessun piano pubblicato per chi entra ora). Scelto il 2027/28 perché i 5 corsi Bocconi già online usano quell'anno.
+- **padua** (104): catalogo di Ateneo unipd.coursecatalogue.cineca.it, coorte 2026 (didattica.unipd.it irraggiungibile). Corsi con piano uguale su più sedi uniti in una voce; omonimi distinti dalla sede nel nome (Treviso, Bolzano, Rovigo, Venice).
+- **bologna** (116): piani didattici 2026/27 dalle pagine corso unibo.it; con più curricula elencato il primo, gli altri nominati nella descrizione. Omonimi distinti dalla sede. Biologia della salute umana e ambientale (interateneo con Padova) senza corsi: "Il Piano didattico non è disponibile". 363 nomi inglesi tradotti da noi (nessun nome inglese ufficiale).
+- **sapienza** (131): catalogo corsidilaurea.uniroma1.it, percorso formativo 2026/2027. Le 77 sedi delle professioni sanitarie con piano identico unite in una voce che elenca le sedi (182 voci -> 131); restano separate le sedi con piano diverso (di solito Sant'Andrea). Esclusi 4 codici a ciclo unico senza piano né accesso (sostituiti da codici attivi, inclusi). Infermieristica pediatrica senza corsi (piano "in aggiornamento"). Corretto "oral cable" -> "oral cavity" nel nome inglese ufficiale. 713 nomi inglesi tradotti da noi.
+
+### Verifiche
+- Campioni ricontrollati da me sulla fonte viva: Polito 4 corsi (85 insegnamenti, 0 differenze), Bocconi 5 (124, i 4 nomi completi dei moduli di Giurisprudenza trovati nella Guida, aggiunta come fonte), Padova 4 (90, 0 differenze sui nomi italiani), Bologna 4 (70, 0 differenze), Sapienza 4 (101, 0 differenze).
+- **padua/psychological-science** corretto: 100 posti (non 55) e piano coorte 2026 con CFU; tolto "Introduction to Statistical Methods in Psychology", non più nel piano.
+
+### Da controllare a mano
+- **padua**: in 9 corsi un anno supera i 60 CFU (es. Scienze e cultura della gastronomia, anno 1 = 84, con il tirocinio da 15 CFU messo al primo anno) e in Osteopatia (189) e Neuropsicomotricità (183) gli obbligatori superano i 180 CFU: sono i numeri del catalogo ufficiale, lasciati come sono.
+- **bocconi/economia-aziendale**: potrebbe essere la versione italiana di "management" (Bocconi le raggruppa come "Management - Economia aziendale"); tenuta separata perché ha direttore, pagina e corsi diversi dal 2° anno. Nicolò ha deciso il 10/12 di tenerla separata.
+- **bologna/law** e **bologna/engineering-energy**: secondo il piano 2026 sono superati (Law: alcuni obbligatori sono a scelta tra due; Engineering Energy: esami uniti in corsi integrati). Nicolò ha deciso il 10/12 di lasciarli così per ora.
 
 ## 2026-12-10 — Amsterdam (UvA): 39 bachelor in olandese aggiunti
 
