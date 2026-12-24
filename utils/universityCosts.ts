@@ -15,7 +15,9 @@
  *    universities rather than showing a misleading number.
  */
 
-export type Currency = "EUR" | "GBP" | "CHF";
+import { formatCurrency, type Currency } from "./formatCurrency";
+
+export type { Currency };
 
 export type Money = {
   min: number;
@@ -120,16 +122,13 @@ export function getUniversityCosts(uni: CostSource): UniversityCosts {
   return { tuition, living, total };
 }
 
-const SYMBOL: Record<Currency, string> = { EUR: "€", GBP: "£", CHF: "CHF " };
-
-/** "Free" · "€2,694" · "€900–€3,100" · "£9,790" · "CHF 1,460" */
+/** "Free" · "€2,694" · "€900–€3,100" · "£9,790" · "CHF 1,460" (utils/formatCurrency.ts) */
 export function formatMoney(money: Money | null, freeLabel = "Free"): string {
   if (!money) return "—";
   if (money.min === 0 && money.max === 0) return freeLabel;
-  const symbol = SYMBOL[money.currency];
-  const lo = `${symbol}${money.min.toLocaleString()}`;
+  const lo = formatCurrency(money.min, money.currency);
   if (money.max === money.min) return lo;
-  return `${lo}–${symbol}${money.max.toLocaleString()}`;
+  return `${lo}–${formatCurrency(money.max, money.currency)}`;
 }
 
 /**

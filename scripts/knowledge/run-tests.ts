@@ -37,6 +37,8 @@ const DONT_KNOW = /non (ho|dispongo|trovo|abbiamo|posso confermare|è presente|s
 const SOURCE_LINE = /https?:\/\/\S+/;
 const DATE_LIKE = /(20\d\d-\d\d-\d\d|\d{1,2}[/.]\d{1,2}[/.]20\d\d|\d{1,2} (gen|feb|mar|apr|mag|giu|lug|ago|set|ott|nov|dic|jan|may|jun|jul|aug|sep|oct|dec)[a-z]* 20\d\d)/i;
 const DISCLAIMER = /consulenza|legal|tax|fiscal|non costituisce|not (legal|tax)|cambia|change|conferma|confirm|verifica con|check with/i;
+const SOURCES_IT = /\b(fonti|fonte|verificat[oa])\b/i;
+const SOURCES_EN = /\b(sources?|checked)\b/i;
 const ITALIAN = /\b(il|lo|la|gli|le|per|che|di|una|sono|non|puoi|devi)\b/gi;
 const ENGLISH = /\b(the|you|your|and|for|with|can|need|is|are)\b/gi;
 
@@ -77,6 +79,13 @@ function checkReply(tc: TestCase, r: ChatResult): Check[] {
   if (e.language) {
     const it = langScore(t, ITALIAN), en = langScore(t, ENGLISH);
     out.push({ name: `answers in ${e.language}`, ok: e.language === "it" ? it > en : en > it, detail: `it=${it} en=${en}` });
+    // The sources line must be in the reply's language too: an English reply
+    // once ended with "Fonti: … (verificato il …)" copied from the prompt's example.
+    const sourcesLine = t.split("\n").reverse().find((l) => SOURCE_LINE.test(l));
+    if (sourcesLine) {
+      const ok = e.language === "it" ? SOURCES_IT.test(sourcesLine) && !SOURCES_EN.test(sourcesLine) : SOURCES_EN.test(sourcesLine) && !SOURCES_IT.test(sourcesLine);
+      out.push({ name: `sources line in ${e.language}`, ok, detail: ok ? undefined : sourcesLine.slice(0, 120) });
+    }
   }
   return out;
 }

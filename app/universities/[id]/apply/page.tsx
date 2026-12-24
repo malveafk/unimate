@@ -1,6 +1,6 @@
 "use client";
 
-import { use, useState } from "react";
+import { use, useEffect, useState } from "react";
 import Link from "next/link";
 import { notFound, useSearchParams } from "next/navigation";
 import { universities } from "../../../data/universities";
@@ -8,6 +8,8 @@ import { universityMeta } from "../../../data/universityMeta";
 import { getUniversityCosts, formatMoney } from "../../../../utils/universityCosts";
 import ApplyPageLayout from "../../../components/ApplyPageLayout";
 import { daysUntilDeadline } from "../../../components/DeadlineCountdown";
+import { cityWithListings } from "../../../../utils/housing";
+import { programmeDeadline } from "../../../../utils/deadlines";
 
 // ── Helpers ───────────────────────────────────────────────────────
 
@@ -145,11 +147,25 @@ export default function ApplyPage({ params }: { params: Promise<{ id: string }> 
       : uni.bachelors[0]?.id ?? ""
   );
 
+  // The "Find an apartment on 4UNI" card of the housing step is shown only
+  // when the city has listings on 4UNI: null while the count loads, if it
+  // fails, or when the city has none.
+  const [housingCity, setHousingCity] = useState<string | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    cityWithListings(uni.city)
+      .then(found => { if (!cancelled) setHousingCity(found?.city ?? null); })
+      .catch(e => console.error("Failed to count housing listings:", e));
+    return () => { cancelled = true; };
+  }, [uni.city]);
+
   const programme = uni.bachelors.find(b => b.id === selectedProgramme) ?? uni.bachelors[0];
   const ask = assistantQuestions(uni.name, uni.city, programme?.name ?? "");
 
-  const deadline = meta?.applicationDeadline ?? "Check university website";
-  const days = meta?.applicationDeadline ? daysUntil(meta.applicationDeadline) : null;
+  // The programme's own deadline first, then the university's main one.
+  const resolved = programmeDeadline(uni.id, programme);
+  const deadline = resolved?.date ?? "Check university website";
+  const days = resolved ? daysUntil(resolved.date) : null;
   const langLines = languageLines(meta?.requirements);
   const platform = meta?.applicationPlatform ?? null;
 
@@ -341,6 +357,14 @@ export default function ApplyPage({ params }: { params: Promise<{ id: string }> 
           <div>
             <div style={{ fontWeight: 700, fontSize: 11, fontFamily: "var(--font-mono)", color: "var(--text-3)", letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 4 }}>Application deadline</div>
             <div style={{ fontSize: 22, fontWeight: 800, color: "var(--text-1)", letterSpacing: "-0.5px" }}>{deadline}</div>
+            {resolved && (
+              <div style={{ fontSize: 12, color: "var(--text-3)", marginTop: 4, lineHeight: 1.4 }}>
+                {resolved.fromProgramme
+                  ? `For EU/EEA applicants to ${programme?.name ?? "this programme"}`
+                  : "University's main deadline: some programmes may differ, check the programme's admission page"}
+                {resolved.limitedPlaces && " · Limited places (numerus fixus)"}
+              </div>
+            )}
           </div>
           {days !== null && (
             <div style={{ textAlign: "right", flexShrink: 0 }}>
@@ -388,7 +412,7 @@ export default function ApplyPage({ params }: { params: Promise<{ id: string }> 
         </div>
         {[
           { icon: "🏫", title: "University housing", desc: `Check ${uni.name}'s official student housing portal first. It's usually cheaper, safer, and easier for first-arrivals.`, color: "52,211,153" },
-          { icon: "🤝", title: "Find an apartment on 4UNI", desc: "Browse rooms and flats in the same city, filtered by budget and move-in date. We check every listing before it goes on the map.", color: "201,163,92", link: `/housing?city=${uni.city}` },
+          ...(housingCity ? [{ icon: "🤝", title: "Find an apartment on 4UNI", desc: "Browse rooms and flats in the same city, filtered by budget and move-in date. We check every listing before it goes on the map.", color: "201,163,92", link: `/housing?city=${encodeURIComponent(housingCity)}` }] : []),
           { icon: "🏠", title: "Private platforms", desc: "HousingAnywhere and local Facebook groups everywhere; Kamernet in the Netherlands, WG-Gesucht in Germany and Austria. Never pay a deposit before viewing.", color: "96,165,250" },
         ].map(({ icon, title, desc, color, link }) => (
           <div key={title} style={{ display: "flex", gap: 14, padding: "16px", borderRadius: 12, border: "1px solid var(--border)", background: "var(--surface)" }}>

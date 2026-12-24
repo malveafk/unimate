@@ -363,10 +363,6 @@ body.is-resizing .resize-handle {
   padding: 12px 24px;
 }
 .home-two-col { grid-template-columns: 1fr 1fr; }
-.home-quickbar {
-  position: fixed;
-  top: 100px;
-}
 
 /* Top bars (TopBar, Navbar): side padding */
 .site-topbar,
@@ -434,9 +430,6 @@ body.is-resizing .resize-handle {
   }
   .nav-row-desc,
   .nav-esc-hint { display: none; }
-
-  /* Home quick-action bar: part of the hero, not fixed over the page. */
-  .home-quickbar { position: absolute; }
 
   /* Apply bar: the deadline on its own line. */
   .apply-topbar {

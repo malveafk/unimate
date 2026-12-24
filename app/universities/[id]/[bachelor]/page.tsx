@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { findUniversity, listUniversities, type Bachelor } from "../../../../utils/universities";
 import { bachelorSources } from "../../../data/bachelorSources";
+import { programmeDeadline } from "../../../../utils/deadlines";
+import DeadlineCountdown from "../../../components/DeadlineCountdown";
 
 // Server Component: the catalogue is a static module (utils/universities.ts),
 // so the page is built ahead of time with the programme and its course list
@@ -88,6 +90,7 @@ export default async function BachelorDetail({ params }: { params: Promise<{ id:
   if (!uni) notFound();
   const bachelor: Bachelor | undefined = uni.bachelors.find((b) => b.id === bachelorId);
   if (!bachelor) notFound();
+  const deadline = programmeDeadline(uni.id, bachelor);
 
   const courses = bachelor.courses;
   const coursesByYear = courses.reduce<Record<number, typeof courses>>((acc, course) => {
@@ -128,7 +131,29 @@ export default async function BachelorDetail({ params }: { params: Promise<{ id:
             <span className="text-[10px] font-mono uppercase text-zinc-500 tracking-widest">Language</span>
             <span className="text-sm font-bold text-white">{bachelor.language}</span>
           </div>
+          {deadline && (
+            <div className="flex flex-col gap-1">
+              <span className="text-[10px] font-mono uppercase text-zinc-500 tracking-widest">
+                {deadline.fromProgramme ? "Apply by (EU/EEA)" : "University deadline"}
+              </span>
+              <span className="text-sm font-bold text-white">{deadline.date}</span>
+              <DeadlineCountdown deadline={deadline.date} compact />
+            </div>
+          )}
+          {bachelor.limitedPlaces !== undefined && (
+            <div className="flex flex-col gap-1">
+              <span className="text-[10px] font-mono uppercase text-zinc-500 tracking-widest">Places</span>
+              <span className="text-sm font-bold text-white">{bachelor.limitedPlaces ? "Limited (numerus fixus)" : "No numerus fixus"}</span>
+            </div>
+          )}
         </div>
+        {bachelor.admissionSource && (
+          <p className="text-[11px] text-zinc-500 mt-3">
+            Deadline and places checked on the{" "}
+            <a href={bachelor.admissionSource.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-zinc-300">official admission page</a>{" "}
+            on {bachelor.admissionSource.checkedOn}.
+          </p>
+        )}
       </header>
 
       <div className="bg-zinc-900/30 border border-white/5 rounded-2xl p-8 mb-16">

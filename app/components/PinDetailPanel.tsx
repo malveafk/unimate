@@ -6,6 +6,7 @@ import { type ApartmentPin } from "../data/housing-cities";
 import { PARTNER_THEMES, partnerTheme, partnerTint, partnerStripe } from "../data/housing-partners";
 import { reportListing, type ReportReason } from "@/utils/moderation";
 import { partnerLinkHandlers } from "@/utils/partnerClicks";
+import { formatCurrency } from "@/utils/formatCurrency";
 import ReportDialog from "./ReportDialog";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
@@ -186,7 +187,7 @@ function ApartmentDetail({ data }: { data: ApartmentPin }) {
         <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12 }}>
           <div>
             <div style={{ fontSize: 28, fontWeight: 800, color: "rgb(248,113,113)", letterSpacing: "-0.7px", lineHeight: 1 }}>
-              €{data.price}<span style={{ fontSize: 14, fontWeight: 500, color: "var(--text-3)" }}>/mo</span>
+              {formatCurrency(data.price)}<span style={{ fontSize: 14, fontWeight: 500, color: "var(--text-3)" }}>/mo</span>
             </div>
             <div style={{ fontSize: 13, color: "var(--text-3)", marginTop: 4 }}>{data.city}</div>
           </div>

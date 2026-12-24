@@ -20,6 +20,12 @@ const eslintConfig = defineConfig([
     // this checkout, which buried the 25 that were.
     ".claude/**",
   ]),
+  // db.js and index.js are the old Express backend, plain CommonJS run by
+  // Node: require() is how those files import, not a mistake in TypeScript.
+  {
+    files: ["db.js", "index.js"],
+    rules: { "@typescript-eslint/no-require-imports": "off" },
+  },
 ]);
 
 export default eslintConfig;

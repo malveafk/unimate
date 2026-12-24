@@ -3,6 +3,21 @@
 Registro delle esecuzioni della skill `news-curator` su `app/data/news.ts`.
 Voce più recente in cima.
 
+## 2026-12-24
+
+Controllo una tantum sul pasto a 1 euro CROUS e sul bilancio francese 2027 (task programmato del 20/12, eseguito il 24/12). **Nessuna news pubblicata, nessun articolo modificato.**
+
+### Stato verificato
+- **Bilancio 2027 (PLF e PLFSS)**: adottato definitivamente all'Assemblea il 18/12/2026 (lettura definitiva con 49.3, mozioni di censura respinte). Il governo Lecornu non è caduto, nessuna legge speciale. Fonti: touteleurope.eu (21/12), legifiscal.fr (18/12).
+- **Non ancora verificabile**: decisione del Conseil constitutionnel (ricorsi annunciati), promulgazione e pubblicazione al Journal officiel (attesa entro il 31/12). Vie-publique.fr non leggibile (pagina vuota).
+- **Pasto a 1 euro nel 2027**: nessuna fonte ufficiale lo conferma. service-public.gouv.fr, lescrous.fr ed etudiant.gouv.fr (aprile 2026) parlano solo del 2026. L'unica fonte sul 2027 è lcp.fr (settembre 2026): 143 milioni previsti dal ministro Baptiste, ma condizionati al bilancio. info.gouv.fr e il sito del ministero rispondono 403: non aggirati.
+
+### Decisione
+Non pubblicata: bilancio non ancora promulgato e misura non confermata per il 2027 da fonte ufficiale. **Da riprendere dopo la pubblicazione della legge al Journal officiel** (controllare anche l'importo dei crediti, 143 o 120 milioni, fonti discordanti).
+
+### APL
+Articolo id 4 non toccato. Le fonti lette parlano di congelamento dei barème APL, non di riduzione per le fasce di reddito più alte, e non indicano data di entrata in vigore. Da verificare su caf.fr/service-public dopo la promulgazione.
+
 ## 2026-12-10
 
 Giro del giorno dopo la pulizia generale: ricerca sulle novità degli ultimi giorni e controllo dei fronti aperti (BAföG, tasse UK-UE, legge olandese) e dell'articolo rivisto meno di recente (id 12, fermo ad agosto). 19 → 20 articoli. Pubblicato direttamente su main dopo i tre controlli.

@@ -2,7 +2,8 @@ import type { Metadata, ResolvingMetadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { findUniversity, listUniversities } from "../../../utils/universities";
-import { costSources, type CostSource } from "../../data/costSources";
+import { type CostSource } from "../../data/costSources";
+import { costSourcesFor, costCheckedOn } from "../../../utils/costSources";
 import { universityMeta } from "../../data/universityMeta";
 import { bannerForCity } from "../../data/cityBanners";
 import { getUniversityCosts, formatMoney } from "../../../utils/universityCosts";
@@ -74,7 +75,7 @@ function SourceLine({ sources }: { sources?: CostSource[] }) {
           {s.note && <> ({s.note})</>}
         </span>
       ))}
-      {" "}· checked {sources[0].checkedOn}
+      {" "}· checked {costCheckedOn(sources)}
     </div>
   );
 }
@@ -233,8 +234,8 @@ export default async function UniversityDetail({ params }: { params: Promise<{ i
       <h3 className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 mb-4">Costs in detail, with sources</h3>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-16">
         {[
-          { label: "Tuition", value: uni.tuition, color: "text-emerald-400", sources: costSources[uni.id]?.tuition, sourced: true },
-          { label: "Living Cost", value: uni.livingCost, color: "text-white", sources: costSources[uni.id]?.livingCost, sourced: true },
+          { label: "Tuition", value: uni.tuition, color: "text-emerald-400", sources: costSourcesFor(uni.id, "tuition"), sourced: true },
+          { label: "Living Cost", value: uni.livingCost, color: "text-white", sources: costSourcesFor(uni.id, "livingCost"), sourced: true },
           { label: "Teaching", value: uni.teaching, color: "text-white", sources: undefined, sourced: false },
         ].map((stat, i) => (
           <div key={i} className="bg-zinc-900/50 border border-white/5 rounded-2xl p-6">
@@ -297,7 +298,20 @@ export default async function UniversityDetail({ params }: { params: Promise<{ i
                       </svg>
                       {b.language}
                     </span>
+                    {b.applicationDeadline && (
+                      <span className="flex items-center gap-1.5" title="Application deadline for EU/EEA applicants to this programme">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                          <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                          <line x1="16" y1="2" x2="16" y2="6"></line>
+                          <line x1="8" y1="2" x2="8" y2="6"></line>
+                          <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                        Apply by {b.applicationDeadline}
+                      </span>
+                    )}
+                    {b.limitedPlaces && <span className="text-amber-400/90">Limited places</span>}
                   </div>
+                  {b.applicationDeadline && <div className="mt-2"><DeadlineCountdown deadline={b.applicationDeadline} compact /></div>}
                 </div>
                 <div className="w-10 h-10 rounded-full bg-white/5 border border-white/5 flex items-center justify-center text-zinc-400 transition-all group-hover:bg-white group-hover:text-black">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">

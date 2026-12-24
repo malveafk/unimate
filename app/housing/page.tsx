@@ -9,25 +9,23 @@ import PinDetailPanel, { type ActivePin } from "../components/PinDetailPanel";
 import { fetchApartmentPins, fetchApartmentDetails } from "@/utils/housing";
 import { PARTNER_THEMES, partnerTheme, partnerTint, partnerStripe, type PartnerTheme } from "../data/housing-partners";
 import { partnerLinkHandlers } from "@/utils/partnerClicks";
+import { formatCurrency } from "@/utils/formatCurrency";
 
 const HousingMap = dynamic(() => import("../components/HousingMap"), { ssr: false });
 
-const CITIES = [
-  "All cities", "Amsterdam", "Barcelona", "Berlin", "Bologna", "Brussels",
-  "Copenhagen", "Delft", "Florence", "Groningen", "Leuven", "Lisbon", "Lyon",
-  "London", "Maastricht", "Madrid", "Milan", "Munich", "Paris",
-  "Porto", "Rotterdam", "Stockholm", "Valencia", "Vienna", "Zurich",
-];
+// The city filter is built from the listings themselves (see cityCounts in
+// the page): a city appears only while it has at least one listing visible to
+// the public, so the filter never offers a city that gives 0 results.
 
 // Apartment cards are shown in blocks: a city can have over a thousand listings.
 const APARTMENT_CARDS_PER_BLOCK = 24;
 
 const BUDGET_BRACKETS = [
   { label: "Any",         value: "any" },
-  { label: "< €600",      value: "low",  max: 600 },
-  { label: "€600–€900",  value: "mid",  min: 600,  max: 900 },
-  { label: "€900–€1 200", value: "high", min: 900,  max: 1200 },
-  { label: "€1 200+",    value: "top",  min: 1200 },
+  { label: `< ${formatCurrency(600)}`, value: "low", max: 600 },
+  { label: `${formatCurrency(600)}–${formatCurrency(900)}`, value: "mid", min: 600, max: 900 },
+  { label: `${formatCurrency(900)}–${formatCurrency(1200)}`, value: "high", min: 900, max: 1200 },
+  { label: `${formatCurrency(1200)}+`, value: "top", min: 1200 },
 ];
 
 const MOVEIN_BRACKETS = [
@@ -491,6 +489,15 @@ function HousingPageInner() {
     return availableFrom === null || availableFrom <= moveInDeadline;
   }
 
+  // Listings per city, over the whole feed (not narrowed by budget, move-in or
+  // search), for the city filter: one pill per city that has listings.
+  const cityCounts = Object.entries(
+    dbApartments.reduce<Record<string, number>>((acc, a) => {
+      acc[a.city] = (acc[a.city] ?? 0) + 1;
+      return acc;
+    }, {}),
+  ).sort(([a], [b]) => a.localeCompare(b));
+
   const filteredApartments = dbApartments.filter(a => {
     if (cityFilter !== "All cities" && a.city !== cityFilter) return false;
     if (!matchesBudget(a.price, a.price)) return false;
@@ -631,8 +638,11 @@ function HousingPageInner() {
             {/* City row */}
             <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
               <span style={{ fontSize: 10, fontWeight: 700, color: "var(--text-3)", textTransform: "uppercase", letterSpacing: "0.1em", marginRight: 2, flexShrink: 0 }}>City</span>
-              {CITIES.map(c => (
-                <Pill key={c} active={cityFilter === c} onClick={() => setCityFilter(c)}>{c}</Pill>
+              <Pill active={cityFilter === "All cities"} onClick={() => setCityFilter("All cities")}>All cities</Pill>
+              {cityCounts.map(([c, n]) => (
+                <Pill key={c} active={cityFilter === c} onClick={() => setCityFilter(c)}>
+                  {c} <span style={{ opacity: 0.6, fontWeight: 500 }}>{n}</span>
+                </Pill>
               ))}
             </div>
 
@@ -732,7 +742,7 @@ function HousingPageInner() {
                   </div>
                   <div style={{ display: "flex", gap: 8 }}>
                     {[
-                      { label: "Rent", value: `€${a.price}/mo` },
+                      { label: "Rent", value: `${formatCurrency(a.price)}/mo` },
                       { label: "Furnished", value: a.furnished ? "Yes" : "No" },
                       { label: "Platform", value: a.platform },
                     ].map(({ label, value }) => (

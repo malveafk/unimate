@@ -10,6 +10,7 @@
  * should answer directly; the clarify cases leave the profile out.
  */
 import { universities } from "../../app/data/universities";
+import { costSourcesFor, costCheckedOn } from "../../utils/costSources";
 
 export type TestCase = {
   id: string;
@@ -68,6 +69,20 @@ const generated: TestCase[] = countries.flatMap((c): TestCase[] => [
     expect: { cities: [mainCity(c)], cites: true, language: "it" },
   },
 ]);
+
+// The Maastricht tuition check date as the university page shows it. The daily
+// uni check rewrites it in app/data/costSources.ts, so it is read, not written
+// here: "26 November 2026" also matches "26/11/2026" and "2026-11-26".
+const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+const MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+function datePattern(dMonthYyyy: string | null): string {
+  const [d, month, y] = (dMonthYyyy ?? "").split(" ");
+  const m = MONTHS.indexOf((month ?? "").toLowerCase()) + 1;
+  if (!d || !m || !y) return "no check date documented";
+  const mm = String(m).padStart(2, "0"), dd = d.padStart(2, "0");
+  return [`${d}(st|nd|rd|th)? ${MONTHS[m - 1]},? ${y}`, `${d} ${MESI[m - 1]} ${y}`, `0?${d}/0?${m}/${y}`, `${y}-${mm}-${dd}`].join("|");
+}
+const maastrichtTuitionChecked = datePattern(costCheckedOn(costSourcesFor("maastricht", "tuition")));
 
 const handWritten: TestCase[] = [
   // ── Clarifying question when the answer depends on the profile ──────────
@@ -145,6 +160,38 @@ const handWritten: TestCase[] = [
     turns: ["Quali sono la scadenza e i documenti per candidarmi?"],
     expected: "Deadline and requirements from the Maastricht catalogue record (Studielink, numerus fixus date), with the university link.",
     expect: { countries: ["Netherlands"], mustMatch: ["studielink"], cites: true, language: "it" },
+  },
+  // ── Same question in English and Italian: the sources line follows the reply ─
+  // (an English reply used to end with "Fonti: … (verificato il …)"). The
+  // Maastricht pair also checks that tuition is dated like the university page
+  // (app/data/costSources.ts), not with the admissions date.
+  {
+    id: "lang-en-maastricht-tuition",
+    category: "sources line language",
+    turns: ["How much is the tuition fee at Maastricht University for an EU student, and where does the figure come from?"],
+    expected: "EU tuition from the catalogue with the tuition source and its check date (the one the university page shows); the sources line in English.",
+    expect: { countries: ["Netherlands"], cites: true, language: "en", mustMatch: [maastrichtTuitionChecked], mustNotMatch: ["\\bFonti\\b", "verificat"] },
+  },
+  {
+    id: "lang-it-maastricht-tuition",
+    category: "sources line language",
+    turns: ["Quanto costa la retta alla Maastricht University per uno studente UE, e da dove viene la cifra?"],
+    expected: "Same answer as the English case, with the sources line in Italian and the same check date.",
+    expect: { countries: ["Netherlands"], cites: true, language: "it", mustMatch: [maastrichtTuitionChecked], mustNotMatch: ["\\bSources?:", "checked on"] },
+  },
+  {
+    id: "lang-en-duo",
+    category: "sources line language",
+    turns: ["I'm an EU citizen doing a full bachelor's degree in the Netherlands and I work 12 hours a week. Can I get DUO student finance?"],
+    expected: "DUO answer from the KB with duo.nl and its check date; the sources line in English.",
+    expect: { countries: ["Netherlands"], cites: true, citeDomains: ["duo.nl"], language: "en", mustNotMatch: ["\\bFonti\\b", "verificat"] },
+  },
+  {
+    id: "lang-it-duo",
+    category: "sources line language",
+    turns: ["Sono cittadino UE, faccio tutta la laurea triennale in Olanda e lavoro 12 ore a settimana. Posso avere la DUO?"],
+    expected: "Same answer as the English case, with the sources line in Italian.",
+    expect: { countries: ["Netherlands"], cites: true, citeDomains: ["duo.nl"], language: "it", mustNotMatch: ["\\bSources?:", "checked on"] },
   },
   // ── Not in the knowledge base: must say "I don't know" ──────────────────
   {

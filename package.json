@@ -11,6 +11,7 @@
     "audit:live": "node scripts/audit/live-access.mjs",
     "audit:catalogue": "tsx scripts/audit/catalogue-integrity.mts",
     "audit:db": "tsx scripts/audit/catalogue-vs-db.mts",
+    "audit:coverage": "tsx scripts/audit/programme-coverage.mts",
     "audit": "npm run audit:catalogue && npm run audit:db && npm run audit:live"
   },
   "dependencies": {

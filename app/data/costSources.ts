@@ -23,11 +23,18 @@ export type UniversityCostSources = {
 
 export const costSources: Record<string, UniversityCostSources> = {
   amsterdam: {
-    tuition: [{ url: "https://www.uva.nl/asset/enrolment-provisions-uva-2027---2028pdf", label: "UvA Enrolment Provisions 2027-2028, Article 15 (statutory tuition fees)", checkedOn: "26 November 2026" }],
+    tuition: [{ url: "https://www.uva.nl/asset/enrolment-provisions-2027-2028-en", label: "UvA Enrolment Provisions 2027-2028 (statutory tuition fees)", checkedOn: "13 December 2026" }],
     livingCost: [{ url: "https://www.uva.nl/en/programmes/bachelors/economics--business-economics/tuition-fee/tuition-fee.html", label: "Tuition fee - Bachelor's Economics and Business Economics - University of Amsterdam (living expenses)", checkedOn: "26 November 2026" }],
+  },
+  barcelona: {
+    tuition: [{ url: "https://www.ub.edu/acad/matricula/decreto.pdf", label: "Decreto 96/2026, precios públicos universitarios de Catalunya 2026-2027 (PDF, Universitat de Barcelona)", checkedOn: "14 December 2026", figures: ["17,69", "3,54"], note: "€17.69 per credit; ours is 60 credits a year (€1,061.40), before other charges. The lowest income tier pays €3.54 per credit (80% less)." }],
   },
   bath: {
     tuition: [{ url: "https://www.bath.ac.uk/corporate-information/tuition-fees-for-undergraduate-students-starting-in-2027/", label: "Tuition fees for undergraduate students starting in 2027", checkedOn: "26 November 2026" }],
+  },
+  bern: {
+    tuition: [{ url: "https://www.unibe.ch/studies/organizational_matters/renewal_of_semester_registration/fees/index_eng.html", label: "Tuition and Semester Fees - University of Bern", checkedOn: "14 December 2026", figures: ["850", "1,700"], note: "Regular fee CHF 850; students whose school-leaving qualification was obtained while living outside Switzerland or Liechtenstein pay CHF 1,700 on top (CHF 2,550). A CHF 34 semester fee is charged separately." }],
+    livingCost: [{ url: "https://www.unibe.ch/studies/mobility/incoming/general_information/financial_matters/index_eng.html", label: "Financial matters - University of Bern (estimated monthly living expenses)", checkedOn: "14 December 2026" }],
   },
   bocconi: {
     tuition: [{ url: "https://www.unibocconi.it/it/entrare-bocconi/corsi-di-laurea-triennale-e-giurisprudenza/tasse-e-contributi", label: "Tasse e Contributi - Università Bocconi", checkedOn: "26 November 2026" }],
@@ -79,12 +86,24 @@ export const costSources: Record<string, UniversityCostSources> = {
       { url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F2865", label: "Frais d'inscription à l'université publique, année 2026-2027 | Service Public", checkedOn: "9 December 2026", note: "Student life contribution (CVEC) for 2026-2027: €105, due from every student before enrolment." },
     ],
   },
+  epfl: {
+    tuition: [
+      { url: "https://www.epfl.ch/education/studies/tuition-fee-other-fees/", label: "Tuition fee and other fees - EPFL", checkedOn: "13 December 2026", figures: ["730", "2190"], note: "Tuition per semester (CHF 730, or CHF 2190 for students it is tripled for) times two semesters; other compulsory fees not included." },
+    ],
+    livingCost: [
+      { url: "https://www.epfl.ch/education/studies/en/financing-study/cost-of-living/", label: "Financing your studies, cost of living - EPFL", checkedOn: "13 December 2026", figures: ["2’107", "29’000"], note: "From EPFL's monthly budget total (CHF 2,107, without tuition) to its advice to plan CHF 29,000 a year (about CHF 2,420 a month)." },
+    ],
+  },
   erasmus: {
     tuition: [{ url: "https://www.eur.nl/en/education/practical-matters/registration/tuition-fee/tuition-fee-2027-2028", label: "Tuition fee 2027-2028 - Erasmus University Rotterdam", checkedOn: "26 November 2026" }],
     livingCost: [{ url: "https://www.eur.nl/en/education/practical-matters/orientation-arrival/costs-living", label: "Costs of living - Erasmus University Rotterdam", checkedOn: "26 November 2026" }],
   },
   "eth-zurich": {
     tuition: [{ url: "https://ethz.ch/students/en/studies/financial/tuition-fees.html", label: "Tuition fees – Student portal | ETH Zurich", checkedOn: "26 November 2026" }],
+    livingCost: [
+      { url: "https://ethz.ch/content/dam/ethz/main/education/finanzielles/files-en/cost-of-living.pdf", label: "Study and living costs for international students - ETH Zurich (PDF)", checkedOn: "14 December 2026", figures: ["22100"], note: "Lower figure of our range: ETH's CHF 22,100 a year in living costs, divided by 12." },
+      { url: "https://www.students.uzh.ch/en/studentlife/finances.html", label: "Finances and Insurances - UZH for Students", checkedOn: "14 December 2026", figures: ["2200"], note: "Upper figure of our range: UZH's minimum of CHF 2,200 a month, which includes CHF 250 for tuition and materials." },
+    ],
   },
   "fau-erlangen": {
     tuition: [
@@ -97,6 +116,10 @@ export const costSources: Record<string, UniversityCostSources> = {
   },
   "fu-berlin": {
     tuition: [{ url: "https://www.fu-berlin.de/studium/studieren/studienorganisation/gebuehren/index.html", label: "Gebühren und Beiträge - Freie Universität Berlin (WiSe 2026/27 and SoSe 2027)", checkedOn: "26 November 2026" }],
+  },
+  geneva: {
+    tuition: [{ url: "https://www.unige.ch/immatriculations/informations/taxes", label: "Taxes semestrielles - Université de Genève", checkedOn: "14 December 2026" }],
+    livingCost: [{ url: "https://vie-de-campus.unige.ch/campus-life/daily-life/living-geneva", label: "Living in Geneva - Vie de campus, UNIGE (monthly estimate)", checkedOn: "14 December 2026", note: "The university's estimate, including CHF 100 a month for tuition fees." }],
   },
   glasgow: {
     tuition: [{ url: "https://www.gla.ac.uk/undergraduate/fees/intlfees/", label: "University of Glasgow - Undergraduate study - Tuition fees and funding - International students", checkedOn: "26 November 2026" }],
@@ -187,6 +210,16 @@ export const costSources: Record<string, UniversityCostSources> = {
   psl: {
     tuition: [{ url: "https://psl.eu/en/education/international-bachelor-science-ai", label: "International Bachelor of Science in AI | PSL", checkedOn: "26 November 2026" }],
   },
+  radboud: {
+    tuition: [
+      { url: "https://www.ru.nl/en/students/studying/tuition-fees/tuition-fee-amounts", label: "Tuition fee amounts | Radboud University (statutory fee 2027-2028)", checkedOn: "13 December 2026" },
+      { url: "https://www.ru.nl/en/education/bachelors/psychology/tuition", label: "Tuition, Bachelor Psychology | Radboud University (2027-2028)", checkedOn: "13 December 2026" },
+      { url: "https://www.ru.nl/en/education/bachelors/artificial-intelligence/tuition", label: "Tuition, Bachelor Artificial Intelligence | Radboud University (2027-2028)", checkedOn: "13 December 2026", note: "Non-EU range: Psychology (lowest) to Artificial Intelligence (highest) of our two programmes. Radboud says these fees are still subject to change." },
+    ],
+    livingCost: [
+      { url: "https://www.ru.nl/en/education/studying-at-radboud-university/finances/costs-and-expenses", label: "Student budget and expenses | Radboud University", checkedOn: "13 December 2026", figures: ["1,681", "1,720", "231"], note: "Radboud monthly total for EU/EEA students (€1,681 to €1,720, Nibud 2024 data) minus the €231 tuition included in it." },
+    ],
+  },
   "rwth-aachen": {
     livingCost: [{ url: "https://www.rwth-aachen.de/cms/root/studium/vor-dem-studium/internationale-studieninteressierte/organisation-des-studienaufenthaltes/internationale-studierende/~bqmo/kosten/?lidx=1", label: "Costs - RWTH Aachen University", checkedOn: "1 December 2026", note: "Minimum stated by the university (\"at least 1,100 euros per month\")." }],
   },
@@ -229,20 +262,41 @@ export const costSources: Record<string, UniversityCostSources> = {
   "tu-munich": {
     livingCost: [{ url: "https://www.tum.de/en/studies/fees", label: "Study fees and costs - TUM", checkedOn: "26 November 2026" }],
   },
+  tue: {
+    tuition: [
+      { url: "https://www.tue.nl/en/education/become-a-tue-student/tuition-fees-and-other-study-costs/tuition-fee", label: "Tuition fee - TU/e (statutory fee)", checkedOn: "13 December 2026" },
+    ],
+    livingCost: [
+      { url: "https://www.tue.nl/en/education/become-a-tue-student/tuition-fees-and-other-study-costs/", label: "Tuition fees and other study costs - TU/e (living expenses)", checkedOn: "13 December 2026", figures: ["10,000", "12,000"], note: "TU/e minimum yearly budget (€10,000 to €12,000) divided by 12." },
+    ],
+  },
   tuebingen: {
     tuition: [
       { url: "https://uni-tuebingen.de/studium/studienorganisation/beitraege-und-gebuehren/semesterbeitraege/", label: "Semesterbeiträge - Universität Tübingen (Wintersemester 2026/2027)", checkedOn: "26 November 2026" },
       { url: "https://uni-tuebingen.de/studium/studienorganisation/beitraege-und-gebuehren/studiengebuehren/studiengebuehren-fuer-internationale-studierende/", label: "Studiengebühren für Internationale Studierende - Universität Tübingen", checkedOn: "26 November 2026" },
     ],
   },
+  twente: {
+    tuition: [{ url: "https://www.utwente.nl/en/education/bachelor/tuition-fees/", label: "Tuition fees bachelor's - University of Twente (statutory fee 2027-2028)", checkedOn: "12 December 2026" }],
+  },
   uab: {
     tuition: [{ url: "https://www.uab.cat/web/estudiar/grau/matricula/preus-dels-estudis-1345662202708.html", label: "Preus dels estudis - Universitat Autònoma de Barcelona (graus, curs 2026-2027)", checkedOn: "8 December 2026", figures: ["17,69"], note: "€17.69 per credit; ours is 60 credits a year (€1,061.40), before other charges such as academic record management." }],
   },
   uam: {
     tuition: [{ url: "https://www.uam.es/uam/media/doc/1606853272016/precios-por-credito-en-grados.pdf", label: "Precios por crédito para estudios de grado - UAM (PDF, April 2026)", checkedOn: "8 December 2026", figures: ["16,92", "20,68"], note: "Price per credit in first enrolment: €16.92 to €20.68 depending on the programme's level; ours is 60 credits a year (€1,015.20 to €1,240.80)." }],
+    livingCost: [{ url: "https://www.uam.es/uam/en/internacional/estudiantes/alojamiento", label: "Alojamiento - Universidad Autónoma de Madrid (gasto mensual de un estudiante)", checkedOn: "8 December 2026", note: "The UAM estimate: €800–€1,200 a month on a tight budget, €1,200–€1,600 or more depending on housing and lifestyle." }],
   },
   uc3m: {
     tuition: [{ url: "https://www.uc3m.es/grado/admision/solicitud/matricula/precios-matricula", label: "Precios de matrícula en titulaciones de Grado del curso 2026/27 - UC3M", checkedOn: "8 December 2026", figures: ["1.015,20", "1.240,80"], note: "Total for a 60-credit year in first enrolment, rounded; administrative fees are added on top." }],
+    livingCost: [{ url: "https://www.uc3m.es/living-madrid/need-know/social-cost-life", label: "Social cost life - Living in Madrid | UC3M", checkedOn: "8 December 2026" }],
+  },
+  unil: {
+    livingCost: [
+      { url: "https://www.epfl.ch/education/studies/en/financing-study/cost-of-living/", label: "Cost of living in Lausanne - EPFL", checkedOn: "13 December 2026", figures: ["2’107", "29’000"], note: "EPFL's student budget for Lausanne, the same city: from its monthly total (CHF 2,107, without tuition) to CHF 29,000 a year (about CHF 2,420 a month)." },
+    ],
+  },
+  "vu-amsterdam": {
+    tuition: [{ url: "https://vu.nl/en/education/more-about/tuition-fee-rates-bachelor-s-programmes", label: "Tuition fee rates Bachelor's programmes - VU Amsterdam (statutory fee 2027-2028)", checkedOn: "12 December 2026" }],
   },
   vub: {
     tuition: [{ url: "https://www.vub.be/sites/default/files/2026-05/2025_Studiegeld_tarieven_EER_2627_ENG.pdf", label: "vub.be (PDF)", checkedOn: "26 November 2026" }],
@@ -250,8 +304,33 @@ export const costSources: Record<string, UniversityCostSources> = {
   wageningen: {
     tuition: [{ url: "https://www.wur.nl/en/education/bachelor/study-expenses-bachelors/tuition-fees-and-study-finances", label: "Tuition fees and study finances bachelor | WUR", checkedOn: "26 November 2026" }],
   },
+  utrecht: {
+    livingCost: [{ url: "https://www.uu.nl/en/education/welcome-to-utrecht/prepare-your-stay/cost-of-living", label: "Cost of living - Utrecht University", checkedOn: "14 December 2026", note: "Living expenses only, tuition not included." }],
+  },
+  uzh: {
+    tuition: [{ url: "https://www.uzh.ch/en/studies/application/fees.html", label: "Fees and Contributions - University of Zurich", checkedOn: "14 December 2026", figures: ["720", "500", "59"], note: "Tuition CHF 720 plus CHF 59 compulsory contributions (CHF 779); foreign bachelor students pay a CHF 500 surcharge (CHF 1,279)." }],
+    livingCost: [
+      { url: "https://ethz.ch/content/dam/ethz/main/education/finanzielles/files-en/cost-of-living.pdf", label: "Study and living costs for international students - ETH Zurich (PDF)", checkedOn: "14 December 2026", figures: ["22100"], note: "Lower figure of our range: ETH's CHF 22,100 a year in living costs, divided by 12." },
+      { url: "https://www.students.uzh.ch/en/studentlife/finances.html", label: "Finances and Insurances - UZH for Students", checkedOn: "14 December 2026", figures: ["2200"], note: "Upper figure of our range: UZH's minimum of CHF 2,200 a month, which includes CHF 250 for tuition and materials." },
+    ],
+  },
   wuerzburg: {
     tuition: [{ url: "https://www.uni-wuerzburg.de/en/studying-at-jmu/studienangelegenheiten/beitraegeundgebuehren/", label: "Semester fees - University of Würzburg (from winter semester 2026/27)", checkedOn: "5 December 2026" }],
     livingCost: [{ url: "https://www.uni-wuerzburg.de/en/international/studying-in-wuerzburg/degree-programmes/before-arrival/costs-and-financing/", label: "Costs and Financing - University of Würzburg (degree-seeking international students)", checkedOn: "5 December 2026" }],
+  },
+  "ku-leuven": {
+    tuition: [{ url: "https://www.kuleuven.be/onderwijs/student/studiegelden/tarieven/tarieven26-27", label: "Tarieven 2026-2027 - KU Leuven", checkedOn: "16 December 2026" }],
+  },
+  ghent: {
+    tuition: [{ url: "https://www.ugent.be/student/nl/administratie/studiegeld/studiegeldbacheloropleiding-schakel-envoorbereidingsprogramma.htm/ba-schak-voorb-2627.htm", label: "Studiegeld bacheloropleiding 2026-2027 - Universiteit Gent", checkedOn: "16 December 2026" }],
+  },
+  uclouvain: {
+    tuition: [{ url: "https://www.uclouvain.be/fr/inscriptions/montant-droits-inscription", label: "Montant des droits d'inscription 2026-2027 - UCLouvain", checkedOn: "16 December 2026" }],
+  },
+  vienna: {
+    tuition: [{ url: "https://studieren.univie.ac.at/studieren-und-lernen/finanzielles/studien-/oeh-beitrag/hoehe-des-studien-/oeh-beitrags", label: "Höhe des Studien-/ÖH-Beitrags - Universität Wien", checkedOn: "16 December 2026", figures: ["26,20", "752,92"], note: "Per semester: the students' union fee alone (EUR 26.20) for EU/EEA students within the free period, and the union fee plus tuition (EUR 752.92) for non-EU students, rounded." }],
+  },
+  basel: {
+    tuition: [{ url: "https://www.unibas.ch/en/Studies/Before-My-Studies/Application-Admission/Tuition-Fees-.html", label: "Tuition Fees - University of Basel", checkedOn: "16 December 2026", figures: ["850"], note: "CHF 850 per semester, as published by the university." }],
   },
 };

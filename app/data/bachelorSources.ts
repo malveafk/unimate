@@ -33,13 +33,13 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://bachelor.au.dk/datalogi", label: "Bacheloruddannelsen i Datalogi | Aarhus Universitet (studiets opbygning)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "13 December 2026",
   },
   "aarhus/economics-business-administration": {
     sources: [
       { url: "https://bachelor.au.dk/en/economics-and-business-administration", label: "Bachelor's degree programme in Economics and Business Administration" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "13 December 2026",
   },
   "amsterdam/actuarial-science": {
     sources: [
@@ -429,7 +429,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://wwz.unibas.ch/fileadmin/user_upload/wwz/01_Studiendekanat/01_Publikationen/01_01_Wegleitungen/2025_Wegleitung_WWZ_Bachelorstudium.pdf", label: "wwz.unibas.ch (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "11 December 2026",
   },
   "bath/computer-science": {
     sources: [
@@ -447,13 +447,13 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.vwi.unibe.ch/e195368/e757672/e757678/e1529659/UNI_VWL_Broschuere_RZ_04_ger.pdf", label: "vwi.unibe.ch (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "11 December 2026",
   },
   "birmingham/computer-science": {
     sources: [
       { url: "https://www.birmingham.ac.uk/study/undergraduate/subjects/computer-science-courses/computer-science-bsc", label: "Computer Science BSc - University of Birmingham Skip to main content" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "19 December 2026",
   },
   "birmingham/economics": {
     sources: [
@@ -532,7 +532,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.undergraduate.study.cam.ac.uk/courses/economics-ba-hons", label: "Economics, BA (Hons) | Undergraduate Study" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "16 December 2026",
   },
   "cardiff/computer-science": {
     sources: [
@@ -550,25 +550,25 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://studieordninger.cbs.dk/2026/ba/1355", label: "Programme regulations BSc in International Business, 2026" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "13 December 2026",
   },
   "ceu/culture-politics-society": {
     sources: [
       { url: "https://www.ceu.edu/academics/degrees/ba-culture-politics-society", label: "The BA in Culture, Politics and Society Degree at CEU" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "13 December 2026",
   },
   "ceu/philosophy-politics-economics": {
     sources: [
       { url: "https://www.ceu.edu/academics/degrees/ba-philosophy-politics-economics", label: "Study BA in Philosophy, Politics and Economics at CEU" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "13 December 2026",
   },
   "chalmers/computer-science-engineering": {
     sources: [
       { url: "https://www.chalmers.se/utbildning/dina-studier/hitta-kurs-och-programplaner/programplaner/TKDAT/", label: "Gå till innehållet" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "16 December 2026",
   },
   "charles-prague/economics-finance-management": {
     sources: [
@@ -604,37 +604,37 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.ku.dk/studier/bachelor/datalogi", label: "Bachelor i datalogi" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "13 December 2026",
   },
   "copenhagen/economics": {
     sources: [
       { url: "https://www.ku.dk/studier/bachelor/oekonomi", label: "Bachelor i økonomi - uddannelser på Københavns Universitet" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "13 December 2026",
   },
   "copenhagen/political-science": {
     sources: [
       { url: "https://www.ku.dk/studier/bachelor/statskundskab", label: "Bachelor i statskundskab - uddannelser på Københavns Universitet" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "13 December 2026",
   },
   "dtu/general-engineering": {
     sources: [
       { url: "https://student.dtu.dk/en/programme-specifications/bachelor-of-science-in-engineering/general-engineering/current-study-plan", label: "Study plan 2026 - General Engineering" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "13 December 2026",
   },
   "dtu/software-technology": {
     sources: [
       { url: "https://student.dtu.dk/studieordninger/bachelor/softwareteknologi/studieplan", label: "Studieplan for Softwareteknologi" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "13 December 2026",
   },
   "durham/economics": {
     sources: [
       { url: "https://www.durham.ac.uk/business/courses/economics-l100/", label: "Economics L100 - Durham University" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "19 December 2026",
   },
   "ecole-polytechnique/bachelor-of-science": {
     sources: [
@@ -646,7 +646,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.drps.ed.ac.uk/26-27/dpt/utcmpsi.htm", label: "DPT: Computer Science (BSc Hons) (UTCMPSI)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "16 December 2026",
   },
   "ens-lyon/cpes-science-society-economics": {
     sources: [
@@ -665,14 +665,14 @@ export const bachelorSources: Record<string, BachelorSource> = {
       { url: "https://edu.epfl.ch/studyplan/fr/propedeutique/informatique/", label: "Propédeutique & MAN - Informatique - EPFL" },
       { url: "https://edu.epfl.ch/studyplan/en/bachelor/computer-science/", label: "Bachelor Cycle - Computer Science - EPFL" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "12 December 2026",
   },
   "epfl/mechanical-engineering": {
     sources: [
       { url: "https://edu.epfl.ch/studyplan/fr/bachelor/genie-mecanique/", label: "Cycle Bachelor - Génie mécanique - EPFL" },
       { url: "https://edu.epfl.ch/studyplan/fr/propedeutique/genie-mecanique/", label: "Propédeutique & MAN - Génie mécanique - EPFL" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "11 December 2026",
   },
   "erasmus/ibeb": {
     sources: [
@@ -688,16 +688,17 @@ export const bachelorSources: Record<string, BachelorSource> = {
   },
   "eth-zurich/computer-science": {
     sources: [
-      { url: "https://www.vvz.ethz.ch/Vorlesungsverzeichnis/sucheLehrangebot.view?lang=de&search=on&semkez=2026W&studiengangTyp=BSC&deptId=5&studiengangAbschnittId=&lerneinheitstitel=&lerneinheitscode=&famname=&rufname=&wahlinfo=&lehrsprache=&periodizitaet=&katalogdaten=&_strukturAus=on&search=Suchen", label: "Vorlesungsverzeichnis - ETH Zürich" },
+      { url: "https://www.vvz.ethz.ch/Vorlesungsverzeichnis/sucheLehrangebot.view?lerneinheitscode=&deptId=5&famname=&unterbereichAbschnittId=&seite=0&lerneinheitstitel=&rufname=&kpRange=0,999&lehrsprache=&bereichAbschnittId=&semkez=2026W&studiengangAbschnittId=&studiengangTyp=BSC&ansicht=1&lang=de&katalogdaten=&wahlinfo=", label: "Vorlesungsverzeichnis ETH Zürich, Herbstsemester 2026" },
+      { url: "https://www.vvz.ethz.ch/Vorlesungsverzeichnis/sucheLehrangebot.view?lerneinheitscode=&deptId=5&famname=&unterbereichAbschnittId=&seite=0&lerneinheitstitel=&rufname=&kpRange=0,999&lehrsprache=&bereichAbschnittId=&semkez=2026S&studiengangAbschnittId=&studiengangTyp=BSC&ansicht=1&lang=de&katalogdaten=&wahlinfo=", label: "Vorlesungsverzeichnis ETH Zürich, Frühjahrssemester 2026" },
       { url: "https://inf.ethz.ch/studies/bachelor.html", label: "Bachelor's Programme – Department of Computer Science | ETH Zurich" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "14 December 2026",
   },
   "eth-zurich/mathematics": {
     sources: [
       { url: "https://ethz.ch/content/dam/ethz/main/education/bachelor/mathematik-angewandte-mathematik/files/math_bsc_guide_2024_de.pdf", label: "ethz.ch (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "11 December 2026",
   },
   "exeter/computer-science": {
     sources: [
@@ -733,19 +734,19 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.unige.ch/gsi/application/files/3917/5679/6808/Guide_partie_1_annee_25_26_def.pdf", label: "unige.ch (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "11 December 2026",
   },
   "ghent/business-economics": {
     sources: [
       { url: "https://www.ugent.be/eb/nl/student/curriculuminfo/curriculum/curriculumsamenstellen/hw/structuur-hw.htm", label: "Structuur van de opleiding Handelswetenschappen — Faculteit Economie en Bedrijfskunde — Universiteit Gent" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "11 December 2026",
   },
   "glasgow/economics": {
     sources: [
       { url: "https://www.gla.ac.uk/undergraduate/degrees/economics/", label: "University of Glasgow - Undergraduate study - 2027 Degree programmes A‑Z - Economics" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "19 December 2026",
   },
   "goettingen/economics": {
     sources: [
@@ -757,7 +758,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.gu.se/studera/hitta-utbildning/ekonomie-kandidatprogrammet-kurser-och-valmojligheter", label: "Ekonomie kandidatprogrammet: Kurser och valmöjligheter | Göteborgs universitet" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "16 December 2026",
   },
   "groningen/economics-business-economics": {
     sources: [
@@ -827,15 +828,16 @@ export const bachelorSources: Record<string, BachelorSource> = {
   },
   "imperial/computing": {
     sources: [
-      { url: "https://www.imperial.ac.uk/study/courses/undergraduate/computing-beng/", label: "Computing BEng | Study | Imperial College London" },
+      { url: "https://www.imperial.ac.uk/study/courses/undergraduate/computing-beng/", label: "Computing BEng | Study | Imperial College London (2027 entry: module names)" },
+      { url: "https://www.imperial.ac.uk/media/imperial-college/study/programme-specifications/computing/2627/G400-BEng-Computing-2026-27.pdf", label: "Programme Specification G400 BEng Computing 2026-27 (module credits)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "19 December 2026",
   },
   "kings-college-london/law": {
     sources: [
       { url: "https://www.kcl.ac.uk/study/undergraduate/courses/law-llb/teaching-modules", label: "Teaching & Modules - Law LLB | King's College London (2027 entry)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "16 December 2026",
   },
   "kit-karlsruhe/computer-science": {
     sources: [
@@ -849,7 +851,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
       { url: "https://www.kth.se/student/kurser/program/CDATE/20262/arskurs2", label: "KTH utbildningsplan CDATE, kull HT2026, årskurs 2" },
       { url: "https://www.kth.se/student/kurser/program/CDATE/20262/arskurs3", label: "KTH utbildningsplan CDATE, kull HT2026, årskurs 3" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "14 December 2026",
   },
   "kth/engineering-physics": {
     sources: [
@@ -857,7 +859,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
       { url: "https://www.kth.se/student/kurser/program/CTFYS/20262/arskurs2", label: "KTH utbildningsplan CTFYS, kull HT2026, årskurs 2" },
       { url: "https://www.kth.se/student/kurser/program/CTFYS/20262/arskurs3", label: "KTH utbildningsplan CTFYS, kull HT2026, årskurs 3" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "14 December 2026",
   },
   "kth/industrial-engineering": {
     sources: [
@@ -865,19 +867,19 @@ export const bachelorSources: Record<string, BachelorSource> = {
       { url: "https://www.kth.se/student/kurser/program/CINEK/20262/arskurs2", label: "KTH utbildningsplan CINEK, kull HT2026, årskurs 2" },
       { url: "https://www.kth.se/student/kurser/program/CINEK/20262/arskurs3", label: "KTH utbildningsplan CINEK, kull HT2026, årskurs 3" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "14 December 2026",
   },
   "ku-leuven/economics": {
     sources: [
       { url: "https://onderwijsaanbod.kuleuven.be/opleidingen/n/SC_51016746.htm", label: "Bachelor in de economische wetenschappen (Leuven) - Studieprogramma" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "11 December 2026",
   },
   "ku-leuven/engineering": {
     sources: [
       { url: "https://onderwijsaanbod.kuleuven.be/opleidingen/e/SC_57861104.htm", label: "Bachelor in de ingenieurswetenschappen (programma voor studenten gestart in 2024-2025 of later) (Leuven) - ..." },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "11 December 2026",
   },
   "lancaster/computer-science": {
     sources: [
@@ -895,13 +897,13 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://catalogue.leeds.ac.uk/Programme/202627?code=BSCS-R", label: "Undergraduate module Catalogue : Module and Programme Catalogue" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "19 December 2026",
   },
   "leeds/economics": {
     sources: [
       { url: "https://courses.leeds.ac.uk/f836/economics-bsc", label: "Economics BSc | University of Leeds" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "19 December 2026",
   },
   "leiden/international-relations": {
     sources: [
@@ -961,25 +963,25 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.lse.ac.uk/resources/calendar2026-2027/programmeRegulations/undergraduate/2026/BScEconomics.htm", label: "LSE Calendar 2026/27, programme regulations BSc Economics" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "16 December 2026",
   },
   "lse/international-relations": {
     sources: [
       { url: "https://www.lse.ac.uk/resources/calendar2026-2027/programmeRegulations/undergraduate/2026/BScInternationalRelations.htm", label: "LSE Calendar 2026/27, programme regulations BSc International Relations" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "16 December 2026",
   },
   "lund/economy-society": {
     sources: [
       { url: "https://www.lunduniversity.lu.se/study/economy-and-society-bachelors-programme-EGESO/programme-structure", label: "Programme structure | Economy and Society - Bachelor's Programme | Lund University" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "14 December 2026",
   },
   "lund/international-business": {
     sources: [
       { url: "https://www.lunduniversity.lu.se/study/international-business-bachelors-programme-EGIBU/programme-structure", label: "Programme structure | International Business - Bachelor's Programme | Lund University" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "14 December 2026",
   },
   "luxembourg/computer-science": {
     sources: [
@@ -1148,7 +1150,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.manchester.ac.uk/study/undergraduate/courses/2027/00560/bsc-computer-science/course-details/", label: "BSc Computer Science - course details (2027 entry) | The University of Manchester" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "19 December 2026",
   },
   "muenster/business-administration": {
     sources: [
@@ -1172,13 +1174,13 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/Computer-Science-BSc-Hons.html", label: "Computer Science BSc (Hons) | University of Nottingham" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "24 December 2026",
   },
   "nottingham/economics": {
     sources: [
       { url: "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/Economics-BSc-Hons.html", label: "Economics BSc (Hons) | University of Nottingham" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "24 December 2026",
   },
   "nova-lisbon/economics": {
     sources: [
@@ -1196,19 +1198,19 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.uio.no/studier/program/samfunnsokonomi/oppbygging/", label: "Oppbygging og gjennomføring – Samfunnsøkonomi (bachelor) – Universitetet i Oslo" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "16 December 2026",
   },
   "oxford/engineering-science": {
     sources: [
       { url: "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/engineering-science", label: "Engineering Science | Oxford University" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "16 December 2026",
   },
   "oxford/ppe": {
     sources: [
       { url: "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/philosophy-politics-and-economics", label: "Philosophy, Politics and Economics | Oxford University" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "16 December 2026",
   },
   "padua/information-engineering": {
     sources: [
@@ -1448,7 +1450,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.polito.it/en/education/bachelor-s-degree-programmes/mechanical-engineering/programme-curriculum", label: "Programme curriculum | Politecnico di Torino" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "12 December 2026",
   },
   "pompeu-fabra/global-studies": {
     sources: [
@@ -1478,13 +1480,13 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.qmul.ac.uk/undergraduate/coursefinder/courses/2027/computer-science/", label: "honeypot link" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "24 December 2026",
   },
   "queen-mary/economics": {
     sources: [
       { url: "https://www.qmul.ac.uk/undergraduate/coursefinder/courses/2027/economics/", label: "honeypot link" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "24 December 2026",
   },
   "queens-belfast/computer-science": {
     sources: [
@@ -1555,13 +1557,13 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://sheffield.ac.uk/undergraduate/courses/2027/computer-science-bsc", label: "Computer Science BSc | Undergraduate study | The University of Sheffield" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "19 December 2026",
   },
   "sheffield/economics": {
     sources: [
       { url: "https://sheffield.ac.uk/undergraduate/courses/2027/economics-bsc", label: "Economics BSc | Undergraduate study | The University of Sheffield" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "19 December 2026",
   },
   "sorbonne/lettres-modernes": {
     sources: [
@@ -1579,37 +1581,37 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.southampton.ac.uk/courses/computer-science-degree-bsc", label: "Computer Science (Hons) | BSc | University of Southampton" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "24 December 2026",
   },
   "southampton/economics": {
     sources: [
       { url: "https://www.southampton.ac.uk/courses/economics-degree-bsc", label: "Economics Degree (Hons) | BSc | University of Southampton" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "24 December 2026",
   },
   "st-andrews/economics": {
     sources: [
       { url: "https://www.st-andrews.ac.uk/subjects/economics/economics-ma/", label: "Economics MA - Subjects - University of St Andrews" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "24 December 2026",
   },
   "st-andrews/international-relations": {
     sources: [
       { url: "https://www.st-andrews.ac.uk/subjects/international-relations/international-relations-ma/", label: "International Relations MA - Subjects - University of St Andrews" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "24 December 2026",
   },
   "stockholm/international-business-politics": {
     sources: [
       { url: "https://www.su.se/english/education/course-catalogue/si/sifpk", label: "Bachelor's Programme in International Business and Politics | Stockholm University" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "14 December 2026",
   },
   "stockholm/political-science": {
     sources: [
       { url: "https://www.su.se/english/education/course-catalogue/sp/spock", label: "International Bachelor's Programme in Political Science and Regional Studies | Stockholm University" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "14 December 2026",
   },
   "strathclyde/computer-science": {
     sources: [
@@ -1717,13 +1719,13 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.tuwien.at/fileadmin/Assets/dienstleister/studienabteilung/BSc-Studienplaene_2025/Bachelorstudium_Informatik_2025.pdf", label: "tuwien.at (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "12 December 2026",
   },
   "tu-wien/mechanical-engineering": {
     sources: [
       { url: "https://www.tuwien.at/fileadmin/Assets/dienstleister/studienabteilung/BSc-Studienplaene_2025/Bachelorstudium_Maschinenbau_2025.pdf", label: "tuwien.at (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "12 December 2026",
   },
   "tue/computer-science-and-engineering": {
     sources: [
@@ -1747,7 +1749,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.utwente.nl/en/tcs/education-programme/tcscurriculum-2/", label: "TCS BSc | Programme 2026-2027 Skip to main content" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "12 December 2026",
   },
   "uab/business-administration-and-management": {
     sources: [
@@ -1808,31 +1810,151 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://uclouvain.be/prog-2026-ecge1ba.pdf", label: "uclouvain.be (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "12 December 2026",
   },
   "uppsala/economics": {
     sources: [
       { url: "https://www.uu.se/utbildning/program/ekonomie-kandidatprogram", label: "Ekonomie kandidatprogram – Uppsala universitet" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "14 December 2026",
   },
   "uppsala/law": {
     sources: [
       { url: "https://www.uu.se/utbildning/program/juristprogrammet", label: "Juristprogrammet – Uppsala universitet" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "14 December 2026",
   },
   "uppsala/medicine": {
     sources: [
       { url: "https://www.uu.se/utbildning/program/lakarprogrammet", label: "Läkarprogrammet – Uppsala universitet" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "14 December 2026",
+  },
+  "utrecht/aardwetenschappen": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/aardwetenschappen/studieprogramma", label: "Studieprogramma - Aardwetenschappen AW - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/academische-lerarenopleiding-primair-onderwijs": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/academische-lerarenopleiding-primair-onderwijs/studieprogramma", label: "Studieprogramma - Academische lerarenopleiding primair onderwijs - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/bestuurs-en-organisatiewetenschap": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/bestuurs-en-organisatiewetenschap/studieprogramma", label: "Studieprogramma - Bestuurs- en organisatiewetenschap - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/biologie": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/biologie/studieprogramma", label: "Studieprogramma - Biologie - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/biomedische-wetenschappen": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/biomedische-wetenschappen/studieprogramma", label: "Studieprogramma - Biomedische wetenschappen - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/communicatie-en-informatiewetenschappen": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/communicatie-en-informatiewetenschappen/studieprogramma", label: "Studieprogramma - Communicatie- en informatiewetenschappen - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/culturele-antropologie": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/culturele-antropologie/studieprogramma", label: "Studieprogramma - Culturele antropologie - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/diergeneeskunde": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/diergeneeskunde/studieprogramma", label: "Studieprogramma - Diergeneeskunde - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/economics-and-business-economics": {
+    sources: [
+      { url: "https://www.uu.nl/en/bachelors/economics-and-business-economics/study-programme", label: "Study programme - Economics and Business Economics - Utrecht University" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/english-language-and-culture": {
+    sources: [
+      { url: "https://www.uu.nl/en/bachelors/english-language-and-culture/study-programme", label: "Study programme - English Language and Culture - Utrecht University" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/farmacie": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/farmacie/studieprogramma", label: "Studieprogramma - Farmacie - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/filosofie": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/filosofie/studieprogramma", label: "Studieprogramma - Filosofie - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/geneeskunde": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/geneeskunde/studieprogramma", label: "Studieprogramma - Geneeskunde - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
   },
   "utrecht/global-sustainability-science": {
     sources: [
       { url: "https://www.uu.nl/en/bachelors/global-sustainability-science/study-programme", label: "Study programme - Global Sustainability Science - Utrecht University Skip to main content" },
     ],
     checkedOn: "9 December 2026",
+  },
+  "utrecht/history": {
+    sources: [
+      { url: "https://www.uu.nl/en/bachelors/history/study-programme", label: "Study programme - History - Utrecht University" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/informatica": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/informatica/studieprogramma", label: "Studieprogramma - Informatica - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/informatiekunde": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/informatiekunde/studieprogramma", label: "Studieprogramma - Informatiekunde - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/interdisciplinaire-sociale-wetenschap": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/interdisciplinaire-sociale-wetenschap/studieprogramma", label: "Studieprogramma - Interdisciplinaire sociale wetenschap - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/kunstgeschiedenis": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/kunstgeschiedenis/studieprogramma", label: "Studieprogramma - Kunstgeschiedenis - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/kunstmatige-intelligentie": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/kunstmatige-intelligentie/studieprogramma", label: "Studieprogramma - Kunstmatige intelligentie - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/liberal-arts-and-sciences": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/liberal-arts-and-sciences/studieprogramma", label: "Studieprogramma - Liberal Arts and Sciences - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
   },
   "utrecht/liberal-arts-sciences": {
     sources: [
@@ -1841,29 +1963,161 @@ export const bachelorSources: Record<string, BachelorSource> = {
     ],
     checkedOn: "9 December 2026",
   },
+  "utrecht/linguistics": {
+    sources: [
+      { url: "https://www.uu.nl/en/bachelors/linguistics/study-programme", label: "Study programme - Linguistics - Utrecht University" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/literary-studies": {
+    sources: [
+      { url: "https://www.uu.nl/en/bachelors/literary-studies/study-programme", label: "Study programme - Literary Studies - Utrecht University" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/media-and-culture": {
+    sources: [
+      { url: "https://www.uu.nl/en/bachelors/media-and-culture/study-programme", label: "Study programme - Media and Culture - Utrecht University" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/molecular-and-biophysical-life-sciences": {
+    sources: [
+      { url: "https://www.uu.nl/en/bachelors/molecular-and-biophysical-life-sciences/study-programme", label: "Study programme - Molecular and Biophysical Life Sciences - Utrecht University" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/muziekwetenschap": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/muziekwetenschap/studieprogramma", label: "Studieprogramma - Muziekwetenschap - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/natuur-en-sterrenkunde": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/natuur-en-sterrenkunde/studieprogramma", label: "Studieprogramma - Natuur- en Sterrenkunde - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/natuurwetenschap-en-innovatiemanagement": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/natuurwetenschap-en-innovatiemanagement/studieprogramma", label: "Studieprogramma - Natuurwetenschap en innovatiemanagement - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/nederlandse-taal-en-cultuur": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/nederlandse-taal-en-cultuur/studieprogramma", label: "Studieprogramma - Nederlandse taal en cultuur - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/onderwijswetenschappen": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/onderwijswetenschappen/studieprogramma", label: "Studieprogramma - Onderwijswetenschappen - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/pedagogische-wetenschappen": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/pedagogische-wetenschappen/studieprogramma", label: "Studieprogramma - Pedagogische wetenschappen - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/pharmacy-college-of-pharmaceutical-sciences": {
+    sources: [
+      { url: "https://www.uu.nl/en/bachelors/pharmacy-college-of-pharmaceutical-sciences/study-programme", label: "Study programme - Pharmacy: College of Pharmaceutical Sciences - Utrecht University" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/philosophy-politics-and-economics": {
+    sources: [
+      { url: "https://www.uu.nl/en/bachelors/philosophy-politics-and-economics/study-programme", label: "Study programme - Philosophy, Politics and Economics - Utrecht University" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/politiek-cultuur-en-religie": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/politiek-cultuur-en-religie/studieprogramma", label: "Studieprogramma - Politiek, cultuur en religie - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/psychologie": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/psychologie/studieprogramma", label: "Studieprogramma - Psychologie - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/rechtsgeleerdheid": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/rechtsgeleerdheid/studieprogramma", label: "Studieprogramma - Rechtsgeleerdheid - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/scheikunde": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/scheikunde/studieprogramma", label: "Studieprogramma - Scheikunde - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/sociale-geografie-en-planologie": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/sociale-geografie-en-planologie/studieprogramma", label: "Studieprogramma - Sociale geografie en planologie - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/sociologie": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/sociologie/studieprogramma", label: "Studieprogramma - Sociologie - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/spaanse-taal-en-cultuur": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/spaanse-taal-en-cultuur/studieprogramma", label: "Studieprogramma - Spaanse taal en cultuur - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/taal-en-cultuurstudies": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/taal-en-cultuurstudies/studieprogramma", label: "Studieprogramma - Taal- en cultuurstudies - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/wiskunde": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/wiskunde/studieprogramma", label: "Studieprogramma - Wiskunde - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
+  "utrecht/zorg-gezondheid-en-samenleving": {
+    sources: [
+      { url: "https://www.uu.nl/bachelors/zorg-gezondheid-en-samenleving/studieprogramma", label: "Studieprogramma - Zorg, gezondheid en samenleving - Universiteit Utrecht" },
+    ],
+    checkedOn: "10 December 2026",
+  },
   "uzh/business-administration": {
     sources: [
       { url: "https://www.oec.uzh.ch/dam/jcr:fac7470e-f31d-478e-a938-ccf8d0defda2/%c3%84nderungen%20Studienordnung%20SO22%20zu%20V2.0%20per%2001.08.2026.pdf", label: "oec.uzh.ch (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "11 December 2026",
   },
   "uzh/law": {
     sources: [
       { url: "https://www.ius.uzh.ch/en/studies/study-courses/bachelor.html", label: "Bachelor of Law: Mono - 180 ECTS | Faculty of Law | UZH" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "11 December 2026",
   },
   "vienna/economics": {
     sources: [
       { url: "https://mtbl.univie.ac.at/storage/media/mtbl02/2025_2026/2025_2026_220.pdf", label: "mtbl.univie.ac.at (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "12 December 2026",
   },
   "vienna/law": {
     sources: [
       { url: "https://senat.univie.ac.at/fileadmin/user_upload/senat/Curricularkommission/Diplomstudien/DS_Rechtswissenschaften_Version2025.pdf", label: "senat.univie.ac.at (PDF)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "12 December 2026",
   },
   "vu-amsterdam/econometrics-data-science": {
     sources: [
@@ -1881,13 +2135,16 @@ export const bachelorSources: Record<string, BachelorSource> = {
     sources: [
       { url: "https://www.vub.be/en/studying-vub/all-study-programmes-vub/bachelors-and-masters-programmes-vub/bachelor-business-economics", label: "Bachelor Business Economics | Vrije Universiteit Brussel" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "12 December 2026",
   },
   "vub/social-sciences": {
     sources: [
-      { url: "https://www.vub.be/en/studying-vub/all-study-programmes-vub/bachelors-and-masters-programmes-vub/bachelor-social-sciences", label: "Bachelor Social Sciences | Vrije Universiteit Brussel" },
+      { url: "https://caliweb.vub.be/?page=plan&id=00579&target=pr&year=2627&language=en&output=html&anchor=0000001699", label: "VUB study guide 2026-2027: Social Sciences, years 1 and 2" },
+      { url: "https://caliweb.vub.be/?page=plan&id=00579&target=pr&year=2627&language=en&output=html&anchor=0000001635", label: "VUB study guide 2026-2027: year 3, Communication Studies" },
+      { url: "https://caliweb.vub.be/?page=plan&id=00579&target=pr&year=2627&language=en&output=html&anchor=0000001636", label: "VUB study guide 2026-2027: year 3, Political Sciences" },
+      { url: "https://caliweb.vub.be/?page=plan&id=00579&target=pr&year=2627&language=en&output=html&anchor=0000001637", label: "VUB study guide 2026-2027: year 3, Sociology" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "14 December 2026",
   },
   "wageningen/data-science-for-global-challenges": {
     sources: [
@@ -1912,7 +2169,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
       { url: "https://www.wu.ac.at/fileadmin/wu/h/programs/bachelor/bbe/Curriculum/E_Business_and_Economics_29.01.25.pdf", label: "WU curriculum Business and Economics, effective 1 October 2025" },
       { url: "https://www.wu.ac.at/fileadmin/wu/h/programs/bachelor/bbe/BBE_Welcome_Days_2022/BBE-Welcome-Guide-2026.pdf", label: "BBE Welcome Guide 2026 (study plan by semester)" },
     ],
-    checkedOn: "26 November 2026",
+    checkedOn: "12 December 2026",
   },
   "wuerzburg/games-engineering": {
     sources: [
@@ -4643,5 +4900,64 @@ export const bachelorSources: Record<string, BachelorSource> = {
       { url: "https://corsidilaurea.uniroma1.it/en/course/33465", label: "Law - Sapienza course catalogue" },
     ],
     checkedOn: "10 December 2026",
+  },
+  "erasmus/ibacs": {
+    sources: [
+      { url: "https://www.eur.nl/en/bachelor/international-bachelor-arts-and-culture-studies/programme-overview", label: "EUR - IBACS programme overview (course list per year and term)" },
+      { url: "https://eur.osiris-student.nl/onderwijscatalogus/extern/cursus?taal=EN&cursuscode=CC1001&collegejaar=2026", label: "EUR Course Guide (OSIRIS) 2026-27 - course names and credits, one record per course code linked from the programme page" },
+    ],
+    checkedOn: "19 December 2026",
+  },
+  "erasmus/ibcom": {
+    sources: [
+      { url: "https://www.eur.nl/en/bachelor/international-bachelor-communication-and-media/programme-overview", label: "EUR - IBCoM programme overview (course list per year and term)" },
+      { url: "https://eur.osiris-student.nl/onderwijscatalogus/extern/cursus?taal=EN&cursuscode=CM1015&collegejaar=2026", label: "EUR Course Guide (OSIRIS) 2026-27 - course names and credits, one record per course code linked from the programme page" },
+    ],
+    checkedOn: "19 December 2026",
+  },
+  "erasmus/ibeor": {
+    sources: [
+      { url: "https://www.eur.nl/en/bachelor/international-bachelor-econometrics-and-operations-research/programme-overview", label: "EUR - IBEOR programme overview, study schedule (indicative 2027-2028 curriculum)" },
+    ],
+    checkedOn: "19 December 2026",
+  },
+  "erasmus/international-bachelor-history": {
+    sources: [
+      { url: "https://www.eur.nl/en/bachelor/international-bachelor-history/programme-overview", label: "EUR - International Bachelor History programme overview (course list per year and term)" },
+      { url: "https://eur.osiris-student.nl/onderwijscatalogus/extern/cursus?taal=EN&cursuscode=CH1101&collegejaar=2026", label: "EUR Course Guide (OSIRIS) 2026-27 - course names and credits, one record per course code linked from the programme page" },
+    ],
+    checkedOn: "19 December 2026",
+  },
+  "erasmus/international-bachelor-psychology": {
+    sources: [
+      { url: "https://www.eur.nl/en/bachelor/international-bachelor-psychology/programme-overview", label: "EUR - International Bachelor in Psychology programme overview (course list per period)" },
+    ],
+    checkedOn: "19 December 2026",
+  },
+  "erasmus/liberal-arts-and-sciences": {
+    sources: [
+      { url: "https://www.eur.nl/en/euc/media/2026-08-euc-course-catalogue-2026-2027-12-may-2026", label: "EUC Course Catalogue 2026-2027 (version 12 May 2026), PDF: programme of studies, curriculum overview, Academic Core and Capstone course entries" },
+      { url: "https://www.eur.nl/en/euc/education/curriculum", label: "EUC - Curriculum overview" },
+      { url: "https://www.eur.nl/en/bachelor/liberal-arts-and-sciences/programme-overview", label: "EUR - Liberal Arts and Sciences programme overview" },
+    ],
+    checkedOn: "19 December 2026",
+  },
+  "erasmus/management-of-international-social-challenges": {
+    sources: [
+      { url: "https://www.eur.nl/en/bachelor/management-international-social-challenges/programme-overview", label: "EUR - MISOC programme overview (courses per block with EC)" },
+    ],
+    checkedOn: "19 December 2026",
+  },
+  "erasmus/nanobiology": {
+    sources: [
+      { url: "https://www.eur.nl/en/bachelor/nanobiology/programme-overview", label: "EUR - Nanobiology programme overview (refers to TU Delft for the full curriculum; no course list on EUR pages)" },
+    ],
+    checkedOn: "19 December 2026",
+  },
+  "erasmus/double-bachelor-econometrics-and-economics": {
+    sources: [
+      { url: "https://www.eur.nl/en/bachelor/double-bachelor-bsc2-econometrics-and-economics/programme-overview", label: "EUR - Double bachelor BSc2 programme overview, study schedule (indicative 2027-2028 curriculum)" },
+    ],
+    checkedOn: "19 December 2026",
   },
 };

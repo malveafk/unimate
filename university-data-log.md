@@ -1,5 +1,228 @@
 # University data log
 
+## 2026-12-24 — Controllo giornaliero
+
+Piani di studio (15 controllati): 8 confermati e datati 24 dicembre 2026.
+- PASS automatico: nottingham/economics, nottingham/computer-science, queen-mary/economics, queen-mary/computer-science, southampton/economics, southampton/computer-science, st-andrews/economics, st-andrews/international-relations.
+- birmingham/economics: letta nel browser la pagina del corso (entry 2027/28). Il piano è stato riorganizzato: i moduli nostri (Principles of Economics, The Global Economy, ecc.) non ci sono più. Ricostruito in 37 voci, senza crediti (la pagina non li mostra). In revisione: PR 29 (branch uni-check/2026-12-24-revisione).
+- Già in revisione nella PR 27: ucl/economics, ucl/computer-science (403 da riga di comando), cambridge/computer-science (la pagina descrive i temi, non i nomi dei paper). Nessuna modifica qui.
+- Non confermati: warwick/economics (la pagina si legge ma i moduli arrivano da courses.warwick.ac.uk, che risponde 503 anche nel browser) e bristol/economics (il catalogo risponde "content blocked" 403; non aggirato).
+- Senza fonte: leipzig/psychology (invariato, vedi 19 dicembre).
+
+Tasse e costo della vita (10 università, 20 voci): tutte NO-SOURCE, le stesse del 19 dicembre. Nessuna fonte aggiunta, nessuna cifra cambiata. Il giro riparte sulle stesse 10 perché senza fonte non c'è data da aggiornare: serve prima documentarle (PR 13, 15, 28 ancora aperte).
+
+Scadenze: nessuna applicationDeadline passata (la prossima è il 15 gennaio 2027). Le voci "Expected" in universityMeta.ts non sono state ricontrollate una per una.
+
+check-universities.ts: 10 segnalazioni, invariate rispetto a main. tsc: nessun errore fuori da .next.
+
+## 2026-12-19 — Scadenze per programma, Maastricht, Erasmus, Imperial, script di copertura
+
+### Schema
+- Nuovi campi opzionali sul bachelor (`universities.ts`): `applicationDeadline` ("D Month YYYY", studenti UE/SEE), `limitedPlaces` (numerus fixus: true; verificato senza fixus: false) e `admissionSource` (pagina ufficiale + data). Regola unica in `utils/deadlines.ts`: prima la scadenza del programma, poi quella dell'università. La usano la guida alla candidatura (banner, countdown, barra in alto), la pagina del corso e le card dei corsi nella pagina dell'università; il chatbot riceve gli stessi dati. Lista università, countdown in home e confronto restano a livello di università (non hanno un programma in vista).
+- `check-universities.ts`: segnala una `applicationDeadline` non in formato "D Month YYYY" e scadenza o numero chiuso senza `admissionSource`.
+- Supabase: nessuna colonna nuova. Nessuna pagina legge le tabelle e il seed non scrive questi campi, quindi la copia non ne ha bisogno.
+
+### Maastricht (26 bachelor, controllati il 19/12/2026)
+- Fonte del numero chiuso: pagina UM "Vrije instroom, selectieve opleidingen en fixus" (maastrichtuniversity.nl/nl/study/admission-enrolment/applying-maastricht-university/vrije-instroom-selectieve-opleidingen-en). Fixus: Brain Science, European Law School (sorteggio), Geneeskunde, International Business, Psychologie. La richiesta parlava di tre (IB, Psychology, ELS): mancavano Brain Science e Geneeskunde.
+- Scadenze UE/SEE dalle pagine admission-requirements di ogni corso (toelatingseisen per i tre in olandese):
+  - 15 gennaio 2027: International Business, Psychology, European Law School, Brain Science, Medicine (Geneeskunde).
+  - **15 marzo 2027: Economics and Business Economics** ("Ultimate deadline for all applicants"; il 15 gennaio è solo la scadenza anticipata dell'International Classroom Essay). La richiesta diceva 1° maggio: la pagina ufficiale dice 15 marzo.
+  - 1 aprile 2027: University College Maastricht. 1 luglio 2027: Sustainable Bioscience, University College Venlo.
+  - 1 maggio 2027: gli altri 15 (Arts and Culture, Biomedical Sciences, Business Analytics, Business Engineering, Circular Engineering, Computer Science, Data Science and AI, Digital Society, Econometrics and Operations Research, European Public Health, European Studies, Global Studies, Health Sciences, Maastricht Science Programme, Rechtsgeleerdheid, Regenerative Medicine and Technology, Urban Sustainability Studies).
+- `universityMeta.ts` corretto: la riga sui fixus nominava solo 3 corsi e "Other programmes: 1 May" non era vero per EBE, UCM, UCV e Sustainable Bioscience.
+
+### Imperial (VERIFY, imperial/computing)
+- Fonti: pagina del corso (ingresso 2027) e Programme Specification G400 BEng Computing 2026-27.
+- Aggiunto lo Year 2: 9 obbligatori (Algorithm Design and Analysis, Software Engineering Design, Models of Computation, Operating Systems, Networks and Communications, Probability and Statistics, Computing Practical 2, Computing Group Project, Machine Learning) e Symbolic Reasoning / Computational Techniques a scelta (uno dei due). Crediti dalla specifica 2026-27; Software Engineering Design e Computing Group Project non compaiono nella specifica 2026-27 (che ha Software Design and Evolution e Designing for Real People), quindi senza crediti.
+- Corretto lo Year 3: Software Engineering Group Projects è a scelta, non obbligatorio (pagina e specifica concordano). I-Explore vale 5-7,5 ECTS: tolto il "5 ECTS" fisso.
+- Forma: "Discrete Mathematics, Logic and Reasoning", "Graphs and Algorithms" (con "and", come sulla fonte). Tolto "One of Europe's strongest computer science degrees" dalla descrizione (non verificabile).
+
+### Erasmus Rotterdam (ADD, 2 -> 11 bachelor)
+- Lista di partenza: eur.nl/en/education/bachelor/overview (28 schede, 14 in inglese). Aggiunti 9: ibacs, ibcom, international-bachelor-history (nomi e crediti dalla guida OSIRIS 2026-27, eur.osiris-student.nl); ibeor e double-bachelor-econometrics-and-economics (BSc², 4 anni; piano indicativo 2027-28 della pagina eur.nl, senza crediti); international-bachelor-psychology (pagina eur.nl, senza crediti); management-of-international-social-challenges (pagina eur.nl, crediti sì, anno no); liberal-arts-and-sciences (EUC Course Catalogue 2026-27, versione 12 maggio 2026); nanobiology (joint degree con TU Delft, `courses: []`: le pagine EUR rimandano a TU Delft per il piano).
+- Esclusi: ibeb e IBA (già presenti); Double bachelor Economics & Philosophy of Economics ed Econometrics & Philosophy of Econometrics (si aggiungono dopo il primo anno); Philosophy of a Specific Discipline (seconda laurea, servono 60 EC di un altro bachelor); RASL (5 anni con Codarts/WdKA, EUR non pubblica un piano proprio).
+- Nomi: per History, IBACS e IBCoM la pagina eur.nl ha nomi vecchi (es. "Heuristic Skills and Sources" ora "Becoming a Historian"): usati quelli della guida 2026-27. Ricontrollo nome per nome sulle fonti vive: MISOC 23/23, IBEOR 26/26, Psychology 49/49 (controllo mio); IBCoM 23/23, History 21/21, BSc² 37/37 (controllo dell'agente).
+- Dubbi: la tabella del primo anno IBEOR elenca "Analysis" due volte e non "Statistics" (inserito una volta sola, niente copiato dal BSc²); majors, track e corsi "X or Y" segnati `elective: true`, mentre ibeb non lo fa: da uniformare.
+- Scadenze per programma NON compilate (richiesta: compilare solo Maastricht). Le date, verificate il 19/12 sulle pagine di candidatura, sono in una riga nuova dei requisiti Erasmus in `universityMeta.ts`: Psychology numerus fixus 15/1/2027; EUC 15/1 (finale 1/5); IBCoM 15/3; MISOC 1/4; IBACS, History, IBEOR, BSc² 1/5; Nanobiology matching entro 1/4. IBEB riconfermata (fixus, 500 posti, 15/1); la pagina IBA non è stata riletta, quindi `checkedOn` della voce resta al 13/11.
+
+### Script
+- `npm run audit:coverage` (scripts/audit/programme-coverage.mts): atenei con meno di N programmi (default 3), piani con un anno senza corsi, piani senza anno, programmi senza corsi. Solo report.
+
+### Report di `npm run audit:coverage` (dopo queste modifiche; niente corretto)
+- Catalogo: 124 atenei, 348 programmi.
+- Atenei con meno di 3 programmi: **111 su 124** (49 con 1, 62 con 2). La soglia 3 oggi segnala quasi tutto il catalogo: è il riflesso della scelta di partenza (1-2 corsi di punta per ateneo), non un errore puntuale.
+- Piani con un anno mancante: **58** (Imperial non c'è più). Tre gruppi: (a) Regno Unito, ultimo anno solo a scelta (Oxford PPE, UCL, LSE, Warwick, Bristol, Bath, Exeter, Liverpool, Cardiff, Queen Mary, Nottingham, St Andrews, Strathclyde, UCC, Edinburgh): probabilmente moduli opzionali non inseriti; (b) piani con solo il primo anno (Amsterdam European Studies e Media and Information, PSL, Paris-Saclay, Polytechnique, Pompeu Fabra Global Studies, Geneva IR, Utrecht Aardwetenschappen, Chalmers, Sorbonne e LMU Medicine); (c) buchi in mezzo (FU Berlin e Bern senza anni 1-2, DTU senza anno 1, Uppsala Medicine senza anni 2-4-6, Semmelweis senza anno 5). 9 di questi hanno già una descrizione che spiega il vuoto.
+- Piani senza anno su nessun corso: 8 (4 Maastricht: Biomedical Sciences, Health Sciences, MSP, UCM; LMU Law; Helsinki LAS; Tartu x2).
+- Programmi senza corsi: 12 (Maastricht UCV, Amsterdam LAS e Tandheelkunde, Erasmus Nanobiology, Humboldt Philosophy e Social Sciences, Lyon, Leiden Law, Geneva Computational Science & IR, Bern Medicine, UNIL Management ed Economics).
+
+### Altre università con scadenze diverse tra programmi (solo lista, non compilate)
+Ricavata dai testi dei requisiti già in `universityMeta.ts` (non ricontrollati oggi, tranne Erasmus):
+- amsterdam: EBE e Political Science (inglese) 15/1; Computer Science e corsi in olandese 1/5.
+- erasmus: IBEB, IBA e Psychology fixus 15/1; EUC 15/1 (finale 1/5); IBCoM 15/3; MISOC 1/4; gli altri 1/5.
+- groningen: IB, IRIO e Medicine 15/1 (IB: Fit & Benchmark entro 1/2); EBE 1/5.
+- tu-delft: CSE e Aerospace fixus 15/1 (da verificare gli altri programmi del catalogo).
+- leiden: IRO 15/1; Rechtsgeleerdheid 1/5.
+- utrecht: UCU 1/2 (early round 1/12); GSS 1/5.
+- twente: TCS 30/4 più matching; IBA 1/5.
+- radboud: Psychology fixus 15/1; AI 1/7 per UE (1/5 per la lotteria alloggi).
+- humboldt-berlin: corsi a numero chiuso 15/7; liberi 31/8.
+- lmu-munich: Medicine via hochschulstart 15/7 (31/5 per chi si è diplomato prima); Law 15/7.
+- bern: Medicine 15/2, solo residenti svizzeri; Economics 30/4 (tardiva 31/8).
+- vienna: Economics registrazione entro 4/5; Law nel periodo generale di ammissione (2026: fino al 5/9).
+- charles-prague: BEF 28/2; Liberal Arts a ciclo continuo fino al 31/3.
+- polimi: Computer Engineering TOL fino al 29/5; Product Design TOLD (date non pubblicate).
+- Stessa data per tutti ma in più round (non per programma): ie-university, sciences-po, bocconi, ecole-polytechnique, ceu.
+
+## 2026-12-19 — Controllo giornaliero (partito per il 18 dicembre, eseguito il 19)
+
+Piani di studio (15 controllati): 8 confermati e datati.
+- PASS automatico: manchester/computer-science, durham/economics, glasgow/economics, leeds/computer-science, sheffield/economics, sheffield/computer-science.
+- Nomi corretti nella forma ufficiale e datati 19 dicembre 2026: birmingham/computer-science ("Data Structure & Algorithms", come scrive la pagina del corso), leeds/economics ("Academic, Professional and Research Skills for Studies in Economics", dal catalogo courses.leeds.ac.uk).
+- Gia' in revisione nella PR 27: ucl/economics, ucl/computer-science, cambridge/computer-science (la pagina di Cambridge descrive i temi, non i nomi dei paper: nessuna modifica qui).
+- NEEDS-BROWSER non confermati (403/429 da riga di comando, non riprovati nel browser in questo giro): warwick/economics, bristol/economics. birmingham/economics: la pagina non mostra i moduli senza JavaScript (8 voci su 10 non trovate), da aprire nel browser.
+- Senza fonte: leipzig/psychology. Il Studienfuehrer ufficiale (uni-leipzig.de, Stand 12.01.23) conferma solo Biologische Psychologie come area; "Einfuehrung in die Psychologie" non compare in nessun documento ufficiale letto, il Studienverlaufsplan di lw.uni-leipzig.de risponde 404. Da risolvere: trovare il Studienverlaufsplan o il Modulhandbuch, altrimenti togliere "Einfuehrung in die Psychologie".
+
+Tasse e costo della vita (10 universita', 20 voci, tutte senza fonte). Nessuna fonte aggiunta su main.
+- humboldt-berlin tuition: il PDF ufficiale "Semesterbeitraege und -gebuehren Wintersemester 2026/27" (hu-berlin.de) ora si legge e indica 381,80 EUR (50,00 + 12,00 + 85,00 + 234,80 Deutschlandsemesterticket e solidarieta'), non i nostri ~355 (era il totale 2025/26). Correzione proposta in revisione (branch uni-check/2026-12-19-revisione). Il "234,80" citato il 14 dicembre era solo il biglietto, non il totale.
+- tu-wien tuition: tuwien.at conferma 726,72 EUR a semestre per i non-UE e 363,36 EUR oltre la durata regolare piu' due semestri; l'importo dell'ÖH-Beitrag non e' sulla pagina letta, quindi il "~753" resta non documentato (la fonte univie del 16 dicembre da' 26,20 + 726,72 = 752,92, da riusare dopo conferma).
+- leipzig, tilburg, ie-university, lisbon, wu-vienna, copenhagen, dtu, aarhus e il costo della vita di tutte: invariati, nessuna fonte trovata. Tilburg risponde con pagina vuota da riga di comando.
+
+Scadenze: non controllate una per una in questo giro.
+
+## 2026-12-16 — Controllo giornaliero
+
+Piani di studio (15 controllati): 11 confermati e datati 16 dicembre 2026.
+- PASS automatico: chalmers/computer-science-engineering, gothenburg/business-economics, oslo/economics, cambridge/economics, imperial/computing, edinburgh/computer-science.
+- Confermati nel browser integrato: oxford/ppe e oxford/engineering-science (ox.ac.uk risponde 403 da riga di comando, nel browser si legge), lse/economics e lse/international-relations (Calendar 2026/27: le voci segnalate sono nostre sintesi di LSE100 e dei corsi a scelta, tutti presenti), kings-college-london/law (anni 2 e 3 sono dietro il menu "Year", 2027 entry).
+- In revisione (branch uni-check/2026-12-16-revisione): ucl/economics (nomi abbreviati al posto dei titoli ufficiali), ucl/computer-science (la pagina 2027 ora elenca i moduli obbligatori di anno 2 e 3), cambridge/computer-science (in anno 2 la pagina elenca anche "Language Design" e scrive "Human Interaction design").
+- Senza fonte: leipzig/psychology.
+
+Tasse e costo della vita (10 università del giro, 20 voci). Aggiunte su main le fonti di 5 tasse che coincidono:
+- ku-leuven: kuleuven.be, Tarieven 2026-2027, 1.181,40 EUR per 60 crediti.
+- ghent: ugent.be, studiegeld bacheloropleiding 2026-2027, 1.181,40 EUR per 60 crediti.
+- uclouvain: uclouvain.be, minerval 2026-2027, 1.194 EUR pieno e 0 EUR borsisti.
+- vienna: studieren.univie.ac.at, 26,20 EUR (UE nei tempi) e 752,92 EUR (non-UE) a semestre.
+- basel: unibas.ch, CHF 850 a semestre. La conversione "(~€905)" nella nostra stringa va contro la regola "mai convertire": rimozione proposta nella revisione.
+Restano senza fonte: il costo della vita delle 10 università del giro e le tasse di humboldt-berlin, leipzig, ie-university, lisbon, tilburg (motivi nelle sezioni del 12-14 dicembre; PR 13 e 15 ancora aperte).
+
+Scadenze: nessuna applicationDeadline passata; la prossima data confermata è il 6 gennaio 2027.
+
+check-universities.ts: 10 segnalazioni, le stesse di origin/main di oggi. tsc: nessun errore fuori da .next. audit:catalogue: 0 errori.
+
+## 2026-12-14 — Controllo giornaliero
+
+Piani di studio (15 controllati): 11 confermati e datati 14 dicembre 2026.
+- PASS automatico: lund/international-business, lund/economy-society, uppsala/economics.
+- kth/computer-science, engineering-physics, industrial-engineering: i nomi sono nelle pagine kth.se in forma codificata (URL-encoded) che check.py non legge; decodificati e confrontati, tutti presenti.
+- stockholm/international-business-politics, stockholm/political-science, uppsala/law, uppsala/medicine: coincidono; le voci segnalate sono nostre sintesi di blocchi che la pagina descrive (track regionale, Civilrätt termine 2 e 3, Stadium III dal termine 10 dopo il lavoro autonomo del termine 9).
+- eth-zurich/computer-science: 18/18 con il Vorlesungsverzeichnis dei due semestri 2026 (fonti aggiornate).
+Non confermati: twente/technical-computer-science e tu-wien/mechanical-engineering (correzioni ferme nella PR 24), leipzig/psychology (senza fonte). vub/social-sciences: piano trovato su caliweb.vub.be 2026-2027 e ricostruito (45 corsi) nella PR 26.
+
+Tasse e costo della vita (10 università del giro): aggiunta su main la fonte di barcelona.tuition (Decreto 96/2026, 17,69 EUR a credito). Nella PR 26: tasse UZH, Ginevra, Berna (cifra per gli internazionali per prima, tolte le conversioni in euro) e costo della vita di UZH, ETH, Ginevra, Berna, Utrecht con fonte.
+
+Restano senza fonte:
+- humboldt-berlin (PDF dietro Anubis, non aggirato).
+- leipzig: il sito uni-leipzig.de oggi risponde 404 sulle pagine tasse (in home un avviso sul ripristino dei sistemi). Un risultato di ricerca riporta 332,30 EUR per il WS 2026/27, uguale alla nostra cifra, ma la pagina non si è potuta aprire: riprovare.
+- barcelona.livingCost, lisbon.livingCost: le pagine ufficiali lette danno solo voci singole, nessun totale.
+- ie-university.livingCost: i PDF IE danno voci singole; la sola stanza in appartamento a Madrid è 600-1.100 EUR e la spesa 200-400, quindi il nostro "1.000-1.300" sembra basso. Da decidere.
+- tilburg.tuition: la pagina dell'ateneo mostra 2.694 EUR (2026-27), la nostra cifra è 2.771 (2027-28): fonte non aggiunta.
+- lisbon.tuition, ie-university.tuition, utrecht.tuition, tilburg.livingCost: già nelle PR 13 e 15.
+
+Scadenze: nessuna applicationDeadline passata in universityMeta.ts.
+
+check-universities.ts: 9 segnalazioni, invariate (anche sul ramo di revisione). tsc: nessun errore fuori da .next. audit:catalogue: 0 errori.
+
+Pull request aperte in attesa: 11, 13, 15, 20, 24, 25, 26. Al 14 dicembre GitHub segnala conflitti sulla 13, la 15 e la 20; la 15 e la 24 ricostruiscono entrambe il piano di Twente (approvarne una sola per quella parte).
+
+## 2026-12-13 — Controllo giornaliero
+
+Piani di studio (15 controllati): 9 PASS con data aggiornata (ceu x2, copenhagen x3, dtu x2, aarhus/economics, cbs), più aarhus/computer-science confermato nel browser (bachelor.au.dk/datalogi: i 16 corsi e gli ECTS coincidono; il controllo da riga di comando non leggeva la tabella). In totale 10 confermati. Non confermati: twente/technical-computer-science e tu-wien/mechanical-engineering (correzioni ferme nella PR 24), eth-zurich/computer-science e vub/social-sciences (come il 12 dicembre), leipzig/psychology (senza fonte).
+
+Tasse e costo della vita: nelle 10 università del giro (13 considerando radboud ed epfl) tutte le 20 voci erano senza fonte. Documentate e coincidenti:
+- radboud.tuition: ru.nl tuition-fee-amounts (statutory 2.771, 2027-28) e schede Psychology (non-EEA 13.812) e Artificial Intelligence (17.701).
+- radboud.livingCost: ru.nl costs-and-expenses, totale mensile EU/EEA 1.681-1.720 meno 231 di tasse incluse (dati Nibud 2024).
+- epfl.tuition: epfl.ch tuition-fee-other-fees, CHF 730 o 2.190 a semestre.
+- tue.tuition e tue.livingCost: tue.nl, statutory 2.771 e 10.000-12.000 l'anno.
+- amsterdam.tuition: il link precedente (enrolment-provisions-uva-2027---2028pdf) rispondeva 404 sul sito; sostituito con uva.nl/asset/enrolment-provisions-2027-2028-en, stessa cifra 2.771.
+
+In revisione (branch uni-check/2026-12-13-revisione): epfl.livingCost in CHF dalla pagina EPFL; check.py non leggeva il campo `figures`.
+
+Da fare: humboldt-berlin (il PDF dei contributi è dietro Anubis, non aggirato; un risultato di ricerca indica un totale di 234,80 EUR per il WS 2026/27 contro i nostri ~355, non verificato); leipzig (tassa: pagina uni-leipzig in inglese 404, totale 332,30 non trovato); unil.livingCost usa la stessa cifra in euro di EPFL, senza fonte.
+
+Scadenze: nessuna applicationDeadline passata in universityMeta.ts.
+
+check-universities.ts: 9 segnalazioni, invariate. tsc: nessun errore fuori da .next. audit:catalogue: 0 errori.
+
+## 2026-12-12 — Controllo giornaliero
+
+Piani di studio (15 controllati): 8 PASS con data aggiornata al 12 dicembre 2026 (polito/mechanical-engineering, epfl/computer-science, vub/business-economics, uclouvain/economics-management, vienna/economics, vienna/law, tu-wien/informatics, wu-vienna/business-and-economics: i due nomi corretti ieri nella PR 23 ora coincidono con la fonte). 4 MISMATCH, 2 NEEDS-BROWSER, 1 NO-SOURCE.
+
+- twente/technical-computer-science: pagina 2026-2027 letta nel browser integrato (tabella del curriculum). Anno 1 e anno 2 coincidono, ma l'anno 3 ha due moduli "Minor/Elective module" da 15 EC (1A e 1B), "Design Project Module" e "Research Project Module"; da noi un solo "Minor or Electives" da 15 EC, "Design Project" e "Research Project (bachelor's assignment)". Ricostruito nella PR di revisione (modifica grande).
+- tu-wien/mechanical-engineering: il PDF del piano 2025 scrive un solo modulo "Numerische Methoden der Ingenieurwissenschaften" (5,0 ECTS); da noi "... 1 und 2". Nome corretto proposto nella PR di revisione; data non aggiornata sul main.
+- vub/social-sciences: la pagina ufficiale non elenca corsi: dice solo "methods such as statistical analysis, interviewing and content analysis". I tre corsi dell'anno 2 (Statistical Analysis, Interviewing & Participant Observation, Content Analysis) non sono quindi nomi ufficiali verificabili, e "Interviewing & Participant Observation" non compare nemmeno come espressione. Nulla modificato, da decidere: trovare il programma ufficiale del corso (studiegids VUB) oppure togliere i tre nomi. Data non aggiornata.
+- eth-zurich/computer-science: come ieri, la pagina inf.ethz.ch usa nomi inglesi e noi quelli tedeschi del Vorlesungsverzeichnis, pagina dinamica non verificata. Nulla modificato.
+- ceu/philosophy-politics-economics e ceu/culture-politics-society (NEEDS-BROWSER): ceu.edu non risponde da riga di comando (HTTP 000). Non aperte nel browser in questo giro. Restano da controllare.
+- leipzig/psychology (NO-SOURCE): invariato, Studienordnung ancora da trovare.
+
+Tasse e costo della vita (10 università, 20 voci, stesse di ieri): documentate 2 voci di tasse.
+- twente.tuition: https://www.utwente.nl/en/education/bachelor/tuition-fees/ (letta nel browser): "All bachelor's, except for University College Twente: EUR 2,694 per year (2026-2027), EUR 2,771 per year (2027-2028)". Coincide con la nostra cifra; aggiunta la fonte.
+- vu-amsterdam.tuition: https://vu.nl/en/education/more-about/tuition-fee-rates-bachelor-s-programmes (letta nel browser): "Full-time, part-time or work-study degree EUR 2.771" per il 2027-2028. Coincide; aggiunta la fonte. Nella stessa pagina "B Philosophy, Politics and Economics EUR 5.310" è una tariffa diversa per quel corso (nei nostri dati VU non ha un bachelor con questo nome da confrontare: non verificato).
+- twente.livingCost: la stessa pagina scrive che per Nibud la vita nei Paesi Bassi costa in media circa EUR 1,311 al mese (affitto EUR 561) e che Enschede è in genere più economica; il nostro "EUR 800-1,100/month" non ha una fonte e non coincide con quella cifra. Non modificato: da decidere (modifica grande).
+- Restano NO-SOURCE: humboldt-berlin, leipzig, barcelona, ie-university, lisbon, utrecht, tilburg, tue (entrambe le voci) e le voci costo della vita di twente e vu-amsterdam. Le pagine tasse di Tilburg risponde 403 da riga di comando.
+
+Scadenze: nessuna scadenza del 2026 ancora da aggiornare in universityMeta.ts; le voci "Expected" sono per il 2027.
+
+check-universities.ts: 9 segnalazioni, invariate (2 voci sulle fonti: leipzig/psychology; tasse documentate 63 su 124, costo della vita 17 su 124 prima delle nuove voci). tsc: nessun errore fuori da .next.
+
+## 2026-12-11 — Controllo giornaliero
+
+Piani di studio (15 controllati): 10 PASS con data aggiornata all'11 dicembre 2026 (eth-zurich/mathematics, epfl/mechanical-engineering, uzh/business-administration, uzh/law, geneva/international-relations, bern/economics, basel/business-and-economics, ku-leuven/economics, ku-leuven/engineering, ghent/business-economics). 4 MISMATCH, 1 NO-SOURCE.
+
+- polito/mechanical-engineering: la pagina ufficiale (programme-curriculum, 6 CFU, anno 2) chiama il corso "Methodologies for Inspection and quality control"; da noi "Inspection & Quality Control Methodologies". Nome corretto: proposto nella PR di revisione. Data non aggiornata sul main.
+- epfl/computer-science: la pagina inglese edu.epfl.ch/studyplan/en/bachelor/computer-science/ scrive "Probability and statistics (for IC)" (MATH-232, 6 ECTS non verificati qui); da noi "Probabilités et statistique (pour IC)" con nameEn. Proposto nella PR di revisione.
+- twente/technical-computer-science: la pagina 2026-2027 elenca per l'anno 3 due moduli "Minor/Elective module" da 15 EC (1A e 1B), "Design Project Module" (1A o 2A) e "Research Project Module" (1B o 2B); da noi un solo "Minor or Electives" nell'anno 3 e nomi diversi. Struttura da ricostruire: NON modificato, da decidere (modifica grande).
+- eth-zurich/computer-science: la pagina inf.ethz.ch scrive i nomi in inglese (Parallel programming, Algorithms and probability, Probability and statistics, Data modeling and databases), noi usiamo i nomi tedeschi del Vorlesungsverzeichnis, che da riga di comando non restituisce i corsi (pagina dinamica). Non verificato, nulla modificato; "Data Modelling and Databases" potrebbe essere "Data Modeling and Databases".
+- leipzig/psychology (NO-SOURCE): Studienordnung/modulhandbuch trovato in ricerca (lw.uni-leipzig.de, WS 2024/25) ma l'URL risponde 404 e non ho potuto confrontare i nomi. Resta senza fonte.
+
+Tasse e costo della vita (10 università, 20 voci): tutte NO-SOURCE (humboldt-berlin, leipzig, barcelona, ie-university, lisbon, utrecht, tilburg, twente, tue, vu-amsterdam). Nessuna fonte aggiunta in questo giro. Nessuna cifra cambiata.
+
+Scadenze: le voci "Expected" in universityMeta.ts sono tutte per il 2027, nessuna passata.
+
+check-universities.ts: 9 segnalazioni, invariate. tsc: nessun errore fuori da .next.
+
+## 2026-12-10 — Utrecht: 42 bachelor aggiunti (da 2 a 44)
+
+Elenco ufficiale: il PDF "uu.tuition-fees-per-programme.2026-2027" (48 righe con exam type BA), perché la pagina uu.nl/bachelors/bacheloropleidingen chiede una verifica "Verify you are human" anche nel browser (non aggirata). Indirizzi delle pagine dalla sitemap uu.nl/sitemap.xml (pagine 1-10); schede e pagine studieprogramma/study-programme lette da riga di comando, senza verifiche.
+
+Dei 48 bachelor del PDF, 5 non accettano più iscrizioni, come dicono le loro pagine: Franse, Duitse e Italiaanse taal en cultuur ("kun je ... studeren als onderdeel van Liberal Arts and Sciences en Taal- en cultuurstudies"), Celtic Languages and Culture ("From 1 May 2025, it will unfortunately no longer be possible to apply", ora parte di English Language and Culture) e Islam en Arabisch (confluito con Religiewetenschappen in Politiek, cultuur en religie). Non aggiunti. Crossing Borders è una traccia dentro i bachelor di lingua, non un programma; i "dubbele bachelor" (informatica-wiskunde ecc.) non sono programmi separati. University College Roosevelt (Middelburg) ha pagine su uu.nl ma non è nel PDF: non aggiunto. Zorg, gezondheid en samenleving non compare col suo nome nel PDF ma ha la scheda con iscrizioni aperte (BSc, 3 anni, Studielink): aggiunto; con ogni probabilità è la riga "Clinical Sciences" del PDF (non verificato: la tassa istituzionale del PDF non coincide con quella della scheda).
+
+Una voce sola per i bachelor con traccia olandese e inglese dello stesso piano: History (Geschiedenis), Linguistics (Taalwetenschap), Literary Studies (Literatuurwetenschap), Media and Culture (Media en cultuur), Economics and Business Economics (Economie en bedrijfseconomie, "inhoudelijk hetzelfde"), Molecular and Biophysical Life Sciences. Rechtsgeleerdheid comprende l'Utrecht Law College (percorso honours, citato nella descrizione). Eccezione: Farmacie e Pharmacy: College of Pharmaceutical Sciences sono una sola riga nel PDF (CPS è "a three-year international track ... within the Pharmacy Bachelor's") ma hanno piani diversi, quindi due voci.
+
+Aggiunti (corsi / di cui a scelta): aardwetenschappen 7/0, academische-lerarenopleiding-primair-onderwijs 50/6 (4 anni), bestuurs-en-organisatiewetenschap 17/1, biologie 65/53, biomedische-wetenschappen 51/41, communicatie-en-informatiewetenschappen 28/18, culturele-antropologie 28/18, diergeneeskunde 26/2, economics-and-business-economics 38/27, english-language-and-culture 37/27, farmacie 19/1, filosofie 26/16, geneeskunde 16/1, history 39/30, informatica 18/7, informatiekunde 24/13, interdisciplinaire-sociale-wetenschap 29/16, kunstgeschiedenis 19/10, kunstmatige-intelligentie 29/17, liberal-arts-and-sciences (LAS in olandese, non UCU) 8/3, linguistics 24/14, literary-studies 20/10, media-and-culture 28/18, molecular-and-biophysical-life-sciences 46/35, muziekwetenschap 20/10, natuur-en-sterrenkunde 31/20, natuurwetenschap-en-innovatiemanagement 27/10, nederlandse-taal-en-cultuur 29/19, onderwijswetenschappen 19/5, pedagogische-wetenschappen 28/9, pharmacy-college-of-pharmaceutical-sciences 22/13, philosophy-politics-and-economics 27/14, politiek-cultuur-en-religie 27/17, psychologie 38/29, rechtsgeleerdheid 31/13, scheikunde 35/24, sociale-geografie-en-planologie 41/28, sociologie 26/14, spaanse-taal-en-cultuur 24/6, taal-en-cultuurstudies 16/12, wiskunde 38/27, zorg-gezondheid-en-samenleving 21/1. Totale 1.192 corsi, 655 a scelta. Restano invariati liberal-arts-sciences (UCU) e global-sustainability-science.
+
+Regole applicate:
+- Nomi come sulla pagina, tolte le annotazioni che non fanno parte del nome ("(keuzevak)", "(elective)", "(inclusief practicum)", il prefisso "Blok N:"/"Study period N:"). Le pagine UU non danno un nome inglese ai corsi in olandese: le traduzioni in nameEn sono nostre.
+- Crediti solo dove la pagina li scrive per quel corso (Diergeneeskunde: Keuzecursussen 15 ECTS e Keuzecursus 7.5 ECTS; ISW: Bachelorstage 7.5 ECTS; Sociale geografie: tre corsi del 3° anno da 5 EC). Anno solo sotto le intestazioni "Jaar N"/"Year N"; vuoto per i corsi che compaiono in più anni o in liste senza anno.
+- A scelta solo se la pagina lo dice: marcatore "(keuzevak)"/"(elective)", sezioni "Keuzevakken", "Verplichte keuze", "Keuze uit 5 thema's"/"Choice of 5 themes", pacchetti o tracce tra cui scegliere, keuzeruimte/profileringsruimte. Casi da frase generale: Scheikunde ("In het tweede en derde jaar mag je zelf je vakken kiezen": a scelta i corsi del 2° e 3° anno tranne i due del blok 1 del 2° anno, gli unici due del blocco, e la Bachelorthesis); Kunstgeschiedenis (pacchetti del 2° anno: "voorkeursperiode ... van voor óf na 1850"); Academische lerarenopleiding (quattro corsi del 3° anno abbinati a coppie da "óf" nello schema).
+- Nei bachelor di Geesteswetenschappen il "Keuze uit 5 thema's" del 2° anno è una voce unica (la pagina nomina i temi ma non i corsi); il corso obbligatorio del blok 1 del pacchetto di collegamento non è nominato da nessuna pagina, quindi manca.
+- Tolti perché non sono corsi: iVTG (test di avanzamento) e Stepbackweken (Geneeskunde), Step-Back-Week (ZGS), le liste "Bijvoorbeeld" di Bestuurs- en organisatiewetenschap, i corsi che compaiono solo negli schemi "voorbeeld studiepaden" (Wiskunde).
+- Refusi dell'università corretti: "Modeleren" -> "Modelleren" (Scheikunde), "niet lineaire" -> "niet-lineaire" e "financiele" -> "financiële" (Wiskunde), "Toepasssing" -> "Toepassing" (ISW), "Gezondheidzorg" -> "Gezondheidszorg", "zorg professionals" -> "zorgprofessionals" e "Social challenge" -> "Societal challenge" (ZGS), "migratie" -> "migration" nel nome inglese "Language, power and migration" (Linguistics), "geschiedeis" -> "geschiedenis" (Taal- en cultuurstudies). Lasciati come scritti "Datascience en biologie" ed "Electrodynamica" (grafie olandesi in uso).
+- Descrizioni in inglese, solo fatti delle schede; tolti i "nr. 1 topopleiding" e simili.
+
+Piani parziali per scelta dell'università (da sapere):
+- Aardwetenschappen: la pagina elenca solo i corsi del 1° anno; 2° e 3° anno solo come temi.
+- Liberal Arts and Sciences: "laten we alleen de verplichte vakken zien".
+- Psychologie: "een opsomming van enkele vakken".
+- Taal- en cultuurstudies: ogni anno è "slechts een voorbeeld".
+- Geneeskunde: nuovo curriculum, 2° e 3° anno in costruzione; Biomedische wetenschappen: nuovo curriculum atteso a settembre 2027 (scritto nella descrizione).
+
+Ancora da controllare (non segnati come a scelta perché la pagina non lo dice):
+- Biologie: "Bachelor onderzoekscriptie" e "Bachelor onderzoekstage" (non è detto se sono alternative), "Modeling Life", "Tackling Interdisciplinary Challenges".
+- Wiskunde: "Grafentheorie en combinatoriek" senza marcatore tra corsi a scelta.
+- Pedagogische wetenschappen: "Stage in de pedagogische praktijk".
+- Politiek, cultuur en religie: due corsi nel blok 3 del pacchetto Politiek en religie.
+- Spaanse taal en cultuur: i pacchetti transatlantici A/B del 2° anno si alternano per anno; nel 3° anno si scelgono due corsi dell'altro pacchetto.
+- Molecular and Biophysical Life Sciences: "Future medicines" (periodo 1) e "Future Medicines" (periodo 3) trattati come un solo corso.
+
 ## 2026-12-10 — Atenei italiani: tutti i corsi di laurea (branch uni/italia-corsi, PR)
 
 Regole usate per tutti: solo corsi che accettano iscritti al primo anno; nome ufficiale (inglese se l'ateneo ne ha uno, altrimenti italiano con traduzione in nameEn); solo insegnamenti obbligatori, gruppi a scelta esclusi e dichiarati nella descrizione; anni che dipendono dal percorso omessi e dichiarati; fonte e data 10/12/2026 su ogni corso.
