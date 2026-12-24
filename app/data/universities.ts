@@ -12503,6 +12503,7 @@ export const universities: University[] = [
           { name: "Prova finale", nameEn: "Final exam", credits: "5 ECTS", year: 3 },
           { name: "Laboratori professionali", nameEn: "Professional laboratories", credits: "3 ECTS", year: 3 },
           { name: "Attività seminariale", nameEn: "Seminar activities", credits: "6 ECTS", year: 3 },
+          { name: "ADE", nameEn: "Elective learning activities", credits: "6 ECTS", year: 3, elective: true },
         ],
       },
       {
@@ -12534,6 +12535,7 @@ export const universities: University[] = [
           { name: "Attività seminariali con informatica", nameEn: "Seminar activities with computing", credits: "6 ECTS", year: 3 },
           { name: "Per la conoscenza di almeno una lingua straniera", nameEn: "Knowledge of at least one foreign language", credits: "4 ECTS", year: 3 },
           { name: "Prova finale", nameEn: "Final exam", credits: "5 ECTS", year: 3 },
+          { name: "ADE", nameEn: "Elective learning activities", credits: "6 ECTS", year: 3, elective: true },
         ],
       },
       {
@@ -12566,6 +12568,7 @@ export const universities: University[] = [
           { name: "Prova finale", nameEn: "Final exam", credits: "5 ECTS", year: 3 },
           { name: "Laboratori professionali", nameEn: "Professional laboratories", credits: "3 ECTS", year: 3 },
           { name: "Attività seminariale", nameEn: "Seminar activities", credits: "6 ECTS", year: 3 },
+          { name: "ADE", nameEn: "Elective learning activities", credits: "6 ECTS", year: 3, elective: true },
         ],
       },
       {
@@ -12598,6 +12601,7 @@ export const universities: University[] = [
           { name: "Laboratori professionali", nameEn: "Professional laboratories", credits: "3 ECTS", year: 3 },
           { name: "Attività seminariale", nameEn: "Seminar activities", credits: "4 ECTS", year: 3 },
           { name: "Prova finale", nameEn: "Final exam", credits: "6 ECTS", year: 3 },
+          { name: "ADE", nameEn: "Elective learning activities", credits: "6 ECTS", year: 3, elective: true },
         ],
       },
       {
@@ -12630,6 +12634,7 @@ export const universities: University[] = [
           { name: "Attività seminariale", nameEn: "Seminar activities", credits: "6 ECTS", year: 3 },
           { name: "Prova finale", nameEn: "Final exam", credits: "6 ECTS", year: 3 },
           { name: "Tirocinio III", nameEn: "Internship III", credits: "25 ECTS", year: 3 },
+          { name: "ADE", nameEn: "Elective learning activities", credits: "6 ECTS", year: 3, elective: true },
         ],
       },
       {
@@ -12662,6 +12667,7 @@ export const universities: University[] = [
           { name: "Laboratori professionali", nameEn: "Professional laboratories", credits: "3 ECTS", year: 3 },
           { name: "Attività seminariale", nameEn: "Seminar activities", credits: "4 ECTS", year: 3 },
           { name: "TRP tirocinio III", nameEn: "Psychiatric rehabilitation technician internship III", credits: "24 ECTS", year: 3 },
+          { name: "ADE", nameEn: "Elective learning activities", credits: "6 ECTS", year: 3, elective: true },
         ],
       },
       {
@@ -12695,6 +12701,7 @@ export const universities: University[] = [
           { name: "Tirocinio III", nameEn: "Internship III", credits: "25 ECTS", year: 3 },
           { name: "Attività seminariale", nameEn: "Seminar activities", credits: "6 ECTS", year: 3 },
           { name: "Prova finale", nameEn: "Final exam", credits: "6 ECTS", year: 3 },
+          { name: "ADE", nameEn: "Elective learning activities", credits: "6 ECTS", elective: true },
         ],
       },
       {
@@ -12729,6 +12736,7 @@ export const universities: University[] = [
           { name: "Tirocinio III", nameEn: "Internship III", credits: "25 ECTS", year: 3 },
           { name: "Attività seminariale", nameEn: "Workshop", credits: "4 ECTS", year: 3 },
           { name: "Prova finale", nameEn: "Final exam", credits: "6 ECTS", year: 3 },
+          { name: "ADE", nameEn: "Elective learning activities", credits: "6 ECTS", elective: true },
         ],
       },
       {
@@ -12761,6 +12769,7 @@ export const universities: University[] = [
           { name: "Laboratori professionali", nameEn: "Professional laboratories", credits: "3 ECTS", year: 3 },
           { name: "Attività seminariale", nameEn: "Seminar activities", credits: "4 ECTS", year: 3 },
           { name: "TO tirocinio III", nameEn: "Occupational therapy internship III", credits: "24 ECTS", year: 3 },
+          { name: "ADE", nameEn: "Elective learning activities", credits: "6 ECTS", year: 3, elective: true },
         ],
       },
       {
@@ -12793,6 +12802,7 @@ export const universities: University[] = [
           { name: "Attività seminariale", nameEn: "Seminar activities", credits: "4 ECTS", year: 3 },
           { name: "Prova finale", nameEn: "Final exam", credits: "6 ECTS", year: 3 },
           { name: "Laboratori professionali", nameEn: "Professional laboratories", credits: "3 ECTS", year: 3 },
+          { name: "ADE", nameEn: "Elective learning activities", credits: "6 ECTS", year: 3, elective: true },
         ],
       },
       {
@@ -12825,6 +12835,7 @@ export const universities: University[] = [
           { name: "Prova finale", nameEn: "Final exam", credits: "6 ECTS", year: 3 },
           { name: "Laboratori professionali", nameEn: "Professional laboratories", credits: "3 ECTS", year: 3 },
           { name: "Attività seminariale", nameEn: "Seminar activities", credits: "4 ECTS", year: 3 },
+          { name: "ADE", nameEn: "Elective learning activities", credits: "6 ECTS", year: 3, elective: true },
         ],
       },
       {
@@ -12857,6 +12868,7 @@ export const universities: University[] = [
           { name: "Attività seminariale", nameEn: "Seminar activities", credits: "4 ECTS", year: 3 },
           { name: "Prova finale", nameEn: "Final exam", credits: "6 ECTS", year: 3 },
           { name: "Logopedia tirocinio III", nameEn: "Speech therapy internship III", credits: "23 ECTS", year: 3 },
+          { name: "ADE", nameEn: "Elective learning activities", credits: "6 ECTS", year: 3, elective: true },
         ],
       },
       {
@@ -12889,6 +12901,7 @@ export const universities: University[] = [
           { name: "Podologia speciale III", nameEn: "Special podiatry III", credits: "8 ECTS", year: 3 },
           { name: "Tirocinio III", nameEn: "Internship III", credits: "28 ECTS", year: 3 },
           { name: "Prova finale", nameEn: "Final exam", credits: "6 ECTS", year: 3 },
+          { name: "ADE", nameEn: "Elective learning activities", credits: "6 ECTS", elective: true },
         ],
       },
       {
@@ -12921,6 +12934,7 @@ export const universities: University[] = [
           { name: "Prova finale", nameEn: "Final exam", credits: "5 ECTS", year: 3 },
           { name: "Laboratori professionali", nameEn: "Professional laboratories", credits: "3 ECTS", year: 3 },
           { name: "Attività seminariale", nameEn: "Seminar activities", credits: "6 ECTS", year: 3 },
+          { name: "ADE", nameEn: "Elective learning activities", credits: "6 ECTS", year: 3, elective: true },
         ],
       },
       {
@@ -12952,6 +12966,7 @@ export const universities: University[] = [
           { name: "Tirocinio III", nameEn: "Internship III", credits: "25 ECTS", year: 3 },
           { name: "Principi giuridici e di management applicati all'organizzazione infermieristica", nameEn: "Legal and management principles applied to nursing organisation", credits: "5 ECTS", year: 3 },
           { name: "Prova finale", nameEn: "Final exam", credits: "5 ECTS", year: 3 },
+          { name: "ADE", nameEn: "Elective learning activities", credits: "6 ECTS", year: 3, elective: true },
         ],
       },
       {
@@ -12983,6 +12998,7 @@ export const universities: University[] = [
           { name: "Prova finale", nameEn: "Final exam", credits: "5 ECTS", year: 3 },
           { name: "Attività seminariale", nameEn: "Seminar activities", credits: "6 ECTS", year: 3 },
           { name: "Laboratori professionali", nameEn: "Professional laboratories", credits: "3 ECTS", year: 3 },
+          { name: "ADE", nameEn: "Elective learning activities", credits: "6 ECTS", year: 3, elective: true },
         ],
       },
       {
@@ -13015,6 +13031,7 @@ export const universities: University[] = [
           { name: "Prova finale", nameEn: "Final exam", credits: "5 ECTS", year: 3 },
           { name: "Laboratori professionali", nameEn: "Professional laboratories", credits: "3 ECTS", year: 3 },
           { name: "Attività seminariale", nameEn: "Seminar activities", credits: "6 ECTS", year: 3 },
+          { name: "ADE", nameEn: "Elective learning activities", credits: "6 ECTS", year: 3, elective: true },
         ],
       },
       {
@@ -13044,6 +13061,7 @@ export const universities: University[] = [
           { name: "Tirocinio III", nameEn: "Internship III", credits: "24 ECTS", year: 3 },
           { name: "Per la conoscenza di almeno una lingua straniera", nameEn: "Knowledge of at least one foreign language", credits: "4 ECTS", year: 3 },
           { name: "Prova finale", nameEn: "Final exam", credits: "5 ECTS", year: 3 },
+          { name: "ADE", nameEn: "Elective learning activities", credits: "6 ECTS", year: 3, elective: true },
         ],
       },
       {
@@ -13084,6 +13102,7 @@ export const universities: University[] = [
           { name: "Professional lab", credits: "3 ECTS", year: 3 },
           { name: "To the knowledge of at least one foreign language", credits: "2 ECTS", year: 3 },
           { name: "For the final test", credits: "7 ECTS", year: 3 },
+          { name: "ADE", nameEn: "Elective learning activities", credits: "6 ECTS", year: 3, elective: true },
         ],
       },
       {
@@ -13116,6 +13135,7 @@ export const universities: University[] = [
           { name: "Attività seminariale", nameEn: "Workshop", credits: "6 ECTS", year: 3 },
           { name: "Prova finale", nameEn: "Final exam", credits: "5 ECTS", year: 3 },
           { name: "Igiene dentale tirocinio III", nameEn: "Dental hygiene internship III", credits: "25 ECTS", year: 3 },
+          { name: "ADE", nameEn: "Elective learning activities", credits: "6 ECTS", year: 3, elective: true },
         ],
       },
       {
@@ -13148,6 +13168,7 @@ export const universities: University[] = [
           { name: "Attività seminariale", nameEn: "Seminar activities", credits: "6 ECTS", year: 3 },
           { name: "Prova finale", nameEn: "Final exam", credits: "5 ECTS", year: 3 },
           { name: "Tecniche audiometriche tirocinio III", nameEn: "Audiometric techniques internship III", credits: "25 ECTS", year: 3 },
+          { name: "ADE", nameEn: "Elective learning activities", credits: "6 ECTS", year: 3, elective: true },
         ],
       },
       {
@@ -13180,6 +13201,7 @@ export const universities: University[] = [
           { name: "Laboratori professionali", nameEn: "Professional laboratories", credits: "3 ECTS", year: 3 },
           { name: "Attività seminariale", nameEn: "Seminar activities", credits: "6 ECTS", year: 3 },
           { name: "Tecniche audioprotesiche tirocinio III", nameEn: "Hearing aid techniques internship III", credits: "25 ECTS", year: 3 },
+          { name: "ADE", nameEn: "Elective learning activities", credits: "6 ECTS", year: 3, elective: true },
         ],
       },
       {
@@ -13212,6 +13234,7 @@ export const universities: University[] = [
           { name: "Laboratori professionali", nameEn: "Professional laboratories", credits: "3 ECTS", year: 3 },
           { name: "Attività seminariale", nameEn: "Seminar activities", credits: "6 ECTS", year: 3 },
           { name: "Prova finale", nameEn: "Final exam", credits: "5 ECTS", year: 3 },
+          { name: "ADE", nameEn: "Elective learning activities", credits: "6 ECTS", year: 3, elective: true },
         ],
       },
       {
@@ -13244,6 +13267,7 @@ export const universities: University[] = [
           { name: "Laboratori professionali", nameEn: "Professional laboratories", credits: "3 ECTS", year: 3 },
           { name: "Attività seminariale", nameEn: "Seminar activities", credits: "6 ECTS", year: 3 },
           { name: "Prova finale", nameEn: "Final exam", credits: "5 ECTS", year: 3 },
+          { name: "ADE", nameEn: "Elective learning activities", credits: "6 ECTS", year: 3, elective: true },
         ],
       },
       {
@@ -13276,6 +13300,7 @@ export const universities: University[] = [
           { name: "Laboratori professionali", nameEn: "Professional laboratories", credits: "3 ECTS", year: 3 },
           { name: "Prova finale", nameEn: "Final exam", credits: "5 ECTS", year: 3 },
           { name: "Attività seminariale", nameEn: "Seminar activities", credits: "6 ECTS", year: 3 },
+          { name: "ADE", nameEn: "Elective learning activities", credits: "6 ECTS", year: 3, elective: true },
         ],
       },
       {
@@ -13306,6 +13331,7 @@ export const universities: University[] = [
           { name: "Attività seminariale", nameEn: "Seminar activities", credits: "6 ECTS", year: 3 },
           { name: "TLB tirocinio III", nameEn: "Biomedical laboratory technician internship III", credits: "25 ECTS", year: 3 },
           { name: "Prova finale", nameEn: "Final exam", credits: "5 ECTS", year: 3 },
+          { name: "ADE", nameEn: "Elective learning activities", credits: "6 ECTS", year: 3, elective: true },
         ],
       },
       {
@@ -13338,6 +13364,7 @@ export const universities: University[] = [
           { name: "Attività seminariale", nameEn: "Seminar activities", credits: "6 ECTS", year: 3 },
           { name: "Laboratori professionali", nameEn: "Professional laboratories", credits: "3 ECTS", year: 3 },
           { name: "Prova finale", nameEn: "Final exam", credits: "5 ECTS", year: 3 },
+          { name: "ADE", nameEn: "Elective learning activities", credits: "6 ECTS", year: 3, elective: true },
         ],
       },
       {
@@ -13368,6 +13395,7 @@ export const universities: University[] = [
           { name: "Prova finale", nameEn: "Final exam", credits: "5 ECTS", year: 3 },
           { name: "Laboratori professionali", nameEn: "Professional laboratories", credits: "3 ECTS", year: 3 },
           { name: "Attività seminariale", nameEn: "Seminar activities", credits: "6 ECTS", year: 3 },
+          { name: "ADE", nameEn: "Elective learning activities", credits: "6 ECTS", year: 3, elective: true },
         ],
       },
       {
@@ -13400,6 +13428,7 @@ export const universities: University[] = [
           { name: "Attività seminariale", nameEn: "Seminar activities", credits: "6 ECTS", year: 3 },
           { name: "Prova finale", nameEn: "Final exam", credits: "5 ECTS", year: 3 },
           { name: "TRM tirocinio III", nameEn: "Medical radiology technician internship III", credits: "25 ECTS", year: 3 },
+          { name: "ADE", nameEn: "Elective learning activities", credits: "6 ECTS", year: 3, elective: true },
         ],
       },
       {
@@ -13432,6 +13461,7 @@ export const universities: University[] = [
           { name: "Tirocinio III", nameEn: "Internship III", credits: "24 ECTS", year: 3 },
           { name: "Attività seminariale", nameEn: "Seminar activities", credits: "4 ECTS", year: 3 },
           { name: "Prova finale", nameEn: "Final exam", credits: "5 ECTS", year: 3 },
+          { name: "ADE", nameEn: "Elective learning activities", credits: "6 ECTS", year: 3, elective: true },
         ],
       },
       {
@@ -13464,6 +13494,7 @@ export const universities: University[] = [
           { name: "Tirocinio III", nameEn: "Internship III", credits: "24 ECTS", year: 3 },
           { name: "Attività seminariale", nameEn: "Seminar activities", credits: "4 ECTS", year: 3 },
           { name: "Prova finale", nameEn: "Final exam", credits: "5 ECTS", year: 3 },
+          { name: "ADE", nameEn: "Elective learning activities", credits: "6 ECTS", year: 3, elective: true },
         ],
       },
       {
@@ -13496,6 +13527,7 @@ export const universities: University[] = [
           { name: "Laboratori professionali", nameEn: "Professional laboratories", credits: "3 ECTS", year: 3 },
           { name: "Attività seminariale", nameEn: "Seminar activities", credits: "6 ECTS", year: 3 },
           { name: "Prova finale", nameEn: "Final exam", credits: "5 ECTS", year: 3 },
+          { name: "ADE", nameEn: "Elective learning activities", credits: "6 ECTS", year: 3, elective: true },
         ],
       },
       {
@@ -14216,6 +14248,7 @@ export const universities: University[] = [
           { name: "Metodologia medico scientifica medicina legale -", nameEn: "Medical scientific methodology legal medicine", credits: "4 ECTS", year: 6 },
           { name: "Tirocinio pratico valutativo per l'esame di stato - medicina generale", nameEn: "Internship for the state exam - general medicine area", credits: "5 ECTS", year: 6 },
           { name: "Prova finale", nameEn: "Final exam", credits: "18 ECTS", year: 6 },
+          { name: "ADE", nameEn: "Elective learning activities", credits: "8 ECTS", elective: true },
         ],
       },
       {
@@ -14311,6 +14344,7 @@ export const universities: University[] = [
           { name: "Tirocinio pratico valutativo (TPV) area chirurgica", nameEn: "Practical evaluation internship surgical area", credits: "5 ECTS", year: 6 },
           { name: "Emergenze medico-chirurgiche", nameEn: "Medical-surgical emergencies", credits: "8 ECTS", year: 6 },
           { name: "Tirocinio pratico valutativo (TPV) medicina generale", nameEn: "Practical evaluation internship general medicine", credits: "5 ECTS", year: 6 },
+          { name: "ADE", nameEn: "Elective learning activities", credits: "8 ECTS", elective: true },
         ],
       },
       {
@@ -14359,6 +14393,7 @@ export const universities: University[] = [
           { name: "Tirocinio abilitante per l'esame di stato - ambiti medici", nameEn: "Internship for the state exam -medicine", credits: "5 ECTS", year: 6 },
           { name: "Tirocinio abilitante per l'esame di stato - medicina generale", nameEn: "Internship for the state exam - general medicine", credits: "5 ECTS", year: 6 },
           { name: "Prova finale", nameEn: "Final exam", credits: "14 ECTS", year: 6 },
+          { name: "ADE", nameEn: "Elective learning activities", credits: "8 ECTS", year: 6, elective: true },
         ],
       },
       {
@@ -14407,6 +14442,7 @@ export const universities: University[] = [
           { name: "Metodologia medico-scientifica - medicina legale", nameEn: "Medical-scientific methodology - forensic medicine", credits: "5 ECTS", year: 6 },
           { name: "Tirocinio abilitante per l'esame di stato - medicina generale", nameEn: "Internship for the state exam – general practice", credits: "5 ECTS", year: 6 },
           { name: "Prova finale", nameEn: "Final exam", credits: "14 ECTS", year: 6 },
+          { name: "ADE", nameEn: "Elective learning activities", credits: "8 ECTS", elective: true },
         ],
       },
       {
@@ -14455,6 +14491,7 @@ export const universities: University[] = [
           { name: "Tirocinio pratico valutativo (TPV) medicina generale", nameEn: "Practical evaluation internship general medicine", credits: "5 ECTS", year: 6 },
           { name: "Emergenze medico-chirurgiche", nameEn: "Medical and surgical emergencies", credits: "10 ECTS", year: 6 },
           { name: "Prova finale", nameEn: "Final exam", credits: "14 ECTS", year: 6 },
+          { name: "ADE", nameEn: "Elective learning activities", credits: "8 ECTS", elective: true },
         ],
       },
       {
@@ -14503,6 +14540,7 @@ export const universities: University[] = [
           { name: "Emergenze medico-chirurgiche", nameEn: "Medical and surgical emergencies", credits: "10 ECTS", year: 6 },
           { name: "Tirocinio pratico valutativo (TPV) medicina generale", nameEn: "Practical evaluation internship general medicine", credits: "5 ECTS", year: 6 },
           { name: "Prova finale", nameEn: "Final exam", credits: "14 ECTS", year: 6 },
+          { name: "ADE", nameEn: "Elective learning activities", credits: "8 ECTS", elective: true },
         ],
       },
       {
@@ -14552,6 +14590,7 @@ export const universities: University[] = [
           { name: "Tirocinio pratico valutativo (TPV) surgical area", nameEn: "Practical evaluation internship (TPV), surgical area", credits: "5 ECTS", year: 6 },
           { name: "Tirocinio pratico valutativo (TPV) GP", credits: "5 ECTS", year: 6 },
           { name: "Prova finale", nameEn: "Final test", credits: "12 ECTS", year: 6 },
+          { name: "ADE", nameEn: "Elective learning activities", credits: "8 ECTS", elective: true },
         ],
       },
       {
@@ -14600,6 +14639,7 @@ export const universities: University[] = [
           { name: "Prova finale", nameEn: "Final exam", credits: "14 ECTS", year: 6 },
           { name: "Emergenze medico-chirurgiche", nameEn: "Medical-surgical emergencies", credits: "11 ECTS", year: 6 },
           { name: "Tirocinio pratico valutativo (TPV) medicina generale", nameEn: "Practical evaluation internship general medicine", credits: "5 ECTS", year: 6 },
+          { name: "ADE", nameEn: "Elective learning activities", credits: "8 ECTS", elective: true },
         ],
       },
       {
@@ -14645,6 +14685,7 @@ export const universities: University[] = [
           { name: "TPV discipline odontostomatologiche II", nameEn: "Practical evaluation internship (TPV) in dental disciplines II", credits: "15 ECTS", year: 6 },
           { name: "Terapia odontostomatologica integrata", nameEn: "Integrated oral and dental therapy", credits: "10 ECTS", year: 6 },
           { name: "Prova finale", nameEn: "Final exam", credits: "8 ECTS", year: 6 },
+          { name: "ADE", nameEn: "Elective learning activities", credits: "8 ECTS", elective: true },
         ],
       },
       {
@@ -14689,6 +14730,7 @@ export const universities: University[] = [
           { name: "Integrated oral and dental therapy", credits: "11 ECTS", year: 6 },
           { name: "TPV odontostomatological disciplines II", credits: "15 ECTS", year: 6 },
           { name: "Prova finale", nameEn: "Final exam", credits: "8 ECTS", year: 6 },
+          { name: "ADE", nameEn: "Elective learning activities", credits: "8 ECTS", elective: true },
         ],
       },
       {
@@ -14797,7 +14839,7 @@ export const universities: University[] = [
         name: "Animal Care (BSc)",
         duration: "3 years",
         language: "English",
-        description: "Animal Care is a three-year bachelor's degree of the University of Padua in degree class L-38 R, taught in English in Legnaro. In the compulsory plan for students starting in 2026/27, year 1 includes Animal Biology and Genetics (C.I), Applied Mathematics and Physics and Bioethics and Legislation (C.I); year 2 includes Principles of Prevention and Control of Transmissible Animal Diseases, Behavioral Neuroscience for Animal Care and Comparative Animal Physiology. Part of year 3 is chosen from optional courses.",
+        description: "Animal Care is a three-year bachelor's degree of the University of Padua in degree class L-38 R, taught in English in Legnaro. In the compulsory plan for students starting in 2026/27, year 1 includes Animal Biology and Genetics (C.I), Applied Mathematics and Physics and Bioethics and Legislation (C.I); year 2 includes Principles of Prevention and Control of Transmissible Animal Diseases, Behavioral Neuroscience for Animal Care and Comparative Animal Physiology. In year 3 students choose one of three 32-CFU study plans, each of four compulsory courses: Wild and Zoo Animals (Comparative Ecology and Ethology; Wild and Zoo Animal Care in Clinical Settings; Principle of Post-Mortem Techniques and Tissue Sampling; Wild and Zoo Animals' Husbandry, Management and Welfare), Animals in Scientific Research (Animal Care in Research Clinical Settings; Comparative Pathology; Animal Husbandry, Ethology and Welfare in Scientific Research; Experimental Design and Statistical Analysis in Animal Research) or Aquatic Animal (Aquatic Animal Care in Clinical Settings; Post-Mortem Investigations and Biomolecular Techniques Applied to Aquatic Vertebrates; Aquatic Animal Management, Ecology and Ethology; Experimental Design and Statistical Analysis in Animal Research). Practical Training (12 CFU) and the final dissertation are common to all plans.",
         courses: [
           { name: "Animal Biology and Genetics (C.I)", credits: "12 ECTS", year: 1 },
           { name: "Applied Chemistry and Biochemistry", credits: "11 ECTS", year: 1 },
@@ -14814,6 +14856,17 @@ export const universities: University[] = [
           { name: "General Concepts in Pharmaco-Toxicology", credits: "8 ECTS", year: 2 },
           { name: "General Pathology and Laboratory Techniques", credits: "6 ECTS", year: 2 },
           { name: "Principles of Prevention and Control of Transmissible Animal Diseases", credits: "9 ECTS", year: 2 },
+          { name: "Comparative Ecology and Ethology", credits: "10 ECTS", year: 3, elective: true },
+          { name: "Wild and Zoo Animal Care in Clinical Settings", credits: "8 ECTS", year: 3, elective: true },
+          { name: "Principle of Post-Mortem Techniques and Tissue Sampling", credits: "6 ECTS", year: 3, elective: true },
+          { name: "Wild and Zoo Animals' Husbandry, Management and Welfare", credits: "8 ECTS", year: 3, elective: true },
+          { name: "Animal Care in Research Clinical Settings", credits: "10 ECTS", year: 3, elective: true },
+          { name: "Comparative Pathology", credits: "8 ECTS", year: 3, elective: true },
+          { name: "Animal Husbandry, Ethology and Welfare in Scientific Research", credits: "8 ECTS", year: 3, elective: true },
+          { name: "Experimental Design and Statistical Analysis in Animal Research", credits: "6 ECTS", year: 3, elective: true },
+          { name: "Aquatic Animal Care in Clinical Settings", credits: "9 ECTS", year: 3, elective: true },
+          { name: "Post-Mortem Investigations and Biomolecular Techniques Applied to Aquatic Vertebrates", credits: "8 ECTS", year: 3, elective: true },
+          { name: "Aquatic Animal Management, Ecology and Ethology", credits: "9 ECTS", year: 3, elective: true },
           { name: "Final Dissertation", credits: "6 ECTS" },
         ],
       },

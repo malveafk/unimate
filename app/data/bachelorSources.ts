@@ -2395,7 +2395,7 @@ export const bachelorSources: Record<string, BachelorSource> = {
   },
   "padua/animal-care": {
     sources: [
-      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/9774", label: "Università di Padova course catalogue 2026/27: Animal Care" },
+      { url: "https://unipd.coursecatalogue.cineca.it/corsi/2026/9774", label: "Università di Padova course catalogue 2026/27: Animal Care (year-3 study plans WA, SR and AA from the attached Allegato 2 and Percorso formativo 2026-27)" },
       { url: "https://www.unipd.it/corsi-di-laurea/animal-care", label: "Animal care | Università di Padova" },
     ],
     checkedOn: "24 December 2026",

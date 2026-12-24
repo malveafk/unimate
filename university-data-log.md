@@ -1,5 +1,13 @@
 # University data log
 
+## 2026-12-24 — ADE in 42 corsi Sapienza, percorsi del III anno di Animal Care (PR #20)
+
+- **ADE (attività didattiche elettive)**: confrontati tutti i 132 corsi Sapienza del sito con la pagina study-plan ufficiale 2026/27 (130 con URL). ADE compare nel piano di 42 e mancava in tutti e 42: aggiunta come `ADE` (nameEn "Elective learning activities"), `elective: true`.
+  - 33 professioni sanitarie: 6 CFU (codice AAF1433); anno 3 dove il piano la mette solo lì; senza anno dove la ripete su più anni (Tecnica della riabilitazione psichiatrica ASL Roma 1, Terapia occupazionale Sant'Andrea, Podologia Sant'Andrea).
+  - 9 tra Medicina (A, B, C, D, E-Latina, F, G-Rieti, Sant'Andrea) e Odontoiatria (2): 8 CFU (AAF1368), senza anno: il piano la elenca in più anni con lo stesso codice (eccetto Sant'Andrea, solo anno 6, ora con anno 6).
+  - Le date di controllo non sono cambiate, tranne per i piani già ricontrollati per intero oggi: per gli altri è stata verificata solo la voce ADE.
+- **Animal Care (Padova)**: aggiunti gli 11 corsi dei tre percorsi del III anno da 32 CFU ciascuno, uno a scelta (Wild and Zoo Animals; Animals in Scientific Research; Aquatic Animal), tutti `elective: true`, anno 3; "Experimental Design and Statistical Analysis in Animal Research" è in due percorsi ed è elencato una volta. Nomi confrontati con i dati del catalogo Cineca (12 su 12). Fonti: catalogo 2026/27, Allegato 2 e Percorso formativo 2026-27. La descrizione elenca i corsi di ogni percorso.
+
 ## 2026-12-24 — PR #20: segnalazioni "anno sopra 66 ECTS" verificate sulle fonti
 
 Le 44 segnalazioni introdotte dalla PR (Bologna 3, Sapienza 32, Padova 9) controllate corso per corso sui piani ufficiali 2026/27 (Bologna: piano didattico immatricolati 2026-27; Sapienza: study-plan del catalogo corsi e Regolamento; Padova: catalogo Cineca e Allegato 2 del regolamento). Nessun credito contato due volte: tutti i totali rientrano in 180/300/360.
